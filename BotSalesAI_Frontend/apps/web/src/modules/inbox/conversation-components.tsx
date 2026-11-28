@@ -259,7 +259,7 @@ export function ConversationComposer({ conversation }: {
             <Stack direction="row" alignItems="center" sx={[layoutSx.inbox.composerControlsBeforeGap, layoutSx.inbox.composerActionGap, { flexShrink: 0, flexWrap: 'wrap' }]}>
                 <FormControlLabel
                     label={<Typography variant="body2">Ghi chú nội bộ</Typography>}
-                    sx={[layoutSx.inbox.composerActionGap, { mx: 0, minHeight: tokens.layout.touchTarget }]}
+                    sx={[layoutSx.inbox.composerActionGap, { mx: 0, minHeight: tokens.layout.touchTarget, flex: '1 1 0', minWidth: 'min-content' }]}
                     control={<Checkbox
                         sx={{ p: 0, '&.Mui-focusVisible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } }}
                         slotProps={{ input: { 'aria-label': 'Ghi chú nội bộ (không gửi khách)' } }}
@@ -268,26 +268,28 @@ export function ConversationComposer({ conversation }: {
                         disabled={!canReply}
                     />}
                 />
-                {showAttachments && mediaPolicy && <IconButton
-                    type="button"
-                    color="primary"
-                    title="Đính kèm"
-                    aria-label="Đính kèm"
-                    aria-describedby={canSend ? attachmentHintId : undefined}
-                    disabled={!canSend || upload.pending || attachments.length >= mediaPolicy.maxAttachmentCount}
-                    onClick={() => attachmentInput.current?.click()}
-                >
-                    <AttachFileRounded fontSize="small" />
-                </IconButton>}
-                <Button
-                    type="submit"
-                    variant="contained"
-                    size="small"
-                    sx={[layoutSx.actions.compactFace, { marginInlineStart: 'auto' }]}
-                    disabled={!canSend || sendingBlocked}
-                >
-                    {internal ? 'Lưu ghi chú' : 'Gửi trả lời'}
-                </Button>
+                <Stack direction="row" alignItems="center" sx={[layoutSx.inbox.composerActionGap, { marginInlineStart: 'auto', flexWrap: 'wrap' }]}>
+                    {showAttachments && mediaPolicy && <IconButton
+                        type="button"
+                        color="primary"
+                        title="Đính kèm"
+                        aria-label="Đính kèm"
+                        aria-describedby={canSend ? attachmentHintId : undefined}
+                        disabled={!canSend || upload.pending || attachments.length >= mediaPolicy.maxAttachmentCount}
+                        onClick={() => attachmentInput.current?.click()}
+                    >
+                        <AttachFileRounded fontSize="small" />
+                    </IconButton>}
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        size="small"
+                        sx={layoutSx.actions.compactFace}
+                        disabled={!canSend || sendingBlocked}
+                    >
+                        {internal ? 'Lưu ghi chú' : 'Gửi trả lời'}
+                    </Button>
+                </Stack>
             </Stack>
         </Box>
     );

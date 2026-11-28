@@ -1,5 +1,13 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Hồi quy FE015.E04 và FE016.B08 · 29/11/2026
+
+CI của `2fb4f26c` ghi nhận hộp chứng từ R65 hiện cảnh báo chưa lưu sau khi ảnh đã được tải lên và hai nút Đính kèm, Gửi trả lời của R06 tách hàng ở 320 px. Cả hai lỗi xuất hiện trên Chromium và Firefox. [Frontend CI](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46172871759)
+
+Kiểm thử R65 cần xác nhận hộp đóng hẳn và hàng đợi hiển thị ảnh đã tải. Hộp chứng từ sở hữu thao tác tải trực tiếp, dùng hành vi đóng của hộp đọc dùng chung. Kiểm thử R06 cần giữ cùng hàng hai nút với nhãn ghi chú rộng hơn, vùng bấm 44 px và trang không tràn ngang. Hàng thao tác dùng khoảng cách hiện hành của khung trả lời.
+
+Hai kiểm thử hồi quy tái hiện lỗi trước khi sửa. R65 dùng chế độ đóng dành cho hộp xem chứng từ có thao tác tải trực tiếp. R06 gom hai nút thành một nhóm và cho nhãn ghi chú xuống dòng khi cần. Sau sửa, 14/14 ca tập trung đạt trên Chromium và Firefox, gồm tải ảnh, đóng hộp, bố cục 320 px với nhãn cỡ 20 px và các luồng gửi, ghi chú liên quan. [Kiểm thử sau sửa](<D:/BotSalesAI/artifacts/pr45-fix-e04-b08-20261129/green.log>)
+
 ## Chuẩn hóa hộp thoại · Đợt 3 và 4 · 28/11/2026
 
 Đối chiếu mã nguồn đủ 100 ID còn lại của kế hoạch, gồm 66 ID đợt 3 và 34 ID đợt 4 tại 76 vị trí sở hữu. EditDialog mặc định dùng 560 px cho form và chi tiết, 440 px cho lọc và giá trị ngắn, 768 px cho đối chiếu, bảng và form rộng đã chỉ định. Các profile chia sẻ mép viewport 16/32 px, tiêu đề tối thiểu 52 px, vùng nội dung cuộn và hàng nút 8/16 px với khe 8 px. Hộp đọc trùng Hủy và Đóng chuyển về một nút Đóng ở chân hộp. Nút chính màu chủ đạo dùng mặt gọn với vùng bấm tối thiểu 44 px. [Đối chiếu vị trí mã nguồn](<D:/BotSalesAI/artifacts/dialogs-final-20261128/source-after.json>)

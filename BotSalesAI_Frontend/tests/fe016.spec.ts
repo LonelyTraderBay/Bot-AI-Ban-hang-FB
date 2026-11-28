@@ -991,6 +991,11 @@ test('FE016.B08 capability-driven image, voice and document media upload and sen
     const viewport = page.viewportSize()!;
     await page.setViewportSize({ width: 320, height: 844 });
     await expectComposerActionBesideSubmit(attach, 320);
+    const enlargedNoteLabel = await page.addStyleTag({
+        content: 'form:has([data-testid="inbox-composer-body"]) .MuiFormControlLabel-root .MuiTypography-root { font-size: 20px; }',
+    });
+    await expectComposerActionBesideSubmit(attach, 320);
+    await enlargedNoteLabel.evaluate(style => style.remove());
     await page.setViewportSize(viewport);
     await attach.focus();
     await expect(attach).toBeFocused();

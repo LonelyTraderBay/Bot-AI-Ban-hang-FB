@@ -597,6 +597,7 @@ test('FE015.E04 private transfer evidence is listed under the selected payment r
     expect((await upload).status()).toBe(201);
     await expect(dialog.getByRole('img', { name: 'Ảnh chuyển khoản chờ đối chiếu' })).toBeVisible();
     await dialog.getByRole('button', { name: 'Đóng', exact: true }).last().click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(row).toContainText('1 ảnh chờ đối chiếu');
 });
 

@@ -75,7 +75,7 @@ function PaymentReviewDetails({ row, close }: { row: PaymentReview; close: () =>
     const canReadWork = useCan('operations.read');
     const canReconcile = useCan('finance.reconcile');
     const shopPath = `/s/${shop.id}`;
-    return <EditDialog open title={`Chứng từ đơn ${row.orderId}`} onClose={close} cancelLabel="Đóng" actions={null}>
+    return <EditDialog open title={`Chứng từ đơn ${row.orderId}`} onClose={close} dirtyGuard={false} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Tình trạng"><Status value={row.status} labelText={reviewLabels[row.status]} /></DetailLine>
             <DetailLine label="Phải thu/hoàn"><Amount wrap value={row.expected} /></DetailLine>
