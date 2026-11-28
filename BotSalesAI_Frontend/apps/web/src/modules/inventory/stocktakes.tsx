@@ -6,7 +6,7 @@ import { useListQuery } from '@/shared/model/filters';
 import { useScope } from '@/shared/model/scope';
 import { codePointLength, dateTime } from '@/shared/model/format';
 import { ActionGroup, FormFields } from '@/shared/ui/composition';
-import { ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Toolbar } from '@/shared/ui/components';
+import { ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
 import { StockPositionPicker, WarehouseLookupStatus, WarehousePicker, stockReads, useActiveWarehouses } from './warehouse-forms';
 import type { PickedSku } from './warehouse-forms';
 
@@ -22,6 +22,7 @@ export function StocktakesPage() {
     const post = useCommand('postStocktake', reads);
     const [creating, setCreating] = useState(false);
     const [selected, setSelected] = useState<{ session: Stocktake; task: Task } | null>(null);
+    const confirmationTitle = { submit: 'Gửi phiên kiểm kê để duyệt', rebase: 'Cập nhật mốc tồn', post: 'Duyệt và ghi tồn', cancel: 'Hủy phiên kiểm kê', count: '', detail: '' }[selected?.task ?? 'detail'];
     const close = () => { setCreating(false); setSelected(null); };
     const select = (session: Stocktake, task: Task) => {
         edit.clearError(); post.clearError(); setSelected({ session, task });
@@ -41,11 +42,11 @@ export function StocktakesPage() {
         <Panel title="Các phiên kiểm kê" action={<RouteLink to={`/s/${shop.id}/inventory`}>Tồn kho</RouteLink>}>
             <Toolbar operation="listStocktakes" placeholder="Tìm mã phiên, kho hoặc SKU…" />
             <QueryState query={query} pendingProfile="section">{query.data && <>
-                <DataTable label="Các phiên kiểm kê" rows={query.data.data} rowKey={session => session.id} reflowOnMobile
+                <DataTable mobile={{ layout: 'cards', titleKey: 'session', summaryKeys: ['warehouse', 'state', 'items'], actionKey: 'actions' }} label="Các phiên kiểm kê" rows={query.data.data} rowKey={session => session.id}
                     empty="Chưa có phiên kiểm kê." columns={[
                         { key: 'session', label: 'Phiên', render: session => session.id },
                         { key: 'warehouse', label: 'Kho', render: session => warehouses.data?.data.find(item => item.id === session.warehouseId)?.name ?? session.warehouseId },
-                        { key: 'state', label: 'Trạng thái', render: session => statuses[session.status] },
+                        { key: 'state', label: 'Trạng thái', render: session => <Status value={session.status} labelText={statuses[session.status]} /> },
                         { key: 'items', label: 'Đã đếm', render: session => `${session.lines.filter(line => line.counted !== null).length}/${session.lines.length} SKU` },
                         { key: 'updated', label: 'Cập nhật', render: session => dateTime(session.updatedAt, shop.timezone) },
                         { key: 'actions', label: 'Thao tác', render: session => <ActionGroup direction="row">
@@ -69,7 +70,7 @@ export function StocktakesPage() {
         {selected?.task === 'count' && <StocktakeCounts session={selected.session} close={close} />}
         {selected?.task === 'detail' && <StocktakeDetails session={selected.session} close={close} />}
         {selected && ['submit', 'rebase', 'post', 'cancel'].includes(selected.task) && <ConfirmDialog open
-            title={{ submit: 'Gửi phiên kiểm kê để duyệt', rebase: 'Cập nhật mốc tồn', post: 'Duyệt và ghi tồn', cancel: 'Hủy phiên kiểm kê', count: '', detail: '' }[selected.task]}
+            title={confirmationTitle} confirmLabel={confirmationTitle}
             description={selected.task === 'rebase' ? 'Dòng có tồn thay đổi sẽ lấy mốc mới và cần được đếm lại.' : selected.session.id}
             requireReason={selected.task === 'post' || selected.task === 'cancel'} busy={edit.pending || post.pending}
             error={edit.error || post.error} onClose={close} onConfirm={confirm} />}
@@ -127,13 +128,13 @@ function StocktakeCounts({ session, close }: { session: Stocktake; close: () => 
 
 function StocktakeDetails({ session, close }: { session: Stocktake; close: () => void }) {
     const { shop } = useScope();
-    return <EditDialog open title={`Phiên ${session.id}`} onClose={close} actions={<Button onClick={close}>Đóng</Button>}>
+    return <EditDialog open title={`Phiên ${session.id}`} onClose={close} cancelLabel="Đóng" actions={null}>
         <FormFields>
-            <DetailLine label="Trạng thái">{statuses[session.status]}</DetailLine>
+            <DetailLine label="Trạng thái"><Status value={session.status} labelText={statuses[session.status]} /></DetailLine>
             <DetailLine label="Kho">{session.warehouseId}</DetailLine>
             <DetailLine label="Lý do">{session.reason}</DetailLine>
             <DetailLine label="Kết quả duyệt">{session.reviewReason ?? 'Chưa có'}</DetailLine>
-            <DataTable label="Số liệu kiểm kê" reflowOnMobile rows={session.lines} rowKey={line => line.variantId} columns={[
+            <DataTable mobile={{ layout: 'comparison' }} label="Số liệu kiểm kê" rows={session.lines} rowKey={line => line.variantId} columns={[
                 { key: 'sku', label: 'SKU', render: line => line.sku },
                 { key: 'expected', label: 'Mốc tồn', render: line => line.expected },
                 { key: 'counted', label: 'Số đếm', render: line => line.counted ?? 'Chưa đếm' },

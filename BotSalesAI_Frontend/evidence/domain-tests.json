@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-22T08:44:13.361Z",
+  "checkedAt": "2026-11-28T17:52:26.342Z",
   "node": "v24.22.3",
   "typescript": "5.9.2",
   "compilerSource": "project dependency",
@@ -369,6 +369,10 @@
     {
       "name": "Read API listStockTransfers",
       "status": "PASS"
+    },
+    {
+      "name": "Read API listConversationOrderDrafts",
+      "status": "PASS"
     }
   ],
   "transcript": [
@@ -588,7 +592,8 @@
             "sku": "AO-002",
             "requiredQuantity": 1,
             "pickedQuantity": 1,
-            "hasIssue": false
+            "hasIssue": false,
+            "productImageSnapshot": null
           }
         ],
         "assigneeUserId": "user-demo"
@@ -616,7 +621,8 @@
             "sku": "AO-002",
             "requiredQuantity": 1,
             "pickedQuantity": 1,
-            "hasIssue": false
+            "hasIssue": false,
+            "productImageSnapshot": null
           }
         ],
         "assigneeUserId": "user-demo"
@@ -1591,6 +1597,8 @@
       "data": [
         {
           "id": "shop-demo",
+          "status": "active",
+          "closedAt": null,
           "name": "Joker Studio · Shop mẫu",
           "currency": "VND",
           "timezone": "Asia/Vientiane",
@@ -1601,6 +1609,8 @@
         },
         {
           "id": "shop-second",
+          "status": "active",
+          "closedAt": null,
           "name": "Cửa hàng mẫu thứ hai",
           "currency": "VND",
           "timezone": "Asia/Vientiane",
@@ -1617,6 +1627,8 @@
       "schema": "ShopResponse",
       "data": {
         "id": "shop-demo",
+        "status": "active",
+        "closedAt": null,
         "name": "Joker Studio · Shop mẫu",
         "currency": "VND",
         "timezone": "Asia/Vientiane",
@@ -1886,8 +1898,63 @@
           "amount": "0",
           "currency": "VND"
         },
-        "warnings": [
-          "Môi trường mô phỏng. Các kết nối ngoài chưa hoạt động."
+        "warnings": [],
+        "pendingOrderRows": [
+          {
+            "id": "DH-1001",
+            "fulfillmentState": "unfulfilled",
+            "total": {
+              "amount": "249000",
+              "currency": "VND"
+            },
+            "updatedAt": "2026-09-29T14:00:00.000Z",
+            "customerName": "Linh (khách mẫu)"
+          }
+        ],
+        "completedOrderRows": [
+          {
+            "id": "DH-DEMO-PAID-01",
+            "fulfillmentState": "part_returned",
+            "total": {
+              "amount": "249000",
+              "currency": "VND"
+            },
+            "updatedAt": "2026-09-29T14:00:41.000Z",
+            "customerName": "Linh (khách mẫu)"
+          },
+          {
+            "id": "DH-DEMO-RETURN-02",
+            "fulfillmentState": "delivered",
+            "total": {
+              "amount": "498000",
+              "currency": "VND"
+            },
+            "updatedAt": "2026-09-29T14:00:34.000Z",
+            "customerName": "Linh (khách mẫu)"
+          }
+        ],
+        "availableStockRows": [
+          {
+            "id": "st-p6",
+            "sku": "MU-006",
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0
+          },
+          {
+            "id": "st-p8",
+            "sku": "TU-008",
+            "onHand": 2,
+            "reserved": 0,
+            "available": 2
+          },
+          {
+            "id": "st-p3",
+            "sku": "QU-003",
+            "onHand": 3,
+            "reserved": 0,
+            "available": 3
+          }
         ]
       }
     },
@@ -2893,6 +2960,14 @@
           "amount": "0",
           "currency": "VND"
         },
+        "advertisingExpense": {
+          "amount": "0",
+          "currency": "VND"
+        },
+        "packagingExpense": {
+          "amount": "0",
+          "currency": "VND"
+        },
         "otherOperatingExpenses": {
           "amount": "125000",
           "currency": "VND"
@@ -3085,7 +3160,11 @@
           "currency": "VND"
         },
         "requireHumanOrderConfirmation": true,
-        "publishedAt": null
+        "publishedAt": null,
+        "providerPolicy": {
+          "failover": "disabled",
+          "channelTokenBudget": null
+        }
       }
     },
     {
@@ -3109,6 +3188,24 @@
             {
               "modelId": "synthetic-model",
               "label": "Kịch bản cố định",
+              "capabilities": {
+                "text": "supported",
+                "streaming": "unsupported",
+                "vision": "unsupported",
+                "structuredOutput": "unknown",
+                "toolCalling": "supported",
+                "embeddings": "unsupported",
+                "usageReporting": "unsupported",
+                "lastVerifiedAt": null
+              },
+              "contextLimit": null,
+              "inputPricePerMillion": null,
+              "outputPricePerMillion": null,
+              "pricingAsOf": null
+            },
+            {
+              "modelId": "synthetic-text-only",
+              "label": "Kịch bản văn bản",
               "capabilities": {
                 "text": "supported",
                 "streaming": "unsupported",
@@ -3217,7 +3314,7 @@
           "profit_loss"
         ],
         "warnings": [
-          "Dữ liệu mô phỏng trong phiên, không có tài khoản quảng cáo thật."
+          "Dữ liệu trong CSV được chụp khi hệ thống xử lý yêu cầu xuất. Hệ thống chưa hỗ trợ xuất theo mốc xem báo cáo."
         ]
       }
     },
@@ -4114,7 +4211,9 @@
               "hasIssue": false
             }
           ],
-          "assigneeUserId": "user-demo"
+          "assigneeUserId": "user-demo",
+          "dueAt": null,
+          "overdueMinutes": null
         }
       ]
     },
@@ -4989,7 +5088,29 @@
           "periodEnd": "2026-09-29T14:00:00.000Z",
           "status": "draft",
           "workItemIds": [],
-          "text": "Bản tin mẫu: kiểm tra hàng sắp hết, hoàn thiện cấu hình vận hành trước khi bật tự động. Không có bản tin thực nào được gửi."
+          "text": "Bản tin mẫu: kiểm tra hàng sắp hết, hoàn thiện cấu hình vận hành trước khi bật tự động. Không có bản tin thực nào được gửi.",
+          "workSummary": {
+            "coverage": "complete",
+            "pending": {
+              "count": 2,
+              "workItemIds": [
+                "demo-workitem-late-shipment",
+                "demo-workitem-unclaimed-order"
+              ]
+            },
+            "blocked": {
+              "count": 1,
+              "workItemIds": [
+                "demo-workitem-payment-mismatch"
+              ]
+            },
+            "completed": {
+              "count": 1,
+              "workItemIds": [
+                "seed-workitem-10009"
+              ]
+            }
+          }
         }
       ]
     },
@@ -5120,6 +5241,7 @@
         "health": [
           {
             "component": "Meta",
+            "runbook": "messenger",
             "status": "unknown",
             "checkedAt": null,
             "expiresAt": null,
@@ -5127,6 +5249,7 @@
           },
           {
             "component": "AI provider",
+            "runbook": "ai",
             "status": "unknown",
             "checkedAt": null,
             "expiresAt": null,
@@ -5134,6 +5257,7 @@
           },
           {
             "component": "Worker",
+            "runbook": "worker",
             "status": "unknown",
             "checkedAt": null,
             "expiresAt": null,
@@ -5141,6 +5265,7 @@
           },
           {
             "component": "Thông báo điện thoại",
+            "runbook": "notifications",
             "status": "unknown",
             "checkedAt": null,
             "expiresAt": null,
@@ -5166,6 +5291,7 @@
             "fromDate": "2026-08-31",
             "toDate": "2026-08-31",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5174,6 +5300,7 @@
             "fromDate": "2026-09-01",
             "toDate": "2026-09-01",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5182,6 +5309,7 @@
             "fromDate": "2026-09-02",
             "toDate": "2026-09-02",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5190,6 +5318,7 @@
             "fromDate": "2026-09-03",
             "toDate": "2026-09-03",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5198,6 +5327,7 @@
             "fromDate": "2026-09-04",
             "toDate": "2026-09-04",
             "knownAttributedOrders": 1,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 1,
             "estimatedSpend": {
               "amount": "150000",
@@ -5209,6 +5339,7 @@
             "fromDate": "2026-09-05",
             "toDate": "2026-09-05",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5217,6 +5348,7 @@
             "fromDate": "2026-09-06",
             "toDate": "2026-09-06",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5225,6 +5357,7 @@
             "fromDate": "2026-09-07",
             "toDate": "2026-09-07",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5233,6 +5366,7 @@
             "fromDate": "2026-09-08",
             "toDate": "2026-09-08",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5241,6 +5375,7 @@
             "fromDate": "2026-09-09",
             "toDate": "2026-09-09",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5249,6 +5384,7 @@
             "fromDate": "2026-09-10",
             "toDate": "2026-09-10",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5257,6 +5393,7 @@
             "fromDate": "2026-09-11",
             "toDate": "2026-09-11",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 2,
             "estimatedSpend": {
               "amount": "200000",
@@ -5268,6 +5405,7 @@
             "fromDate": "2026-09-12",
             "toDate": "2026-09-12",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5276,6 +5414,7 @@
             "fromDate": "2026-09-13",
             "toDate": "2026-09-13",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5284,6 +5423,7 @@
             "fromDate": "2026-09-14",
             "toDate": "2026-09-14",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5292,6 +5432,7 @@
             "fromDate": "2026-09-15",
             "toDate": "2026-09-15",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5300,6 +5441,7 @@
             "fromDate": "2026-09-16",
             "toDate": "2026-09-16",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5308,6 +5450,7 @@
             "fromDate": "2026-09-17",
             "toDate": "2026-09-17",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5316,6 +5459,7 @@
             "fromDate": "2026-09-18",
             "toDate": "2026-09-18",
             "knownAttributedOrders": 1,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 1,
             "estimatedSpend": {
               "amount": "250000",
@@ -5327,6 +5471,7 @@
             "fromDate": "2026-09-19",
             "toDate": "2026-09-19",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5335,6 +5480,7 @@
             "fromDate": "2026-09-20",
             "toDate": "2026-09-20",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5343,6 +5489,7 @@
             "fromDate": "2026-09-21",
             "toDate": "2026-09-21",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5351,6 +5498,7 @@
             "fromDate": "2026-09-22",
             "toDate": "2026-09-22",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5359,6 +5507,7 @@
             "fromDate": "2026-09-23",
             "toDate": "2026-09-23",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5367,6 +5516,7 @@
             "fromDate": "2026-09-24",
             "toDate": "2026-09-24",
             "knownAttributedOrders": 1,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": {
               "amount": "150000",
@@ -5378,6 +5528,7 @@
             "fromDate": "2026-09-25",
             "toDate": "2026-09-25",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5386,6 +5537,7 @@
             "fromDate": "2026-09-26",
             "toDate": "2026-09-26",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5394,6 +5546,7 @@
             "fromDate": "2026-09-27",
             "toDate": "2026-09-27",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5402,6 +5555,7 @@
             "fromDate": "2026-09-28",
             "toDate": "2026-09-28",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 0,
             "unknownAttributionOrders": 1,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5410,6 +5564,7 @@
             "fromDate": "2026-09-29",
             "toDate": "2026-09-29",
             "knownAttributedOrders": 0,
+            "estimatedAttributedOrders": 1,
             "unknownAttributionOrders": 0,
             "estimatedSpend": null,
             "actualSpend": null
@@ -5421,7 +5576,6 @@
           "amount": "750000",
           "currency": "VND"
         },
-        "actualSpend": null,
         "topQuestions": [
           "Mình muốn đổi size của đơn hàng.",
           "Shop ơi áo thun còn size L không?",
@@ -5440,6 +5594,37 @@
           {
             "reason": "Chưa rõ phí giao hàng",
             "count": 3
+          }
+        ],
+        "estimatedAttributedOrders": 1,
+        "actualSpend": null,
+        "campaignResults": [
+          {
+            "channel": "messenger",
+            "campaignId": "mau-thang-9",
+            "knownOrders": 0,
+            "estimatedOrders": 1,
+            "orderId": "DH-DEMO-PAID-01",
+            "attributionSourceId": "ho-so-quy-gan-mau-01",
+            "actualSpend": null,
+            "spendJournalId": null
+          }
+        ],
+        "demandStock": [
+          {
+            "variantId": "v-p2",
+            "sku": "AO-002",
+            "orderedUnits": 3,
+            "availableUnits": 24,
+            "orderId": "DH-DEMO-RETURN-02"
+          }
+        ],
+        "questionTopics": [
+          {
+            "title": "Hướng dẫn chọn kích cỡ",
+            "knowledgeId": "k2",
+            "count": 2,
+            "conversationId": "cv1"
           }
         ]
       }
@@ -7044,6 +7229,7 @@
           "remaining": null,
           "bankTransactionIds": [],
           "codSettlementIds": [],
+          "pendingTransferImages": [],
           "financeEntryIds": [
             "seed-financeentry-10031"
           ],
@@ -7104,6 +7290,7 @@
           "remaining": null,
           "bankTransactionIds": [],
           "codSettlementIds": [],
+          "pendingTransferImages": [],
           "financeEntryIds": [],
           "journalIds": [],
           "references": [],
@@ -7122,12 +7309,20 @@
       "requestSchema": null,
       "schema": "StockTransferListResponse",
       "data": []
+    },
+    {
+      "op": "listConversationOrderDrafts",
+      "requestSchema": null,
+      "schema": "ConversationOrderDraftListResponse",
+      "data": []
     }
   ],
   "db": {
     "shops": [
       {
         "id": "shop-demo",
+        "status": "active",
+        "closedAt": null,
         "name": "Joker Studio · Shop mẫu",
         "currency": "VND",
         "timezone": "Asia/Vientiane",
@@ -7138,6 +7333,8 @@
       },
       {
         "id": "shop-second",
+        "status": "active",
+        "closedAt": null,
         "name": "Cửa hàng mẫu thứ hai",
         "currency": "VND",
         "timezone": "Asia/Vientiane",
@@ -11887,7 +12084,29 @@
         "periodEnd": "2026-09-29T14:00:00.000Z",
         "status": "draft",
         "workItemIds": [],
-        "text": "Bản tin mẫu: kiểm tra hàng sắp hết, hoàn thiện cấu hình vận hành trước khi bật tự động. Không có bản tin thực nào được gửi."
+        "text": "Bản tin mẫu: kiểm tra hàng sắp hết, hoàn thiện cấu hình vận hành trước khi bật tự động. Không có bản tin thực nào được gửi.",
+        "workSummary": {
+          "coverage": "complete",
+          "pending": {
+            "count": 2,
+            "workItemIds": [
+              "demo-workitem-late-shipment",
+              "demo-workitem-unclaimed-order"
+            ]
+          },
+          "blocked": {
+            "count": 1,
+            "workItemIds": [
+              "demo-workitem-payment-mismatch"
+            ]
+          },
+          "completed": {
+            "count": 1,
+            "workItemIds": [
+              "seed-workitem-10009"
+            ]
+          }
+        }
       },
       {
         "id": "b-digest-01",
@@ -12669,7 +12888,7 @@
   },
   "network": {
     "status": "PASS",
-    "handlers": 259,
+    "handlers": 270,
     "checks": [
       {
         "name": "C05 warehouse CRUD is paginated, versioned and archives without deleting history",

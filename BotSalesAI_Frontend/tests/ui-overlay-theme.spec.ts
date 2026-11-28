@@ -3,7 +3,6 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startDemoServer } from './session/demo-server.mjs';
-import { openDemoControls } from './session/demo-controls';
 
 const frontendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = JSON.parse(await readFile(path.join(frontendRoot, 'packages/design-tokens/src/tokens.json'), 'utf8'));
@@ -59,7 +58,7 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
     await expect(editDialog).toBeVisible();
     const disabledSave = editDialog.getByRole('button', { name: 'Lưu', exact: true });
     await expect(disabledSave).toBeDisabled();
-    await expect(disabledSave).toHaveCSS('background-color', computedColor(tokens.colors.raised));
+    await expect.poll(() => disabledSave.evaluate(button => getComputedStyle(button, '::before').backgroundColor)).toBe(computedColor(tokens.colors.raised));
     await expect(disabledSave).toHaveCSS('color', computedColor(tokens.colors.textPrimary));
     await expect(disabledSave).toHaveCSS('opacity', '1');
     await expectVisibleBackdrop(page);
@@ -100,8 +99,15 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
     await expect(confirmDialog).toBeVisible();
     await expectVisibleBackdrop(page);
     await expectDialogPaper(page);
+    await expect(confirmDialog).toHaveCSS('width', `${Math.min(440, width - 32)}px`);
+    await expect(confirmDialog.locator('.MuiDialogActions-root')).toHaveCSS('padding', '8px 16px');
     const reason = confirmDialog.getByRole('textbox', { name: /Lý do/ });
     const confirm = confirmDialog.getByRole('button', { name: 'Hủy đơn hàng', exact: true });
+    await expect(reason.locator('..')).toHaveCSS('height', '64px');
+    await expect(confirm).toHaveCSS('height', '44px');
+    expect(await confirm.evaluate(button => getComputedStyle(button, '::before').height)).toBe('32px');
+    await expect(confirm).toBeDisabled();
+    await reason.fill(' 1234 ');
     await expect(confirm).toBeDisabled();
     await reason.fill('Lý do kiểm tra UIC02');
     await expect(confirm).toBeEnabled();
@@ -118,7 +124,7 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
     const surfacePage = await page.context().newPage();
     await surfacePage.setViewportSize({ width, height: 900 });
     await surfacePage.goto(new URL('/s/shop-demo/overview', baseUrl).toString());
-    await expect(surfacePage.getByRole('heading', { level: 1 })).toHaveText('Tổng quan cửa hàng');
+    await expect(surfacePage.getByRole('heading', { level: 1 })).toHaveText('Tổng quan');
     const expectedLayers = Object.fromEntries(Object.entries(tokens.zIndex).map(([name, value]) => [name, String(value)]));
     const shellLayers = await surfacePage.evaluate(expected => {
         const root = getComputedStyle(document.documentElement);
@@ -161,15 +167,16 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
         await expect(await visibleLast(surfacePage, '.MuiTooltip-popper')).toHaveCSS('z-index', String(tokens.zIndex.tooltip));
     }
 
-    await openDemoControls(surfacePage);
-    const roleSelect = surfacePage.locator('#mock-tools-controls [role="combobox"]').first();
-    await roleSelect.click();
+    await surfacePage.goto(new URL('/s/shop-demo/products', baseUrl).toString());
+    if (width < 768) await surfacePage.getByRole('button', { name: /^Bộ lọc/ }).click();
+    const statusSelect = surfacePage.getByRole('combobox', { name: 'Trạng thái', exact: true });
+    await statusSelect.click();
     await expect(await visibleLast(surfacePage, '.MuiPopover-root')).toHaveCSS('z-index', String(tokens.zIndex.modal));
     const selectBackdrop = await visibleLast(surfacePage, '.MuiBackdrop-root.MuiBackdrop-invisible');
     await expect(selectBackdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await surfacePage.keyboard.press('Escape');
     await expect(surfacePage.getByRole('listbox')).toBeHidden();
-    await expect(roleSelect).toBeFocused();
+    await expect(statusSelect).toBeFocused();
     await surfacePage.close();
 }
 

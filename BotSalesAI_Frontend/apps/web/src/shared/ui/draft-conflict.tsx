@@ -25,7 +25,7 @@ function Comparison<T extends object>({ editor, labels, busy }: { editor: Return
     const base = editor.baseline!, latest = editor.source!;
     const fields = draftFields(base.values, editor.draft, latest.values, latest.hidden);
     const complete = !editor.refreshing && fields.every(field => choices[field.key] || field.choice);
-    return <EditDialog density="comfortable" open title="Đối chiếu thay đổi" description={`Bản gốc v${base.version} · server v${latest.version}. Danh sách được chọn nguyên bản. Áp dụng chỉ cập nhật bản nháp; bạn vẫn cần kiểm tra và lưu.`} onClose={editor.closeComparison} dirtyGuard={false} busy={busy} actions={<Button variant="contained" disabled={busy || !complete || !!editor.refreshError} onClick={() => editor.reconcile(latest.version, draftFingerprint(latest.values), choices)}>Áp dụng vào bản nháp</Button>}>
+    return <EditDialog width="wide" density="comfortable" open title="Đối chiếu thay đổi" description={`Bản gốc v${base.version} · server v${latest.version}. Danh sách được chọn nguyên bản. Áp dụng chỉ cập nhật bản nháp; bạn vẫn cần kiểm tra và lưu.`} onClose={editor.closeComparison} dirtyGuard={false} busy={busy} actions={<Button variant="contained" disabled={busy || !complete || !!editor.refreshError} onClick={() => editor.reconcile(latest.version, draftFingerprint(latest.values), choices)}>Áp dụng vào bản nháp</Button>}>
         <FormFields>
             <ErrorNotice error={editor.refreshError}/>
             {fields.map(field => <SurfaceContent key={String(field.key)} bodyMode="compactOutlined">
