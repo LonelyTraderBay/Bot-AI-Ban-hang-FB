@@ -296,7 +296,7 @@ Nhịp vận hành mặc định: page block8, section16, surface12 mobile/16 t�
 | `page.majorSectionGap` | 24 | PageSections rhythm major; nguồn kiến thức và bản xem trước độc lập |
 | `dialog.compactInset` | 16 | EditDialog compact mặc định; editor thường |
 
-Dialog density comfortable dùng `dialog.inset`16/24; ConfirmDialog và DraftConflict chọn comfortable rõ ràng. Dialog actions inset12/gap8; viewport margin16/32 giữ. Stats value gap8/note gap4; notice after12; fallback block16; navigation brand block16/account inset12; auth24/32 và Dashboard hero16/24 giữ. Các geometry roles (header56/64, query section240, chart/pane widths) không giảm máy móc.
+Dialog density comfortable dùng `dialog.inset`16/24 cho DraftConflict và editor cần đọc nhiều. Các hộp thoại dùng chung hàng nút ở SPC-020. Stats value gap8/note gap4; notice after12; fallback block16; navigation brand block16/account inset12; auth24/32 và Dashboard hero16/24 giữ. Các geometry roles (header56/64, query section240, chart/pane widths) không giảm máy móc.
 
 Giao diện dùng dữ liệu mẫu có cùng bố cục Shell với giao diện khách hàng. Giữ thông báo lỗi, hướng dẫn nhập và trạng thái nghiệp vụ theo từng màn. Giữ vùng tương tác 44 px theo hợp đồng dự án và đo vùng bấm thực tế ở các kích thước liên quan.
 
@@ -342,7 +342,11 @@ Form hiện có max-width 850 là geometry giới hạn độ dài dòng, không
 
 Dưới 768 px, `DataTable` chọn cấu hình mobile rõ ràng. Danh sách theo tác vụ dùng thẻ với định danh, tối đa ba trường tóm tắt và nhóm thao tác theo dòng. Các trường phụ nằm trong phần mở rộng dùng được với bàn phím. Bảng cần so sánh giá trị qua nhiều cột giữ dạng bảng trong vùng cuộn có tên. Khi cần ghim thao tác trên bảng đối chiếu, khai báo khóa cột hành động ở cuối. Giữ nguyên quyền, thứ tự đọc, dữ liệu đầy đủ và phân trang ở cả hai cấu hình.
 
-**SPC-020 — Dialog/drawer theo viewport.** Dialog mép viewport tối thiểu 16 mobile/32 desktop; EditDialog compact inset 16; ConfirmDialog/DraftConflict/dirty-discard comfortable inset 16/24; actions inset 12/gap 8; header/body/footer tổng gap đúng profile. Content scroll được khi cần, actions/close/focus không bị che ở text resize hoặc màn hình thấp. Dùng min/max-height theo viewport nội dung, không fixed height cắt form. Drawer giữ cơ chế focus/return, không thay routing hay draft guard để đổi padding.
+**SPC-020 — Dialog/drawer theo viewport.** Dialog có mép viewport tối thiểu 16 mobile/32 desktop. EditDialog có đệm nội dung 16 px, mức comfortable giữ 16/24 px. Vùng giữa cuộn khi cần để giữ tiêu đề, chân hộp và điều khiển đóng trong tầm nhìn. Drawer giữ cơ chế focus/return và luồng routing hiện hành.
+
+**Profile form và đọc.** `EditDialog` dùng `dialog.formWidth` 560 px mặc định, `width="compact"` 440 px cho bộ lọc, mã và giá trị đọc ngắn, `width="wide"` với `dialog.wideWidth` 768 px cho đối chiếu bản nháp, đơn nhiều dòng và các bảng được chỉ định. Header dùng `dialog.formTitleInset` với đệm dọc 4 px và chiều cao tối thiểu 52 px. Footer dùng `dialog.formActionsInset` với đệm dọc 8 px/ngang 16 px và khoảng nút 8 px. Nút chính màu chủ đạo trong footer dùng mặt gọn 32 px với vùng bấm tối thiểu 44 px. Hộp chỉ đọc có nút Đóng qua `cancelLabel`. Điều khiển chọn mức nhỏ cao tối thiểu 44 px, `form.shortTextarea` đặt chiều cao bắt đầu 64 px. `form.labelMetaGap` giữ khoảng cách 8 px giữa nhãn và số liệu phụ. `notice.compactInset` dùng đệm 8 px dọc/12 px ngang.
+
+**Profile xác nhận.** `dialog.confirmWidth` giới hạn 440 px theo cùng mép cửa sổ của profile form. ConfirmDialog và hai hộp bảo vệ bản nháp dùng tiêu đề tối thiểu 52 px, nội dung 16 px và cùng hàng nút 8/16 px với khe 8 px. Hàng nút có thể xuống dòng khi hẹp, giữ vùng bấm ít nhất 44 px. ConfirmDialog dùng `form.shortTextarea` khi nghiệp vụ yêu cầu lý do.
 
 **SPC-021 — Inbox/workspace panes có owner riêng.** Pane/composer/list inset12; context12/16; message bubble inset12; khoảng trong message 4/8, giữa message 12; composer action gap8. Khi hẹp, các inset nhỏ vẫn giữ vùng nhập và action targets; bubble/message rhythm4/8/12 không giảm. Khi hẹp, giảm số pane trước khi giảm cỡ chữ/target. Giữ scroll owner, selected conversation, cursor, Back và focus; không ép 3 pane vào 320 px. Giữ bubble12 theo preset; không thay message content/state.
 

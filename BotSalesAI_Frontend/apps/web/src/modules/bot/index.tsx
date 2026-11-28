@@ -34,7 +34,7 @@ export function BotConfigPage() {
             key: 'action', label: 'Thao tác', render: r => <ActionGroup direction="row"><Button onClick={() => setRevisionId(r.id)}>Xem phiên bản</Button><MutationButton permission="bot.configure" onClick={() => setRestore(r)}>Khôi phục vào nháp</MutationButton></ActionGroup>
         }
     ]}/></QueryState></Panel>
- <EditDialog open={!!revisionId} title="Chi tiết phiên bản AI" onClose={() => setRevisionId('')} actions={<Button onClick={() => setRevisionId('')}>Đóng</Button>}>
+ <EditDialog open={!!revisionId} title="Chi tiết phiên bản AI" onClose={() => setRevisionId('')} cancelLabel="Đóng" actions={null}>
     <QueryState query={revision}>{revision.data && <SurfaceContent>
         <DetailLine label="Phiên bản">#{revision.data.data.revision}</DetailLine>
         <DetailLine label="Trạng thái"><Status value={revision.data.data.status}/></DetailLine>

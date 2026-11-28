@@ -58,7 +58,7 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
     await expect(editDialog).toBeVisible();
     const disabledSave = editDialog.getByRole('button', { name: 'Lưu', exact: true });
     await expect(disabledSave).toBeDisabled();
-    await expect(disabledSave).toHaveCSS('background-color', computedColor(tokens.colors.raised));
+    await expect.poll(() => disabledSave.evaluate(button => getComputedStyle(button, '::before').backgroundColor)).toBe(computedColor(tokens.colors.raised));
     await expect(disabledSave).toHaveCSS('color', computedColor(tokens.colors.textPrimary));
     await expect(disabledSave).toHaveCSS('opacity', '1');
     await expectVisibleBackdrop(page);
@@ -99,8 +99,15 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
     await expect(confirmDialog).toBeVisible();
     await expectVisibleBackdrop(page);
     await expectDialogPaper(page);
+    await expect(confirmDialog).toHaveCSS('width', `${Math.min(440, width - 32)}px`);
+    await expect(confirmDialog.locator('.MuiDialogActions-root')).toHaveCSS('padding', '8px 16px');
     const reason = confirmDialog.getByRole('textbox', { name: /Lý do/ });
     const confirm = confirmDialog.getByRole('button', { name: 'Hủy đơn hàng', exact: true });
+    await expect(reason.locator('..')).toHaveCSS('height', '64px');
+    await expect(confirm).toHaveCSS('height', '44px');
+    expect(await confirm.evaluate(button => getComputedStyle(button, '::before').height)).toBe('32px');
+    await expect(confirm).toBeDisabled();
+    await reason.fill(' 1234 ');
     await expect(confirm).toBeDisabled();
     await reason.fill('Lý do kiểm tra UIC02');
     await expect(confirm).toBeEnabled();

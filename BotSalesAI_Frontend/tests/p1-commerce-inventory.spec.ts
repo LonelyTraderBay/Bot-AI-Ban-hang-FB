@@ -20,7 +20,7 @@ async function choose(page: Page, container: Locator, label: string, option: str
 async function confirm(page: Page, title: string, withReason = false) {
     const dialog = page.getByRole('dialog', { name: title, exact: true });
     if (withReason) await dialog.getByLabel(/Lý do/).fill('Đã đối chiếu dữ liệu mẫu');
-    await dialog.getByRole('button', { name: 'Xác nhận', exact: true }).click();
+    await dialog.getByRole('button', { name: title, exact: true }).click();
     await expect(dialog).toHaveCount(0);
 }
 async function navigateInDemo(page: Page, route: string) {

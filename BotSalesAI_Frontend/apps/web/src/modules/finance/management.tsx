@@ -35,7 +35,7 @@ function useBookCell() {
         sx={[{ minWidth: 0, maxWidth: '100%' }, fillNumericCell && layoutSx.table.reconciliationAmount]} onClick={() => { setCopyStatus(''); setSelected(value); }}>
         <Typography component="span" variant="inherit" noWrap>{value.display}</Typography>
     </Button>;
-    const dialog = <EditDialog open={selected !== null} title={selected?.label ?? 'Giá trị đầy đủ'} onClose={() => setSelected(null)}
+    const dialog = <EditDialog open={selected !== null} title={selected?.label ?? 'Giá trị đầy đủ'} onClose={() => setSelected(null)} cancelLabel="Đóng"
         dirtyGuard={false} width="compact" actions={<Button variant="contained" onClick={async () => {
             if (!selected) return;
             try {
@@ -58,7 +58,7 @@ function BookDisclosure({ title, description, children }: { title: string; descr
     const [open, setOpen] = useState(false);
     return <>
         <Button size="small" variant="outlined" aria-haspopup="dialog" onClick={() => setOpen(true)}>{title}</Button>
-        <EditDialog open={open} width="compact" title={title} description={description} onClose={() => setOpen(false)} dirtyGuard={false} actions={null}>
+        <EditDialog open={open} width="compact" title={title} description={description} onClose={() => setOpen(false)} cancelLabel="Đóng" dirtyGuard={false} actions={null}>
             {children}
         </EditDialog>
     </>;

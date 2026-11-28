@@ -21,7 +21,7 @@ test('density table saves row space while preserving action target and data',asy
 });
 
 test('density divided facts list has one row inset and no additional inter-row gap',async({page})=>{
- for(const width of [320,1440]){
+ for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});await ready(page,'integrations/ai');
   const facts=page.locator('[data-ui-composition="surface-content"][data-ui-rhythm="dividedRows"]');await expect(facts).toHaveCount(1);await expect(facts).toHaveCSS('gap','0px');
   await expect(facts.locator(':scope > [data-ui-detail-line]')).toHaveCount(7);
@@ -58,6 +58,10 @@ test('density simple category editor keeps labels, errors and keyboard reflow us
  for(const width of [320,1440]){
   await page.setViewportSize({width,height:900});await ready(page,'categories');await page.getByRole('button',{name:'Thêm danh mục',exact:true}).click();
   const dialog=page.getByRole('dialog').first();await expect(dialog).toBeVisible();await expect(dialog.locator('[data-ui-composition="form-fields"]')).toHaveCSS('gap','12px');
+  await expect(dialog).toHaveCSS('width',`${Math.min(560,width-32)}px`);
+  const save=dialog.getByRole('button',{name:'Lưu',exact:true});
+  await expect(save).toHaveCSS('height','44px');
+  expect(await save.evaluate(button=>getComputedStyle(button,'::before').height)).toBe('32px');
   await expect(dialog.locator('.MuiDialogContent-root')).toHaveCSS('padding-left','16px');
   const name=dialog.getByRole('textbox',{name:'Tên',exact:true});await name.focus();await expect(name).toBeFocused();await page.keyboard.press('Tab');
   await dialog.evaluate(async element => { await Promise.all(element.closest('.MuiDialog-root')!.getAnimations({subtree:true}).map(animation => animation.finished)); });
@@ -65,14 +69,18 @@ test('density simple category editor keeps labels, errors and keyboard reflow us
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
   await name.fill('Bản nháp phải được giữ');await page.keyboard.press('Escape');
   const warning=page.getByRole('dialog',{name:'Rời biểu mẫu chưa lưu?',exact:true});await expect(warning).toBeVisible();
-  for(const selector of ['.MuiDialogTitle-root','.MuiDialogContent-root']) await expect(warning.locator(selector)).toHaveCSS('padding-left',width<768?'16px':'24px');
-  await expect(warning.locator('.MuiDialogActions-root')).toHaveCSS('padding','12px');await expect(warning.locator('.MuiDialogActions-root')).toHaveCSS('gap','8px');
+  for(const selector of ['.MuiDialogTitle-root','.MuiDialogContent-root']) await expect(warning.locator(selector)).toHaveCSS('padding-left','16px');
+  await expect(warning).toHaveCSS('width',`${Math.min(440,width-32)}px`);
+  await expect(warning.locator('.MuiDialogActions-root')).toHaveCSS('padding','8px 16px');await expect(warning.locator('.MuiDialogActions-root')).toHaveCSS('gap','8px');
+  await expect(warning.getByRole('button',{name:'Bỏ thay đổi',exact:true})).toHaveCSS('height','44px');
   await warning.getByRole('button',{name:'Tiếp tục sửa',exact:true}).click();await expect(name).toHaveValue('Bản nháp phải được giữ');
   await page.keyboard.press('Escape');await warning.getByRole('button',{name:'Bỏ thay đổi',exact:true}).click();await expect(dialog).toBeHidden();
   await ready(page,'orders/new');await page.getByLabel('Ghi chú chuẩn bị').fill('Giữ nháp điều hướng');await page.getByRole('link',{name:'Danh sách đơn',exact:true}).click();
   const navigation=page.getByRole('dialog',{name:'Rời màn hình chưa lưu?',exact:true});await expect(navigation).toBeVisible();
-  for(const selector of ['.MuiDialogTitle-root','.MuiDialogContent-root']) await expect(navigation.locator(selector)).toHaveCSS('padding-left',width<768?'16px':'24px');
-  await expect(navigation.locator('.MuiDialogActions-root')).toHaveCSS('padding','12px');await expect(navigation.locator('.MuiDialogActions-root')).toHaveCSS('gap','8px');
+  for(const selector of ['.MuiDialogTitle-root','.MuiDialogContent-root']) await expect(navigation.locator(selector)).toHaveCSS('padding-left','16px');
+  await expect(navigation).toHaveCSS('width',`${Math.min(440,width-32)}px`);
+  await expect(navigation.locator('.MuiDialogActions-root')).toHaveCSS('padding','8px 16px');await expect(navigation.locator('.MuiDialogActions-root')).toHaveCSS('gap','8px');
+  await expect(navigation.getByRole('button',{name:'Rời màn hình',exact:true})).toHaveCSS('height','44px');
   await navigation.getByRole('button',{name:'Tiếp tục chỉnh sửa',exact:true}).click();await expect(page.getByLabel('Ghi chú chuẩn bị')).toHaveValue('Giữ nháp điều hướng');
  }
 });

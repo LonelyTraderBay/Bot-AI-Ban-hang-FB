@@ -24,6 +24,7 @@ export function PromotionsPage() {
     const decision = useCommand('decidePromotion', updates);
     const [creating, setCreating] = useState(false);
     const [selection, setSelection] = useState<Selection | null>(null);
+    const confirmationTitle = selection?.mode === 'activate' ? 'Duyệt bật ưu đãi' : 'Tạm dừng ưu đãi';
     const asOf = result.data?.meta.asOf;
     const today = dateOnlyInTimezone(asOf ? new Date(asOf) : new Date(), shop.timezone);
     const close = () => { setCreating(false); setSelection(null); };
@@ -52,7 +53,7 @@ export function PromotionsPage() {
             </>}</QueryState>
         </Panel>
         {(creating || selection?.mode === 'edit') && <PromotionEditor initial={selection?.item} today={today} onClose={close} />}
-        {selection?.mode === 'detail' && <EditDialog open title={selection.item.name} onClose={close} actions={<Button onClick={close}>Đóng</Button>}>
+        {selection?.mode === 'detail' && <EditDialog open title={selection.item.name} onClose={close} cancelLabel="Đóng" actions={null}>
             <DetailLine label="Phiên bản">{selection.item.version}</DetailLine>
             <DetailLine label="Biên tối thiểu">{selection.item.minMarginPercent}%</DetailLine>
             <DataTable mobile={{ layout: 'cards', titleKey: 'product', summaryKeys: ['quantity'] }} label="Thành phần combo" rows={selection.item.lines} rowKey={line => line.variantId} columns={[
@@ -61,7 +62,7 @@ export function PromotionsPage() {
             ]} />
         </EditDialog>}
         {selection && (selection.mode === 'activate' || selection.mode === 'pause') && <ConfirmDialog open
-            title={selection.mode === 'activate' ? 'Duyệt bật ưu đãi' : 'Tạm dừng ưu đãi'}
+            title={confirmationTitle} confirmLabel={confirmationTitle}
             description={`${selection.item.name} · phiên bản ${selection.item.version}`} requireReason
             busy={decision.pending} error={decision.error} onClose={close} onConfirm={async reason => {
                 const action = selection.mode === 'activate' ? 'activate' : 'pause';
@@ -110,7 +111,7 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
             onClose();
         } catch { /* ErrorNotice preserves the entered draft. */ }
     };
-    return <EditDialog open title={initial ? 'Sửa ưu đãi' : 'Tạo ưu đãi'} onClose={onClose} busy={busy}
+    return <EditDialog width="wide" open title={initial ? 'Sửa ưu đãi' : 'Tạo ưu đãi'} onClose={onClose} busy={busy}
         actions={<Button type="submit" form="promotion-editor" variant="contained" disabled={busy || !online || !canWrite}>Lưu bản nháp</Button>}>
         <FormFields component="form" id="promotion-editor" noValidate onSubmit={event => { event.preventDefault(); void submit(); }}>
             <ErrorNotice error={create.error || update.error || products.error} />

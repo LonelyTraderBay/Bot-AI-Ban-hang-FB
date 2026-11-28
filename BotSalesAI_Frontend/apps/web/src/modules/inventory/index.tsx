@@ -152,7 +152,7 @@ export function InventoryPage() {
             <Pager page={list.data.page}/>
         </>}</QueryState></Panel>
         <Alert severity="info" sx={layoutSx.page.sectionBefore}>Số tồn khả dụng tại thời điểm cập nhật chưa gồm hàng đang về và hàng cách ly. Kho mặc định: {shop.defaultWarehouseId}.</Alert>
-        <EditDialog open={!!details} width="compact" title={item ? `Điều chỉnh ${item.sku}` : 'Chi tiết tồn kho'}
+        <EditDialog open={!!details} width="form" title={item ? `Điều chỉnh ${item.sku}` : 'Chi tiết tồn kho'}
             description={item ? 'Nhập phần tăng hoặc giảm của vị trí này. Số tồn chỉ đổi sau khi lệnh được xác nhận.' : undefined}
             onClose={close} dirtyGuard={!!item} draftCommit={item ? adjustmentBaseline : undefined} busy={submitting} actions={item ?
                 <MutationButton permission="inventory.adjust" variant="contained" busy={submitting} type="button" onClick={() => void handleSubmit(submitAdjustment)()}>Xác nhận điều chỉnh</MutationButton>

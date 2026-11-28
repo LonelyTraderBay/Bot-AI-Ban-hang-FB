@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Alert, Button, TextField } from '@mui/material';
+import { Alert, TextField } from '@mui/material';
 import type { Approval } from '@botsales/contracts';
 import { ApiError } from '@/shared/api/errors';
 import { codePointLength } from '@/shared/model/format';
@@ -69,8 +69,8 @@ export function ApprovalBatchDialog({ items, execute, onClose, onComplete }: {
         onComplete();
     };
 
-    return <EditDialog open title="Duyệt các hồ sơ đã chọn" onClose={onClose} busy={busy}
-        actions={result ? <Button onClick={onClose}>Đóng</Button> :
+    return <EditDialog open title="Duyệt các hồ sơ đã chọn" onClose={onClose} busy={busy} cancelLabel={result ? 'Đóng' : undefined}
+        actions={!result &&
             <MutationButton permission="approvals.decide" variant="contained" busy={busy} disabled={!validReason} onClick={() => void submit()}>
                 Xác nhận duyệt {items.length} hồ sơ
             </MutationButton>}>

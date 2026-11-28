@@ -8,7 +8,7 @@ type LayoutSxContract = {
     composition: { childBoundaries: LayoutSx };
     pageHeader: { titleDescriptionGap: LayoutSx; columnsGap: LayoutSx; afterGap: LayoutSx; actionsGap: LayoutSx };
     surface: { comfortableInset: LayoutSx; comfortableHeaderInset: LayoutSx; comfortableBodyInsetAfterHeader: LayoutSx; inset: LayoutSx; compactInset: LayoutSx; compactContentGap: LayoutSx; headerInset: LayoutSx; bodyInsetAfterHeader: LayoutSx; sectionBefore: LayoutSx; titleDescriptionGap: LayoutSx; headerFlowGap: LayoutSx; contentGap: LayoutSx };
-    form: { compactFieldGap: LayoutSx; fieldGap: LayoutSx; inlineGap: LayoutSx; standardWidth: LayoutSx; transactionWidth: LayoutSx };
+    form: { compactFieldGap: LayoutSx; fieldGap: LayoutSx; inlineGap: LayoutSx; labelMetaGap: LayoutSx; standardWidth: LayoutSx; transactionWidth: LayoutSx; shortTextarea: LayoutSx };
     actions: { inlineGap: LayoutSx; beforeGap: LayoutSx; relatedLinksGap: LayoutSx; linkTarget: LayoutSx; compactFace: LayoutSx };
     grid: { gutter: LayoutSx };
     stats: { gutter: LayoutSx; compactGutter: LayoutSx; strip: LayoutSx; afterGap: LayoutSx; titleGap: LayoutSx; valueGap: LayoutSx; noteGap: LayoutSx };
@@ -18,8 +18,8 @@ type LayoutSxContract = {
     toolbar: { inset: LayoutSx; controlGap: LayoutSx };
     pager: { inset: LayoutSx; actionsGap: LayoutSx };
     empty: { insetBlock: LayoutSx; insetInline: LayoutSx; contentGap: LayoutSx };
-    notice: { afterGap: LayoutSx; contentGap: LayoutSx };
-    dialog: { compactInset: LayoutSx; inset: LayoutSx; viewportMargin: LayoutSx; compactWidth: LayoutSx; descriptionAfterGap: LayoutSx; actionsInset: LayoutSx; actionsGap: LayoutSx };
+    notice: { afterGap: LayoutSx; contentGap: LayoutSx; compactInset: LayoutSx };
+    dialog: { compactInset: LayoutSx; inset: LayoutSx; viewportMargin: LayoutSx; compactWidth: LayoutSx; formWidth: LayoutSx; wideWidth: LayoutSx; confirmWidth: LayoutSx; formTitleInset: LayoutSx; formActionsInset: LayoutSx; descriptionAfterGap: LayoutSx; actionsGap: LayoutSx };
     auth: { surfaceInset: LayoutSx; brandMarkGap: LayoutSx; brandTitleGap: LayoutSx };
     footer: { insetInline: LayoutSx; insetBlock: LayoutSx };
     shell: { headerHeight: LayoutSx; mainFill: LayoutSx; statusBanner: LayoutSx; pageFallbackInset: LayoutSx; centeredFallback: LayoutSx; searchIconInset: LayoutSx };
@@ -47,6 +47,31 @@ const factor = {
 const cssPixel = (value: number): CssPixel => `${value}px`;
 const pageGutter = { px: factor.sm };
 const pageInset = { ...pageGutter, py: factor.sm };
+const dialogViewportSpan = {
+    xs: `calc(100% - ${cssPixel(tokens.space.lg * 2)})`,
+    md: `calc(100% - ${cssPixel(tokens.space.xxl * 2)})`,
+};
+const boundedDialog = {
+    width: dialogViewportSpan,
+    maxHeight: dialogViewportSpan,
+    my: { xs: factor.lg, md: factor.xxl },
+};
+const compactDialog = { ...boundedDialog, maxWidth: cssPixel(tokens.layout.compactDialogWidth) };
+const compactActionFace = {
+    minHeight: tokens.layout.touchTarget, position: 'relative', isolation: 'isolate',
+    '&.MuiButton-contained, &.MuiButton-contained:hover, &.MuiButton-contained.Mui-disabled': { backgroundColor: 'transparent', boxShadow: 'none' },
+    '&::before': { content: '""', position: 'absolute', zIndex: -1,
+        insetBlock: cssPixel((tokens.layout.touchTarget - 32) / 2), insetInline: 0,
+        borderRadius: cssPixel(tokens.radius.control), backgroundColor: 'primary.main' },
+    '&:hover::before': { backgroundColor: 'primary.dark' },
+    '&.Mui-disabled::before': { backgroundColor: 'action.disabledBackground' },
+    '&.MuiButton-outlined, &.MuiButton-outlined:hover, &.MuiButton-outlined.Mui-disabled': {
+        border: 0, backgroundColor: 'transparent',
+    },
+    '&.MuiButton-outlined::before': { border: '1px solid', borderColor: colors.borderControl, backgroundColor: colors.input },
+    '&.MuiButton-outlined:hover::before': { backgroundColor: 'action.selected' },
+    '&.MuiButton-outlined.Mui-disabled::before': { borderColor: 'divider', backgroundColor: 'action.disabledBackground' },
+} satisfies LayoutSx;
 
 export const layoutSx = {
     page: {
@@ -87,27 +112,15 @@ export const layoutSx = {
         compactFieldGap: { gap: factor.md },
         fieldGap: { gap: factor.lg },
         inlineGap: { gap: factor.sm },
+        labelMetaGap: { columnGap: factor.sm },
+        shortTextarea: { '&.MuiInputBase-sizeSmall.MuiInputBase-multiline': { minHeight: 64 } },
     },
     actions: {
         inlineGap: { gap: factor.sm, flexWrap: 'wrap' },
         beforeGap: { mt: factor.lg },
         relatedLinksGap: { gap: factor.md, flexWrap: 'wrap' },
         linkTarget: { minHeight: tokens.layout.touchTarget, px: factor.lg, py: factor.sm, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-        compactFace: {
-            minHeight: tokens.layout.touchTarget, position: 'relative', isolation: 'isolate',
-            '&.MuiButton-contained, &.MuiButton-contained:hover, &.MuiButton-contained.Mui-disabled': { backgroundColor: 'transparent', boxShadow: 'none' },
-            '&::before': { content: '""', position: 'absolute', zIndex: -1,
-                insetBlock: cssPixel((tokens.layout.touchTarget - 32) / 2), insetInline: 0,
-                borderRadius: cssPixel(tokens.radius.control), backgroundColor: 'primary.main' },
-            '&:hover::before': { backgroundColor: 'primary.dark' },
-            '&.Mui-disabled::before': { backgroundColor: 'action.disabledBackground' },
-            '&.MuiButton-outlined, &.MuiButton-outlined:hover, &.MuiButton-outlined.Mui-disabled': {
-                border: 0, backgroundColor: 'transparent',
-            },
-            '&.MuiButton-outlined::before': { border: '1px solid', borderColor: colors.borderControl, backgroundColor: colors.input },
-            '&.MuiButton-outlined:hover::before': { backgroundColor: 'action.selected' },
-            '&.MuiButton-outlined.Mui-disabled::before': { borderColor: 'divider', backgroundColor: 'action.disabledBackground' },
-        },
+        compactFace: compactActionFace,
     },
     grid: { gutter: { gap: factor.lg } },
     stats: {
@@ -150,14 +163,19 @@ export const layoutSx = {
     notice: {
         afterGap: { mb: factor.md },
         contentGap: { mt: factor.sm },
+        compactInset: { px: factor.md, py: factor.sm, '& .MuiAlert-icon': { mr: factor.sm, py: factor.zero }, '& .MuiAlert-message': { py: factor.zero } },
     },
     dialog: {
-        compactWidth: { maxWidth: cssPixel(tokens.layout.compactDialogWidth), width: `calc(100% - ${cssPixel(tokens.space.lg * 2)})`, mx: factor.lg },
+        compactWidth: compactDialog,
+        formWidth: { ...boundedDialog, maxWidth: '560px' },
+        wideWidth: { ...boundedDialog, maxWidth: '768px' },
+        confirmWidth: compactDialog,
+        formTitleInset: { py: factor.xs, pl: factor.lg, pr: factor.sm, minHeight: tokens.layout.touchTarget + tokens.space.sm, display: 'flex', alignItems: 'center', overflowWrap: 'anywhere' },
+        formActionsInset: { py: factor.sm, px: factor.lg, '& .MuiButton-containedPrimary': { ...compactActionFace, fontSize: tokens.fontSizes.buttonCompact } },
         compactInset: { p: factor.lg },
         inset: { p: { xs: factor.lg, md: factor.xl } },
         viewportMargin: { mx: { xs: factor.lg, md: factor.xxl } },
         descriptionAfterGap: { mb: factor.lg },
-        actionsInset: { p: factor.md },
         actionsGap: { gap: factor.sm, flexWrap: 'wrap' },
     },
     auth: {

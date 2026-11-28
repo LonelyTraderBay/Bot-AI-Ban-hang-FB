@@ -219,7 +219,7 @@ export function CategoriesPage() {
             key: 'action', label: 'Thao tác', render: c => <Stack direction="row"><MutationButton permission="catalog.write" onClick={() => open(c)}>Sửa</MutationButton><MutationButton permission="catalog.write" color="error" onClick={() => setRemove(c)}>Ngừng dùng</MutationButton></Stack>
         }
     ]}/><Pager page={list.data.page}/></>}</QueryState></Panel>
- <EditDialog width="compact" allowEditsWhileBusy open={edit !== undefined} title={edit ? 'Sửa danh mục' : 'Thêm danh mục'} onClose={() => setEdit(undefined)} busy={create.pending || update.pending || waitingForDetail} actions={<Button variant="contained" disabled={!name.trim() || create.pending || update.pending || waitingForDetail} onClick={async () => { try {
+ <EditDialog width="form" allowEditsWhileBusy open={edit !== undefined} title={edit ? 'Sửa danh mục' : 'Thêm danh mục'} onClose={() => setEdit(undefined)} busy={create.pending || update.pending || waitingForDetail} actions={<Button variant="contained" disabled={!name.trim() || create.pending || update.pending || waitingForDetail} onClick={async () => { try {
         const submitted = { name, parentId };
         const body = { name: name.trim(), parentId: parentId || null };
         let result: Awaited<ReturnType<typeof create.execute>>;

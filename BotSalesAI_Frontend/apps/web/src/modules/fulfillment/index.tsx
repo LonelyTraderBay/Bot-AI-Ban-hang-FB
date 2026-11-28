@@ -137,7 +137,7 @@ function PrepDialog({ resourceId, onClose }: { resourceId: string; onClose: () =
     }
 
     return <>
-        <EditDialog open title={`Phiếu chuẩn bị ${prep?.orderId || ''}`} onClose={onClose} busy={pick.pending || claim.pending || upload.pending} draftCommit={draftCommit} actions={({ requestClose, busy }) => <Button disabled={busy} onClick={requestClose}>Đóng</Button>}>
+        <EditDialog width="wide" open title={`Phiếu chuẩn bị ${prep?.orderId || ''}`} onClose={onClose} busy={pick.pending || claim.pending || upload.pending} draftCommit={draftCommit} cancelLabel="Đóng" actions={null}>
             <ErrorNotice error={claim.error || pick.error || task.error || upload.error} />
             {evidenceError && <Alert severity="error">{evidenceError}</Alert>}
             <input ref={issueFileInput} hidden type="file" aria-label="Ảnh chứng cứ kiểm hàng" accept="image/jpeg,image/png,image/webp"

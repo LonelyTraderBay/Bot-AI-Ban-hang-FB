@@ -21,11 +21,72 @@ type OrderDraftSlot = ComponentType<{
     openRequest?: DraftAccessRequest; onPreviewAccess?: (action: DraftAccess) => void; fromPreview?: boolean;
 }>;
 const minimumSideBySideWidth = 900;
+const inboxListWidth = { initial: 256, min: 224, max: 400, step: 16 };
+const inboxListWidthKey = 'botsales:inbox-list-width';
+
+function InboxListResizeHandle({ listId, width, setWidth }: {
+    listId: string;
+    width: number;
+    setWidth: (width: number) => void;
+}) {
+    const drag = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null);
+    const resize = (next: number) => setWidth(Math.min(inboxListWidth.max, Math.max(inboxListWidth.min, Math.round(next))));
+    return <Box role="separator" tabIndex={0} aria-label="Độ rộng danh sách hội thoại" aria-controls={listId}
+        aria-orientation="vertical" aria-valuemin={inboxListWidth.min} aria-valuemax={inboxListWidth.max} aria-valuenow={width}
+        aria-valuetext={`${width} pixel`} title="Kéo hoặc dùng phím mũi tên để đổi độ rộng danh sách"
+        onPointerDown={event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.preventDefault();
+            event.currentTarget.focus();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { pointerId: event.pointerId, startX: event.clientX, startWidth: width };
+        }}
+        onPointerMove={event => {
+            const start = drag.current;
+            if (start?.pointerId === event.pointerId) resize(start.startWidth + event.clientX - start.startX);
+        }}
+        onLostPointerCapture={event => {
+            if (drag.current?.pointerId === event.pointerId) drag.current = null;
+        }}
+        onKeyDown={event => {
+            let next: number;
+            switch (event.key) {
+                case 'ArrowLeft': next = width - inboxListWidth.step; break;
+                case 'ArrowRight': next = width + inboxListWidth.step; break;
+                case 'Home': next = inboxListWidth.min; break;
+                case 'End': next = inboxListWidth.max; break;
+                default: return;
+            }
+            event.preventDefault();
+            resize(next);
+        }}
+        sx={{
+            display: { xs: 'none', lg: 'grid' }, position: 'absolute', insetBlock: 0, insetInlineStart: '100%',
+            width: tokens.space.md, placeItems: 'center', cursor: 'col-resize', touchAction: 'none',
+            '&::before': { content: '""', width: '3px', height: '36px', borderRadius: visualSx.radius.control, bgcolor: colors.borderControl },
+            '&:hover::before, &:focus-visible::before': { bgcolor: colors.accent },
+            '&:focus-visible': { outline: 'none' },
+            '&:focus-visible::before': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset },
+        }} />;
+}
+
 export function InboxPage({ orderDraft }: { orderDraft?: OrderDraftSlot } = {}) {
     const { conversationId } = useParams();
     const { shop } = useScope();
     const [params, setParams] = useSearchParams();
     const desktop = useMediaQuery(desktopAndUpQuery);
+    const listId = useId();
+    const [listWidth, setListWidth] = useState(() => {
+        try {
+            const saved = Number(sessionStorage.getItem(inboxListWidthKey));
+            if (Number.isInteger(saved) && saved >= inboxListWidth.min && saved <= inboxListWidth.max) return saved;
+        } catch { /* Fall back to the default when storage is unavailable. */ }
+        return inboxListWidth.initial;
+    });
+    useEffect(() => {
+        try { sessionStorage.setItem(inboxListWidthKey, String(listWidth)); }
+        catch { /* Keep the current in-memory width. */ }
+    }, [listWidth]);
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [preview, setPreview] = useState<{ listKey: string; id: string }>();
     const filterId = useId();
@@ -96,9 +157,10 @@ export function InboxPage({ orderDraft }: { orderDraft?: OrderDraftSlot } = {}) 
     // On desktop the workspace grows with the shell. On short windows its minimum remains scrollable.
     return <>
         <PageHeader title="Hộp thư khách hàng" />
-        <SectionGrid columns={{ xs: 'minmax(0, 1fr)', lg: '208px minmax(0, 1fr)' }}
+        <SectionGrid columns={{ xs: 'minmax(0, 1fr)', lg: `${listWidth}px minmax(0, 1fr)` }}
             rhythm="content" geometry={{ flex: '1 0 min(100%, 30rem)', minHeight: 0 }}>
-            <Box data-testid="inbox-list-pane" sx={{ display: { xs: conversationId ? 'none' : 'block', lg: 'block' }, minWidth: 0, minHeight: 0, contain: displayedId ? { lg: 'size' } : undefined }}>
+            <Box id={listId} data-testid="inbox-list-pane" sx={{ position: 'relative', display: { xs: conversationId ? 'none' : 'block', lg: 'block' }, minWidth: 0, minHeight: 0, contain: displayedId ? { lg: 'size' } : undefined }}>
+                {displayedId && <InboxListResizeHandle listId={listId} width={listWidth} setWidth={setListWidth} />}
                 <Panel geometry={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                     <Toolbar operation="listConversations" placeholder="Tìm hội thoại…" cursorParam={listCursorParam} filters={
                         discloseFilters ? <>

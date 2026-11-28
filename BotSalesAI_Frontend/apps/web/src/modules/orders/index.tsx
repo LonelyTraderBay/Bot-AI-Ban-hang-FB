@@ -185,7 +185,7 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
                 <RouteLink to={listHref}>Danh sách đơn</RouteLink>
             </>} />
         <QueryState query={get} pendingProfile="section">{order && <>
- <ErrorNotice error={error || quoteOp.error || (requiresFreshQuote(record.error) ? null : record.error) || (requiresFreshQuote(confirm.error) ? null : confirm.error)}/>{editing ? <EditDialog allowEditsWhileBusy open title="Sửa đơn nháp" busy={editBusy} onClose={() => setEditing(false)} actions={({ requestClose, busy }) => <Button disabled={busy} onClick={requestClose}>Đóng chỉnh sửa</Button>}><DraftForm initial={order} onBusyChange={setEditBusy} onSaved={() => { setEditBusy(false); setEditing(false); setQuote(null); setConfirmation(null); }}/></EditDialog> : <>
+ <ErrorNotice error={error || quoteOp.error || (requiresFreshQuote(record.error) ? null : record.error) || (requiresFreshQuote(confirm.error) ? null : confirm.error)}/>{editing ? <EditDialog width="wide" allowEditsWhileBusy open title="Sửa đơn nháp" busy={editBusy} onClose={() => setEditing(false)} actions={({ requestClose, busy }) => <Button disabled={busy} onClick={requestClose}>Đóng chỉnh sửa</Button>}><DraftForm initial={order} onBusyChange={setEditBusy} onSaved={() => { setEditBusy(false); setEditing(false); setQuote(null); setConfirmation(null); }}/></EditDialog> : <>
   <PageSections>
     <Panel bodyMode="inset">
         <SectionGrid role="region" aria-label="Trạng thái đơn hàng" columns="repeat(auto-fit, minmax(min(100%, 6.5em), 1fr))" rhythm="content" shrinkChildren>
@@ -247,7 +247,7 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
             }
             catch (failure) { discardRejectedQuote(failure); } }}>Xác nhận đơn & giữ hàng</MutationButton></Stack></Panel>}
  </>}</>}</QueryState>
-  {order && <EditDialog open={revealedOrderId === order.id} title="Mã đơn hàng" width="compact" onClose={() => setRevealedOrderId(null)} actions={null}>
+  {order && <EditDialog open={revealedOrderId === order.id} title="Mã đơn hàng" width="compact" onClose={() => setRevealedOrderId(null)} cancelLabel="Đóng" actions={null}>
       <CopyableCode value={order.id} label="mã đơn hàng" />
   </EditDialog>}
  <ConfirmDialog open={action === 'cancel'} title="Hủy đơn hàng" confirmLabel="Hủy đơn hàng" description={`Đơn ${orderId}: hủy xử lý mới và giải phóng lượng hàng giữ khi đủ điều kiện. Nếu đã lấy hoặc đóng gói, kiểm hàng và đưa hàng về vị trí bán được trước khi xác nhận hủy.`} requireReason onClose={() => setAction(null)} busy={cancel.pending} error={cancel.error} onConfirm={reason => cancel.execute({ path: { orderId }, version: order?.version, body: { expectedVersion: order?.version || 1, reason } })}/>

@@ -3,7 +3,7 @@ import type { ResourceRef } from '@botsales/contracts';
 import { useApi } from '@/shared/api/hooks';
 import { dateTime } from '@/shared/model/format';
 import { useCan, useScope } from '@/shared/model/scope';
-import { ActionGroup, SurfaceContent } from '@/shared/ui/composition';
+import { SurfaceContent } from '@/shared/ui/composition';
 import { DetailLine, EditDialog, QueryState, RouteLink, Status } from '@/shared/ui/components';
 
 export const commandNames: Record<string, string> = {
@@ -35,10 +35,8 @@ export function CommandDetails({ commandId, close }: { commandId: string; close:
     const { shop } = useScope();
     const detail = useApi('getCommand', { path: { commandId } });
     const command = detail.data?.data;
-    return <EditDialog open title="Chi tiết trạng thái thao tác" onClose={close} actions={<ActionGroup direction="row">
-        <Button disabled={detail.isFetching} onClick={() => void detail.refetch()}>Kiểm tra trạng thái</Button>
-        <Button onClick={close}>Đóng</Button>
-    </ActionGroup>}>
+    return <EditDialog open title="Chi tiết trạng thái thao tác" onClose={close} cancelLabel="Đóng"
+        actions={<Button disabled={detail.isFetching} onClick={() => void detail.refetch()}>Kiểm tra trạng thái</Button>}>
         <QueryState query={detail}>{command && <SurfaceContent>
             <DetailLine label="Mã thao tác">{command.id}</DetailLine>
             <DetailLine label="Thao tác">{commandNames[command.kind] || 'Thao tác khác'}</DetailLine>

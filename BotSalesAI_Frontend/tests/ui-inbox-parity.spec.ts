@@ -1,6 +1,55 @@
 import { expect, test } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
+test('Inbox list can be resized by mouse and keyboard and keeps its width within the tab', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 947 });
+    await page.goto('/s/shop-demo/inbox');
+    const list = page.getByTestId('inbox-list-pane');
+    const handle = page.getByRole('separator', { name: 'Độ rộng danh sách hội thoại' });
+    const thread = page.getByTestId('inbox-thread');
+    await expect(thread).toBeVisible();
+    await expect(handle).toBeVisible();
+    const width = () => list.evaluate(element => element.getBoundingClientRect().width);
+    await expect.poll(width).toBe(256);
+    const grip = (await handle.boundingBox())!;
+    const x = grip.x + grip.width / 2;
+    const y = grip.y + grip.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 120, y, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(width).toBe(376);
+    await expect(handle).toBeFocused();
+    await expect(handle).toHaveAttribute('aria-valuenow', '376');
+    await handle.press('ArrowRight');
+    await expect.poll(width).toBe(392);
+    await handle.press('End');
+    await expect.poll(width).toBe(400);
+    await handle.press('Home');
+    await expect.poll(width).toBe(224);
+    await handle.press('ArrowRight');
+    await expect.poll(width).toBe(240);
+    await expect(thread.getByRole('heading', { name: 'Linh (khách mẫu)' })).toBeVisible();
+
+    await list.getByRole('link', { name: /Linh \(khách mẫu\)/ }).click();
+    await expect(page).toHaveURL(/\/inbox\/cv1$/);
+    await expect.poll(width).toBe(240);
+    await page.reload();
+    await expect.poll(width).toBe(240);
+    await expect(thread.getByRole('textbox', { name: 'Nội dung trả lời khách' })).toBeVisible();
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await handle.press('End');
+    await expect.poll(width).toBe(400);
+    await expect(thread.getByRole('textbox', { name: 'Nội dung trả lời khách' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(handle).toBeHidden();
+    await expect(list).toBeHidden();
+    await expect(thread.getByRole('textbox', { name: 'Nội dung trả lời khách' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
 test('desktop Inbox previews the first filtered result and creates a draft only after a click', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const writes: Array<{ method: string; path: string; action?: string }> = [];

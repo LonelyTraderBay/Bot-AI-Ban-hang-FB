@@ -25,7 +25,7 @@ export function JournalsPage() {
         { key: 'state', label: 'Trạng thái', render: journal => <Status value={journal.status}/> },
         { key: 'actions', label: 'Thao tác', render: journal => <Button onClick={() => setViewId(journal.id)}>Chi tiết</Button> },
     ]}/><Pager page={list.data.page}/></>}</QueryState></Panel>
-    <EditDialog open={Boolean(viewId)} title={viewedJournal ? `Bút toán ${viewedJournal.id}` : 'Đang tải bút toán'} onClose={() => setViewId(null)} actions={<Button onClick={() => setViewId(null)}>Đóng</Button>}><QueryState query={detail}>{viewedJournal && <><Status value={viewedJournal.status}/><DataTable mobile={{ layout: 'comparison' }} label="Các dòng của bút toán" rows={viewedJournal.lines.map((line, index) => ({ ...line, key: String(index) }))} rowKey={line => line.key} columns={[
+    <EditDialog open={Boolean(viewId)} title={viewedJournal ? `Bút toán ${viewedJournal.id}` : 'Đang tải bút toán'} onClose={() => setViewId(null)} cancelLabel="Đóng" actions={null}><QueryState query={detail}>{viewedJournal && <><Status value={viewedJournal.status}/><DataTable mobile={{ layout: 'comparison' }} label="Các dòng của bút toán" rows={viewedJournal.lines.map((line, index) => ({ ...line, key: String(index) }))} rowKey={line => line.key} columns={[
         { key: 'account', label: 'Tài khoản', render: line => line.accountId },
         { key: 'debit', label: 'Nợ', render: line => <Amount value={line.debit}/> },
         { key: 'credit', label: 'Có', render: line => <Amount value={line.credit}/> },

@@ -90,11 +90,8 @@ function ShippingRuleEditor({ initial, currency, busy, error, close, submit }: {
     const invalidService = !normalized.serviceName || codePointLength(normalized.serviceName) > 120;
     const invalidFee = !feePattern.test(normalized.amount);
     const title = initial.countryCode ? 'Sửa vùng giao' : 'Thêm vùng giao';
-    return <EditDialog open title={title} busy={busy} onClose={close}
-        actions={({ requestClose }) => <ActionGroup direction="row">
-            <Button onClick={requestClose} disabled={busy}>Đóng</Button>
-            <Button variant="contained" type="submit" form="shipping-rule-form" disabled={busy || !online || !canEdit}>Lưu vùng giao</Button>
-        </ActionGroup>}>
+    return <EditDialog open title={title} busy={busy} onClose={close} cancelLabel="Đóng"
+        actions={<Button variant="contained" type="submit" form="shipping-rule-form" disabled={busy || !online || !canEdit}>Lưu vùng giao</Button>}>
         <FormFields component="form" id="shipping-rule-form" noValidate onSubmit={event => {
             event.preventDefault();
             setSubmitted(true);

@@ -29,9 +29,9 @@ export function DraftNavigationGuard({logoutPending=false,onCancelLogout,onDisca
  useEffect(()=>observeFormSubmissions(),[]);
  useEffect(()=>{const prevent=(event:BeforeUnloadEvent)=>{if(hasUnsavedFormDraft()){event.preventDefault();event.returnValue='';}};window.addEventListener('beforeunload',prevent);return()=>window.removeEventListener('beforeunload',prevent);},[]);
  const keep=()=>{onCancelLogout?.();blocker.reset?.();};
- return <Dialog open={blocker.state==='blocked'||logoutPending} onClose={saving?undefined:keep} aria-labelledby={titleId} aria-describedby={descriptionId} slotProps={{paper:{sx:layoutSx.dialog.viewportMargin}}}>
-  <DialogTitle id={titleId} sx={layoutSx.dialog.inset}>{saving?'Đang lưu bản đang nhập…':'Rời màn hình chưa lưu?'}</DialogTitle>
-  <DialogContent tabIndex={0} role="region" aria-labelledby={titleId} sx={layoutSx.dialog.inset}><DialogContentText id={descriptionId}>{saving?'Màn hình sẽ chuyển sau khi máy chủ xác nhận lưu.':logoutPending?'Đăng xuất sẽ xóa bản nháp đang có thay đổi.':'Bản nháp đang có thay đổi. Tiếp tục chỉnh sửa hoặc rời màn hình mà không lưu.'}</DialogContentText></DialogContent>
-  <DialogActions disableSpacing sx={[layoutSx.dialog.actionsInset,layoutSx.dialog.actionsGap]}><Button autoFocus disabled={saving} onClick={keep}>Tiếp tục chỉnh sửa</Button><Button variant="contained" color="warning" disabled={saving} onClick={()=>logoutPending?void onDiscardLogout?.():blocker.proceed?.()}>Rời màn hình</Button></DialogActions>
+ return <Dialog open={blocker.state==='blocked'||logoutPending} onClose={saving?undefined:keep} fullWidth maxWidth={false} aria-labelledby={titleId} aria-describedby={descriptionId} slotProps={{paper:{sx:[layoutSx.dialog.viewportMargin,layoutSx.dialog.confirmWidth]}}}>
+  <DialogTitle id={titleId} sx={layoutSx.dialog.formTitleInset}>{saving?'Đang lưu bản đang nhập…':'Rời màn hình chưa lưu?'}</DialogTitle>
+  <DialogContent dividers tabIndex={0} role="region" aria-labelledby={titleId} sx={layoutSx.dialog.compactInset}><DialogContentText id={descriptionId}>{saving?'Màn hình sẽ chuyển sau khi máy chủ xác nhận lưu.':logoutPending?'Đăng xuất sẽ xóa bản nháp đang có thay đổi.':'Bản nháp đang có thay đổi. Tiếp tục chỉnh sửa hoặc rời màn hình mà không lưu.'}</DialogContentText></DialogContent>
+  <DialogActions disableSpacing sx={[layoutSx.dialog.formActionsInset,layoutSx.dialog.actionsGap]}><Button size="small" autoFocus disabled={saving} onClick={keep}>Tiếp tục chỉnh sửa</Button><Button size="small" variant="contained" color="warning" sx={layoutSx.actions.compactFace} disabled={saving} onClick={()=>logoutPending?void onDiscardLogout?.():blocker.proceed?.()}>Rời màn hình</Button></DialogActions>
  </Dialog>;
 }

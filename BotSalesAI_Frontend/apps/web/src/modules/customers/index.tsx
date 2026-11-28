@@ -1,7 +1,7 @@
 import {label as businessLabel} from '@/shared/model/labels';
 import {useListReturn} from '@/shared/model/list-return';
 import { markDraftClean, useDraftForm } from '@/shared/model/dirty-drafts';
-import { ActionGroup, FormFields, PageSections, SectionGrid, SurfaceContent } from '../../shared/ui/composition';
+import { ActionGroup, FieldGroup, FormFields, PageSections, SectionGrid, SurfaceContent } from '../../shared/ui/composition';
 import { useMemo, useRef, useState } from 'react';
 import { visualSx } from '@/shared/ui/visual';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -184,6 +184,13 @@ export function CustomerPage() {
         </QueryState>
     </>;
 }
+function ServiceCaseFieldLabel({ label, meta }: { label: string; meta: string }) {
+    return <Box component="span" sx={[layoutSx.form.labelMetaGap, { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }]}>
+        <span>{label}</span>
+        <span aria-hidden="true">{meta}</span>
+    </Box>;
+}
+
 export function ServiceCasesPage() {
     const { shop } = useScope();
     const list = useApi('listServiceCases', { query: useListQuery('listServiceCases') });
@@ -197,6 +204,7 @@ export function ServiceCasesPage() {
     const [selected, setSelected] = useState<ServiceCase | null>(null), [state, setState] = useState<'assigned' | 'resolved' | 'closed'>('assigned'), [reason, setReason] = useState('');
     const relatedOrders = usePagedApi('listOrders', { query: { customerId, limit: 50 } }, Boolean(customerId) && canReadOrders);
     const selectedOrderIsValid = !orderId || relatedOrders.data?.data.some(order => order.id === orderId);
+    const loadedCustomers = !customers.hasMore && customers.loadedCount ? `${customers.loadedCount} khách đã tải` : '';
     const startProcessing = (item: ServiceCase) => { setSelected(item); setState(item.state === 'open' ? 'assigned' : item.state); setReason(''); };
 
     return <>
@@ -217,7 +225,7 @@ export function ServiceCasesPage() {
                 </>}
             </QueryState>
         </Panel>
-        <EditDialog open={open} title="Yêu cầu mới" onClose={() => setOpen(false)} busy={create.pending} actions={<Button variant="contained" disabled={!customerId || codePointLength(summary.trim()) < 5 || !selectedOrderIsValid || create.pending} onClick={async () => {
+        <EditDialog width="form" open={open} title="Yêu cầu mới" onClose={() => setOpen(false)} busy={create.pending} actions={<Button size="small" variant="contained" sx={layoutSx.actions.compactFace} disabled={!customerId || codePointLength(summary.trim()) < 5 || !selectedOrderIsValid || create.pending} onClick={async () => {
             try {
                 await create.execute({ body: { customerId, orderId: orderId || null, kind, summary: summary.trim() } });
                 setOpen(false);
@@ -228,34 +236,48 @@ export function ServiceCasesPage() {
             catch { /* visible */ }
         }}>Tạo yêu cầu</Button>}>
             <ErrorNotice error={create.error || customers.error || relatedOrders.error} />
-            <FormFields >
-                <TextField id="service-customer" select label="Khách hàng" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'service-customer-label' } }} value={customerId} onChange={event => { setCustomerId(event.target.value); setOrderId(''); }}>
+            <FormFields density="compact">
+                <TextField id="service-customer" select size="small" label={<ServiceCaseFieldLabel label="Khách hàng" meta={loadedCustomers} />}
+                    SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'service-customer-label', 'aria-description': loadedCustomers || undefined } }}
+                    value={customerId} onChange={event => { setCustomerId(event.target.value); setOrderId(''); }}>
                     <MenuItem value="" disabled>Chọn khách hàng</MenuItem>
                     {customers.data?.data.map(customer => <MenuItem key={customer.id} value={customer.id}>{customer.displayName}</MenuItem>)}
                 </TextField>
-                <LookupLoadMore label="khách hàng" loadedCount={customers.loadedCount} hasMore={customers.hasMore} busy={customers.isLoadingMore} onLoadMore={customers.loadMore} />
-                <TextField id="service-order" select label="Đơn hàng liên quan (không bắt buộc)" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'service-order-label' } }} value={orderId} disabled={!customerId || !canReadOrders || relatedOrders.isPending} onChange={event => setOrderId(event.target.value)} helperText={!canReadOrders ? 'Vai trò này không có quyền xem đơn; có thể tạo yêu cầu không gắn đơn.' : !customerId ? 'Chọn khách hàng trước để lọc đúng đơn của họ.' : relatedOrders.isPending ? 'Đang tải đơn của khách đã chọn…' : relatedOrders.data?.data.length ? 'Chỉ hiển thị đơn thuộc khách hàng đã chọn.' : 'Không có đơn phù hợp; có thể tạo yêu cầu không gắn đơn.'}>
-                    <MenuItem value="">Không liên kết đơn</MenuItem>
-                    {relatedOrders.data?.data.map(order => <MenuItem key={order.id} value={order.id}>{order.id} · {businessLabel(order.orderState)}</MenuItem>)}
-                </TextField>
-                {customerId && canReadOrders && <LookupLoadMore label="đơn hàng của khách" loadedCount={relatedOrders.loadedCount} hasMore={relatedOrders.hasMore} busy={relatedOrders.isLoadingMore} onLoadMore={relatedOrders.loadMore} />}
-                <TextField select label="Loại yêu cầu" value={kind} onChange={event => setKind(event.target.value as typeof kind)}>{['question', 'complaint', 'return_request', 'delivery_issue'].map((value, index) => <MenuItem key={value} value={value}>{['Câu hỏi', 'Khiếu nại', 'Yêu cầu trả hàng', 'Vấn đề giao hàng'][index]}</MenuItem>)}</TextField>
-                <TextField label="Nội dung" multiline minRows={3} value={summary} onChange={event => setSummary(limitCodePoints(event.target.value, 1000))}  helperText={`${codePointLength(summary)}/1000`} />
-                <Alert severity="info">Yêu cầu chỉ được liên kết với đơn đã tải từ hồ sơ khách đang chọn. Việc tạo case không xác nhận đổi trả hoặc hoàn tiền.</Alert>
+                {customers.hasMore && <LookupLoadMore label="khách hàng" loadedCount={customers.loadedCount} hasMore={customers.hasMore} busy={customers.isLoadingMore} onLoadMore={customers.loadMore} />}
+                <FieldGroup direction="row" alignItems="flex-start" flexWrap="wrap">
+                    <FormFields density="compact" geometry={{ minWidth: 0, flex: '1.4 1 18.5rem' }}>
+                        <TextField id="service-order" select size="small" label="Đơn hàng liên quan (không bắt buộc)" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'service-order-label' } }} value={orderId} disabled={!customerId || !canReadOrders || relatedOrders.isPending} onChange={event => setOrderId(event.target.value)} helperText={!canReadOrders ? 'Vai trò này không có quyền xem đơn; có thể tạo yêu cầu không gắn đơn.' : !customerId ? 'Chọn khách hàng để xem đơn của họ.' : relatedOrders.isPending ? 'Đang tải đơn của khách đã chọn…' : relatedOrders.data?.data.length ? 'Chỉ hiển thị đơn thuộc khách hàng đã chọn.' : 'Không có đơn phù hợp; có thể tạo yêu cầu không gắn đơn.'}>
+                            <MenuItem value="">Không liên kết đơn</MenuItem>
+                            {relatedOrders.data?.data.map(order => <MenuItem key={order.id} value={order.id}>{order.id} · {businessLabel(order.orderState)}</MenuItem>)}
+                        </TextField>
+                        {customerId && canReadOrders && <LookupLoadMore label="đơn hàng của khách" loadedCount={relatedOrders.loadedCount} hasMore={relatedOrders.hasMore} busy={relatedOrders.isLoadingMore} onLoadMore={relatedOrders.loadMore} />}
+                    </FormFields>
+                    <Box sx={{ minWidth: 0, flex: '1 1 13rem' }}>
+                        <TextField select fullWidth size="small" label="Loại yêu cầu" value={kind} onChange={event => setKind(event.target.value as typeof kind)}>{['question', 'complaint', 'return_request', 'delivery_issue'].map((value, index) => <MenuItem key={value} value={value}>{['Câu hỏi', 'Khiếu nại', 'Yêu cầu trả hàng', 'Vấn đề giao hàng'][index]}</MenuItem>)}</TextField>
+                    </Box>
+                </FieldGroup>
+                <TextField size="small" label={<ServiceCaseFieldLabel label="Nội dung" meta={`${codePointLength(summary)}/1000`} />}
+                    multiline minRows={2} maxRows={5} value={summary} onChange={event => setSummary(limitCodePoints(event.target.value, 1000))}
+                    slotProps={{ input: { sx: layoutSx.form.shortTextarea }, htmlInput: { 'aria-description': `${codePointLength(summary)} trên 1000 ký tự` } }} />
+                <Alert severity="info" sx={layoutSx.notice.compactInset}><Typography variant="caption" component="p">Chỉ liên kết với đơn đã tải của khách đang chọn. Tạo yêu cầu chưa xác nhận đổi trả hoặc hoàn tiền.</Typography></Alert>
             </FormFields>
         </EditDialog>
-        <EditDialog open={!!detailId} title="Chi tiết yêu cầu sau bán" onClose={() => setDetailId('')} actions={<><Button onClick={() => setDetailId('')}>Đóng</Button>{detail.data?.data.id === detailId && <Box sx={{ display: { xs: 'block', md: 'none' } }}><MutationButton permission="customers.write" onClick={() => { setDetailId(''); startProcessing(detail.data!.data); }}>Xử lý</MutationButton></Box>}</>}>
+        <EditDialog width="form" open={!!detailId} title="Chi tiết yêu cầu sau bán" cancelLabel="Đóng" onClose={() => setDetailId('')}
+            actions={detail.data?.data.id === detailId && <Box sx={{ display: { xs: 'block', md: 'none' } }}><MutationButton permission="customers.write" variant="contained" appearance="compactFace" onClick={() => { setDetailId(''); startProcessing(detail.data!.data); }}>Xử lý</MutationButton></Box>}>
             <QueryState query={detail}>{detail.data && <SurfaceContent>
-                <DetailLine label="Mã yêu cầu">{detail.data.data.id}</DetailLine><Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{detail.data.data.summary}</Typography>
-                <DetailLine label="Khách hàng"><RouteLink to={'/s/' + shop.id + '/customers/' + detail.data.data.customerId}>{customers.data?.data.find(customer => customer.id === detail.data!.data.customerId)?.displayName || detail.data.data.customerId}</RouteLink></DetailLine>
-                <DetailLine label="Mã khách hàng">{detail.data.data.customerId}</DetailLine>
-                <DetailLine label="Loại"><Status value={detail.data.data.kind}/></DetailLine><DetailLine label="Trạng thái"><Status value={detail.data.data.state}/></DetailLine>
-                <DetailLine label="Cập nhật">{dateTime(detail.data.data.updatedAt, shop.timezone)}</DetailLine>
-                {detail.data.data.orderId && <DetailLine label="Đơn liên quan">{canReadOrders ? <RouteLink to={'/s/' + shop.id + '/orders/' + detail.data.data.orderId}>{detail.data.data.orderId}</RouteLink> : detail.data.data.orderId}</DetailLine>}
-                <DetailLine label="Mã công việc">{detail.data.data.workItemId || 'Chưa có'}</DetailLine>
+                <Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{detail.data.data.summary}</Typography>
+                <SurfaceContent rhythm="dividedRows">
+                    <DetailLine label="Mã yêu cầu">{detail.data.data.id}</DetailLine>
+                    <DetailLine label="Khách hàng"><RouteLink to={'/s/' + shop.id + '/customers/' + detail.data.data.customerId}>{customers.data?.data.find(customer => customer.id === detail.data!.data.customerId)?.displayName || detail.data.data.customerId}</RouteLink></DetailLine>
+                    <DetailLine label="Mã khách hàng">{detail.data.data.customerId}</DetailLine>
+                    <DetailLine label="Loại"><Status value={detail.data.data.kind}/></DetailLine><DetailLine label="Trạng thái"><Status value={detail.data.data.state}/></DetailLine>
+                    <DetailLine label="Cập nhật">{dateTime(detail.data.data.updatedAt, shop.timezone)}</DetailLine>
+                    {detail.data.data.orderId && <DetailLine label="Đơn liên quan">{canReadOrders ? <RouteLink to={'/s/' + shop.id + '/orders/' + detail.data.data.orderId}>{detail.data.data.orderId}</RouteLink> : detail.data.data.orderId}</DetailLine>}
+                    <DetailLine label="Mã công việc">{detail.data.data.workItemId || 'Chưa có'}</DetailLine>
+                </SurfaceContent>
             </SurfaceContent>}</QueryState>
         </EditDialog>
-        <EditDialog open={!!selected} title="Cập nhật yêu cầu" onClose={() => setSelected(null)} busy={change.pending} actions={<Button variant="contained" disabled={!reason.trim() || change.pending} onClick={async () => {
+        <EditDialog width="form" open={!!selected} title="Cập nhật yêu cầu" onClose={() => setSelected(null)} busy={change.pending} actions={<Button size="small" variant="contained" sx={layoutSx.actions.compactFace} disabled={!reason.trim() || change.pending} onClick={async () => {
             if (!selected) return;
             try {
                 await change.execute({ path: { resourceId: selected.id }, body: { expectedVersion: selected.version, state, reason } });
@@ -264,12 +286,14 @@ export function ServiceCasesPage() {
             catch { /* visible */ }
         }}>Cập nhật</Button>}>
             <ErrorNotice error={change.error} />
-            <FormFields >
-                <Typography>{selected?.summary}</Typography>
+            <FormFields density="compact">
+                <Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{selected?.summary}</Typography>
                 {selected?.orderId && <RouteLink to={`/s/${shop.id}/orders/${selected.orderId}`}>Mở đơn {selected.orderId}</RouteLink>}
-                <TextField select label="Trạng thái mới" value={state} onChange={event => setState(event.target.value as typeof state)}><MenuItem value="assigned">Đã phân công</MenuItem><MenuItem value="resolved">Đã giải quyết</MenuItem><MenuItem value="closed">Đóng yêu cầu</MenuItem></TextField>
-                <TextField label="Kết quả / lý do" multiline minRows={3} value={reason} onChange={event => setReason(limitCodePoints(event.target.value, 1000))}  />
-                <Alert severity="info">Cập nhật case không tạo giao dịch hoàn tiền. Nếu cần đổi/trả, xử lý qua quy trình đơn hàng được cấp quyền.</Alert>
+                <TextField select size="small" label="Trạng thái mới" value={state} onChange={event => setState(event.target.value as typeof state)}><MenuItem value="assigned">Đã phân công</MenuItem><MenuItem value="resolved">Đã giải quyết</MenuItem><MenuItem value="closed">Đóng yêu cầu</MenuItem></TextField>
+                <TextField size="small" label={<ServiceCaseFieldLabel label="Kết quả / lý do" meta={`${codePointLength(reason)}/1000`} />}
+                    multiline minRows={2} maxRows={5} value={reason} onChange={event => setReason(limitCodePoints(event.target.value, 1000))}
+                    slotProps={{ input: { sx: layoutSx.form.shortTextarea }, htmlInput: { 'aria-description': `${codePointLength(reason)} trên 1000 ký tự` } }} />
+                <Alert severity="info" sx={layoutSx.notice.compactInset}><Typography variant="caption" component="p">Cập nhật yêu cầu không hoàn tiền. Nếu cần đổi trả, xử lý trong đơn hàng theo quyền được cấp.</Typography></Alert>
             </FormFields>
         </EditDialog>
     </>;

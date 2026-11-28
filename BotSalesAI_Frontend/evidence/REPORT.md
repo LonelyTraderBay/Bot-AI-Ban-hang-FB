@@ -1,5 +1,59 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Chuẩn hóa hộp thoại · Đợt 3 và 4 · 28/11/2026
+
+Đối chiếu mã nguồn đủ 100 ID còn lại của kế hoạch, gồm 66 ID đợt 3 và 34 ID đợt 4 tại 76 vị trí sở hữu. EditDialog mặc định dùng 560 px cho form và chi tiết, 440 px cho lọc và giá trị ngắn, 768 px cho đối chiếu, bảng và form rộng đã chỉ định. Các profile chia sẻ mép viewport 16/32 px, tiêu đề tối thiểu 52 px, vùng nội dung cuộn và hàng nút 8/16 px với khe 8 px. Hộp đọc trùng Hủy và Đóng chuyển về một nút Đóng ở chân hộp. Nút chính màu chủ đạo dùng mặt gọn với vùng bấm tối thiểu 44 px. [Đối chiếu vị trí mã nguồn](<D:/BotSalesAI/artifacts/dialogs-final-20261128/source-after.json>)
+
+Ảnh toàn màn hình API thật ở 1.440 × 900 và 390 × 844 px gồm 76 ảnh cho 38 ID đợt 3–4 và ca R54 kiểm lại. Có 34 cặp trước–sau. Tồn kho và Đơn hàng chỉ mở bộ lọc dạng hộp thoại ở màn hẹp. Ba profile 440/560/768 đều kiểm thêm với Chrome zoom gốc 200%, trên mã đơn, thêm danh mục và đơn mua. Các lượt chụp dùng dữ liệu đã có ở shop thử và chặn lệnh ghi nghiệp vụ. Tính các đợt, 67/140 ID có ảnh API thật cho ít nhất một trạng thái áp dụng. Các trường hợp còn thiếu ảnh và biến thể chưa chụp giữ trạng thái riêng trong bảng. [Thư viện ảnh](<D:/BotSalesAI/artifacts/dialogs-final-20261128/anh-toan-man-hinh.html>) · [Nghiệm thu 140 ID](<D:/BotSalesAI/artifacts/dialogs-final-20261128/NGHIEM_THU_140_POPUP.md>) · [Số đo zoom](<D:/BotSalesAI/artifacts/dialogs-final-20261128/zoom-200.json>)
+
+`verify` đạt. 48 ca E2E giao diện và 42 ca E2E nghiệp vụ tập trung đều đạt trên Chromium và Firefox. Bốn ca rà bố cục qua đủ 67 tuyến ở 390 và 1.440 px trên hai trình duyệt. Ba tuyến R14, R36 và R61 dùng trạng thái thiếu fixture theo phép thử, được ghi riêng trong kết quả tuyến. [Verify](<D:/BotSalesAI/artifacts/dialogs-final-20261128/verify.log>) · [Giao diện](<D:/BotSalesAI/artifacts/dialogs-final-20261128/layout.log>) · [Nghiệp vụ](<D:/BotSalesAI/artifacts/dialogs-final-20261128/business.log>) · [67 tuyến](<D:/BotSalesAI/artifacts/dialogs-final-20261128/routes.log>)
+
+## Chuẩn hóa hộp thoại xác nhận và bảo vệ bản nháp · Đợt 2 · 28/11/2026
+
+Profile xác nhận 440 px áp dụng cho đủ 37 ID của kế hoạch qua 34 vị trí JSX ConfirmDialog và hai owner bảo vệ bản nháp. Hai tuyến R10/R11 dùng chung editor sản phẩm. Cả ba owner dùng vùng giữa cuộn theo viewport, nội dung 16 px và hàng nút gọn 8/16 px. Kiểm kê, chuyển kho và ưu đãi dùng nhãn xác nhận theo từng thao tác. Các đường API, điều kiện cần lý do, quyền và luồng bản nháp giữ cơ chế hiện có.
+
+**26/37 ID có 52 ảnh toàn màn hình** trên API thật ở 1.440 × 900 và 390 × 844 px. Các hộp đo được rộng 440 và 358 px, nút cao ít nhất 44 px với mặt nút chính 32 px. Shop riêng **Kiểm thử hộp thoại đợt 2** chứa chứng từ nháp, kỳ đang mở, kho và hồ sơ tổng hợp. Lượt chụp chặn ghi dữ liệu shop. Bảng nghiệm thu ghi điều kiện của 11 ID chưa có ảnh và trạng thái mở được cho các ID có nhiều biến thể. [Bảng 37 ID và điều kiện còn thiếu](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/NGHIEM_THU_DOT_2.md>) · [Thư viện ảnh](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/anh-toan-man-hinh.html>) · [Số đo API thật](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/after.json>)
+
+54 ca E2E tập trung đạt trên Chromium và Firefox với dữ liệu mô phỏng, gồm 32 ca giao diện và 22 ca nghiệp vụ. Hộp ghi sổ phiếu và hai hộp bảo vệ bản nháp đo thêm ở Chrome zoom gốc 200% trên API thật, hàng nút nằm trong cửa sổ. [Giao diện và bàn phím](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/e2e-release.log>) · [Ca nghiệp vụ](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/risk-release.log>) · [Số đo zoom](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/zoom-200.json>) · [Nhật ký verify](<D:/BotSalesAI/artifacts/dialogs-wave2-20261128/verify.log>)
+
+## Chuẩn hóa hộp thoại R54 · Đợt 1 · 28/11/2026
+
+Yêu cầu mới, Chi tiết yêu cầu sau bán và Cập nhật yêu cầu chọn profile form 560 px của `EditDialog`. Hộp Chi tiết dùng một nút Đóng và giữ hành động Xử lý trên điện thoại. Bản trước được đo cùng một yêu cầu mẫu tạo trong shop thử qua API thật. [Phạm vi đợt 1](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/contract.md>) · [Số đo trước](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/before-metrics.json>)
+
+| Hộp thoại | 1.440 × 900 px trước → sau | 390 × 844 px trước → sau |
+|---|---:|---:|
+| Yêu cầu mới | 768 × 727 → 560 × 474 | 326 × 769 → 358 × 547 |
+| Chi tiết yêu cầu sau bán | 768 × 596 → 560 × 492 | 326 × 780 → 358 × 534 |
+| Cập nhật yêu cầu | 768 × 508 → 560 × 408 | 326 × 529 → 358 × 408 |
+
+API thật trả 200 khi tải danh sách và chi tiết. Đo trên Chromium xác nhận ô chọn và vùng bấm cao 44 px, mặt nút chính 32 px và ô nội dung bắt đầu ở 64 px. Tại 390 × 360 px, ba hộp giới hạn chiều cao 328 px và cuộn trong nội dung, với hàng nút vẫn hiện. Tại 320 × 600 px, ba hộp nằm trong viewport và không gây tràn ngang. Lượt chụp bản sau chỉ đọc dữ liệu. [Số đo sau](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/after-metrics.json>) · [Yêu cầu mới](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/api-that-tao.png>) · [Chi tiết](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/api-that-chi-tiet.png>) · [Cập nhật](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/api-that-cap-nhat.png>)
+
+`verify` và 48/48 ca E2E tập trung đạt trên bản cuối với Chromium và Firefox. Lượt hồi quy rộng ở bản trung gian đạt 89/90, với một ca Đối chiếu thay đổi F01 hết thời gian chờ trên Firefox sau khi đổi viewport. Chạy riêng F01 trên bản cuối đạt. [Verify](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/verify.log>) · [48 ca trên bản cuối](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/regression-final.log>) · [Lượt rộng trung gian](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/regression-after.log>) · [Chạy lại F01](<D:/BotSalesAI/artifacts/r54-dialogs-wave1-20261128/f01-firefox-retest.log>)
+
+## Thu gọn thông báo trên ô trả lời R06 · 28/11/2026
+
+Rút gọn hai câu về giới hạn gửi tin trong `ConversationComposer`. Trên cùng hội thoại nối API thật, thông báo giảm từ 2 xuống 1 dòng ở 1.440 và 390 px, từ 3 xuống 1 dòng ở 320 px. Chiều cao ảnh chụp khung giảm lần lượt 18, 18 và 36 px. Ghi chú nội bộ và Gửi trả lời vẫn thẳng hàng, vùng bấm nút gửi giữ 44 px. API hội thoại và tin nhắn trả 200. [Số đo trước](<D:/BotSalesAI/artifacts/inbox-notice-20261128/before.json>) · [Số đo sau](<D:/BotSalesAI/artifacts/inbox-notice-20261128/after.json>)
+
+Đạt 70/70 ca E2E hồi quy Hộp thư trên Chromium và Firefox. Lượt đo trên API thật chỉ nhập thử và chuyển chế độ ghi chú, không gửi tin. [Nhật ký E2E](<D:/BotSalesAI/artifacts/inbox-notice-20261128/regression.log>)
+
+## Thu gọn khung trả lời R06 · 28/11/2026
+
+Gom Ghi chú nội bộ, nút đính kèm và nút gửi vào cùng hàng dưới ô nhập. Nút gửi giữ mặt 32 px và vùng bấm 44 px. Thông tin về giới hạn kênh dùng chữ phụ và giữ quy tắc hiển thị cũ. [Phạm vi kiểm](<D:/BotSalesAI/artifacts/inbox-composer-20261128/contract.md>)
+
+Đo cùng dữ liệu mẫu và ô nhập rỗng trên Chrome. Khung kênh thiếu chính sách tệp giảm từ 254 xuống 164 px ở chiều rộng 1.440 px, từ 254 xuống 182 px ở 390 px và từ 275 xuống 182 px ở 320 px. Khung có nút đính kèm giảm từ 205 xuống 167 px ở cả bốn chiều rộng đã đo. [Số đo trước](<D:/BotSalesAI/artifacts/inbox-composer-20261128/before.json>) · [Số đo sau](<D:/BotSalesAI/artifacts/inbox-composer-20261128/after.json>)
+
+Ca Chromium từng đọc hai vị trí trong hai lần tính bố cục khi đổi từ 1.440 xuống 390 px. Chẩn đoán tái hiện độ lệch 439,90625 px khi đọc riêng và 0 px khi đọc cùng lượt. Kiểm thử đọc cả hai vị trí trong cùng lượt và giữ ngưỡng lệch dưới 1 px. Bản đọc dữ liệu thực tế tại máy báo 503 ở API readiness. Các ảnh của mục này dùng dữ liệu mẫu. [Nhật ký chẩn đoán](<D:/BotSalesAI/artifacts/inbox-composer-20261128/bounding-box-diagnostic.log>)
+
+Lượt cuối đạt 140/140 ca E2E trên Chromium và Firefox. Ca bổ sung đo hàng thao tác và vùng bấm khi thu cửa sổ xuống 320 px. Bản xem thử đã được kiểm tra nhập trả lời và chuyển sang ghi chú. [Nhật ký E2E](<D:/BotSalesAI/artifacts/inbox-composer-20261128/regression-final.log>)
+
+## Kéo rộng danh sách hội thoại R05 và R06 · 28/11/2026
+
+Cột danh sách có tay nắm khi bố cục desktop hiển thị cả danh sách và hội thoại. Độ rộng mặc định tăng từ 208 lên 256 px. Người dùng kéo trong khoảng 224–400 px, dùng phím mũi tên để đổi từng 16 px hoặc dùng Home và End để tới hai giới hạn. Chiều rộng được lưu trong tab khi mở chi tiết hoặc tải lại trang. Khung chat và bản nháp tiếp tục co theo chỗ còn lại. [Phạm vi kiểm](<D:/BotSalesAI/artifacts/inbox-resize-20261128/contract.md>)
+
+Trên bản nối với Backend và PostgreSQL mẫu, Chromium đo cột danh sách 208 px trước sửa, 256 px ở mặc định mới và 376 px sau kéo tại 1.920 × 947. Tại 390 px, danh sách dùng 374 px trong vùng nội dung và tay nắm được ẩn. Ca hồi quy kiểm kéo chuột, phím, giới hạn, giữ độ rộng khi đổi tuyến và không tràn ngang tại 1.280 và 390 px. [Số đo trước](<D:/BotSalesAI/artifacts/inbox-resize-20261128/before.json>) · [Số đo sau](<D:/BotSalesAI/artifacts/inbox-resize-20261128/after.json>)
+
+Đạt 88/88 ca E2E hồi quy trên Chromium và Firefox cho Hộp thư, Chi tiết hội thoại, bản đang nhập và các bố cục dùng chung liên quan. [Nhật ký E2E](<D:/BotSalesAI/artifacts/inbox-resize-20261128/regression-final.log>)
+
 ## Nghiệm thu E2E bản cuối có R17 và R18 · 28/11/2026
 
 **Đạt 1.406/1.406 ca E2E trong một lượt preview**, gồm **703 Chromium** và **703 Firefox**. `npm run test:e2e` chạy toàn bộ danh sách với ba worker và kết thúc mã thoát 0 sau khoảng 41 phút tính cả chuẩn bị và build. Lượt này giữ đủ 1.402 ca của đường cơ sở và thêm bốn lượt kiểm mới, mỗi trình duyệt một ca lọc Giao hàng/Thanh toán của R17 và một ca dự toán đơn nháp độc lập của R18. [Nhật ký E2E](<D:/BotSalesAI/artifacts/ui-acceptance-r17-r18-final-20261128/frontend-preview.log>) · [Đối chiếu danh sách ca](<D:/BotSalesAI/artifacts/ui-acceptance-r17-r18-final-20261128/frontend-inventory-delta.json>)

@@ -23,6 +23,7 @@ export function StockTransfersPage() {
     const change = useCommand('updateStockTransfer', reads);
     const [creating, setCreating] = useState(false);
     const [selected, setSelected] = useState<{ transfer: StockTransfer; task: TransferTask } | null>(null);
+    const confirmationTitle = { dispatch: 'Xuất chuyển kho', close_short: 'Đóng phiếu thiếu', cancel: 'Hủy phiếu chuyển', receive: '', detail: '' }[selected?.task ?? 'detail'];
     const close = () => { setCreating(false); setSelected(null); };
     const open = (transfer: StockTransfer, task: TransferTask) => { change.clearError(); setSelected({ transfer, task }); };
     const warehouseName = (id: string) => warehouses.data?.data.find(warehouse => warehouse.id === id)?.name ?? id;
@@ -61,7 +62,7 @@ export function StockTransfersPage() {
         {selected?.task === 'detail' && <TransferDetails transfer={selected.transfer} close={close} />}
         {selected?.task === 'receive' && <TransferReceipt transfer={selected.transfer} close={close} />}
         {selected && (selected.task === 'dispatch' || selected.task === 'close_short' || selected.task === 'cancel') && <ConfirmDialog open
-            title={{ dispatch: 'Xuất chuyển kho', close_short: 'Đóng phiếu thiếu', cancel: 'Hủy phiếu chuyển', receive: '', detail: '' }[selected.task]}
+            title={confirmationTitle} confirmLabel={confirmationTitle}
             description={selected.task === 'close_short' ? 'Phần đang đi sẽ được ghi thiếu theo lý do và kết thúc phiếu.' : selected.transfer.id}
             requireReason={selected.task === 'close_short'} busy={change.pending} error={change.error} onClose={close} onConfirm={async reason => {
                 if (selected.task === 'dispatch' || selected.task === 'close_short' || selected.task === 'cancel')
@@ -131,7 +132,7 @@ function TransferReceipt({ transfer, close }: { transfer: StockTransfer; close: 
 
 function TransferDetails({ transfer, close }: { transfer: StockTransfer; close: () => void }) {
     const { shop } = useScope();
-    return <EditDialog open title={`Phiếu ${transfer.id}`} onClose={close} actions={<Button onClick={close}>Đóng</Button>}>
+    return <EditDialog open title={`Phiếu ${transfer.id}`} onClose={close} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Trạng thái"><Status value={transfer.status} labelText={statuses[transfer.status]} /></DetailLine>
             <DetailLine label="Kho gửi">{transfer.fromWarehouseId}</DetailLine>

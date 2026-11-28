@@ -1,7 +1,7 @@
 import { setDemoControl } from './session/demo-controls';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -17,6 +17,19 @@ test.afterAll(async () => closeDemo?.());
 
 async function gotoDemo(page: import('@playwright/test').Page, route: string) {
     await page.goto(new URL(route, demoUrl).toString());
+}
+
+async function expectComposerActionBesideSubmit(action: Locator, width: number) {
+    // Read both positions in one layout snapshot while the inbox reflows after a resize.
+    await expect.poll(() => action.evaluate(element => {
+        const control = element.getBoundingClientRect();
+        const submit = element.closest('form')?.querySelector('button[type="submit"]')?.getBoundingClientRect();
+        return {
+            pageWidth: document.documentElement.scrollWidth,
+            aligned: !!submit && Math.abs(control.y + control.height / 2 - submit.y - submit.height / 2) < 1,
+            touchTargets: !!submit && Math.min(control.width, control.height, submit.width, submit.height) >= 44,
+        };
+    })).toEqual({ pageWidth: width, aligned: true, touchTargets: true });
 }
 
 async function openCustomerDetails(page: Page) {
@@ -189,6 +202,9 @@ test('FE016 conversation fills desktop height and keeps its composer usable', as
     expect(boundedComposer.button.bottom).toBeLessThanOrEqual(boundedComposer.form.bottom + 1);
     await draft.focus();
     await draft.press('Tab');
+    const internalMode = thread.getByRole('checkbox', { name: 'Ghi chú nội bộ (không gửi khách)', exact: true });
+    await expect(internalMode).toBeFocused();
+    await internalMode.press('Tab');
     await expect(submit).toBeFocused();
     await info.attach('enlarged-composer-focus', { body: JSON.stringify(await thread.evaluate(element => {
         const form = element.querySelector('form')!;
@@ -210,6 +226,8 @@ test('FE016 conversation fills desktop height and keeps its composer usable', as
         return document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)?.closest('button') === button;
     })).toBe(true);
     await submit.press('Shift+Tab');
+    await expect(internalMode).toBeFocused();
+    await internalMode.press('Shift+Tab');
     await expect(draft).toBeFocused();
     await expect(draft).toHaveValue(value);
     await draft.fill('');
@@ -864,7 +882,7 @@ test('FE016.AC02 internal notes render HTML-like text inert and feedback creates
     await expect(page.getByText('Ghi chú nội bộ', { exact: true }).last()).toBeVisible();
     await page.getByRole('checkbox', { name: 'Ghi chú nội bộ (không gửi khách)' }).uncheck();
     await expect(page.getByRole('button', { name: 'Đính kèm', exact: true })).toBeVisible();
-    await expect(page.getByRole('alert').filter({ hasText: /chưa khai báo loại tệp được hỗ trợ/i })).toHaveCount(0);
+    await expect(page.getByRole('alert').filter({ hasText: 'Chỉ gửi văn bản.' })).toHaveCount(0);
 
     const publishedWrites: string[] = [];
     page.on('request', request => {
@@ -970,6 +988,10 @@ test('FE016.B08 capability-driven image, voice and document media upload and sen
     await gotoDemo(page, '/s/shop-demo/inbox/cv2');
     const attach = page.getByRole('button', { name: 'Đính kèm', exact: true });
     await expect(attach).toBeVisible();
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: 320, height: 844 });
+    await expectComposerActionBesideSubmit(attach, 320);
+    await page.setViewportSize(viewport);
     await attach.focus();
     await expect(attach).toBeFocused();
     const fileInput = page.getByTestId('inbox-attachment-input');
@@ -1086,7 +1108,13 @@ test('FE016.B10 a channel without an explicit media policy keeps text composer a
     await gotoDemo(page, '/s/shop-second/inbox/b-cv2');
     await expect(page.getByRole('textbox', { name: 'Nội dung trả lời khách' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Đính kèm', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('alert').filter({ hasText: /chưa khai báo loại tệp được hỗ trợ/i })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'Chỉ gửi văn bản.' })).toBeVisible();
+    const thread = page.getByTestId('inbox-thread');
+    const note = thread.locator('label').filter({ has: page.getByRole('checkbox', { name: /Ghi chú nội bộ/ }) });
+    for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectComposerActionBesideSubmit(note, width);
+    }
     expect(uploads).toBe(0);
 });
 

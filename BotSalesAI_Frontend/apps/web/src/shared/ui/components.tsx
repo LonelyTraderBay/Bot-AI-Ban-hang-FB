@@ -495,7 +495,7 @@ function draftControlValue(control: HTMLInputElement | HTMLSelectElement | HTMLT
         return `selected:${Array.from(control.selectedOptions).map(option => option.value).join('|')}`;
     return control.value;
 }
-export function EditDialog({ open, title, description, onClose, children, actions, busy = false, dirtyGuard = true, draftCommit, allowEditsWhileBusy = false, density = 'compact', width = 'standard' }: {
+export function EditDialog({ open, title, description, onClose, children, actions, busy = false, dirtyGuard = true, draftCommit, allowEditsWhileBusy = false, density = 'compact', width = 'form', cancelLabel }: {
     open: boolean;
     title: string;
     description?: string;
@@ -505,7 +505,8 @@ export function EditDialog({ open, title, description, onClose, children, action
     busy?: boolean;
     dirtyGuard?: boolean;
     density?: 'compact' | 'comfortable';
-    width?: 'compact' | 'standard';
+    width?: 'compact' | 'form' | 'wide' | 'confirmation';
+    cancelLabel?: string;
     /** Enable only when the editor preserves changes made after its submitted snapshot. */
     allowEditsWhileBusy?: boolean;
     /** Mark controls within one persisted draft scope clean after its mutation succeeds. */
@@ -649,17 +650,49 @@ export function EditDialog({ open, title, description, onClose, children, action
         discardConfirmedRef.current = true;
         setDiscardOpen(false);
     };
+    const contentInset = density === 'comfortable' ? layoutSx.dialog.inset : layoutSx.dialog.compactInset;
     return <>
-        <Dialog open={open} onClose={requestClose} onTransitionExited={restoreTableFocus} fullWidth maxWidth="sm" aria-labelledby={titleId} aria-describedby={descriptionId} slotProps={{ paper: { sx: [layoutSx.dialog.viewportMargin, width === 'compact' && layoutSx.dialog.compactWidth] }, transition: { onEntered: () => { if (!interactionRef.current) refreshBaseline(); } } }}><DialogTitle id={`${titleId}-heading`} aria-labelledby={titleId} sx={[density === 'comfortable' ? layoutSx.dialog.inset : layoutSx.dialog.compactInset, { display: 'flex', alignItems: 'center' }]}><Box component="span" id={titleId} sx={{ minWidth: 0, flex: 1, overflowWrap: 'anywhere' }}>{title}</Box><IconButton aria-label={t('app.close')} disabled={busy} onClick={requestClose} sx={{ flexShrink: 0 }}><CloseRounded /></IconButton></DialogTitle>{busy && <LinearProgress aria-label="Đang lưu"/>}<DialogContent ref={contentRef} tabIndex={0} role="region" aria-labelledby={titleId} inert={busy && !allowEditsWhileBusy} dividers sx={density === 'comfortable' ? layoutSx.dialog.inset : layoutSx.dialog.compactInset} onFocusCapture={event => { establishBaseline(); if (event.target instanceof Element && event.target.matches('input, select, textarea, [role="combobox"]')) interactionRef.current = true; }} onBeforeInputCapture={establishBaseline} onChangeCapture={updateAfterInteraction} onClickCapture={updateAfterInteraction}>{description && <Typography id={descriptionId} color="text.secondary" sx={layoutSx.dialog.descriptionAfterGap}>{description}</Typography>}{children}</DialogContent><DialogActions disableSpacing sx={[layoutSx.dialog.actionsInset, layoutSx.dialog.actionsGap]}><Button onClick={requestClose} disabled={busy}>{t('app.cancel')}</Button>{typeof actions === 'function' ? actions({ requestClose, busy }) : actions}</DialogActions></Dialog>
-        <Dialog open={open && discardOpen} onClose={() => setDiscardOpen(false)} aria-labelledby={`${titleId}-draft-warning`} aria-describedby={`${titleId}-draft-description`} slotProps={{ paper: { sx: layoutSx.dialog.viewportMargin }, transition: { onExited: () => {
+        <Dialog open={open} onClose={requestClose} onTransitionExited={restoreTableFocus} fullWidth
+            maxWidth={false} aria-labelledby={titleId} aria-describedby={descriptionId}
+            slotProps={{
+                paper: { sx: [
+                    layoutSx.dialog.viewportMargin,
+                    width === 'compact' && layoutSx.dialog.compactWidth,
+                    width === 'form' && layoutSx.dialog.formWidth,
+                    width === 'wide' && layoutSx.dialog.wideWidth,
+                    width === 'confirmation' && layoutSx.dialog.confirmWidth,
+                ] },
+                transition: { onEntered: () => { if (!interactionRef.current) refreshBaseline(); } },
+            }}>
+            <DialogTitle id={`${titleId}-heading`} aria-labelledby={titleId}
+                sx={layoutSx.dialog.formTitleInset}>
+                <Box component="span" id={titleId} sx={{ minWidth: 0, flex: 1, overflowWrap: 'anywhere' }}>{title}</Box>
+                <IconButton aria-label={t('app.close')} disabled={busy} onClick={requestClose} sx={{ flexShrink: 0 }}><CloseRounded /></IconButton>
+            </DialogTitle>
+            {busy && <LinearProgress aria-label="Đang lưu" />}
+            <DialogContent ref={contentRef} tabIndex={0} role="region" aria-labelledby={titleId} inert={busy && !allowEditsWhileBusy} dividers sx={contentInset}
+                onFocusCapture={event => {
+                    establishBaseline();
+                    if (event.target instanceof Element && event.target.matches('input, select, textarea, [role="combobox"]')) interactionRef.current = true;
+                }}
+                onBeforeInputCapture={establishBaseline} onChangeCapture={updateAfterInteraction} onClickCapture={updateAfterInteraction}>
+                {description && <Typography id={descriptionId} color="text.secondary" sx={layoutSx.dialog.descriptionAfterGap}>{description}</Typography>}
+                {children}
+            </DialogContent>
+            <DialogActions disableSpacing sx={[layoutSx.dialog.formActionsInset, layoutSx.dialog.actionsGap]}>
+                <Button size="small" onClick={requestClose} disabled={busy}>{cancelLabel ?? t('app.cancel')}</Button>
+                {typeof actions === 'function' ? actions({ requestClose, busy }) : actions}
+            </DialogActions>
+        </Dialog>
+        <Dialog open={open && discardOpen} onClose={() => setDiscardOpen(false)} fullWidth maxWidth={false} aria-labelledby={`${titleId}-draft-warning`} aria-describedby={`${titleId}-draft-description`} slotProps={{ paper: { sx: [layoutSx.dialog.viewportMargin, layoutSx.dialog.confirmWidth] }, transition: { onExited: () => {
             if (!discardConfirmedRef.current)
                 return;
             discardConfirmedRef.current = false;
             onClose();
         } } }}>
-            <DialogTitle id={`${titleId}-draft-warning`} sx={layoutSx.dialog.inset}>{t('draft.closeTitle')}</DialogTitle>
-            <DialogContent tabIndex={0} role="region" aria-labelledby={`${titleId}-draft-warning`} sx={layoutSx.dialog.inset}><DialogContentText id={`${titleId}-draft-description`}>{t('draft.closeDescription')}</DialogContentText></DialogContent>
-            <DialogActions disableSpacing sx={[layoutSx.dialog.actionsInset, layoutSx.dialog.actionsGap]}><Button onClick={() => setDiscardOpen(false)}>{t('draft.continueEditing')}</Button><Button color="warning" variant="contained" onClick={discardChanges}>{t('draft.discard')}</Button></DialogActions>
+            <DialogTitle id={`${titleId}-draft-warning`} sx={layoutSx.dialog.formTitleInset}>{t('draft.closeTitle')}</DialogTitle>
+            <DialogContent dividers tabIndex={0} role="region" aria-labelledby={`${titleId}-draft-warning`} sx={layoutSx.dialog.compactInset}><DialogContentText id={`${titleId}-draft-description`}>{t('draft.closeDescription')}</DialogContentText></DialogContent>
+            <DialogActions disableSpacing sx={[layoutSx.dialog.formActionsInset, layoutSx.dialog.actionsGap]}><Button size="small" onClick={() => setDiscardOpen(false)}>{t('draft.continueEditing')}</Button><Button size="small" color="warning" variant="contained" sx={layoutSx.actions.compactFace} onClick={discardChanges}>{t('draft.discard')}</Button></DialogActions>
         </Dialog>
     </>;
 }
@@ -672,7 +705,7 @@ export function CapabilityUnavailable({ children }: { children?: ReactNode }) {
     const { t } = useTranslation();
     return <Alert severity="info" role="status">{children || t('state.capabilityUnavailable')}</Alert>;
 }
-export function ConfirmDialog({ open, title, description, summary, onClose, onConfirm, confirmLabel = 'Xác nhận', busy, error, requireReason = false, width = 'standard' }: {
+export function ConfirmDialog({ open, title, description, summary, onClose, onConfirm, confirmLabel = 'Xác nhận', busy, error, requireReason = false }: {
     open: boolean;
     title: string;
     description: string;
@@ -683,7 +716,6 @@ export function ConfirmDialog({ open, title, description, summary, onClose, onCo
     busy?: boolean;
     error?: unknown;
     requireReason?: boolean;
-    width?: 'standard' | 'compact';
 }) {
     const [reason, setReason] = useState('');
     const [submitting, setSubmitting] = useState(false);
@@ -718,7 +750,14 @@ export function ConfirmDialog({ open, title, description, summary, onClose, onCo
             if (started.active && generation.current === started) setSubmitting(false);
         }
     };
-    return <EditDialog density={width === 'compact' ? 'compact' : 'comfortable'} width={width} open={open} title={title} description={description} onClose={onClose} busy={busy || submitting} actions={<Button variant="contained" disabled={busy || submitting || (requireReason && codePointLength(reason.trim()) < 5)} onClick={() => void submit()}>{confirmLabel}</Button>}><ErrorNotice error={error || failure}/>{summary}{requireReason && <TextField label="Lý do (ít nhất 5 ký tự)" value={reason} onChange={e => setReason(e.target.value)} fullWidth multiline minRows={2}/>}</EditDialog>;
+    return <EditDialog width="confirmation" open={open} title={title} description={description} onClose={onClose} busy={busy || submitting}
+        actions={<Button size="small" variant="contained" sx={layoutSx.actions.compactFace}
+            disabled={busy || submitting || (requireReason && codePointLength(reason.trim()) < 5)} onClick={() => void submit()}>{confirmLabel}</Button>}>
+        <ErrorNotice error={error || failure} />
+        {summary}
+        {requireReason && <TextField size="small" label="Lý do (ít nhất 5 ký tự)" value={reason} onChange={e => setReason(e.target.value)}
+            fullWidth multiline minRows={2} maxRows={5} slotProps={{ input: { sx: layoutSx.form.shortTextarea } }} />}
+    </EditDialog>;
 }
 export function DetailLine({ label: caption, children }: {
     label: string;

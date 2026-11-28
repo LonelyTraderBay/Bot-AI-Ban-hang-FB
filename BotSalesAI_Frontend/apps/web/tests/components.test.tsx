@@ -231,7 +231,7 @@ describe('Accessible shared presentation',()=>{
         expect(getComputedStyle(content!).paddingLeft).toBe(`${tokens.space.lg}px`);
         expect(['16px','32px']).toContain(getComputedStyle(dialog).marginLeft);
         expect(getComputedStyle(description!).marginBottom).toBe(`${tokens.space.lg}px`);
-        expect(getComputedStyle(actions!).padding).toBe(`${tokens.space.md}px`);
+        expect(getComputedStyle(actions!).padding).toBe(`${tokens.space.sm}px ${tokens.space.lg}px`);
         expect(getComputedStyle(actions!).gap).toBe(`${tokens.space.sm}px`);
         expect(getComputedStyle(actions!.querySelectorAll('button')[1]).marginLeft).toBe('0px');
     });

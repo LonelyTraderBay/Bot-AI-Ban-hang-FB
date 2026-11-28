@@ -219,7 +219,6 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
             </Box>
         </QueryState>
         <ConfirmDialog open={confirm !== null} title={confirm === 'convert' ? 'Xác nhận tạo đơn' : draft.unacknowledged ? 'Mở bản đã đồng bộ' : 'Bỏ bản đang nhập'}
-            width={confirm === 'convert' ? 'compact' : 'standard'}
             confirmLabel={confirm === 'convert' ? 'Tạo đơn' : draft.unacknowledged ? 'Mở bản đã lưu' : 'Bỏ bản'}
             onClose={() => setConfirm(null)} busy={draft.pending === 'convert' || draft.pending === 'discard'} error={draft.error}
             description={confirm === 'convert' ? 'Tạo đơn nháp để tiếp tục báo giá và xác nhận với khách.'

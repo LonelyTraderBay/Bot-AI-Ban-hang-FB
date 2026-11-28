@@ -65,7 +65,7 @@ test('Customer create and service-case dialogs stay in the viewport without subm
         if (url.pathname.startsWith('/api/v2/') && request.method() !== 'GET') writes.push(`${request.method()} ${url.pathname}`);
     });
 
-    for (const { width, height } of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    for (const { width, height } of [{ width: 390, height: 844 }, { width: 705, height: 811 }, { width: 1440, height: 900 }]) {
         await page.setViewportSize({ width, height });
 
         await gotoDemo(page, '/s/shop-demo/customers');
@@ -80,13 +80,39 @@ test('Customer create and service-case dialogs stay in the viewport without subm
         dialog = page.getByRole('dialog', { name: 'Yêu cầu mới' });
         await expect(dialog.getByLabel('Khách hàng')).toBeVisible();
         await expect(dialog.getByLabel('Nội dung')).toBeVisible();
+        await expect(dialog.locator('.MuiInputBase-multiline')).toHaveCSS('min-height', '64px');
+        await expect(dialog).toHaveCSS('width', `${width === 390 ? 358 : 560}px`);
         await expectDialogWithinViewport(page, dialog, width, height);
+        const selects = await dialog.getByRole('combobox').evaluateAll(controls => controls.map(control => {
+            const rect = control.closest('.MuiInputBase-root')!.getBoundingClientRect();
+            return { top: rect.top, height: rect.height };
+        }));
+        expect(selects.map(control => control.height)).toEqual([44, 44, 44]);
+        expect(selects[1]!.top === selects[2]!.top).toBe(width !== 390);
         await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
 
-        await page.getByRole('button', { name: 'Xử lý', exact: true }).first().click();
+        await page.getByRole('button', { name: 'Chi tiết yêu cầu', exact: true }).first().click();
+        dialog = page.getByRole('dialog', { name: 'Chi tiết yêu cầu sau bán' });
+        await expect(dialog.getByText('Mã yêu cầu', { exact: true })).toBeVisible();
+        await expect(dialog).toHaveCSS('width', `${width === 390 ? 358 : 560}px`);
+        const footer = dialog.locator('.MuiDialogActions-root');
+        await expect(footer.getByRole('button', { name: 'Đóng', exact: true })).toBeVisible();
+        await expect(footer.getByRole('button', { name: 'Hủy', exact: true })).toHaveCount(0);
+        await expectDialogWithinViewport(page, dialog, width, height);
+
+        if (width === 390) await footer.getByRole('button', { name: 'Xử lý', exact: true }).click();
+        else {
+            await footer.getByRole('button', { name: 'Đóng', exact: true }).click();
+            await expect(dialog).toBeHidden();
+            await page.getByRole('button', { name: 'Xử lý', exact: true }).first().click();
+        }
+
         dialog = page.getByRole('dialog', { name: 'Cập nhật yêu cầu' });
         await expect(dialog.getByLabel('Trạng thái mới')).toBeVisible();
         await expect(dialog.getByLabel('Kết quả / lý do')).toBeVisible();
+        await expect(dialog.locator('.MuiInputBase-multiline')).toHaveCSS('min-height', '64px');
+        await expect(dialog).toHaveCSS('width', `${width === 390 ? 358 : 560}px`);
         await expectDialogWithinViewport(page, dialog, width, height);
         await page.keyboard.press('Escape');
     }

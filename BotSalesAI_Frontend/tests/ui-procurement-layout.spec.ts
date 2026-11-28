@@ -109,6 +109,8 @@ test('Procurement supplier, offer, rule, purchase and receipt dialogs fit narrow
         await page.getByRole('button', { name: 'Tạo đơn mua', exact: true }).click();
         const purchase = page.getByRole('dialog', { name: 'Đơn mua mới' });
         await expectDialogWithinViewport(page, purchase, width);
+        await expect(purchase).toHaveCSS('width', `${Math.min(768, width - 32)}px`);
+        await expect(purchase.locator('.MuiDialogActions-root')).toHaveCSS('padding', '8px 16px');
         await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu', purchase);
         await chooseOption(page, 'Báo giá dòng 1', /v-p1/, purchase);
         await expect(purchase.getByRole('spinbutton', { name: 'Số lượng dòng 1' })).toHaveValue('5');
@@ -119,6 +121,7 @@ test('Procurement supplier, offer, rule, purchase and receipt dialogs fit narrow
         await page.getByRole('button', { name: 'Tạo phiếu nhận', exact: true }).click();
         const receipt = page.getByRole('dialog', { name: 'Phiếu nhận hàng mới' });
         await expectDialogWithinViewport(page, receipt, width);
+        await expect(receipt).toHaveCSS('width', `${Math.min(768, width - 32)}px`);
         await chooseOption(page, 'Đơn mua đã xác nhận', 'seed-purchaseorder-10046', receipt);
         await expect(receipt.getByText('Đặt 10 · đã nhận 4 · bị từ chối 0 · còn 6')).toBeVisible();
         await expect(receipt.getByRole('spinbutton', { name: 'Nhận đạt mã biến thể v-p6' })).toBeVisible();

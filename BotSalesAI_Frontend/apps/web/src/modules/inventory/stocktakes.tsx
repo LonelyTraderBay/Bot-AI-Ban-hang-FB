@@ -22,6 +22,7 @@ export function StocktakesPage() {
     const post = useCommand('postStocktake', reads);
     const [creating, setCreating] = useState(false);
     const [selected, setSelected] = useState<{ session: Stocktake; task: Task } | null>(null);
+    const confirmationTitle = { submit: 'Gửi phiên kiểm kê để duyệt', rebase: 'Cập nhật mốc tồn', post: 'Duyệt và ghi tồn', cancel: 'Hủy phiên kiểm kê', count: '', detail: '' }[selected?.task ?? 'detail'];
     const close = () => { setCreating(false); setSelected(null); };
     const select = (session: Stocktake, task: Task) => {
         edit.clearError(); post.clearError(); setSelected({ session, task });
@@ -69,7 +70,7 @@ export function StocktakesPage() {
         {selected?.task === 'count' && <StocktakeCounts session={selected.session} close={close} />}
         {selected?.task === 'detail' && <StocktakeDetails session={selected.session} close={close} />}
         {selected && ['submit', 'rebase', 'post', 'cancel'].includes(selected.task) && <ConfirmDialog open
-            title={{ submit: 'Gửi phiên kiểm kê để duyệt', rebase: 'Cập nhật mốc tồn', post: 'Duyệt và ghi tồn', cancel: 'Hủy phiên kiểm kê', count: '', detail: '' }[selected.task]}
+            title={confirmationTitle} confirmLabel={confirmationTitle}
             description={selected.task === 'rebase' ? 'Dòng có tồn thay đổi sẽ lấy mốc mới và cần được đếm lại.' : selected.session.id}
             requireReason={selected.task === 'post' || selected.task === 'cancel'} busy={edit.pending || post.pending}
             error={edit.error || post.error} onClose={close} onConfirm={confirm} />}
@@ -127,7 +128,7 @@ function StocktakeCounts({ session, close }: { session: Stocktake; close: () => 
 
 function StocktakeDetails({ session, close }: { session: Stocktake; close: () => void }) {
     const { shop } = useScope();
-    return <EditDialog open title={`Phiên ${session.id}`} onClose={close} actions={<Button onClick={close}>Đóng</Button>}>
+    return <EditDialog open title={`Phiên ${session.id}`} onClose={close} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Trạng thái"><Status value={session.status} labelText={statuses[session.status]} /></DetailLine>
             <DetailLine label="Kho">{session.warehouseId}</DetailLine>

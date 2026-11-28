@@ -5,7 +5,6 @@ import type { ChangeEvent, ReactNode } from 'react';
 import { Alert, Box, Button, Divider, FormControlLabel, Checkbox, IconButton, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import AttachFileRounded from '@mui/icons-material/AttachFileRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
-import SendRounded from '@mui/icons-material/SendRounded';
 import type { Conversation, Message, MessageAttachment } from '@botsales/contracts';
 import { colors, tokens } from '@botsales/tokens';
 import { request } from '@/shared/api/client';
@@ -181,6 +180,7 @@ export function ConversationComposer({ conversation }: {
     };
 
     const readyCount = attachments.filter(item => item.status === 'ready' && item.fileId).length;
+    const showAttachments = !internal && mediaSupported;
     const sendingBlocked = internal
         ? !text.trim() || note.pending || note.unresolved
         : (!text.trim() && readyCount === 0) || send.pending || send.unresolved || attachments.some(item => item.status !== 'ready');
@@ -195,37 +195,37 @@ export function ConversationComposer({ conversation }: {
             }}
             sx={[layoutSx.inbox.composerInset, { borderTop: 1, borderColor: 'divider', minHeight: 0, display: 'flex', flexDirection: 'column' }]}
         >
-            <Box data-testid="inbox-composer-body" sx={{ minHeight: 0, minWidth: 0, flex: '1 1 auto', overflowY: 'auto' }}>
-            <ErrorNotice error={send.error || note.error} />
-            <FormControlLabel
-                label="Ghi chú nội bộ (không gửi khách)"
-                control={<Checkbox checked={internal} onChange={event => { revision.current += 1; setInternal(event.target.checked); }} disabled={!canReply} />}
-            />
-            <TextField
-                fullWidth
-                multiline
-                size="small"
-                minRows={1}
-                maxRows={4}
-                label={internal ? 'Ghi chú cho nhóm' : 'Nội dung trả lời khách'}
-                value={text}
-                sx={{ '& textarea:focus-visible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } }}
-                onChange={event => { revision.current += 1; setText(limitCodePoints(event.target.value, internal ? 10000 : 20000)); }}
-                disabled={!canReply}
-            />
-            {!internal && mediaSupported && (
-                <Stack sx={[layoutSx.inbox.messageContentGap, { minWidth: 0 }]}>
-                    <input
-                        ref={attachmentInput}
-                        hidden
-                        type="file"
-                        multiple
-                        accept={mediaPolicy?.allowedMimeTypes.join(',')}
-                        aria-label="Chọn ảnh, tin thoại hoặc tệp"
-                        data-testid="inbox-attachment-input"
-                        disabled={!canSend || upload.pending}
-                        onChange={event => void chooseFiles(event)}
-                    />
+            <Stack data-testid="inbox-composer-body" sx={[layoutSx.inbox.messageContentGap, { minHeight: 0, minWidth: 0, flex: '1 1 auto', overflowY: 'auto', '& > *': { flexShrink: 0 } }]}>
+                <ErrorNotice error={send.error || note.error} />
+                {internal ? <Typography variant="caption" color="text.secondary">Ghi chú chỉ hiển thị cho nhóm.</Typography>
+                    : (!mediaSupported || !__MOCK__) && <Typography variant="caption" color="text.secondary" component="p">
+                        {!mediaSupported && <Box component="span" role="alert">Chỉ gửi văn bản.{' '}</Box>}
+                        {!__MOCK__ && 'Bình luận FB chưa thể nhắn riêng.'}
+                    </Typography>}
+                <TextField
+                    fullWidth
+                    multiline
+                    size="small"
+                    minRows={1}
+                    maxRows={4}
+                    label={internal ? 'Ghi chú cho nhóm' : 'Nội dung trả lời khách'}
+                    value={text}
+                    sx={{ '& textarea:focus-visible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } }}
+                    onChange={event => { revision.current += 1; setText(limitCodePoints(event.target.value, internal ? 10000 : 20000)); }}
+                    disabled={!canReply}
+                />
+                {showAttachments && <input
+                    ref={attachmentInput}
+                    hidden
+                    type="file"
+                    multiple
+                    accept={mediaPolicy?.allowedMimeTypes.join(',')}
+                    aria-label="Chọn ảnh, tin thoại hoặc tệp"
+                    data-testid="inbox-attachment-input"
+                    disabled={!canSend || upload.pending}
+                    onChange={event => void chooseFiles(event)}
+                />}
+                {showAttachments && (mediaError || attachments.length > 0) && <Stack sx={[layoutSx.inbox.messageContentGap, { minWidth: 0 }]}>
                     {mediaError && <Alert severity="warning" onClose={() => setMediaError('')}>{mediaError}</Alert>}
                     {attachments.map(attachment => (
                         <Stack key={attachment.localId} sx={[layoutSx.inbox.messageContentGap, layoutSx.surface.compactInset, { minWidth: 0, border: 1, borderColor: 'divider', borderRadius: visualSx.radius.control }]}>
@@ -248,30 +248,42 @@ export function ConversationComposer({ conversation }: {
                                 <audio controls preload="metadata" src={attachment.previewUrl} aria-label={`Nghe thử ${attachment.file.name}`} style={{ maxWidth: 'min(260px, 100%)' }} />}
                         </Stack>
                     ))}
-                </Stack>
-            )}
-            {!internal && !mediaSupported && <Alert severity="info">Kênh này chưa khai báo loại tệp được hỗ trợ; bạn vẫn có thể gửi văn bản.</Alert>}
-            {!internal && !__MOCK__ &&
-                <Typography variant="body2" color="text.secondary">Chưa hỗ trợ nhắn riêng từ bình luận Facebook.</Typography>}
-                {!internal && mediaSupported && mediaPolicy && canSend && <Typography id={attachmentHintId} variant="caption" color="text.secondary" component="p">
+                </Stack>}
+                {showAttachments && mediaPolicy && canSend && <Typography id={attachmentHintId} variant="caption" color="text.secondary" component="p">
                     Tối đa {mediaPolicy.maxAttachmentCount} tệp · {Math.ceil(mediaPolicy.maxFileSizeBytes / 1048576)} MB mỗi tệp.
                 </Typography>}
                 {(!online || (!canSend && (internal || conversation.sendEligibility.state === 'allowed'))) && <Typography variant="body2" color="text.secondary">
                     {!online ? 'Đang ngoại tuyến' : 'Cần tiếp quản hoặc quyền gửi hợp lệ'}
                 </Typography>}
-            </Box>
-            <Stack direction="row" alignItems="center" justifyContent={!internal && mediaSupported ? 'space-between' : 'flex-end'} sx={[layoutSx.inbox.composerControlsBeforeGap, layoutSx.inbox.composerActionGap, { flexShrink: 0, flexWrap: 'wrap' }]}>
-                {!internal && mediaSupported && mediaPolicy && <Button type="button" size="small" startIcon={<AttachFileRounded />} aria-describedby={canSend ? attachmentHintId : undefined}
-                        disabled={!canSend || upload.pending || attachments.length >= mediaPolicy.maxAttachmentCount}
-                        onClick={() => attachmentInput.current?.click()}>
-                        Đính kèm
-                    </Button>}
+            </Stack>
+            <Stack direction="row" alignItems="center" sx={[layoutSx.inbox.composerControlsBeforeGap, layoutSx.inbox.composerActionGap, { flexShrink: 0, flexWrap: 'wrap' }]}>
+                <FormControlLabel
+                    label={<Typography variant="body2">Ghi chú nội bộ</Typography>}
+                    sx={[layoutSx.inbox.composerActionGap, { mx: 0, minHeight: tokens.layout.touchTarget }]}
+                    control={<Checkbox
+                        sx={{ p: 0, '&.Mui-focusVisible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } }}
+                        slotProps={{ input: { 'aria-label': 'Ghi chú nội bộ (không gửi khách)' } }}
+                        checked={internal}
+                        onChange={event => { revision.current += 1; setInternal(event.target.checked); }}
+                        disabled={!canReply}
+                    />}
+                />
+                {showAttachments && mediaPolicy && <IconButton
+                    type="button"
+                    color="primary"
+                    title="Đính kèm"
+                    aria-label="Đính kèm"
+                    aria-describedby={canSend ? attachmentHintId : undefined}
+                    disabled={!canSend || upload.pending || attachments.length >= mediaPolicy.maxAttachmentCount}
+                    onClick={() => attachmentInput.current?.click()}
+                >
+                    <AttachFileRounded fontSize="small" />
+                </IconButton>}
                 <Button
                     type="submit"
                     variant="contained"
                     size="small"
-                    sx={layoutSx.actions.compactFace}
-                    endIcon={<SendRounded />}
+                    sx={[layoutSx.actions.compactFace, { marginInlineStart: 'auto' }]}
                     disabled={!canSend || sendingBlocked}
                 >
                     {internal ? 'Lưu ghi chú' : 'Gửi trả lời'}
