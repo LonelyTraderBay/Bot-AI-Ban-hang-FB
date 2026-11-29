@@ -10,6 +10,8 @@ export const commandNames: Record<string, string> = {
     createInventoryAdjustment: 'Điều chỉnh tồn kho', postFinanceEntry: 'Ghi nhận thu chi', postGoodsReceipt: 'Nhận hàng',
     sendPurchaseOrder: 'Gửi đơn mua', refundOrder: 'Hoàn tiền', payOrder: 'Ghi nhận thanh toán',
     createShipment: 'Tạo vận đơn', handoverShipment: 'Bàn giao vận đơn', confirmOrder: 'Xác nhận đơn', sendMessage: 'Gửi tin nhắn',
+    createProductImport: 'Xem trước nhập sản phẩm',
+    commitProductImport: 'Xác nhận nhập sản phẩm',
 };
 
 const sourceRoutes = {
