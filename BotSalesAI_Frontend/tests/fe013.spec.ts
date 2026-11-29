@@ -133,7 +133,7 @@ test('FE013.AC01–AC04 stale claim conflict is visible; pick, pack, dispatch an
     await prepDialog.getByRole('button', { name: 'Chọn ảnh chứng cứ' }).click();
     await (await files).setFiles({
         name: 'kiem-hang.png', mimeType: 'image/png',
-        buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/w8AAgMB/6X6jRYAAAAASUVORK5CYII=', 'base64'),
+        buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4////fwAJ+wP9KobjigAAAABJRU5ErkJggg==', 'base64'),
     });
     expect((await issueUpload).status()).toBe(201);
     await expect(prepDialog.getByText('Ảnh đã tải, chờ xác nhận dòng.')).toBeVisible();
