@@ -1,12 +1,13 @@
 import { label as businessLabel } from '@/shared/model/labels';
-import { ActionGroup, FormFields, SectionGrid, SurfaceContent } from '../../shared/ui/composition';
-import { useEffect, useState } from 'react';
+import { ActionGroup, FormFields, PageSections, SectionGrid, SurfaceContent } from '../../shared/ui/composition';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { visualSx } from '@/shared/ui/visual';
 import { Alert, Box, Button, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { layoutSx } from '../../shared/ui/layout';
 import type { AgentRole, DigestWorkSummary, HealthCheck, WorkItem } from '@botsales/contracts';
 import { useApi, usePagedApi, useCommand } from '@/shared/api/hooks';
+import { ApiError } from '@/shared/api/errors';
 import { useScope, useCan } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
@@ -39,7 +40,7 @@ function CommandsPanel() {
 export function OperationsPage() {
     const { shop, session } = useScope();
     const list = useApi('listWorkItems', { query: useListQuery('listWorkItems') });
-    const summary = useApi('getOperationsSummary');
+    const summary = useOperationsSummary();
     const claim = useCommand('claimWorkItem', ['listWorkItems', 'listPrepJobs', 'getOperationsSummary']);
     const update = useCommand('updateWorkItem', ['listWorkItems', 'getOperationsSummary']);
     const [item, setItem] = useState<WorkItem | null>(null);
@@ -94,7 +95,7 @@ export function OperationsPage() {
         <PageHeader title="Công việc hôm nay" subtitle="Giao việc → nhận việc → hoàn thành → kiểm tra kết quả."
             actions={<RouteLink to={`/s/${shop.id}/operations/exceptions`}>Ngoại lệ và tác vụ nền</RouteLink>} />
         {__MOCK__ && <Alert severity="info" sx={layoutSx.notice.afterGap}>Dữ liệu vận hành và trạng thái dịch vụ đang được mô phỏng; chưa xác minh worker hoặc backend thật.</Alert>}
-        <QueryState query={summary} pendingProfile="section">
+        <QueryState query={summary} pendingProfile="section" showBackgroundProgress={false}>
             {summary.data && <Stats density="compact" appearance="strip">
                 <Stat title="Chưa có người nhận" value={summary.data.data.queuedTasks} accent />
                 <Stat title="Quá hạn" value={summary.data.data.overdueTasks} />
@@ -149,11 +150,7 @@ export function OperationsPage() {
                 </>}
             </QueryState>
         </Panel>
-        <Panel title="Trạng thái phụ thuộc" beforeGap="section" bodyMode="inset">
-            <QueryState query={summary}>
-                {summary.data && <HealthChecks checks={summary.data.data.health} />}
-            </QueryState>
-        </Panel>
+        <PageSections beforeGap="section"><OperationsHealthPanel query={summary} /></PageSections>
         {canReadCommands && <CommandsPanel/>}
         <EditDialog open={!!item} title="Cập nhật công việc" onClose={() => setItem(null)} busy={update.pending} actions={<Button variant="contained" disabled={!item || !availableActions.includes(action) || codePointLength(reason.trim()) < 5 || (action === 'reassign' && !assignee) || update.pending} onClick={async () => {
             if (!item || !availableActions.includes(action)) return;
@@ -195,37 +192,100 @@ const runbooks = {
     budgets: { title: 'Hạn mức vận hành', steps: 'Đối chiếu hạn mức đã duyệt, số đã dùng và số dự trù theo kỳ. Kiểm tra yêu cầu đang chờ đối soát trước khi xin đổi hạn mức.' },
 } satisfies Record<NonNullable<HealthCheck['runbook']>, { title: string; steps: string }>;
 
+function useOperationsSummary() {
+    return useApi('getOperationsSummary', {}, true, query => {
+        const error = query.state.error;
+        if (error instanceof ApiError && [401, 403, 404].includes(error.status)) return false;
+        if (error) return 15_000;
+        const postgres = query.state.data?.data.health.find(check => check.component === 'postgresql');
+        if (!postgres?.expiresAt) return false;
+        // Leave time for the next server read, including network latency.
+        return Math.max(2_000, Date.parse(postgres.expiresAt) - Date.now() - 1_500);
+    });
+}
+
+const healthReasonLabels = {
+    expired: 'Dữ liệu hết hạn',
+    not_configured: 'Chưa cấu hình',
+    approval_missing: 'Chưa phê duyệt',
+    per_order: 'Kiểm theo từng đơn',
+} satisfies Record<NonNullable<HealthCheck['reasonCode']>, string>;
+
 function HealthChecks({ checks }: { checks: readonly HealthCheck[] }) {
     const { shop } = useScope();
     const [, setClock] = useState(0);
     const currentTime = Date.now();
     useEffect(() => {
-        const expiries = checks.map(check => Date.parse(check.expiresAt ?? '')).filter(expires => expires > currentTime);
+        const expiries = checks
+            .filter(check => check.status !== 'unknown')
+            .map(check => Date.parse(check.expiresAt ?? ''))
+            .filter(expires => expires > currentTime);
         if (!expiries.length) return;
         const timer = window.setTimeout(() => setClock(Date.now()), Math.max(1, Math.min(...expiries) - Date.now()));
         return () => window.clearTimeout(timer);
     }, [checks, currentTime]);
+    const time = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'medium', timeZone: shop.timezone });
     return <Box role="region" aria-label="Trạng thái phụ thuộc">
-        <SurfaceContent>
+        <SurfaceContent role="list" rhythm="dividedRows">
             {checks.map(check => {
                 const label = check.label ?? check.component;
-                const expired = check.status !== 'unknown' && (!check.checkedAt || !check.expiresAt ||
-                    Date.parse(check.checkedAt) > currentTime || Date.parse(check.expiresAt) <= currentTime);
-                const status = expired ? 'unknown' : check.status;
-                const reason = expired ? 'Cần kiểm tra lại để xác nhận trạng thái hiện tại.' : check.reason;
-                return <Box key={check.component}>
-                    <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={layoutSx.surface.headerFlowGap}>
-                        <Typography sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>{label}</Typography><Status value={status} />
-                    </Stack>
-                    {reason && <Typography variant="body2" color="text.secondary" sx={layoutSx.detail.relatedContentGap}>{reason}</Typography>}
-                    <Typography variant="caption" component="div">{check.checkedAt ? dateTime(check.checkedAt, shop.timezone) : 'Chưa kiểm tra thực tế'}</Typography>
-                    {check.expiresAt && <Typography variant="caption" component="div">Hết hiệu lực {dateTime(check.expiresAt, shop.timezone)}</Typography>}
-                    {check.lagMs !== undefined && <Typography variant="caption" component="div">Chờ {Math.ceil(check.lagMs / 1000)} giây</Typography>}
-                    {check.runbook && status !== 'healthy' && <RouteLink to={`/s/${shop.id}/operations/digests#runbook-${check.runbook}`}>Hướng dẫn xử lý {label}</RouteLink>}
-                </Box>;
+                const checkedAt = Date.parse(check.checkedAt ?? '');
+                const expiry = Date.parse(check.expiresAt ?? '');
+                const expired = check.reasonCode === 'expired' || (Number.isFinite(expiry) && expiry <= currentTime);
+                const stale = check.status !== 'unknown' && (!Number.isFinite(checkedAt) || !Number.isFinite(expiry) ||
+                    checkedAt > currentTime || expired);
+                const status = stale ? 'unknown' : check.status;
+                const workerLabel = check.component === 'worker'
+                    ? expired ? 'Mất dấu báo sống' : !check.checkedAt ? 'Chưa có dấu báo sống' : undefined
+                    : undefined;
+                const reasonCode = stale && expired ? 'expired' : check.reasonCode;
+                const statusLabel = workerLabel ?? (reasonCode ? healthReasonLabels[reasonCode] : undefined);
+                const reason = stale ? (expired ? 'Kết quả kiểm tra trước đã hết hiệu lực.' : 'Cần kiểm tra lại thời điểm quan sát.') : check.reason;
+                const lag = check.lagMs === undefined ? null : Math.ceil(check.lagMs / 1000);
+                return <Box key={check.component} role="listitem" sx={[
+                    layoutSx.detail.rowInsetBlock,
+                    { '&:first-child': { paddingTop: 0 }, '&:not(:last-child)': { borderBottom: 1, borderColor: 'divider' } },
+                ]}>
+                    <ActionGroup direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap">
+                        <Box sx={{ flex: '1 1 32ch', minWidth: 0 }}>
+                            <ActionGroup direction="row" alignItems="center" flexWrap="wrap">
+                                <Typography variant="body2" fontWeight={visualSx.typography.fontWeight.semibold}
+                                    sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>{label}</Typography>
+                                <Status value={status} labelText={statusLabel} density="compact" />
+                            </ActionGroup>
+                            {reason && <Typography variant="body2" color="text.secondary"
+                                sx={layoutSx.detail.relatedContentGap}>{reason}</Typography>}
+                        </Box>
+                        <ActionGroup direction="row" alignItems="center" flexWrap="wrap" geometry={{ minWidth: 0 }}>
+                            <Typography variant="caption" color="text.secondary">
+                                {check.checkedAt && Number.isFinite(checkedAt) ? <>Kiểm tra lúc <time dateTime={check.checkedAt}>{time.format(checkedAt)}</time></> : 'Chưa kiểm tra thực tế'}
+                            </Typography>
+                            {lag !== null && <Typography variant="caption" color="text.secondary">
+                                Sự kiện cũ nhất chờ {lag >= 60 ? Math.floor(lag / 60) + ' phút ' : ''}{lag % 60} giây
+                            </Typography>}
+                            {check.runbook && status !== 'healthy' && <RouteLink to={`/s/${shop.id}/operations/digests#runbook-${check.runbook}`}>Hướng dẫn xử lý {label}</RouteLink>}
+                        </ActionGroup>
+                    </ActionGroup>
+                </Box>
             })}
         </SurfaceContent>
-    </Box>;
+    </Box>
+}
+
+function OperationsHealthPanel({ query, children }: {
+    query: ReturnType<typeof useOperationsSummary>;
+    children?: ReactNode;
+}) {
+    return <Panel title="Trạng thái phụ thuộc" bodyMode="inset"
+        action={<Box sx={{ alignSelf: 'flex-start' }}>
+            <Button size="small" variant="outlined" disabled={query.isFetching}
+                onClick={() => void query.refetch()}>Kiểm tra lại</Button>
+        </Box>}>
+        <QueryState query={query} showBackgroundProgress={false}>
+            {query.data && <HealthChecks checks={query.data.data.health} />}
+        </QueryState>
+        {children}
+    </Panel>
 }
 
 function WorkItemSources({ shopId, ids }: { shopId: string; ids: readonly string[] }) {
@@ -256,7 +316,7 @@ export function DigestsPage() {
     const { hash } = useLocation();
     const canReadEvaluations = useCan('bot.read');
     const list = useApi('listDigests', { query: useListQuery('listDigests') });
-    const health = useApi('getOperationsSummary');
+    const health = useOperationsSummary();
     const control = useCommand('controlAutomation', ['listAgentRoles', 'getBotConfig', 'getOperationsSummary']);
     const [stop, setStop] = useState<{ role: AgentRole; action: 'pause' | 'resume' } | null>(null);
 
@@ -289,12 +349,9 @@ export function DigestsPage() {
                     </SurfaceContent>
                 </QueryState>
             </Panel>
-            <Panel title="Trạng thái phụ thuộc" bodyMode="inset">
-                <QueryState query={health}>
-                    {health.data && <HealthChecks checks={health.data.data.health} />}
-                </QueryState>
+            <OperationsHealthPanel query={health}>
                 <Alert severity="info" sx={layoutSx.surface.sectionBefore}>Chỉ hiển thị lịch sử bản tin theo hợp đồng hiện hành. Chưa có API tạo/sửa lịch bản tin; không dựng nút lưu lịch giả.</Alert>
-            </Panel>
+            </OperationsHealthPanel>
         </SectionGrid>
         <Panel title="Hướng dẫn xử lý sự cố" beforeGap="section" bodyMode="inset">
             <SurfaceContent>
@@ -320,7 +377,7 @@ export function DigestsPage() {
             </SurfaceContent>
         </Panel>
         <Panel title="Quyền dừng vai trò AI" subtitle="Lệnh được mô phỏng theo version của từng vai trò; tiếp tục không đồng nghĩa hệ thống đã sẵn sàng." beforeGap={"section"} bodyMode="inset">
-            <QueryState query={health}>
+            <QueryState query={health} showBackgroundProgress={false}>
                 <Stack sx={layoutSx.detail.relatedItemGap}>
                     {health.data?.data.roles.map(role => <Box key={role.id} sx={[layoutSx.detail.valueGap, layoutSx.detail.rowInsetBlock, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', borderBottom: 1, borderColor: 'divider' }]}>
                         <Stack><Typography fontWeight={visualSx.typography.fontWeight.semibold}>{roleNames[role.kind]}</Typography><Typography variant="caption" color="text.secondary">Thế hệ {role.generation} · {role.status === 'paused' ? 'Đang tạm dừng' : role.status === 'not_configured' ? 'Chưa cấu hình' : role.status}</Typography></Stack>

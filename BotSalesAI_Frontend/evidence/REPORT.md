@@ -1188,3 +1188,11 @@ R40 hiện trạng thái hỗ trợ, cấu hình đăng ký và quyền trang tr
 ### Nhập sao kê khi mất kết nối · SC2-E04
 
 Chromium và Firefox mở bản xem trước hợp lệ, giữ bản xem trước khi ngoại tuyến và ghi nhận 0 POST nhập. Sau khi kết nối trở lại, không tự gửi yêu cầu hoặc tạo dòng sao kê. Hai trace từ lượt trước ghi hộp xem trước đóng khi hệ thống làm mới phiên. F-60 theo dõi việc giữ bản xem trước khi xác minh cùng người dùng, cửa hàng và quyền. [Bằng chứng SC2-E04](audit-offline-reconciliation-20261124.txt)
+
+## Trạng thái phụ thuộc R37 và R52 · 29/11/2026
+
+Biên bản trước sửa trên `main@6a736949` ghi PostgreSQL trả healthy nhưng giao diện đổi nhãn sau 5 giây, không có yêu cầu đọc mới. Hai màn dùng cùng khung trạng thái và cùng API `operations-summary`. Giữ thời hạn của API, dùng các thành phần Panel, ActionGroup và Status. Frontend đặt lịch đọc trước khi hết hạn trong tab đang mở, hiển thị lỗi và cho kiểm tra lại. Backend bổ sung mã nguyên nhân tùy chọn vào hợp đồng hiện hành.
+
+Firefox HTTPS trên VND và LAK quan sát được cả lượt đọc tự động lẫn lượt bấm Kiểm tra lại. Kịch bản trả 503 có kiểm soát hiển thị kết quả hết hạn và cho phục hồi khi đọc được dữ liệu mới. Ảnh và số đo trước–sau ở 1.440 × 900 và 390 × 844 ghi nhận R37/R52 không tràn ngang. Worker chưa có dấu báo sống mới và các hạn mức thử vẫn hiện trạng thái chờ phê duyệt.
+
+Bằng chứng local trong `D:/BotSalesAI/artifacts/operations-health-ui-20261129T092136247Z`. Phạm vi là hai màn, hai shop thử và các bộ kiểm local. Giữ trạng thái chưa xác minh cho zoom native, thiết bị vật lý và CI từ xa.
