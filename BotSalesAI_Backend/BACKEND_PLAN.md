@@ -240,7 +240,11 @@ Hồ sơ đang chọn là `D:/BotSalesAI/config/supabase/windows-supabase.env` q
 
 Backup Cloud sau kiểm nằm tại `D:/BotSalesAI/backup/supabase-cloud-20261125-000802/database.dump`, 572.090 byte, SHA-256 `ade1a9d890561049ea27a065bae108ff9d18a227c8c694d83f8d5060407ff574`. Lượt restore đầu rollback vì dump chứa quyền mặc định cấp schema dành cho role nền tảng Supabase. Danh sách `restore-application.list` loại các mục quyền mặc định của `postgres` và `supabase_admin` khi phục hồi trên Windows. Lượt sau giữ dữ liệu và grant của ứng dụng, khớp fingerprint cả 113 bảng. Biên nhận nằm tại `D:/BotSalesAI/artifacts/supabase-cloud-restore-20261125-000802/compare.json`. Cụm phục hồi đã dừng. Dump kiểm phần PostgreSQL. Tệp nhị phân tiếp tục thuộc kho đối tượng trên D và sao lưu theo quy trình riêng.
 
-Bằng chứng Cloud dùng checkout Windows trên `292d4bd4` với thay đổi cục bộ. DB Cloud có 51 migration đã kiểm trên checkout đó. Baseline GitHub của đợt bàn giao BE-CLOUD chứa 44 migration. Chạy kiểm migration trên DB fixture riêng khi dùng checkout GitHub này.
+Bằng chứng chuyển Cloud ban đầu dùng checkout `292d4bd4` với thay đổi cục bộ. DB Cloud lúc đó có 51 migration, còn baseline GitHub của đợt bàn giao BE-CLOUD chứa 44 migration.
+
+Ngày 25/11/2026, đối chiếu với `main@85b43b9c` xác nhận 51 checksum trùng và có tám migration chưa áp. Đã sao lưu schema `public` của `botsalesai-dev`, đọc kiểm toàn bộ archive rồi áp tám migration bằng Prisma. Bản sao 572.737 byte nằm tại `D:/BotSalesAI/backup/supabase-before-main-85b43b9c-20261125T132506262Z/database.dump` với SHA-256 `560636b5249b388c831e91bbe413205dd46f802dea0d044b5c2893f69a64f721`. Lượt này kiểm archive và checksum, việc diễn tập restore trên cụm riêng dùng bằng chứng ở trên.
+
+Prisma báo schema đã cập nhật. Tiền kiểm Supabase xác nhận 59/59 migration đúng checksum, quyền của hai role qua TLS và Redis loopback đạt. Smoke HTTPS với API build từ `main@85b43b9c` trả readiness 200, mỗi chủ shop VND hoặc LAK đọc shop mình 200 và shop kia 404. Logout trả 204 và phiên sau logout trả 401. Lượt này kiểm hai shop đang có, còn nghiệm thu tạo shop qua UI và các tác vụ worker trên Cloud chưa chạy trong lượt này. [Hướng dẫn tiền kiểm](infra/supabase/README.md#chạy-api-và-worker-trên-windows)
 
 ### BE-WIN
 

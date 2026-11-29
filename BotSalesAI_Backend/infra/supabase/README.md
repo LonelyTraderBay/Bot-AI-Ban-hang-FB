@@ -26,7 +26,14 @@ Trên máy thử, `activeEnvironmentFile` trong `D:/BotSalesAI/config/windows-pi
 | `DATABASE_URL` | Role `botsales_runtime.<project-ref>` qua Session pooler, `sslmode=verify-full` và `sslrootcert` trỏ tới CA Supabase |
 | `BOTSALES_ARTIFACT_ROOT` | `D:/BotSalesAI/artifacts` |
 
-Khởi động Redis, SeaweedFS và ClamAV theo [hướng dẫn Windows](../windows/README.md#chạy-và-dừng-dịch-vụ). Chạy các lệnh dưới đây từ `BotSalesAI_Backend` ở các cửa sổ PowerShell riêng rồi mở `https://localhost:5173/workspaces`. API readiness kiểm cả kết nối DB và ClamAV khi hồ sơ cấu hình quét tệp.
+Sau khi build API từ checkout cần thử, khởi động Redis và chạy tiền kiểm từ `BotSalesAI_Backend` với hồ sơ Cloud đang dùng. Phép kiểm đọc lịch sử và checksum migration qua role migrator, xác minh TLS và quyền của hai role trên cùng database, rồi kiểm Redis loopback. Kết quả `DATA_SERVICES_VERIFIED` xác nhận dữ liệu đã qua tiền kiểm. Nếu có `PG_MIGRATION_HISTORY`, trước hết đối chiếu danh sách lệch với đúng checkout và dùng quy trình sao lưu, migration đã duyệt.
+
+```powershell
+$profile = 'D:/BotSalesAI/config/supabase/windows-supabase.env'
+node --env-file=$profile scripts/check-staging-data.mjs --supabase-pilot
+```
+
+Khởi động SeaweedFS và ClamAV theo [hướng dẫn Windows](../windows/README.md#chạy-và-dừng-dịch-vụ) nếu hồ sơ sử dụng kho đối tượng và quét tệp. Chạy các lệnh dưới đây từ `BotSalesAI_Backend` ở các cửa sổ PowerShell riêng rồi mở `https://localhost:5173/workspaces`. API readiness kiểm cả kết nối DB và ClamAV khi hồ sơ cấu hình quét tệp.
 
 ```powershell
 ./infra/windows/start-pilot.ps1 -Service Idp
@@ -45,7 +52,7 @@ node --env-file=$profile infra/supabase/smoke.mjs
 
 Các lệnh seed và bộ kiểm ghi dữ liệu có ràng buộc fixture loopback dùng [PostgreSQL Windows](../windows/README.md). Giữ cấu hình Cloud ngoài `.env` mặc định của workspace để bộ kiểm cục bộ và CI dùng đúng fixture.
 
-Bằng chứng Cloud dùng checkout Windows trên `292d4bd4` với thay đổi cục bộ. DB Cloud có 51 migration đã kiểm trên checkout đó. Baseline GitHub của đợt bàn giao BE-CLOUD chứa 44 migration. Chạy kiểm migration trên DB fixture riêng khi dùng checkout GitHub này.
+Hồ sơ chuyển Cloud ban đầu dùng checkout `292d4bd4` với thay đổi cục bộ và 51 migration. Ngày 25/11/2026, đã sao lưu Cloud rồi áp tám migration còn thiếu từ `main@85b43b9c`. Tiền kiểm xác nhận đủ 59 migration đúng checksum và Redis loopback đạt. Smoke HTTPS xác nhận cả hai shop mẫu đăng nhập được và mỗi chủ shop chỉ đọc được shop của mình. Xem [BE-CLOUD](../../BACKEND_PLAN.md#be-cloud) để biết bằng chứng và giới hạn của lượt kiểm.
 
 ## Sao lưu định kỳ và quay lui
 

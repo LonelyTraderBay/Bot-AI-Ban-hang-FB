@@ -48,6 +48,39 @@ test('data probe uses the same Redis DB index and TLS server name as the worker 
     assert.throws(() => redisTarget({ REDIS_URL: 'redis://[::ffff:127.0.0.2]:56379/3' }), /probe scope/);
 });
 
+test('Supabase pilot checks a TLS session pooler and a separate loopback Redis', () => {
+    const project = 'abcdefghijklmnopqrst';
+    const endpoint = '@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres';
+    const cloud = {
+        BOTSALES_SUPABASE_PROJECT_REF: project,
+        DATABASE_URL: `postgresql://botsales_runtime.${project}${endpoint}?sslmode=verify-full&sslrootcert=runtime.pem`,
+        MIGRATION_DATABASE_URL: `postgresql://botsales_migrator.${project}${endpoint}?sslmode=require&sslaccept=strict&sslcert=migrator.pem`,
+        REDIS_URL: env.REDIS_URL,
+    };
+    const scope = 'supabase-pilot';
+    const targets = postgresTargets(cloud, scope);
+    assert.equal(targets.runtime, cloud.DATABASE_URL);
+    const migration = new URL(targets.migrator);
+    assert.equal(migration.username, `botsales_migrator.${project}`);
+    assert.equal(migration.searchParams.get('sslmode'), 'verify-full');
+    assert.equal(migration.searchParams.get('sslrootcert'), 'migrator.pem');
+    assert.equal(migration.searchParams.has('sslcert'), false);
+    assert.deepEqual(redisTarget(cloud, scope), redisTarget(env, true));
+
+    for (const invalid of [
+        { BOTSALES_SUPABASE_PROJECT_REF: 'different' },
+        { MIGRATION_DATABASE_URL: cloud.MIGRATION_DATABASE_URL.replace(`.${project}@`, '.otherprojectaaaaaaaa@') },
+        { MIGRATION_DATABASE_URL: cloud.MIGRATION_DATABASE_URL.replace('strict', 'accept_invalid_certs') },
+        { DATABASE_URL: cloud.DATABASE_URL.replace('verify-full', 'require') },
+        { DATABASE_URL: cloud.DATABASE_URL.replace('pooler.supabase.com', 'pooler.supabase.com.example.test') },
+        { DATABASE_URL: cloud.DATABASE_URL + '&sslmode=disable' },
+    ]) {
+        assert.throws(() => postgresTargets({ ...cloud, ...invalid }, scope), /Supabase|same direct database/);
+    }
+    assert.throws(() => postgresTargets(cloud), /separate PostgreSQL roles/);
+    assert.throws(() => redisTarget({ ...cloud, REDIS_URL: 'redis://redis.example.test:6379' }, scope), /probe scope/);
+});
+
 test('staging OIDC and HTTPS runtime commands reject loopback aliases before checking the service', () => {
     const origin = 'https://staging.example.test';
     const configuration = { ...process.env, APP_ORIGIN: origin, OIDC_REDIRECT_URI: origin + '/api/v2/auth/callback',
