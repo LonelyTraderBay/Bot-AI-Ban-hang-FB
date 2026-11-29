@@ -1443,7 +1443,7 @@ Ghim baseline tại commit `e22bb99d6839df9943308556c94499c04e7b7f85`. Khi ngu�
 
 | Nguồn | Số mục | SHA-256 |
 |---|---:|---|
-| [openapi.json](../botsales-kit/contracts/openapi.json) | 270 thao tác / 398 schema | `3e939c504e947043bcd04b1b8ccfbb45c724f4c7f5c7cc9d49c3df38e6bfc023` |
+| [openapi.json](../botsales-kit/contracts/openapi.json) | 270 thao tác / 398 schema | `2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3` |
 | [operation-index.json](../botsales-kit/contracts/operation-index.json) | 270 thao tác | `b0de2eea6abf78e9f28696703309dc720ccac441c28cb687dfe86e031e7215a3` |
 | [route-manifest.json](../botsales-kit/contracts/route-manifest.json) | 67 màn hình | `5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532` |
 | [feature-catalog.json](../botsales-kit/contracts/feature-catalog.json) | 64 tính năng | `0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0` |

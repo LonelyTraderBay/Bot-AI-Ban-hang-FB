@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { InfiniteData } from '@tanstack/react-query';
+import type { InfiniteData, UseQueryOptions } from '@tanstack/react-query';
 import type { CommandResponse, OperationId, ResponseOf } from '@botsales/contracts';
 import { operations } from '@botsales/contracts';
 import { request, subscribeScopeCancellation } from './client';
@@ -12,7 +12,8 @@ import {
     rememberUnknown, hasUnknownIntent, subscribeIntents, intentSnapshot, intentInScope,
     persistIntent, prepareIntent, resolveObservedIntent, type UnresolvedIntent,
 } from './intents';
-export function useApi<K extends QueryOperationId>(op: K, options: Omit<QueryApiOptions<K>, 'signal'> = {}, enabled = true) {
+export function useApi<K extends QueryOperationId>(op: K, options: Omit<QueryApiOptions<K>, 'signal'> = {}, enabled = true,
+    refetchInterval?: UseQueryOptions<ResponseOf<K>, Error>['refetchInterval']) {
     const scope = useScope();
     const { user } = scope.session;
     const path = { shopId: scope.shop.id, ...options.path };
@@ -20,7 +21,7 @@ export function useApi<K extends QueryOperationId>(op: K, options: Omit<QueryApi
     return useQuery<ResponseOf<K>, Error>({
         queryKey: ['scope', user.id, scope.shop.id, scope.membership.permissionVersion, op, path, query],
         queryFn: ({ signal }) => request(op, { ...options, path, signal }),
-        enabled, staleTime: 5000,
+        enabled, staleTime: 5000, refetchInterval,
         retry: (count, error) => count < 1 && (!(error instanceof ApiError) || error.status >= 500),
     });
 }

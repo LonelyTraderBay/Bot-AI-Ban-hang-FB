@@ -370,3 +370,71 @@ test('FE027.H08 restore and release readiness stay unknown without a verified re
     expect(readinessCalls).toEqual([]);
     expect(writes).toEqual([]);
 });
+
+for (const route of ['operations', 'operations/digests'] as const) {
+    test(`FE020.F07 health refreshes fresh observations while ${route} stays open`, async ({ page }) => {
+        await page.addInitScript(() => {
+            const fetchThrough = window.fetch.bind(window);
+            window.fetch = async (input, init) => {
+                const url = new URL(input instanceof Request ? input.url : input, location.origin);
+                if (url.pathname !== '/api/v2/shops/shop-demo/operations-summary') return fetchThrough(input, init);
+                const response = await fetchThrough(input, init);
+                const body = await response.json();
+                const now = Date.now();
+                const receivedAt = new Date(now).toISOString();
+                body.data.health = [{
+                    component: 'postgresql', label: 'PostgreSQL', status: 'healthy', reason: receivedAt,
+                    checkedAt: receivedAt, expiresAt: new Date(now + 5000).toISOString(), maxAgeMs: 5000, runbook: 'database',
+                }];
+                return new Response(JSON.stringify(body), { status: response.status, headers: response.headers });
+            };
+        });
+        await gotoDemo(page, `/s/shop-demo/${route}`);
+        const panel = page.getByRole('region', { name: 'Trạng thái phụ thuộc' });
+        const checkTime = panel.getByText(/^\d{4}-\d{2}-\d{2}T/);
+        await expect(checkTime).toBeVisible();
+        const firstReading = await checkTime.textContent();
+        await expect(checkTime).not.toHaveText(firstReading ?? '', { timeout: 6500 });
+        await expect(panel.getByText('Bình thường', { exact: true })).toBeVisible();
+    });
+}
+
+test('FE020.F07 health presents distinct problems and can refresh after an expired result', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+        const fetchThrough = window.fetch.bind(window);
+        let reads = 0;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : input, location.origin);
+            if (url.pathname !== '/api/v2/shops/shop-demo/operations-summary') return fetchThrough(input, init);
+            const response = await fetchThrough(input, init);
+            const body = await response.json();
+            const now = Date.now();
+            const checkedAt = new Date(now).toISOString();
+            reads++;
+            body.data.health = [
+                { component: 'postgresql', label: 'PostgreSQL', status: 'healthy', reason: null, checkedAt,
+                    expiresAt: new Date(now + (reads === 1 ? 100 : 5000)).toISOString(), runbook: 'database' },
+                { component: 'worker', label: 'Worker', status: 'unknown', reason: 'Dấu kiểm đã hết hiệu lực.',
+                    reasonCode: 'expired', checkedAt: new Date(now - 50_000).toISOString(), expiresAt: new Date(now - 20_000).toISOString(),
+                    lagMs: 1_287_000, runbook: 'worker' },
+                { component: 'ai', label: 'Kết nối AI', status: 'unknown', reason: 'Chưa có kết nối được quan sát.',
+                    reasonCode: 'not_configured', checkedAt: null, expiresAt: null, runbook: 'ai' },
+                { component: 'budget:ai_usage', label: 'Hạn mức AI', status: 'unknown', reason: 'Chưa có hạn mức đã phê duyệt.',
+                    reasonCode: 'approval_missing', checkedAt, expiresAt: new Date(now + 5000).toISOString(), runbook: 'budgets' },
+            ];
+            return new Response(JSON.stringify(body), { status: response.status, headers: response.headers });
+        };
+    });
+    await gotoDemo(page, '/s/shop-demo/operations/digests');
+    const panel = page.getByRole('region', { name: 'Trạng thái phụ thuộc' });
+    await expect(panel.getByText('Dữ liệu hết hạn', { exact: true })).toBeVisible();
+    await expect(panel.getByText('Mất dấu báo sống', { exact: true })).toBeVisible();
+    await expect(panel.getByText('Chưa cấu hình', { exact: true })).toBeVisible();
+    await expect(panel.getByText('Chưa phê duyệt', { exact: true })).toBeVisible();
+    await expect(panel.getByText('Sự kiện cũ nhất chờ 21 phút 27 giây', { exact: true })).toBeVisible();
+    await expect(panel.getByRole('listitem').first()).toHaveCSS('border-bottom-width', '1px');
+    await page.getByRole('button', { name: 'Kiểm tra lại', exact: true }).click();
+    await expect(panel.getByText('Bình thường', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

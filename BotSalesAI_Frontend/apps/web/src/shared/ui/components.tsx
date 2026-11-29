@@ -268,7 +268,7 @@ export function Empty({ text, action }: {
     text: string;
     action?: ReactNode;
 }) { return <Stack role="status" aria-live="polite" alignItems="center" sx={[layoutSx.empty.contentGap, layoutSx.empty.insetBlock, layoutSx.empty.insetInline, { minWidth: 0 }]}><Box aria-hidden="true" sx={{ width: tokens.layout.touchTarget, height: tokens.layout.touchTarget, borderRadius: `${tokens.radius.control}px`, bgcolor: colors.raised, display: 'grid', placeItems: 'center', color: 'text.secondary' }}>—</Box><Typography color="text.secondary" textAlign="center" sx={{ maxWidth: '100%', overflowWrap: 'anywhere' }}>{text}</Typography>{action}</Stack>; }
-export function QueryState({ query, children, pendingProfile = 'inline' }: {
+export function QueryState({ query, children, pendingProfile = 'inline', showBackgroundProgress = true }: {
     query: {
         isPending: boolean;
         isError: boolean;
@@ -279,6 +279,7 @@ export function QueryState({ query, children, pendingProfile = 'inline' }: {
     };
     children: ReactNode;
     pendingProfile?: 'inline' | 'section';
+    showBackgroundProgress?: boolean;
 }) {
     const { t } = useTranslation();
     const hasData = query.data !== undefined && query.data !== null;
@@ -291,7 +292,7 @@ export function QueryState({ query, children, pendingProfile = 'inline' }: {
     }
     return <>
         {query.isError && hasData && <Alert severity="warning" role="status" action={<Button onClick={() => { void query.refetch(); }} color="inherit">{t('app.retry')}</Button>} sx={layoutSx.notice.afterGap}><AlertTitle>{t('state.stale')}</AlertTitle>{errorMessage(query.error)}</Alert>}
-        {!query.isError && query.isFetching && hasData && <Alert severity="info" role="status" sx={layoutSx.notice.afterGap}><LinearProgress aria-label={t('app.loading')} sx={layoutSx.notice.contentGap}/>{t('state.updating')}</Alert>}
+        {showBackgroundProgress && !query.isError && query.isFetching && hasData && <Alert severity="info" role="status" sx={layoutSx.notice.afterGap}><LinearProgress aria-label={t('app.loading')} sx={layoutSx.notice.contentGap}/>{t('state.updating')}</Alert>}
         {children}
     </>;
 }

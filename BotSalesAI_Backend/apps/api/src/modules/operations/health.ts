@@ -8,7 +8,7 @@ import { budgetAmounts } from './budgets.js';
 type HealthStatus = 'healthy' | 'degraded' | 'down' | 'unknown';
 type Runbook = 'database' | 'worker' | 'messenger' | 'ai' | 'notifications' | 'budgets';
 type Target = { component: string; label: string; maxAgeMs: number; runbook: Runbook };
-type Observation = { status: HealthStatus; reason: string | null };
+type Observation = { status: HealthStatus; reason: string | null; reasonCode?: 'expired' | 'not_configured' | 'approval_missing' | 'per_order' };
 const dayMs = 24 * 3600000;
 const postgres = { component: 'postgresql', label: 'PostgreSQL', maxAgeMs: 5000, runbook: 'database' } as const;
 const jobs = { component: 'worker', label: 'Worker', maxAgeMs: jobWorker.heartbeatTtlMs, runbook: 'worker' } as const;
@@ -18,7 +18,7 @@ const messenger = { component: 'messenger', label: 'Meta Messenger · webhook đ
 function observed(target: Target, now: Date, checkedAt: Date | null, result: Observation) {
     const expiresAt = checkedAt ? new Date(+checkedAt + target.maxAgeMs) : null;
     const observation = checkedAt && +checkedAt > +now ? { status: 'unknown', reason: 'Dấu kiểm có thời điểm trong tương lai.' } as const
-        : expiresAt && +expiresAt <= +now ? { status: 'unknown', reason: 'Dấu kiểm đã hết hiệu lực.' } as const
+        : expiresAt && +expiresAt <= +now ? { status: 'unknown', reason: 'Dấu kiểm đã hết hiệu lực.', reasonCode: 'expired' } as const
             : result;
     return { ...target, ...observation, checkedAt, expiresAt };
 }
@@ -39,7 +39,8 @@ async function providerHealth(tx: Prisma.TransactionClient, shopId: string, now:
             const checkedAt = connection.lastCheckedAt;
             const jobStatus = connection.checkJob?.status;
             const result: Observation = !checkedAt || connection.status === 'validating' || connection.status === 'unconfigured' || connection.status === 'disabled'
-                ? { status: 'unknown', reason: 'Chưa có lần kiểm của cấu hình AI đang dùng.' }
+                ? { status: 'unknown', reason: 'Chưa có lần kiểm của cấu hình AI đang dùng.',
+                    ...(connection.status === 'unconfigured' && { reasonCode: 'not_configured' as const }) }
                 : jobStatus === 'awaiting_confirmation'
                     ? { status: 'unknown', reason: 'Kết quả kiểm quyền truy cập model chưa rõ.' }
                     : connection.status === 'connected' && jobStatus === 'succeeded'
@@ -48,7 +49,7 @@ async function providerHealth(tx: Prisma.TransactionClient, shopId: string, now:
                             ? { status: 'down', reason: 'Lần kiểm quyền truy cập model thất bại.' }
                             : { status: 'degraded', reason: 'Kết nối AI có dấu kiểm nhưng thiếu kết quả xác nhận.' };
             return observed(target, now, checkedAt, result);
-        }) : [observed(ai, now, null, { status: 'unknown', reason: 'Shop chưa có kết nối AI được quan sát.' })]),
+        }) : [observed(ai, now, null, { status: 'unknown', reason: 'Shop chưa có kết nối AI được quan sát.', reasonCode: 'not_configured' })]),
         ...(channels.length ? channels.map(channel => {
             const fixture = channel.policyVersion === messengerFixturePolicy;
             const target = { ...messenger, component: 'messenger:' + channel.id, label: channel.name ?? messenger.label };
@@ -56,7 +57,7 @@ async function providerHealth(tx: Prisma.TransactionClient, shopId: string, now:
                 ? { status: 'healthy', reason: fixture ? 'Đã ghi nhận webhook thử nghiệm.' : 'Đã ghi nhận webhook đến có chữ ký.' }
                 : { status: 'unknown', reason: 'Chưa ghi nhận webhook đến trên kết nối đang dùng.' };
             return observed(target, now, channel.lastWebhookAt, result);
-        }) : [observed(messenger, now, null, { status: 'unknown', reason: 'Shop chưa có kênh Messenger được quan sát.' })]),
+        }) : [observed(messenger, now, null, { status: 'unknown', reason: 'Shop chưa có kênh Messenger được quan sát.', reasonCode: 'not_configured' })]),
     ];
 }
 
@@ -87,9 +88,9 @@ async function budgetHealth(tx: Prisma.TransactionClient, shopId: string, now: D
     return Promise.all(policies.map(async policy => {
         const target = { component: 'budget:' + policy.kind, label: names[policy.kind], maxAgeMs: postgres.maxAgeMs, runbook: 'budgets' } as const;
         if (!policy.limitAmount || !policy.approvalId)
-            return observed(target, now, now, { status: 'unknown', reason: 'Chưa có hạn mức đã phê duyệt.' });
+            return observed(target, now, now, { status: 'unknown', reason: 'Chưa có hạn mức đã phê duyệt.', reasonCode: 'approval_missing' });
         if (policy.period === 'per_order')
-            return observed(target, now, now, { status: 'unknown', reason: 'Hạn mức được kiểm theo từng đơn mua.' });
+            return observed(target, now, now, { status: 'unknown', reason: 'Hạn mức được kiểm theo từng đơn mua.', reasonCode: 'per_order' });
         const { consumed, reserved } = await budgetAmounts(tx, policy, shop.timezone, now);
         const exhausted = policy.limitAmount.lte(new ExactDecimal(consumed.amount).plus(reserved.amount));
         return observed(target, now, now, exhausted ? { status: 'degraded', reason: 'Mức đã dùng và dự trù đã chạm hạn mức.' }
