@@ -118,12 +118,16 @@ async function queueStore(target) {
 }
 
 const fixture = process.argv[2] === '--fixture';
-const scope = fixture ? 'fixture' : 'staging';
+const supabasePilot = process.argv[2] === '--supabase-pilot';
+const scope = supabasePilot ? 'supabase-pilot' : fixture ? 'fixture' : 'staging';
 
 try {
-    if (process.argv.length !== (fixture ? 3 : 2) || process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') throw new Error('Invalid probe scope');
-    const pg = postgresTargets(process.env, fixture);
-    const redis = redisTarget(process.env, fixture);
+    if (process.argv.length !== (supabasePilot || fixture ? 3 : 2) || process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
+        throw new Error('Invalid probe scope');
+    }
+    const targetScope = supabasePilot ? scope : fixture;
+    const pg = postgresTargets(process.env, targetScope);
+    const redis = redisTarget(process.env, targetScope);
     const [database, queue] = await Promise.all([postgres(pg), queueStore(redis)]);
     const ok = database.status === 'OK' && queue.status === 'OK';
     console.log(JSON.stringify({ scope, status: ok ? 'DATA_SERVICES_VERIFIED' : 'BLOCKED', postgres: database, redis: queue }));
