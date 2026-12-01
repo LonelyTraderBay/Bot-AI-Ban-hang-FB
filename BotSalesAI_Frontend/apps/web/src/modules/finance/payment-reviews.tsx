@@ -34,7 +34,7 @@ export function PaymentReviewsPage() {
         <PageHeader title="Xác minh thu và hoàn tiền" subtitle="Theo dõi chứng từ, số còn lại và khoản cần đối chiếu theo đơn."
             actions={<RouteLink to={`/s/${shop.id}/finance/reconciliation`}>Đối soát ngân hàng &amp; COD</RouteLink>} />
         <Panel title="Hàng đợi thu và hoàn tiền" subtitle="Số đã xác minh được lấy từ chứng từ hoặc công nợ đã đối chiếu.">
-            <Toolbar operation="listPaymentReviews" placeholder="Tìm mã đơn hoặc chứng từ…" filters={<FieldGroup direction={{ xs: 'column', sm: 'row' }} role="group" aria-label="Bộ lọc thu và hoàn tiền">
+            <Toolbar operation="listPaymentReviews" placeholder="Tìm mã đơn hoặc chứng từ…" inset="afterHeader" filters={<FieldGroup direction={{ xs: 'column', sm: 'row' }} role="group" aria-label="Bộ lọc thu và hoàn tiền">
                 <TextField select label="Loại khoản tiền" value={kind} onChange={event => updateFilter('kind', event.target.value)}>
                     <MenuItem value="">Tất cả</MenuItem>
                     <MenuItem value="collection">Thu tiền</MenuItem>

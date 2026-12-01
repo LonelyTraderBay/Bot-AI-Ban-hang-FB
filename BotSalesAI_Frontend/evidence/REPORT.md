@@ -1,5 +1,191 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Kiểm lại bản sửa bằng GitHub Actions và API thật · 01/12/2026
+
+GitHub Actions trên commit f81da2ef của PR nháp #50 kết thúc với **27/27 job đạt**. Kết quả từng workflow repository-hygiene đạt, backend đạt, frontend đạt. Lượt #297 phát hiện sai số DOM 43,999969 px ở ngưỡng 44 px. Lượt #298 phát hiện bài test Shell còn kỳ vọng Footer 8 px. Lượt #299 phát hiện cùng sai số làm tròn ở khoảng 8 px của Pager. Hồi quy hiện so sánh theo 0,001 CSS px, kiểm Footer 16/24 px, lề nội dung Shell 8 px và vùng bấm Pager ít nhất 44 px ở cả hai chiều. [PR nháp #50](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/pull/50) · [repository-hygiene #170](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571614006) · [backend #73](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571613991) · [frontend #300](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571613999)
+
+Ma trận API thật dùng build 59be3d40. Phép đo Firefox chỉ phóng chữ dùng build 2e1cc0f4. Build cục bộ từ commit CI cho cùng SHA-256 của tệp JavaScript đầu vào như bản đã đo. Git ghi nhận thay đổi giữa các commit ở bài kiểm tra Shell, Pager và hồ sơ S17. Bốn lượt Firefox ở tab thao tác R63 của shop VND đạt sau khi thử lại do hết thời gian chờ API.
+
+Cả hai trình duyệt xác thực qua IdP pilot và nhận HTTP 200 từ API chính của từng màn hình. Đã đo **208/208 lượt**, gồm 11 màn hình, hai tab bổ sung của R63, hai shop thử VND/LAK và bốn chiều rộng 320, 390, 768, 1.440 CSS px. Chromium 158.0.8127.37 và Firefox 155.0 mỗi trình duyệt đạt **104/104**. Footer đạt 16/24 px, viewport không tràn ngang. Thực hiện đăng nhập thử và sau đó chỉ gửi yêu cầu đọc. [Phiếu số đo và job CI](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-20261201.json)
+
+| Màn hình | Chromium | Firefox |
+| --- | --- | --- |
+| R04 · Tổng quan | Mục đã hoàn tất 12 px · nhỏ nhất 126,156 × 44 px | Mục đã hoàn tất 12 px · nhỏ nhất 126,15 × 44 px |
+| R20 · Thu chi | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 123,594 × 53,125 px | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 116,433 × 53,133 px |
+| R22 · Lợi nhuận | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 123,594 × 53,125 px | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 116,433 × 53,133 px |
+| R37 · Công việc hôm nay | Ba ranh giới 12 px · nhỏ nhất 72,156 × 44 px | Ba ranh giới 12 px · nhỏ nhất 72,167 × 44 px |
+| R39 · Trung tâm thông báo | Cuối danh sách → Pager 12 px · nhỏ nhất 72,156 × 44 px | Cuối danh sách → Pager 12 px · nhỏ nhất 72,167 × 44 px |
+| R59 · Cân đối phát sinh | Nút mở số tiền · nhỏ nhất 44 × 44 px | Nút mở số tiền · nhỏ nhất 44 × 44 px |
+| R60 · Cân đối quản trị | Nút mở số tiền · nhỏ nhất 44 × 44 px | Nút mở số tiền · nhỏ nhất 44 × 44 px |
+| R63 · Ngoại lệ và tác vụ nền, ba tab | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R64 · Ưu đãi | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R65 · Thu và hoàn tiền | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R66 · Kiểm kê | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+
+Trong ma trận pilot trên, R04 đo mục **Đơn đã hoàn tất** rỗng và liên kết của mục **Đơn chờ** khi có dữ liệu. R39 đo danh sách có thông báo. Hai trạng thái rỗng còn thiếu được đo bổ sung trong mục kế tiếp.
+
+R20/R22 đạt thêm **8/8 ca Firefox chỉ phóng chữ 200% thực** trên hai shop ở 390 và 1.280 CSS px. Mỗi ô ngày giữ chiều cao tự nhiên và vùng bấm tối thiểu 44 px mỗi chiều. Cả hai trình duyệt cũng đã qua ca nhãn dài mô phỏng bằng CSS trong ma trận chính.
+
+### Bổ sung hai trạng thái rỗng R04 và R39 · 01/12/2026
+
+Đã đo bổ sung **32/32 lượt** trên bản build f81da2ef, gồm 16 Chromium và 16 Firefox ở 320, 390, 768 và 1.440 CSS px trên hai shop thử VND/LAK. Hai shop pilot đang dùng vẫn có đơn chờ và thông báo. Lượt này chạy API BotSales thật trên PostgreSQL 18.7 cô lập, áp đủ 62 migration và seed dữ liệu nền. Cả hai màn hình nhận HTTP 200. R04 trả 0 đơn chờ. R39 trả 0 thông báo và hết trang. Dữ liệu nghiệp vụ ở hai bảng vẫn bằng 0 sau khi đo. [Số đo từng lượt](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-empty-states-20261201.json)
+
+| Trạng thái | Chromium | Firefox |
+| --- | --- | --- |
+| R04 · Đơn chờ rỗng | Tiêu đề → thông báo rỗng **12 px** · liên kết Xem danh sách nhỏ nhất 126,156 × 44 px | Tiêu đề → thông báo rỗng **12 px** · liên kết nhỏ nhất 126,15 × 44 px |
+| R39 · Danh sách thông báo rỗng | Mép dưới thông báo → nội dung đầu của Pager **12 px** · nút nhỏ nhất 72,156 × 44 px | Mép dưới thông báo → nội dung đầu của Pager **12 px** · nút nhỏ nhất 72,167 × 44 px |
+
+R39 giữ đệm đầu và đáy Pager **12 px**. Ở 320 và 390 px, nhãn số kết quả nằm trên hàng nút nên từ mép dưới thông báo đến đầu hàng nút là **38 px**. Ở 768 và 1.440 px, khoảng này là **12 px**. Cả ba nút phân trang đều bị vô hiệu khi danh sách rỗng. Kích thước trong bảng là kích thước hình học của nút. Footer giữ **16/24 px**.
+
+## Rà component và sửa khoảng cách R01–R67 · 01/12/2026
+
+Ma trận demo đạt **536/536 lượt đo sau sửa** ở 320, 390, 768 và 1.440 CSS px trên Chromium và Firefox. Các role đã có chuẩn vượt qua kiểm tra hình học, gồm Footer 16/24 px trên 63 màn hình dùng Shell. Không ghi nhận tràn ngang cấp trang trong ma trận. Kiểm tra mã nguồn mở rộng đến nhánh điều kiện, Fragment và trạng thái rỗng. [Kết quả theo 67 màn hình](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-component-sweep-20261201.json)
+
+| Màn hình và trạng thái | Nguyên nhân đã xác nhận | Trước | Sau |
+| --- | --- | ---: | ---: |
+| R04 · Đơn chờ và Đơn đã hoàn tất khi không có dữ liệu | Đệm đầu của khối rỗng cộng với đệm dưới tiêu đề | 28 px ở desktop | 12 px |
+| R37 · Mô tả Trạng thái thao tác | Tiêu đề và nội dung cùng tạo khoảng dọc | 24 px ở 390, 28 px ở 1.440 | 12 px |
+| R39 · Mục thông báo cuối tới Pager | Đệm cuối danh sách cộng với đệm đầu Pager | 24 px ở 390, 28 px ở 1.440 | 12 px |
+| R63 · Cả ba tab, R64, R65, R66 | Tiêu đề và Toolbar cùng tạo khoảng trước hàng tìm kiếm | 24 px | 12 px |
+| R20, R22 · Bộ chọn kỳ báo cáo ở Firefox chỉ phóng chữ 200%, rộng 1.280 | Hàng flex kéo cao ô ngày theo nội dung hàng xóm | 221,25 px so với chiều cao tự nhiên 186,75 px | Ô ngày trở về chiều cao tự nhiên |
+| R59, R60 · Nút mở giá trị tiền đầy đủ | Nút số tiền ghi đè chiều rộng tối thiểu về 0 | Nhỏ nhất khoảng 29,48 × 44 px | Tối thiểu 44 × 44 px |
+
+R06 được kiểm lại trên Firefox chỉ phóng chữ 200%. Tab đầu đến ô ghi chú nội bộ, Tab kế tiếp đến nút **Lưu ghi chú**. Trình duyệt cuộn nút vào vùng nhìn thấy, điểm giữa nhận thao tác và bản nháp chín dòng được giữ. Phép đo trước đã dừng ở Tab đầu. [Hồi quy bố cục](../tests/ui-frame-density.spec.ts) · [Hồi quy tài chính](../tests/ui-finance-layout.spec.ts) · [Luồng bàn phím R06](../tests/fe016.spec.ts)
+
+Các khoảng trong từng hàng `DetailLine`, vùng trục biểu đồ, hai vùng cuộn hội thoại và phần đệm riêng của trạng thái rỗng tiếp tục theo role tương ứng. Kiểm tra mã nguồn chặn việc đệm hai lần ở tiêu đề Panel, sau Toolbar và trước Pager. Playwright đạt **98/98 bài**, gồm các phép đo ranh giới và vùng bấm 44 px. Firefox chỉ phóng chữ 200% đạt **8/8 lượt đo nhãn** trên R06, R20, R22 và R37, ở 390 và 1.280 px. Trình chia shard CI tìm đủ **10 bài mới trên mỗi trình duyệt**. [Kiểm tra composition](../scripts/check-ui-composition.mjs) · [Workflow Frontend](../../.github/workflows/frontend.yml)
+
+### GitNexus và Graphify trong đợt rà
+
+Cùng lập chỉ mục repo trước khi sửa đợt này. Chấm khả năng tìm nơi gọi tám component theo TypeScript AST đã phân giải import và alias, giới hạn trong các module Frontend. Một kết quả đúng khớp tên hàm gọi và tệp nguồn. Token là số token đầu ra lệnh theo `o200k_base`. GitNexus lọc theo tệp ngay trong truy vấn; Graphify trả quan hệ kèm nhiều vị trí ngữ cảnh hơn.
+
+| Component cần tìm nơi dùng | Quan hệ theo nguồn | GitNexus tìm đúng | Graphify tìm đúng | Token GitNexus | Token Graphify |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Toolbar | 32 | 32 | 32 | 875 | 2.297 |
+| SurfaceContent | 37 | 37 | 37 | 995 | 2.507 |
+| Panel | 77 | 77 | 77 | 1.868 | 4.303 |
+| Pager | 46 | 46 | 46 | 1.179 | 2.915 |
+| FormFields | 80 | 80 | 80 | 1.969 | 4.513 |
+| PageSections | 18 | 18 | 18 | 569 | 1.450 |
+| SectionGrid | 17 | 17 | 17 | 539 | 1.267 |
+| ActionGroup | 62 | 50 | 62 | 1.648 | 3.637 |
+| Tổng | **369** | **357** | **369** | **9.642** | **22.889** |
+
+Graphify tìm đủ 369/369 quan hệ, gồm 12 nơi dùng ActionGroup mà GitNexus bỏ sót. GitNexus tìm đủ ở bảy component còn lại và dùng ít hơn **57,9% token stdout** cho tám truy vấn này. Khi chuẩn hoá đầu ra thành cùng cặp tên hàm và tệp, cả hai dùng khoảng **20,1 token trên mỗi kết quả đúng**. Hình học CSS và vùng bấm được chấm bằng DOM trình duyệt. Kết quả áp dụng cho demo cục bộ, dữ liệu tổng hợp và các trạng thái đã ghi trong bảng. [Chi tiết truy vấn và số đo](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-component-sweep-20261201.json)
+
+## Đo lại khoảng cách R01–R67 · 30/11/2026
+
+Lượt demo từ `a64c7a25` ghi đủ 402/402 phép đo chính trên Chromium và Firefox, ở chiều rộng 390, 1.024 và 1.440 CSS px. Hồ sơ có phiếu cho từng trang, kết quả theo viewport/role, bảng CSV để lọc và đối chiếu chỉ đọc trên shop thử. Theo dõi phần còn mở theo từng trạng thái và biến thể trong hồ sơ. [Báo cáo 67 trang](spacing-remeasure-20261130-a64c7a25/REPORT.md) · [Bảng số đo](spacing-remeasure-20261130-a64c7a25/BANG_DO.csv)
+
+Footer có đệm ngang thực tế 8 px trên 63 trang dùng Shell. Bảng chuẩn ghi 16 px ở mobile và 24 px từ 768 px. Hai lượt Firefox chỉ phóng chữ 200% cùng ghi nhận lỗi tại khung soạn R06 và trường ngày của R20/R22. Các phát hiện dùng để theo dõi việc cần xử lý tiếp. [Số đo footer R04](spacing-remeasure-20261130-a64c7a25/measurements/R04.json) · [Kết quả Firefox](spacing-remeasure-20261130-a64c7a25/artifacts/native-text-retest.log)
+
+### R37 · Khoảng trống giữa Tìm kiếm và Giám sát ngoại lệ
+
+Vị trí là dải trống được đánh dấu dưới mép ô và nút **Tìm kiếm**, ngay trên hàng **Giám sát ngoại lệ** trong khung danh sách công việc của trang **Công việc hôm nay** (`/s/:shopId/operations`). Ảnh API thật ngày 30/11/2026 cho thấy khoảng **28 px ảnh** từ mép dưới ô tìm kiếm đến mép trên nút **Chỉ xem ngoại lệ (1)**, tương ứng vùng `y=283–310`.
+
+R37 đặt `Toolbar` và `SurfaceContent` (`insetDivider`) liền nhau trong cùng một `Panel`. Toolbar chừa **12 px ở đáy**, còn khối Giám sát ngoại lệ chừa **16 px ở đầu** từ chiều rộng 768 px. Mép hai khối chạm nhau, vì vậy hai lớp đệm cộng thành **28 CSS px**. Dưới 768 px, đệm đầu khối ngoại lệ là **12 px**, tổng còn **24 CSS px** đến đầu hàng ngoại lệ. [Bố cục R37](../apps/web/src/modules/operations/index.tsx#L107) · [Toolbar](../apps/web/src/shared/ui/components.tsx#L390) · [SurfaceContent](../apps/web/src/shared/ui/composition.tsx#L49) · [Đệm khối ngoại lệ](../apps/web/src/shared/ui/layout.ts#L99) · [Đệm thanh tìm kiếm](../apps/web/src/shared/ui/layout.ts#L151)
+
+| Chiều rộng viewport (CSS px) | Đệm dưới thanh tìm kiếm | Khoảng giữa mép hai khối | Đệm trên khối ngoại lệ | Từ mép dưới hàng tìm kiếm đến đầu hàng ngoại lệ |
+| --- | ---: | ---: | ---: | ---: |
+| 390, 767 | 12 px | 0 px | 12 px | 24 px |
+| 768, 1.440, 1.678 | 12 px | 0 px | 16 px | 28 px |
+
+Đây là một khoảng tách dọc đang do hai khối cùng tạo, trái với quy tắc một nơi chịu trách nhiệm cho mỗi khoảng cách. `gap` của toolbar đóng góp **0 px** vào dải này vì toolbar trên R37 chỉ có một khối con. Phép đo bổ sung đọc cả đệm lẫn tọa độ DOM trên Chromium và Firefox với bản demo `a64c7a25`. Ảnh API thật dùng để đối chiếu vị trí và chiều cao dải trống. [SPC-005](../docs/FRONTEND_SPACING_STANDARD.md#L193) · [Phiếu đo R37 trước đó](spacing-remeasure-20261130-a64c7a25/measurements/R37.json)
+
+#### Ba vị trí đánh dấu trên ảnh R37
+
+Ảnh cắt 1.678 × 384 px cho thấy ba dải theo thứ tự từ trên xuống. Số đo role lấy từ mép khối hoặc vùng bấm. Hai trình duyệt Chromium và Firefox cho cùng kết quả trên bản demo `a64c7a25` ở chiều rộng 1.678 CSS px.
+
+| Nét trắng | Hai mép dùng để đo | Role và cạnh áp dụng | Số đo |
+| --- | --- | --- | ---: |
+| ① Dưới ô tìm kiếm | Mép dưới hàng **Tìm kiếm** → đầu hàng **Giám sát ngoại lệ** | `toolbar.inset` ở đáy **12 px** + `surface.inset` ở đầu **16 px** | **28 px** |
+| ② Dưới dòng cuối của bảng | Mép dưới bảng → đầu vùng bấm các nút chuyển trang | `pager.inset` · `padding-top` | **12 px** |
+| ③ Trên viền đáy của khung | Đáy vùng bấm các nút chuyển trang → mép trong viền đáy khung | `pager.inset` · `padding-bottom` | **12 px** |
+
+Khối phân trang cao **68 px** gồm **12 px đệm trên + 44 px vùng bấm + 12 px đệm dưới**. Nhãn **Tối đa 20 dòng / trang** được căn giữa và hộp dòng chữ cao 18 px, nên từ mép khối phân trang đến hộp dòng chữ là **25 px mỗi phía**. Đo đến nét chữ nhìn thấy trong ảnh cho khoảng **30 px phía trên** và **26 px phía dưới**. Hai nét trắng dưới cùng thuộc một role `pager.inset`, đúng chuẩn 12 px mỗi phía. [Pager trên R37](../apps/web/src/modules/operations/index.tsx#L149) · [Căn giữa trong Pager](../apps/web/src/shared/ui/components.tsx#L426) · [Giá trị role](../apps/web/src/shared/ui/layout.ts#L155) · [Chuẩn Pager](../docs/FRONTEND_SPACING_STANDARD.md#L239)
+
+### Đối chiếu bằng GitNexus và Graphify
+
+Cả hai chỉ mục tại `a64c7a25` dẫn từ router tới `Shell` và từ `OperationsPage` tới `Panel`, `Toolbar`, `SurfaceContent`. GitNexus có mục riêng cho `pages.R37` ở dòng 130 của router. Graphify ghi cạnh gọi ba component từ R37 tại dòng 107–109 và liên kết import từ router tới module operations. Đối chiếu `layoutSx` trong mã giải thích kích thước thực tế của hai phát hiện dưới đây. [Router](../apps/web/src/app/router.tsx#L130) · [Bố cục R37](../apps/web/src/modules/operations/index.tsx#L107) · [Quy tắc spacing](../docs/FRONTEND_SPACING_STANDARD.md#L193)
+
+- **Footer.** Đối chiếu toàn bộ 67 phiếu demo cho kết quả giống báo cáo gốc. 63 trang dùng `Shell` có đệm ngang **8 px mỗi bên** ở các chiều rộng đã đo. `Shell` dùng `layoutSx.footer.insetInline`, đang lấy `pageGutter`, trong khi chuẩn footer yêu cầu **16 px** dưới 768 px và **24 px** từ 768 px. [Shell](../apps/web/src/app/Shell.tsx#L206) · [Khai báo footer](../apps/web/src/shared/ui/layout.ts#L187) · [Phiếu demo](spacing-remeasure-20261130-a64c7a25/REPORT.md#L21)
+- **R37.** Đo lại trên Chromium và Firefox ở 390, 767, 768 và 1.440 CSS px cho **24 px** dưới 768 px, **28 px** từ 768 px. Dòng R37 trong bảng 67 trang chỉ ghi `footer.insetInline`. Lượt thu ban đầu xác nhận riêng `toolbar.inset` đạt 12 px, còn phép đo khoảng cách qua ranh giới thanh tìm và hàng ngoại lệ nằm ở mục R37 bên trên. [Dòng R37 trong bảng](spacing-remeasure-20261130-a64c7a25/REPORT.md#L107) · [Collector](spacing-remeasure-20261130-a64c7a25/collect-geometry.mjs#L195)
+- **12 role đo bổ sung.** 10 role có số đo trên route, với **25.244** quan sát. `stats.gutter` và `surface.comfortableInset` có **36** quan sát trên fixture. Trang R24 gọi `Panel` comfortable có tiêu đề nên dùng các role header/body riêng. Phạm vi này giữ nguyên kết quả của đợt đo bổ sung. [Bảng 12 role](spacing-remeasure-20261130-a64c7a25/REPORT.md#L30) · [Panel R24](../apps/web/src/modules/knowledge/index.tsx#L164) · [Nhánh chọn role của Panel](../apps/web/src/shared/ui/components.tsx#L66)
+
+Lượt này đo lại R37 trên demo và đối chiếu các phiếu đã lưu cho phạm vi còn lại. Các ca phóng chữ 200% và shop thử giữ bằng chứng của lượt trước.
+
+### Vì sao quy định spacing chưa ngăn lệch ở R37
+
+Commit `b2b2ac42` ngày 28/11/2026 chuyển `Toolbar` từ sau lên trước `SurfaceContent` của Giám sát ngoại lệ. Hai khối đứng cạnh nhau trong một `Panel` không tiêu đề, dùng `bodyMode='flush'` mặc định. Toolbar giữ padding đáy 12 px, `insetDivider` giữ padding đầu 12 px dưới 768 px hoặc 16 px từ 768 px. Khoảng cách giữa mép hai wrapper là 0 px. Chính phần đệm ở hai phía làm khoảng từ mép hàng tìm kiếm đến nội dung hàng ngoại lệ thành 24/28 px. Chuẩn SPC-005 và SPC-068 yêu cầu một owner cho quan hệ render này. [Nơi đặt hai component](../apps/web/src/modules/operations/index.tsx#L107) · [Panel](../apps/web/src/shared/ui/components.tsx#L54) · [SurfaceContent](../apps/web/src/shared/ui/composition.tsx#L49) · [Quy tắc mép render](../docs/FRONTEND_SPACING_STANDARD.md#L604)
+
+Thử cô lập ngay trong DOM của bản demo `a64c7a25` trên Chromium 158 và Firefox 155. Từng đệm được tắt tạm, đo lại rồi khôi phục trong trang thử. Các kết quả dưới đây dùng CSS px.
+
+| Chiều rộng viewport | Nguyên trạng | Tắt đệm đáy Toolbar | Tắt đệm đầu Giám sát ngoại lệ | Tắt cả hai |
+| --- | ---: | ---: | ---: | ---: |
+| 390 và 767 | 24 | 12 | 12 | 0 |
+| 768 và 1.678 | 28 | 16 | 12 | 0 |
+
+Ba kiểm tra tĩnh `check-layout`, `check-visual-tokens` và `check-ui-composition` đều đạt trên mã hiện hành. Kiểm tra composition dò inset lồng và khoảng trước/sau do cha đã sở hữu. Ở R37, `Panel` flush và hai padding nằm trên hai khối anh em. Reset `childBoundaries` xử lý margin. Collector đo riêng `toolbar.inset` và chỉ đo `surface.headerToBody` khi nhận ra tiêu đề h2 của Panel. Vì vậy ít nhất một kết quả 12 px của Toolbar có thể đạt trong khi quan hệ giữa hai khối bị bỏ sót. Test FE020.F03 xác nhận bộ lọc ngoại lệ và dòng bảng. [Kiểm tra composition](../scripts/check-ui-composition.mjs#L460) · [Reset margin](../apps/web/src/shared/ui/layout.ts#L84) · [Collector](spacing-remeasure-20261130-a64c7a25/collect-geometry.mjs#L103) · [Test bộ lọc](../tests/fe020.spec.ts#L234)
+
+Pager dùng đệm 12 px mỗi phía và vùng bấm 44 px theo chuẩn, tổng cao 68 px trong ảnh rộng. Footer là lệch ở mapping dùng chung. Cũng trong `b2b2ac42`, `footer.insetInline` chuyển từ preset responsive 16/24 px sang `pageGutter` 8 px. Báo cáo đã đo 8 px ở 63 trang có Shell. [Vùng bấm trong theme](../apps/web/src/shared/ui/theme.ts#L35) · [Mapping Footer](../apps/web/src/shared/ui/layout.ts#L187) · [Chuẩn Footer](../docs/FRONTEND_SPACING_STANDARD.md#L249)
+
+### Độ phủ và token của GitNexus và Graphify
+
+Đối chiếu 8 truy vấn trên mã Frontend `a64c7a25`. Mốc chấm gồm **95 cặp duy nhất hàm → component UI chung** lấy từ JSX TypeScript, có phân giải import `@/` và tên trùng theo đường dẫn tệp. Một quan hệ đúng khi kết quả gắn đúng hàm gọi, tên component và tệp định nghĩa. Phạm vi đo chỉ gồm các component từ `shared/ui/components.tsx` và `shared/ui/composition.tsx`.
+
+| Điểm bắt đầu | Quan hệ trong nguồn | GitNexus tìm đúng | Graphify tìm đúng | Stdout GitNexus | Stdout Graphify |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R37 · `OperationsPage` | 18 | 15 | 17 | 1.774 | 1.072 |
+| `Shell` | 1 | 1 | 1 | 800 | 658 |
+| R04 · `DashboardPage` | 17 | 17 | 17 | 1.737 | 857 |
+| R05/R06 · `InboxPage` | 8 | 8 | 8 | 1.226 | 545 |
+| R09 · `ProductsPage` | 13 | 10 | 13 | 1.290 | 679 |
+| R20 · `EntriesPage` | 13 | 13 | 13 | 1.718 | 760 |
+| R22 · `ProfitLossPage` | 12 | 12 | 12 | 1.549 | 736 |
+| R24 · `KnowledgeDetailPage` | 13 | 13 | 13 | 1.853 | 866 |
+| **Tổng** | **95** | **89 · 93,68%** | **94 · 98,95%** | **11.947** | **6.173** |
+
+Đếm token stdout nguyên bản bằng `tiktoken 0.12.0` với `o200k_base`. GitNexus `1.6.13-rc.260` chạy `context --uid … --limit 30`. Graphify `0.9.123` chạy `explain … --all` và đối chiếu đường dẫn đích với `graph.json`, chỉ tính cạnh `calls` có nhãn `EXTRACTED`. Trong phạm vi chấm, cả hai không có cặp dương tính giả. GitNexus thiếu ba quan hệ ở R37 và ba ở R09. Graphify thiếu `OperationsPage → MutationButton`. Truy vấn Cypher trực tiếp và lọc JSON đúng tệp gọi/tệp đích trả về cùng số quan hệ.
+
+Graphify dùng ít hơn **5.774 token stdout (48,33%)** và lấy được nhiều quan hệ đúng hơn trong bộ đo này. Khi cả hai chỉ trả danh sách cùng định dạng `tên | đường dẫn`, số token là **1.584** của GitNexus và **1.672** của Graphify, tương đương khoảng **17,8 token mỗi quan hệ đúng**. Số này là kích thước kết quả truy vấn. Số token toàn cuộc trò chuyện còn phụ thuộc công cụ, lịch sử và nội dung đưa vào ngữ cảnh. Độ phủ JSX áp dụng cho bộ 8 lượt này. Số đo CSS dựa trên trình duyệt. GitNexus báo hai tệp hồ sơ đã đổi từ lúc lập chỉ mục, còn nguồn Frontend dùng trong đối chiếu ở đúng `a64c7a25`.
+
+### Chặn tái phát R37 và đối chiếu mở rộng hai chỉ mục · 01/12/2026
+
+Rà cây JSX trong **122 tệp nguồn Frontend**. Trong **33** lần dùng `Toolbar`, R37 là nơi duy nhất có `Toolbar` đứng ngay trước `SurfaceContent` với `bodyMode="insetDivider"`. Kết quả này áp dụng cho cặp component đứng cạnh nhau trong JSX. [Vị trí R37](../apps/web/src/modules/operations/index.tsx#L107) · [Các mode SurfaceContent](../apps/web/src/shared/ui/composition.tsx#L43)
+
+1. **Giao khoảng cách dọc này cho Toolbar.** Giữ 12 px đệm đáy Toolbar. Với khối ngoại lệ ngay sau Toolbar, chọn chế độ của `SurfaceContent` có đệm đầu 0, giữ đệm ngang, đệm đáy và đường phân cách. Đặt chế độ ở component dùng chung theo đúng API và catalog. `bodyMode='flush'` hiện tại cũng bỏ các phần đệm và đường phân cách cần giữ. Sửa `footer.insetInline` tại khai báo chung để trở về 16/24 px. [SurfaceContent](../apps/web/src/shared/ui/composition.tsx#L49) · [Footer](../apps/web/src/shared/ui/layout.ts#L187) · [Chuẩn Footer](../docs/FRONTEND_SPACING_STANDARD.md#L249)
+2. **Đưa quan hệ bị lọt vào hai lớp kiểm tra.** Kiểm tra composition cần bắt hai component cùng tạo đệm ở một ranh giới, kể cả khi có Fragment hoặc nhánh điều kiện. Fixture cần chấp nhận hai surface độc lập có đệm hợp lệ. Thêm phép đo từ mép dưới hàng tìm đến mép đầu hàng ngoại lệ vào Playwright, đặt trong luồng browser E2E hiện có. Chạy ở 320, 390, 767, 768 và 1.440 px, trên Chromium và Firefox, cho trạng thái danh sách đầy đủ và lọc ngoại lệ. Kiểm 12 px tại ranh giới, vùng bấm từ 44 px, Pager 12 px mỗi phía và Footer 16/24 px. Dùng `verify` và `e2e` mà `success-gate` đang phụ thuộc để kiểm PR. [Kiểm tra composition](../scripts/check-ui-composition.mjs#L460) · [Test bố cục hiện có](../tests/ui-frame-density.spec.ts#L38) · [Workflow Frontend](../../.github/workflows/frontend.yml#L339)
+
+**Thử nghiệm kỹ thuật trên demo.** Cô lập CSS tạm ngay trong DOM ở 20 tổ hợp (5 chiều rộng × 2 trình duyệt × 2 trạng thái). Đệm đầu khối ngoại lệ về 0 cho khoảng cách **12 px ở 20/20 ca**. Padding ngang/đáy và chiều cao vùng bấm được giữ. Điều chỉnh đệm Footer trong DOM cho **16/24 px ở 20/20 ca**. Mã triển khai và bài kiểm tra trong repo chưa thay đổi.
+
+**So sánh mở rộng trên `a64c7a25`.** 11 truy vấn hàm, chấm đúng tệp/dòng của điểm bắt đầu và 30 quan hệ gọi có tên và đích xác định từ mã. GitNexus dùng `context --uid … --limit 30`, Graphify dùng `explain … --all`. Đếm token stdout bằng `tiktoken 0.12.0`, `o200k_base`. Bộ này có một số tình huống Frontend trùng bộ đo trước nên đọc kết quả theo từng đợt.
+
+| Tình huống | GitNexus tìm đúng | Graphify tìm đúng | Token GitNexus | Token Graphify |
+| --- | ---: | ---: | ---: | ---: |
+| Frontend và bộ kiểm tra composition · 4 lượt | 10/14 | 14/14 | 6.273 | 3.076 |
+| API, Outbox và Worker · 5 lượt | 6/13 | 9/13 | 2.975 | 1.496 |
+| Python của kit · 2 lượt | 3/3 | 3/3 | 1.071 | 412 |
+| **Tổng** | **19/30** | **26/30** | **10.319** | **4.984** |
+
+Cả hai tìm đúng tệp và dòng của **11/11 hàm**. Graphify lấy thêm **7 quan hệ** và dùng ít hơn **5.335 token stdout (51,70%)**. Hai đồ thị cùng thiếu ba cạnh từ Worker qua import `api/dist` về mã gốc Outbox. GitNexus có dấu vết của route manifest JSON và tài liệu chuẩn Markdown trong mẫu. Graphify có dấu vết của hai workflow YAML và bóc tách đủ **7/7** khóa job CI và tên bảng SQL được chọn. GitNexus lập chỉ mục tệp migration mẫu nhưng truy vấn không thấy các tên bảng hoặc job đó. Cả hai bỏ qua `openapi.yaml` lớn trong cấu hình đang dùng. [Worker qua đầu ra biên dịch](../../BotSalesAI_Backend/apps/worker/src/runner.mjs#L7) · [Workflow Frontend](../../.github/workflows/frontend.yml#L12) · [Migration mẫu](../../BotSalesAI_Backend/apps/api/prisma/migrations/20261121000100_be03_foundation/migration.sql#L13)
+
+| Kiểm kê đường dẫn Git đang theo dõi | Số tệp | GitNexus có fingerprint | Graphify có nút nguồn |
+| --- | ---: | ---: | ---: |
+| Frontend · apps, packages, scripts, tests | 376 | 370 | 357 |
+| Backend · apps, infra, scripts, tests | 349 | 348 | 342 |
+| Kit · design, contracts, scripts, prototype | 65 | 43 | 21 |
+| Workflow CI | 3 | 0 | 3 |
+| **Toàn repo · gồm bằng chứng, ảnh và log** | **26.583** | **17.488** | **2.173** |
+
+Kiểm kê đếm sự hiện diện của đường dẫn theo cơ chế lưu của từng công cụ. Mẫu số bao gồm tệp dữ liệu và tài liệu. Độ phủ đường dẫn không xác nhận độ đầy đủ của các cạnh. GitNexus báo hai tệp hồ sơ đã thay đổi. Mã ứng dụng, script và test dùng trong bộ so sánh giữ bản `a64c7a25`.
+
+### Bản sửa R37 và Footer · 01/12/2026
+
+Bản sửa dùng mode `insetDividerAfterToolbar` ở R37. Toolbar sở hữu khoảng dọc 12 px. Khối ngoại lệ giữ đệm ngang và đáy 12/16 px cùng divider. Footer tách khỏi lề main và dùng 16 px dưới 768 px, 24 px từ 768 px. Kiểm tra composition chặn cặp có hai lớp đệm trong cùng luồng Panel, gồm Fragment và nhánh JSX có điều kiện. Kiểm tra đọc metadata operation cùng nguồn với Toolbar để nhận đúng những nút tìm kiếm thực sự tạo inset. [Bố cục R37](../apps/web/src/modules/operations/index.tsx#L107) · [Footer](../apps/web/src/shared/ui/layout.ts#L188) · [Fixture kiểm tra ownership](../tests/ui-composition-ancestry.test.mjs#L41)
+
+Playwright ghi nhận hai project thất bại trước sửa vì khoảng cách 24/28 px và Footer 8 px. Trên bản demo đã build sau sửa, cả bộ bố cục đạt **16/16 test**. R37 đạt **20/20 tổ hợp** ở 320, 390, 767, 768 và 1.440 px, gồm hai trạng thái lọc trên Chromium và Firefox. Khoảng cách là **12 px**, mọi vùng tương tác được đo đủ **44 px** cả chiều cao và chiều rộng, Pager giữ đệm dọc **12 px mỗi phía**, Footer đạt **16/24 px** và viewport không tràn ngang. [Số đo trước và sau](frontend-ui-improvements/ui-governance-rollout-20261007/S17-r37-footer-spacing-20261201.json) · [Test Playwright](../tests/ui-frame-density.spec.ts#L61)
+
+Bộ chia test CI hiện hành chọn regression ở Chromium 5/9 và Firefox 4/9. Đây là kết quả chạy cục bộ trên build preview và kiểm tra danh sách CI cục bộ. Test nghiệp vụ FE020.F03 đạt 2/2 trên hai trình duyệt. Lượt `npm run verify` cuối đạt toàn bộ 12 bước cục bộ. Hồ sơ S17 tiếp tục ở trạng thái IN_PROGRESS.
+
 ## Hồi quy FE015.E04 và FE016.B08 · 29/11/2026
 
 CI của `2fb4f26c` ghi nhận hộp chứng từ R65 hiện cảnh báo chưa lưu sau khi ảnh đã được tải lên và hai nút Đính kèm, Gửi trả lời của R06 tách hàng ở 320 px. Cả hai lỗi xuất hiện trên Chromium và Firefox. [Frontend CI](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46172871759)

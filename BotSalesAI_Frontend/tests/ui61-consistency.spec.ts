@@ -124,6 +124,7 @@ test('UI61 A04 operational cards and outlined form lines use card radius while d
 
 test('UI61 A05 Pager count and three actions reflow consistently with 44px targets', async ({ page }, info) => {
     const observations = [];
+    const cssPixels = (value: number) => Math.round(value * 1000) / 1000;
     for (const width of [320,390,768,1440]) {
         await page.setViewportSize({ width, height: 900 });
         for (const id of ['R07','R39']) {
@@ -134,9 +135,16 @@ test('UI61 A05 Pager count and three actions reflow consistently with 44px targe
                 return { direction: getComputedStyle(pager).flexDirection, countInset: c.left - pager.closest('.MuiPaper-root')!.getBoundingClientRect().left - 1, gap: a.top - c.bottom, countLines: c.height, buttons: [...actions.children].map(b => { const r = b.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, width: r.width, height: r.height }; }) };
             });
             expect(geometry.direction).toBe(width < 600 ? 'column' : 'row');
-            expect(geometry.countInset).toBe(12);
-            if (width < 600) { expect(geometry.gap).toBe(8); expect(new Set(geometry.buttons.map(b => b.top)).size).toBe(1); }
-            for (const b of geometry.buttons) { expect(b.height).toBeGreaterThanOrEqual(44); expect(b.left).toBeGreaterThanOrEqual(0); expect(b.right).toBeLessThanOrEqual(width); }
+            expect(cssPixels(geometry.countInset)).toBe(12);
+            if (width < 600) {
+                expect(cssPixels(geometry.gap)).toBe(8);
+                expect(new Set(geometry.buttons.map(b => cssPixels(b.top))).size).toBe(1);
+            }
+            for (const b of geometry.buttons) {
+                expect(cssPixels(Math.min(b.width, b.height))).toBeGreaterThanOrEqual(44);
+                expect(cssPixels(b.left)).toBeGreaterThanOrEqual(0);
+                expect(cssPixels(b.right)).toBeLessThanOrEqual(width);
+            }
             observations.push({ id, width, ...geometry });
         }
     }

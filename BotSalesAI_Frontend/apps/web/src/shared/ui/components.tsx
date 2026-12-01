@@ -348,11 +348,12 @@ export function ErrorNotice({ error, fieldLabels }: {
 }
 const CompactToolbar = lazy(() => import('./internal/compact-toolbar'));
 
-export function Toolbar({ operation, placeholder = 'Tìm kiếm...', extra, filters, filterGroup, cursorParam = 'cursor' }: {
+export function Toolbar({ operation, placeholder = 'Tìm kiếm...', extra, filters, filterGroup, cursorParam = 'cursor', inset = 'full' }: {
     operation: QueryOperationId;
     placeholder?: string;
     extra?: ReactNode;
     cursorParam?: string;
+    inset?: 'full' | 'afterHeader';
 } & ({ filters?: ReactNode; filterGroup?: never } | { filters?: never; filterGroup: ToolbarFilterGroup })) {
     const [params, setParams] = useSearchParams();
     const location = useLocation();
@@ -383,11 +384,13 @@ export function Toolbar({ operation, placeholder = 'Tìm kiếm...', extra, filt
      htmlInput: { onKeyDown: (event: ReactKeyboardEvent<HTMLInputElement>) => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); } },
      input: { startAdornment: <InputAdornment position="start"><SearchRounded fontSize="small"/></InputAdornment>, endAdornment: draft ? <InputAdornment position="end"><IconButton aria-label="Xóa tìm kiếm" edge="end" onMouseDown={event => event.preventDefault()} onClick={clearSearch}><CloseRounded fontSize="small"/></IconButton></InputAdornment> : undefined }
  }} sx={filterGroup ? { flex: 1, minWidth: 0 } : { width: '100%', minWidth: 'min(100%, 12em)', flex: { xs: '1 1 auto', md: '1 1 12em' } }}/><Button type="submit" variant="outlined">Tìm kiếm</Button>{extra}</Stack>;
-    if (filterGroup) return <Suspense fallback={<Stack sx={layoutSx.toolbar.inset}>{search}</Stack>}>
-        <CompactToolbar operation={operation} group={filterGroup} cursorParam={cursorParam} search={search} Dialog={EditDialog} />
+    const afterHeader = inset === 'afterHeader';
+    const toolbarInset = afterHeader ? layoutSx.toolbar.insetAfterHeader : layoutSx.toolbar.inset;
+    if (filterGroup) return <Suspense fallback={<Stack sx={toolbarInset}>{search}</Stack>}>
+        <CompactToolbar operation={operation} group={filterGroup} cursorParam={cursorParam} search={search} afterHeader={afterHeader} Dialog={EditDialog} />
     </Suspense>;
     if (!supportsSearch) return extra || filters ? <>{extra}{filters}</> : null;
-    return <Stack sx={[layoutSx.toolbar.inset, layoutSx.toolbar.controlGap]}>{search}{filters}</Stack>;
+    return <Stack sx={[toolbarInset, layoutSx.toolbar.controlGap]}>{search}{filters}</Stack>;
 }
 const cursorHistoryByList = new Map<string, Array<string | null>>();
 const MAX_CURSOR_HISTORY_LISTS = 100;

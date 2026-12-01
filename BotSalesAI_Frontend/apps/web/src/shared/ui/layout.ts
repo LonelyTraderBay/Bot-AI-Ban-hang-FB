@@ -7,7 +7,7 @@ type LayoutSxContract = {
     page: { majorSectionGap: LayoutSx; gutter: LayoutSx; contentInsetBlock: LayoutSx; sectionGap: LayoutSx; sectionBefore: LayoutSx; sectionAfter: LayoutSx };
     composition: { childBoundaries: LayoutSx };
     pageHeader: { titleDescriptionGap: LayoutSx; columnsGap: LayoutSx; afterGap: LayoutSx; actionsGap: LayoutSx };
-    surface: { comfortableInset: LayoutSx; comfortableHeaderInset: LayoutSx; comfortableBodyInsetAfterHeader: LayoutSx; inset: LayoutSx; compactInset: LayoutSx; compactContentGap: LayoutSx; headerInset: LayoutSx; bodyInsetAfterHeader: LayoutSx; sectionBefore: LayoutSx; titleDescriptionGap: LayoutSx; headerFlowGap: LayoutSx; contentGap: LayoutSx };
+    surface: { comfortableInset: LayoutSx; comfortableHeaderInset: LayoutSx; comfortableBodyInsetAfterHeader: LayoutSx; inset: LayoutSx; insetWithoutTop: LayoutSx; insetBeforePager: LayoutSx; compactInset: LayoutSx; compactContentGap: LayoutSx; headerInset: LayoutSx; bodyInsetAfterHeader: LayoutSx; sectionBefore: LayoutSx; titleDescriptionGap: LayoutSx; headerFlowGap: LayoutSx; contentGap: LayoutSx };
     form: { compactFieldGap: LayoutSx; fieldGap: LayoutSx; inlineGap: LayoutSx; labelMetaGap: LayoutSx; standardWidth: LayoutSx; transactionWidth: LayoutSx; shortTextarea: LayoutSx };
     actions: { inlineGap: LayoutSx; beforeGap: LayoutSx; relatedLinksGap: LayoutSx; linkTarget: LayoutSx; compactFace: LayoutSx };
     grid: { gutter: LayoutSx };
@@ -15,7 +15,7 @@ type LayoutSxContract = {
     code: { inlineGap: LayoutSx };
     table: { mobileHintInset: LayoutSx; compactCardInset: LayoutSx; reconciliationCell: LayoutSx; reconciliationActionCell: LayoutSx; reconciliationAmount: LayoutSx; compactDataCell: LayoutSx };
     lookup: { loadMoreRow: LayoutSx };
-    toolbar: { inset: LayoutSx; controlGap: LayoutSx };
+    toolbar: { inset: LayoutSx; insetAfterHeader: LayoutSx; controlGap: LayoutSx };
     pager: { inset: LayoutSx; actionsGap: LayoutSx };
     empty: { insetBlock: LayoutSx; insetInline: LayoutSx; contentGap: LayoutSx };
     notice: { afterGap: LayoutSx; contentGap: LayoutSx; compactInset: LayoutSx };
@@ -47,6 +47,7 @@ const factor = {
 const cssPixel = (value: number): CssPixel => `${value}px`;
 const pageGutter = { px: factor.sm };
 const pageInset = { ...pageGutter, py: factor.sm };
+const surfaceInset = { xs: factor.md, md: factor.lg };
 const dialogViewportSpan = {
     xs: `calc(100% - ${cssPixel(tokens.space.lg * 2)})`,
     md: `calc(100% - ${cssPixel(tokens.space.xxl * 2)})`,
@@ -96,7 +97,9 @@ export const layoutSx = {
         comfortableInset: { p: { xs: factor.lg, md: factor.xl } },
         comfortableHeaderInset: { px: { xs: factor.lg, md: factor.xl }, pt: { xs: factor.lg, md: factor.xl }, pb: factor.lg },
         comfortableBodyInsetAfterHeader: { px: { xs: factor.lg, md: factor.xl }, pb: { xs: factor.lg, md: factor.xl } },
-        inset: { p: { xs: factor.md, md: factor.lg } },
+        inset: { p: surfaceInset },
+        insetWithoutTop: { px: surfaceInset, pb: surfaceInset },
+        insetBeforePager: { px: surfaceInset, pt: surfaceInset },
         compactInset: { p: factor.md },
         compactContentGap: { gap: factor.sm },
         headerInset: { px: factor.md, pt: factor.md, pb: factor.md },
@@ -149,6 +152,7 @@ export const layoutSx = {
     lookup: { loadMoreRow: { gap: factor.sm, px: factor.sm, mt: factor.xs } },
     toolbar: {
         inset: { p: factor.md },
+        insetAfterHeader: { px: factor.md, pb: factor.md },
         controlGap: { gap: factor.sm },
     },
     pager: {
@@ -184,7 +188,7 @@ export const layoutSx = {
         brandTitleGap: { mt: factor.xxl },
     },
     footer: {
-        insetInline: pageGutter,
+        insetInline: { px: { xs: factor.lg, md: factor.xl } },
         insetBlock: { py: factor.sm },
     },
     shell: {

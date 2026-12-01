@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
+import { ownedLabelGeometry } from './design/owned-label-geometry.mjs';
 
 let demoUrl = '';
 let closeDemo: (() => Promise<void>) | undefined;
@@ -30,6 +31,48 @@ async function expectDialogWithinViewport(page: import('@playwright/test').Page,
     expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(height);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 }
+
+test('R20/R22 report dates keep their own height with a wrapped label', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const route of ['finance', 'finance/profit-loss']) {
+        await gotoDemo(page, '/s/shop-demo/' + route);
+        const ending = page.locator('main .MuiInputLabel-root').filter({ hasText: 'Đến trước ngày' });
+        await expect(ending).toBeVisible();
+        await ending.evaluate(label => {
+            label.style.fontSize = '200%';
+            label.style.maxWidth = '4em';
+            const range = label.closest('[data-ui-composition="form-fields"]')!;
+            range.querySelector<HTMLElement>('.MuiAlert-root')!.style.minHeight = '20rem';
+        });
+        const labels = (await page.evaluate(ownedLabelGeometry, true))
+            .filter(label => label.label === 'Từ ngày' || label.label === 'Đến trước ngày');
+        expect(labels).toHaveLength(2);
+        for (const label of labels) {
+            expect.soft(Math.abs(label.fieldBounds.height - label.naturalHeight), route + ' ' + label.label).toBeLessThanOrEqual(1);
+            expect.soft(label.overlaps || label.outsideField, route + ' label and value').toBe(false);
+        }
+    }
+});
+
+test('R59/R60 money disclosures keep a 44px target in their tables', async ({ page }) => {
+    for (const route of ['trial-balance', 'balance-sheet']) {
+        await gotoDemo(page, '/s/shop-demo/finance/' + route);
+        const controls = page.getByRole('table').getByRole('button', { name: /Xem đầy đủ$/ });
+        await expect(controls.first()).toBeVisible();
+        for (const width of [320, 768, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const targetSizes = await controls.evaluateAll(buttons => buttons.map(button => {
+                const rect = button.getBoundingClientRect();
+                return Math.min(rect.width, rect.height);
+            }));
+            const smallestTarget = Math.round(Math.min(...targetSizes) * 1000) / 1000;
+            expect.soft(smallestTarget, route + ' at ' + width).toBeGreaterThanOrEqual(44);
+        }
+        await controls.first().click();
+        await expect(page.getByRole('dialog')).toBeVisible();
+        await page.getByRole('dialog').getByRole('button', { name: 'Đóng', exact: true }).first().click();
+    }
+});
 
 test('Finance R20/R21/R22/R48/R49/R50 route layouts retain shell gutter without horizontal overflow from 320–1440px', async ({ page }) => {
     const errors: string[] = [];

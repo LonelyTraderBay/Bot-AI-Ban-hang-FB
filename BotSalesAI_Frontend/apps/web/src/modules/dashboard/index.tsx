@@ -47,7 +47,7 @@ function OrderSummary({ query, rows, completed = false }: { query: Parameters<ty
                     </Box>
                 </ActionGroup>
             </Box>;
-        })}</SurfaceContent> : <SurfaceContent bodyMode="inset"><Typography color="text.secondary">{completed ? 'Chưa có đơn hoàn tất.' : 'Chưa có đơn chờ.'}</Typography></SurfaceContent>}</QueryState>
+        })}</SurfaceContent> : <SurfaceContent bodyMode="insetAfterHeader"><Typography color="text.secondary">{completed ? 'Chưa có đơn hoàn tất.' : 'Chưa có đơn chờ.'}</Typography></SurfaceContent>}</QueryState>
     </Panel>;
 }
 

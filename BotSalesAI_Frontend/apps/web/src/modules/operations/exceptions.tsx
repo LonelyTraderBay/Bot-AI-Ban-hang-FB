@@ -68,7 +68,7 @@ function WorkQueue() {
     const list = useApi('listWorkItems', { query: { ...query, exception: 'active' } });
     const claim = useCommand('claimWorkItem', ['listWorkItems', 'listPrepJobs', 'getOperationsSummary']);
     return <Panel title="Công việc cần xử lý">
-        <Toolbar operation="listWorkItems" placeholder="Mã hoặc hồ sơ"
+        <Toolbar operation="listWorkItems" placeholder="Mã hoặc hồ sơ" inset="afterHeader"
             filterGroup={{ label: 'Bộ lọc công việc', filters: workFilters }} />
         <ErrorNotice error={claim.error} />
         <QueryState query={list} pendingProfile="section">{list.data && <>
@@ -97,7 +97,7 @@ function JobQueue() {
     const query = useListQuery('listJobs', 'cursor', jobFilters);
     const list = useApi('listJobs', { query });
     return <Panel title="Tác vụ nền" subtitle="Dùng mã tác vụ để xem tiến độ, lỗi và kết quả.">
-        <Toolbar operation="listJobs" placeholder="Mã tác vụ"
+        <Toolbar operation="listJobs" placeholder="Mã tác vụ" inset="afterHeader"
             filterGroup={{ label: 'Bộ lọc tác vụ', filters: jobFilters }} />
         <QueryState query={list} pendingProfile="section">{list.data && <>
             <DataTable mobile={{ layout: 'cards', titleKey: 'type', summaryKeys: ['status', 'errors', 'updated'], actionKey: 'actions' }} label="Tác vụ nền" rows={list.data.data} rowKey={job => job.id}
@@ -119,7 +119,7 @@ function CommandQueue() {
     const list = useApi('listCommands', { query });
     const [selected, setSelected] = useState('');
     return <Panel title="Thao tác cần đối chiếu" subtitle="Kiểm tra kết quả theo mã trước khi thực hiện thêm thao tác.">
-        <Toolbar operation="listCommands" placeholder="Mã thao tác"
+        <Toolbar operation="listCommands" placeholder="Mã thao tác" inset="afterHeader"
             filterGroup={{ label: 'Bộ lọc thao tác', filters: commandFilters }} />
         <QueryState query={list} pendingProfile="section">{list.data && <>
             <DataTable mobile={{ layout: 'cards', titleKey: 'type', summaryKeys: ['status', 'updated'], actionKey: 'actions' }} label="Hàng đợi thao tác" rows={list.data.data} rowKey={command => command.id}

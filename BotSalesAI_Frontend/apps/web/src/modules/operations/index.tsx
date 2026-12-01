@@ -24,7 +24,7 @@ function CommandsPanel() {
     const list = useApi('listCommands', { query: { limit: 10, cursor: params.get('commandCursor') || undefined } });
     const [commandId, setCommandId] = useState('');
     return <Panel title="Trạng thái thao tác" beforeGap="section">
-        <SurfaceContent bodyMode="inset"><Typography color="text.secondary">Trạng thái do API trả về. Kết quả chưa rõ cần kiểm tra riêng; xem lịch sử không mở khóa thao tác đang chờ đối soát.</Typography></SurfaceContent>
+        <SurfaceContent bodyMode="insetAfterHeader"><Typography color="text.secondary">Trạng thái do API trả về. Kết quả chưa rõ cần kiểm tra riêng; xem lịch sử không mở khóa thao tác đang chờ đối soát.</Typography></SurfaceContent>
         <QueryState query={list} pendingProfile="section">{list.data && <>
             <DataTable mobile={{ layout: 'cards', titleKey: 'kind', summaryKeys: ['status', 'updated'], actionKey: 'detail' }} label="Trạng thái thao tác" rows={list.data.data} rowKey={command => command.id} empty="Chưa có thao tác được phép xem trong trang này." columns={[
                 { key: 'kind', label: 'Thao tác', render: command => commandNames[command.kind] || 'Thao tác khác' },
@@ -106,7 +106,7 @@ export function OperationsPage() {
         <ErrorNotice error={claim.error} />
         <Panel>
             <Toolbar operation="listWorkItems" />
-            <SurfaceContent bodyMode="insetDivider" data-testid="operation-exceptions">
+            <SurfaceContent bodyMode="insetDividerAfterToolbar" data-testid="operation-exceptions">
                 <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} sx={layoutSx.surface.headerFlowGap}>
                     <Box>
                         <Typography fontWeight={visualSx.typography.fontWeight.strong}>Giám sát ngoại lệ</Typography>

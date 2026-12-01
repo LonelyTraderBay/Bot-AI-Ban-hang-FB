@@ -30,11 +30,12 @@ function FilterSelect({ filter, value, onChange, quick }: {
     </TextField>;
 }
 
-export default function CompactToolbar({ operation, group, cursorParam, search, Dialog }: {
+export default function CompactToolbar({ operation, group, cursorParam, search, afterHeader, Dialog }: {
     operation: QueryOperationId;
     group: ToolbarFilterGroup;
     cursorParam: string;
     search: ReactNode;
+    afterHeader: boolean;
     Dialog: ComponentType<{ open: boolean; title: string; onClose: () => void; width: 'compact'; dirtyGuard: boolean; actions: ReactNode; children: ReactNode }>;
 }) {
     const [params, setParams] = useSearchParams();
@@ -98,7 +99,7 @@ export default function CompactToolbar({ operation, group, cursorParam, search, 
         setParams(next);
         close();
     };
-    return <Stack data-ui-toolbar sx={[layoutSx.toolbar.inset, layoutSx.toolbar.controlGap]}>
+    return <Stack data-ui-toolbar sx={[afterHeader ? layoutSx.toolbar.insetAfterHeader : layoutSx.toolbar.inset, layoutSx.toolbar.controlGap]}>
         <Stack ref={bar} direction="row" flexWrap="wrap" alignItems="flex-end" sx={layoutSx.toolbar.controlGap}>
             {search}
             {wide && filters.filter(filter => filter.pinned).map(filter => renderFilter(filter, true))}

@@ -6,6 +6,7 @@ import {useForm,useWatch,useFieldArray} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
 import type {Money,OpeningBalance,OpeningBalanceWrite} from '@botsales/contracts';
+import { tokens } from '@botsales/tokens';
 import {useApi,useCommand,usePagedApi} from '@/shared/api/hooks';
 import {useScope,useCan,useCanWrite} from '@/shared/model/scope';
 import {useListQuery} from '@/shared/model/filters';
@@ -32,7 +33,7 @@ function useBookCell() {
     const [copyStatus, setCopyStatus] = useState('');
     const cell = (value: BookCell, fillNumericCell = false) => <Button size="small" color="inherit" aria-haspopup="dialog"
         aria-label={`${value.label}: ${value.fullText ?? value.display}. Xem đầy đủ`}
-        sx={[{ minWidth: 0, maxWidth: '100%' }, fillNumericCell && layoutSx.table.reconciliationAmount]} onClick={() => { setCopyStatus(''); setSelected(value); }}>
+        sx={[{ minWidth: tokens.layout.touchTarget, maxWidth: '100%' }, fillNumericCell && layoutSx.table.reconciliationAmount]} onClick={() => { setCopyStatus(''); setSelected(value); }}>
         <Typography component="span" variant="inherit" noWrap>{value.display}</Typography>
     </Button>;
     const dialog = <EditDialog open={selected !== null} title={selected?.label ?? 'Giá trị đầy đủ'} onClose={() => setSelected(null)} cancelLabel="Đóng"

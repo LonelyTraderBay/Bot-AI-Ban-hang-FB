@@ -40,7 +40,7 @@ export function StocktakesPage() {
         <PageHeader title="Phiên kiểm kê kho" subtitle="Lưu mốc tồn, nhập số đếm và duyệt chênh lệch theo phiên."
             actions={<MutationButton permission="inventory.adjust" variant="contained" onClick={() => setCreating(true)}>Mở phiên kiểm kê</MutationButton>} />
         <Panel title="Các phiên kiểm kê" action={<RouteLink to={`/s/${shop.id}/inventory`}>Tồn kho</RouteLink>}>
-            <Toolbar operation="listStocktakes" placeholder="Tìm mã phiên, kho hoặc SKU…" />
+            <Toolbar operation="listStocktakes" placeholder="Tìm mã phiên, kho hoặc SKU…" inset="afterHeader" />
             <QueryState query={query} pendingProfile="section">{query.data && <>
                 <DataTable mobile={{ layout: 'cards', titleKey: 'session', summaryKeys: ['warehouse', 'state', 'items'], actionKey: 'actions' }} label="Các phiên kiểm kê" rows={query.data.data} rowKey={session => session.id}
                     empty="Chưa có phiên kiểm kê." columns={[

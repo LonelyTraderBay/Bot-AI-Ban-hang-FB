@@ -78,7 +78,7 @@ export function ReportRangeFields({ range, timezone, setFrom, setTo, density = '
         </SectionGrid>
         <Typography id={helpId} variant="body2" color="text.secondary">{periodHelp}</Typography>
     </FormFields>;
-    return <FormFields direction={{ xs: 'column', sm: 'row' }} afterGap="section">
+    return <FormFields direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'flex-start' }} afterGap="section">
         {dates}
         <Alert severity="info" sx={{ alignItems: 'center' }}>{periodHelp}</Alert>
     </FormFields>;

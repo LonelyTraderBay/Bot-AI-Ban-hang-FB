@@ -3196,6 +3196,54 @@
         "path": "BotSalesAI_Frontend/evidence/audit-r50-finance-20261125.txt",
         "sha256": "d9da79a30781ee3f7f611fe4679fa46f0936ec5c04bf5d0cf4c492e624ad5800"
       }
+    },
+    {
+      "id": "r37-footer-spacing-20261201",
+      "command": "BOTSALES_E2E_RUNTIME=preview node node_modules/@playwright/test/cli.js test tests/ui-frame-density.spec.ts --project chromium --project firefox --reporter=line,json",
+      "exitCode": 0,
+      "result": "PASS",
+      "expected": "R37 search seam 12px, Shell footer 16/24px, Pager 12px, controls at least 44px and no horizontal overflow on all 20 preview cases; layout suite 16/16.",
+      "observed": "R37 search seam 12px, Shell footer 16/24px, Pager 12px, controls at least 44px and no horizontal overflow on all 20 preview cases; layout suite 16/16.",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-r37-footer-spacing-20261201.json",
+        "sha256": "e3fdc8e78cde44c273dbaad8864a0cbdd3186adfc8347a562ac502b4db37069e"
+      }
+    },
+    {
+      "id": "spacing-component-sweep-20261201",
+      "command": "Local built-demo spacing sweep and Playwright tests/ui-frame-density.spec.ts tests/ui-finance-layout.spec.ts tests/fe016.spec.ts on Chromium and Firefox",
+      "exitCode": 0,
+      "result": "PASS",
+      "expected": "536/536 ready-state browser and viewport samples, 98/98 focused Playwright tests, 8/8 selected Firefox text-only label samples, 10 regression tests discovered in CI per browser.",
+      "observed": "536/536 ready-state browser and viewport samples, 98/98 focused Playwright tests, 8/8 selected Firefox text-only label samples, 10 regression tests discovered in CI per browser.",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-component-sweep-20261201.json",
+        "sha256": "a80d2afd7ac72f2612488dd2067d8ffc6586dc76fcbec9bdf38b4357741b137c"
+      }
+    },
+    {
+      "id": "spacing-real-api-20261201",
+      "command": "Production-mode build and read-only local HTTPS pilot geometry capture on Chromium and Firefox",
+      "exitCode": 0,
+      "result": "PASS",
+      "expected": "208 real pilot route/variant, browser, shop and width samples; 104 Chromium and 104 Firefox. Active measurements passed at 44 CSS pixels minimum. Eight additional Firefox native text-only 200% measurements passed at R20/R22. R04 pending-order and R39 notification empty variants were unavailable in both pilot shops.",
+      "observed": "208 real pilot route/variant, browser, shop and width samples; 104 Chromium and 104 Firefox. Active measurements passed at 44 CSS pixels minimum. Eight additional Firefox native text-only 200% measurements passed at R20/R22. R04 pending-order and R39 notification empty variants were unavailable in both pilot shops.",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-20261201.json",
+        "sha256": "faf3a157567787a256a58c1cb14cfbe4df1d6fe5bf864d71c71dd74c5321501c"
+      }
+    },
+    {
+      "id": "spacing-real-api-empty-states-20261201",
+      "command": "Measure existing production build with real HTTPS-authenticated local API and isolated PostgreSQL on Chromium and Firefox",
+      "exitCode": 0,
+      "result": "PASS",
+      "expected": "R04 empty pending orders and R39 empty notifications verified on the real NestJS API with a freshly migrated PostgreSQL fixture. Chromium and Firefox passed all 32 route, currency and viewport combinations. Spacing was 12 CSS px and measured controls were at least 44 CSS px on both axes.",
+      "observed": "R04 empty pending orders and R39 empty notifications verified on the real NestJS API with a freshly migrated PostgreSQL fixture. Chromium and Firefox passed all 32 route, currency and viewport combinations. Spacing was 12 CSS px and measured controls were at least 44 CSS px on both axes.",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-empty-states-20261201.json",
+        "sha256": "30dfec09d58206d7dd12edef3c0281469cc309afeed8b609692951bce79dc98a"
+      }
     }
   ],
   "coverage": [
@@ -4417,6 +4465,27 @@
       "observed": 5,
       "missing": 0,
       "result": "COMPLETE"
+    },
+    {
+      "name": "spacing-component-sweep-20261201",
+      "expected": 536,
+      "observed": 536,
+      "missing": 0,
+      "result": "COMPLETE"
+    },
+    {
+      "name": "spacing-real-api-20261201",
+      "expected": 208,
+      "observed": 208,
+      "missing": 0,
+      "result": "COMPLETE"
+    },
+    {
+      "name": "spacing-real-api-empty-states-20261201",
+      "expected": 32,
+      "observed": 32,
+      "missing": 0,
+      "result": "COMPLETE"
     }
   ],
   "baseline": {
@@ -4424,8 +4493,8 @@
     "reason": "S17 validates governance evidence and does not change rendered UI. UI comparison baselines are recorded in S11, S12, S15 and S16 artifacts."
   },
   "sourceFingerprints": {
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/internal/compact-toolbar.tsx": "753c6c547d522626778eb86bd5785f983aa4d227fd9a2f37fa8deac0d4f747fe",
-    "BotSalesAI_Frontend/tests/ui-frame-density.spec.ts": "4306832f30de3837659aeed41687616737f5361d6298522b77901fac9910a65e",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/internal/compact-toolbar.tsx": "66517e127b717e816d356f7933a2839cf34c999d8b5433644e6b84b3f1385a20",
+    "BotSalesAI_Frontend/tests/ui-frame-density.spec.ts": "957e69ba64be554cf4497a76888b768fd31cf56dc9aa9be82997acae49608393",
     "BotSalesAI_Frontend/tests/ui-stat-density.spec.ts": "c7a34bbba9c29c801d0c5105bae916f33a60c3e2889f56f25a4ecb94dbdecce8",
     "botsales-kit/design/tokens.json": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0",
     "botsales-kit/execution/frontend-token-extension-record.json": "f3d09a61cb48590afe73c9718f8a8b7df6b2ab6c6168d224992a6f6e97600cc2",
@@ -4482,14 +4551,14 @@
     "BotSalesAI_Frontend/apps/web/src/modules/catalog/index.tsx": "f0d20a2cf68e4666d5091189b14a298707cacfbc15c62a133ef8e1a2d3790413",
     "BotSalesAI_Frontend/apps/web/src/modules/customers/addresses.tsx": "bec62908cf6e9452e88d247d0952ab11dab262f403e5d2ca1b59cbcd82342eb6",
     "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx": "81350240238b4f0c86a44349449ad7ea5d5bc24afde2e062abbc52ce2f9c9397",
-    "BotSalesAI_Frontend/apps/web/src/modules/dashboard/index.tsx": "b8aa4eefca4d7fca5175012e278826fa737450e2f91d2e45dc5a0e40fd5eb01a",
+    "BotSalesAI_Frontend/apps/web/src/modules/dashboard/index.tsx": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/accounts.tsx": "e5b15144749fcfeedc7fbd55de7cff5b758bbeb962083f323998153d424fab62",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/entry-editor.tsx": "10b31f756ded32f2d574a3d976d7d8225625fd9ee2609d232a7d868d2958c536",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/index.tsx": "03fd8cdbde3903438769f0edd0c78e62c18f90c3a564f35fe240e40a3b517a06",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/journal-editor.tsx": "741ba835ff9af4979e006214f5c327dbfbc16bb4c8b9f3c336a3101f748f2235",
-    "BotSalesAI_Frontend/apps/web/src/modules/finance/management.tsx": "f3f3e4c5424228e52c65fb57c84c5093b38b7bbc52afbcd76dd1ad70b7024727",
+    "BotSalesAI_Frontend/apps/web/src/modules/finance/management.tsx": "96b80115abbec02064f6294736996dd0fcd32b367cc9f2d32bfb57976204f13e",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/report-explanations.ts": "6dbc57206c97367413e87b01a55cb5cc6f5a060f37454f7da851d6a7b743594b",
-    "BotSalesAI_Frontend/apps/web/src/modules/finance/report-range.tsx": "a04802d8116ec93bb506cb121d8d7d1c735fec3911a99ffd5915c98f6a5567c5",
+    "BotSalesAI_Frontend/apps/web/src/modules/finance/report-range.tsx": "8d6ce294e55d6267d844e774992a946a90091f4cfb6bba84df2a36d31cbceb78",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/statement-import.tsx": "c2097c5cc85d25f50b2d19c754b7c729d5c18eed3363bfca1aecbc684cae641b",
     "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx": "bf95c62b7ae54a4a0c980351b11b1656077773d70f8de36418402cd1fff9b242",
     "BotSalesAI_Frontend/apps/web/src/modules/inbox/conversation-components.tsx": "fbae79b147a37d09e2b45fd7f2786fdc50b8dc5c8dea93e530f00ce557d0eecd",
@@ -4498,9 +4567,9 @@
     "BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx": "f2dd76ab9df8d3398cf51e65957e7969e1cf636b2436a9ded081ffc861bf567c",
     "BotSalesAI_Frontend/apps/web/src/modules/inventory/warehouses.tsx": "1293b01cf13852b2ab3c70e61be872e19557be24a5ceb348b7a1f372e9939e23",
     "BotSalesAI_Frontend/apps/web/src/modules/knowledge/index.tsx": "fb3fca7b310c8531afd5865683530cf2370341df1afd9f691ba91b1d82479fc1",
-    "BotSalesAI_Frontend/apps/web/src/modules/notifications/index.tsx": "b8664f0e0bb4aad6ebf3c983bbd193865e2ba2967c45e2dfef7b1807360718d2",
+    "BotSalesAI_Frontend/apps/web/src/modules/notifications/index.tsx": "46d2d97523cb2f927908c4d7e8d6792dd194529c6b90d9d7e45d8db03c4e7fe9",
     "BotSalesAI_Frontend/apps/web/src/modules/notifications/push-capabilities.ts": "3a6c7c60dfcf03225133f9b83b3dafc920391076fd163e15d6ec20fe4c7bc613",
-    "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx": "fd51d39303b365a2b6d4ed9a4898217aeafe4983cf2d22432de17dcc50e0b248",
+    "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx": "65f24cdf5288adc1db8c0bf77e6dedafdf911325bc772558fdee744689333927",
     "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx": "e2fa9b17796434ba0d5772a599662b10359d44ac40d8779ca265a0d55be44a1e",
     "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx": "35b44192cfc27856083ab6d00bb04f87a8d68fde53d2e96971a47a2d4df78bd5",
     "BotSalesAI_Frontend/apps/web/src/modules/reports/index.tsx": "fa0b6547c3b7a07d374ad15e848a199102e79c7eb28187fd8b6db3bc3a2523f7",
@@ -4523,11 +4592,11 @@
     "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts": "1ec5a32a482a728d7398290a6d2347b7d2a279646af6f1074fc2821ac9a6b5a0",
     "BotSalesAI_Frontend/apps/web/src/shared/model/scope.tsx": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd",
     "BotSalesAI_Frontend/apps/web/src/shared/model/versioned-draft.ts": "2709b663ed7025ada096328573e30c530e9659389af1b548f2380ee764af794b",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "44f08857a6d9f2faed5364e6abf94b13e8800ab20f27e0deaa8f61a2ca9fbd26",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/composition.tsx": "431d9482c3aa2a315d9d2c6a10e418457fc7a9a57418c4e20079f65e6d0187a3",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "93b7a915084c8208d4ccb6157ff249d3949465ceac51ec7d42ffba1f7ebeec40",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/composition.tsx": "6a57436cb555e47037a0e02506f24866765f93f7fdfce4f6623d9957094e23cd",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/draft-conflict.tsx": "1c5b6ace9adf7e3abfdb0c0642e81121478bc319c0ba3497f81e45615f799c91",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/layout.ts": "d6fc1b17f54b99a01a37ddf6f0e150b07163e2ffb013d26ba4595bc4ad1b4f50",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/README.md": "4981482bf12ce000eef72c81b5e8c14fa6cca0b91f142dcc60e62f09784de86b",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/layout.ts": "ffa504ffbe3f0d1422a714bdf2efdd1ddeae47826ff09e6b970984e60bbb0983",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/README.md": "a55dac1ddede616a98f9b195237a404000e02203204103c043a51fc4077f05b1",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/theme.ts": "bd46086e144b833afc3679fa5407d47284281cd1318281f852f951dbba2990c1",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/visual.ts": "94406ce84eec6dbd28fc4e859d37b87092d81a105f80f5f06231c5adaa7600ae",
     "BotSalesAI_Frontend/apps/web/src/vite-env.d.ts": "17aa6ce5560c5568923f41d3e76cb2691818c85e96dfabc7376311671fc2abac",
@@ -4568,7 +4637,7 @@
     "BotSalesAI_Frontend/scripts/check-boundaries.mjs": "64e2453c1b4186bf86a6c74e3917ecb0d9d5b73e9d77195be3e401e97aec7d0f",
     "BotSalesAI_Frontend/scripts/check-layout.mjs": "88dcedb68a3cbda17b08cc0ed0b05cfb370639bda51921593d89fc2dda1cc41b",
     "BotSalesAI_Frontend/scripts/check-source.mjs": "593b95de828d54edfd04e0dd847007a71d36175b7fe7b9bc1cb83bea88af6fd3",
-    "BotSalesAI_Frontend/scripts/check-ui-composition.mjs": "fa29158bda34ddb51be59564af9d8ae6862c3140437761df8b99d9fdfc6352ba",
+    "BotSalesAI_Frontend/scripts/check-ui-composition.mjs": "c6904251c67a90accb3930cbf9412f8bf2f1ca13a8bd3c32380419a5724d3c42",
     "BotSalesAI_Frontend/scripts/check-visual-tokens.mjs": "a05d065c8ba9e99af58c19ed879955bf52d4aa65b0b0865cc056dfc591a1df9b",
     "BotSalesAI_Frontend/scripts/doctor.mjs": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e",
     "BotSalesAI_Frontend/scripts/generate.mjs": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c",
@@ -4657,7 +4726,7 @@
     "BotSalesAI_Frontend/tests/ui-canonical-readonly.test.mjs": "b375cf25be3904f294766bdaf806e54f38eda18462dcbc25c6d88dbb6b685aaa",
     "BotSalesAI_Frontend/tests/ui-catalog-layout.spec.ts": "e9423f617899fb22bf59a0f979af27b4cefdc2200d0970718c8d8d6477aa3255",
     "BotSalesAI_Frontend/tests/ui-component-layout.spec.ts": "8976283b3dfda818ad1c08f1a5b501cd8dd951014cca82d3d8ffc8c635b2261d",
-    "BotSalesAI_Frontend/tests/ui-composition-ancestry.test.mjs": "cdbb012fff52ae65b448a1cfc4062328c826719cf86fc6154fa5c93b9a66c2d8",
+    "BotSalesAI_Frontend/tests/ui-composition-ancestry.test.mjs": "df25ddd26977e38f380e38658863cd8e6d622f6d8f93743218f1e773639ceb33",
     "BotSalesAI_Frontend/tests/ui-composition-checker.test.mjs": "28d59e065c48216d5e04b7c8441d11445d706b49ee64bc61c5e81c4eb2126eb6",
     "BotSalesAI_Frontend/tests/ui-composition-layout.spec.ts": "29c29e5a517705724bf0a9f0fd9b59062f61b3f4304dc33282ea0116ecd3092b",
     "BotSalesAI_Frontend/tests/ui-composition-positive-ancestry.spec.ts": "edc0c3dd3745c100a8d3718376d837913b5a60a113eb7f29cc5a029263974685",
@@ -4667,7 +4736,7 @@
     "BotSalesAI_Frontend/tests/ui-density-layout.spec.ts": "e55879df1bb53bd3480612026511d535a431b340ff2a2d718c0aa56d82aceebd",
     "BotSalesAI_Frontend/tests/ui-entry-scope.test.mjs": "34855f434ee80ada00c0969f6949c1c268ccfae9c798c66d5d8c67675bb81cb1",
     "BotSalesAI_Frontend/tests/ui-evidence-validator.test.mjs": "af7ffc03ec97691f04a634f4b53a815d12509f272389252e9152ba4ded4530df",
-    "BotSalesAI_Frontend/tests/ui-finance-layout.spec.ts": "ac6ec573a4f64844d8387b4c6c2175b9166eefa37786f14ba2d22f8b085bbaad",
+    "BotSalesAI_Frontend/tests/ui-finance-layout.spec.ts": "a1d6a105c1e6f4e23349e51aa72a6b508eae7abc050099cffb1496b6d8085eeb",
     "BotSalesAI_Frontend/tests/ui-finance-management.spec.ts": "ea7cf62beed785e3a4939c36876833e5868dd45d1e33696b38ff76134ced9dd6",
     "BotSalesAI_Frontend/tests/ui-fulfillment-layout.spec.ts": "550767144965216c0e1f6625e8c0c228ab19a997c27c7614467db4c7fbf97382",
     "BotSalesAI_Frontend/tests/ui-import-scope.test.mjs": "02d21b1e9efd724c9c0539a6a61bc2ac1f1a9cda9a9fb5513892e9e2bb414fe4",
@@ -4683,7 +4752,7 @@
     "BotSalesAI_Frontend/tests/ui-procurement-layout.spec.ts": "2ffdd8eac31f7b384fed1adf32669115784f9b60dfdb92c500b209848b3534a7",
     "BotSalesAI_Frontend/tests/ui-query-state-layout.spec.ts": "18c8d5a9cf2efe91f2c21468bdfb762760339c576c628f6743a920ddc165ca83",
     "BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs": "45188ca7f57b973717a36adaa55d35a9d276bf72f06f49f9a5b7f0f70a8f2d38",
-    "BotSalesAI_Frontend/tests/ui-shell-layout.spec.ts": "81ad87a57dbe74ab5e98c2d4915996292eb27fddc28c967725994dc60f5e809f",
+    "BotSalesAI_Frontend/tests/ui-shell-layout.spec.ts": "5f6385552e9cd3619e7536c341f8f0e49bfb0753ba008368a2c80d7ae60b9306",
     "BotSalesAI_Frontend/tests/ui-source-scope.test.mjs": "fa3480f50d419ea5abac10ffd43085db09cf21da2b3dbe95f3b99997f50cafee",
     "BotSalesAI_Frontend/tests/ui-toolbar-layout.spec.ts": "f7a4f11c81d5c918ccf85712d572ecadfde4c2137acaddd01c5d16f6409e3630",
     "BotSalesAI_Frontend/tests/ui-ux-completion.spec.ts": "146a6a5dc3b508857d68d5b0e88d96047562a8873a777063bb453470d0568443",
@@ -4722,7 +4791,7 @@
     "BotSalesAI_Frontend/tests/session/playwright-run-isolation.test.mjs": "f0ec45810157c7f08ee1a6c500fc177663370d0648f8dea63ae62def5786a919",
     "BotSalesAI_Frontend/apps/web/tests/command-read-scope.test.ts": "e9689fb72cb698a91fef79d63d5cf1b5b56761fb65466a3fd619862acc723a0a",
     "BotSalesAI_Frontend/apps/web/tests/pager-retention.test.tsx": "92359f1b834e890304bc537e3bd279635a0164e0da92d4e1d4d4c4b6c03e0ba6",
-    "BotSalesAI_Frontend/evidence/REPORT.md": "6e40b540f16d818d1bc0a2bacfa2accb22958e11afab55aa855c7c694247971b",
+    "BotSalesAI_Frontend/evidence/REPORT.md": "1249b703cad8e1108f1ad617233b431baba5f5c46f2c59a2f2f787e66d9d9e54",
     "BotSalesAI_Frontend/tests/ui-overlay-theme.spec.ts": "260b947f94b3834990a44b33e1bb2c4712c0e55d1e7f319bf5ba92def3660c76",
     "BotSalesAI_Frontend/apps/web/src/mocks/service-worker-update-recovery.ts": "62cf0f795b6f0415bb319d4d928eed6fcd6ed8266a546da6828955d4f2dad1b4",
     "BotSalesAI_Frontend/apps/web/tests/service-worker-update-recovery.test.ts": "3a5f1376694d85ad1fb65d8e289685a9d5cdb8d021eea0b0a8301f22d0426b38",
@@ -4737,7 +4806,7 @@
     "BotSalesAI_Frontend/evidence/overview-consistency-20261019/refresh-s17.mjs": "cbd340961e9926c6d467ec4faf24f3ca4d9afd35e8dcf2152c753e7b509d9c18",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/report-warnings.tsx": "907021efd2da1157a68bb3fbf9f0163c4a2e63f1d627596c36d2a7f0d2adc6fe",
     "BotSalesAI_Frontend/apps/web/tests/report-warnings.test.tsx": "8c039cbc9ea2eb9f1ab45ff0d3a3123aff9cc7f156004d37f80f271b410021e5",
-    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "5f40aa1c37c1310ccb3c082dffdaf47721d4bccfa98ffef9be2306c3abe9d677",
+    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "00309f047ce1e65b27ea6eef2a43ae8d0a945e597508d6f712ef3350037d2473",
     "BotSalesAI_Frontend/tests/ui61-states.spec.ts": "ec20d1335d8c31b96004d9714fc07a9c835739d6d9dddd287b1c3351f048e8b8",
     "BotSalesAI_Frontend/tests/design/report-warnings-fixture.tsx": "888b79fce2b5378c9876633107100b4d95871c1d93185b7062ecc40fc09c1a0a",
     "BotSalesAI_Frontend/evidence/ui61-consistency-20261020/CONTRACT.md": "714926bed77ad2623f65bf9781f00fa28c59e7e19c1d6fcb767245df98a10100",
@@ -4837,16 +4906,16 @@
     "BotSalesAI_Frontend/apps/web/src/mocks/shipping-policy.ts": "382c33e879c7179dc717c42b71b4ed0f476f1ca261fda1d850d57eac61de62d3",
     "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/shipping-policy.tsx": "fc46d20fae452cd6e18b1156b795313ce4d02e857469f48ae46dd20f87bd6a36",
     "BotSalesAI_Frontend/apps/web/src/modules/operations/command-details.tsx": "fdf36f0146d9cac7b2d44623935a7385c10b926a9054e38366f0b3eddb54d46c",
-    "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx": "16bfb75b969b20f5357a265965dc8c856f46728f3b27900b785675b853715a57",
+    "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx": "aebea22ace82fc5a543061805fb1d2f295288bf414574ab073347eaeee4cfae4",
     "BotSalesAI_Frontend/apps/web/tests/pilot-shipping-exceptions.test.ts": "926c09e5c60f7abd5c3225b92ae4dce33fa51b449b559ab31753f745b047788c",
     "BotSalesAI_Frontend/tests/pilot-shipping-exceptions.spec.ts": "d5363ff496464b748c882270bf3f05a3c537aae34bacd54030607b07507fc701",
     "BotSalesAI_Frontend/apps/web/src/mocks/promotions.ts": "939142056cdd78c26b70c38c3b2894e8034ad14a53d5a6a88a367fb28ef604fb",
     "BotSalesAI_Frontend/apps/web/src/mocks/payment-reviews.ts": "44fcc0865e5275973d819595c0f2a9699c5dcfaf8e511116b4f1ea6922f80a0b",
     "BotSalesAI_Frontend/apps/web/src/mocks/stocktakes.ts": "da3ab738e1a3aa43c9e7acc61a395f7065ee7f8712a3ed8ec432731528d45b7f",
     "BotSalesAI_Frontend/apps/web/src/mocks/stock-transfers.ts": "f6b8ce519be7e6e507bfd32f7c4279f9b90eb747724c3a881e4f584acc1ed30b",
-    "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx": "669be2dd9860a5e7f91cb4b48da3477ad5ff126b3e7afa05073dd3b08ca29b49",
-    "BotSalesAI_Frontend/apps/web/src/modules/finance/payment-reviews.tsx": "5280c77d89eac0e74f7258b175cb8f2bb950743b6dfffeb25b4cb77540873bdb",
-    "BotSalesAI_Frontend/apps/web/src/modules/inventory/stocktakes.tsx": "b181f69f172e409fb399e840c96a0f961bddbe1fabc8949ce4aea3e11c724b40",
+    "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx": "b102a7fd438ad301421652606ff11e54f979b5e815ecc744c43b7cf92ecca554",
+    "BotSalesAI_Frontend/apps/web/src/modules/finance/payment-reviews.tsx": "89cc99a8aed01d883109640b879df13318fadba0f7511669700f7ed3a82e2eba",
+    "BotSalesAI_Frontend/apps/web/src/modules/inventory/stocktakes.tsx": "c822db474acc877562cce327b645b8bfdf10a7511ca3e90e17e80807ccfd97a9",
     "BotSalesAI_Frontend/apps/web/src/modules/inventory/stock-transfers.tsx": "f50f75e920c236044c9caa8611b3eccef3ee0194140dda52ade9669db6edd1fd",
     "BotSalesAI_Frontend/apps/web/src/modules/inventory/warehouse-forms.tsx": "c639a30c41584adbe77007551597a92ee8c78eb7e170fc5130b6bf29f3fe23cd",
     "BotSalesAI_Frontend/apps/web/tests/p1-commerce-inventory.test.ts": "28a5bada8ae50f578a732236c69610115f24908ecfaf138df100726f3a7ca9a7",
