@@ -1,5 +1,42 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Kiểm lại bản sửa bằng GitHub Actions và API thật · 01/12/2026
+
+GitHub Actions trên commit f81da2ef của PR nháp #50 kết thúc với **27/27 job đạt**. Kết quả từng workflow repository-hygiene đạt, backend đạt, frontend đạt. Lượt #297 phát hiện sai số DOM 43,999969 px ở ngưỡng 44 px. Lượt #298 phát hiện bài test Shell còn kỳ vọng Footer 8 px. Lượt #299 phát hiện cùng sai số làm tròn ở khoảng 8 px của Pager. Hồi quy hiện so sánh theo 0,001 CSS px, kiểm Footer 16/24 px, lề nội dung Shell 8 px và vùng bấm Pager ít nhất 44 px ở cả hai chiều. [PR nháp #50](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/pull/50) · [repository-hygiene #170](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571614006) · [backend #73](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571613991) · [frontend #300](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46571613999)
+
+Ma trận API thật dùng build 59be3d40. Phép đo Firefox chỉ phóng chữ dùng build 2e1cc0f4. Build cục bộ từ commit CI cho cùng SHA-256 của tệp JavaScript đầu vào như bản đã đo. Git ghi nhận thay đổi giữa các commit ở bài kiểm tra Shell, Pager và hồ sơ S17. Bốn lượt Firefox ở tab thao tác R63 của shop VND đạt sau khi thử lại do hết thời gian chờ API.
+
+Cả hai trình duyệt xác thực qua IdP pilot và nhận HTTP 200 từ API chính của từng màn hình. Đã đo **208/208 lượt**, gồm 11 màn hình, hai tab bổ sung của R63, hai shop thử VND/LAK và bốn chiều rộng 320, 390, 768, 1.440 CSS px. Chromium 158.0.8127.37 và Firefox 155.0 mỗi trình duyệt đạt **104/104**. Footer đạt 16/24 px, viewport không tràn ngang. Thực hiện đăng nhập thử và sau đó chỉ gửi yêu cầu đọc. [Phiếu số đo và job CI](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-20261201.json)
+
+| Màn hình | Chromium | Firefox |
+| --- | --- | --- |
+| R04 · Tổng quan | Mục đã hoàn tất 12 px · nhỏ nhất 126,156 × 44 px | Mục đã hoàn tất 12 px · nhỏ nhất 126,15 × 44 px |
+| R20 · Thu chi | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 123,594 × 53,125 px | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 116,433 × 53,133 px |
+| R22 · Lợi nhuận | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 123,594 × 53,125 px | Sai lệch chiều cao tự nhiên 0 px · nhỏ nhất 116,433 × 53,133 px |
+| R37 · Công việc hôm nay | Ba ranh giới 12 px · nhỏ nhất 72,156 × 44 px | Ba ranh giới 12 px · nhỏ nhất 72,167 × 44 px |
+| R39 · Trung tâm thông báo | Cuối danh sách → Pager 12 px · nhỏ nhất 72,156 × 44 px | Cuối danh sách → Pager 12 px · nhỏ nhất 72,167 × 44 px |
+| R59 · Cân đối phát sinh | Nút mở số tiền · nhỏ nhất 44 × 44 px | Nút mở số tiền · nhỏ nhất 44 × 44 px |
+| R60 · Cân đối quản trị | Nút mở số tiền · nhỏ nhất 44 × 44 px | Nút mở số tiền · nhỏ nhất 44 × 44 px |
+| R63 · Ngoại lệ và tác vụ nền, ba tab | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R64 · Ưu đãi | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R65 · Thu và hoàn tiền | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+| R66 · Kiểm kê | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,188 × 44 px | Tiêu đề → tìm kiếm 12 px · nhỏ nhất 93,183 × 44 px |
+
+Trong ma trận pilot trên, R04 đo mục **Đơn đã hoàn tất** rỗng và liên kết của mục **Đơn chờ** khi có dữ liệu. R39 đo danh sách có thông báo. Hai trạng thái rỗng còn thiếu được đo bổ sung trong mục kế tiếp.
+
+R20/R22 đạt thêm **8/8 ca Firefox chỉ phóng chữ 200% thực** trên hai shop ở 390 và 1.280 CSS px. Mỗi ô ngày giữ chiều cao tự nhiên và vùng bấm tối thiểu 44 px mỗi chiều. Cả hai trình duyệt cũng đã qua ca nhãn dài mô phỏng bằng CSS trong ma trận chính.
+
+### Bổ sung hai trạng thái rỗng R04 và R39 · 01/12/2026
+
+Đã đo bổ sung **32/32 lượt** trên bản build f81da2ef, gồm 16 Chromium và 16 Firefox ở 320, 390, 768 và 1.440 CSS px trên hai shop thử VND/LAK. Hai shop pilot đang dùng vẫn có đơn chờ và thông báo. Lượt này chạy API BotSales thật trên PostgreSQL 18.7 cô lập, áp đủ 62 migration và seed dữ liệu nền. Cả hai màn hình nhận HTTP 200. R04 trả 0 đơn chờ. R39 trả 0 thông báo và hết trang. Dữ liệu nghiệp vụ ở hai bảng vẫn bằng 0 sau khi đo. [Số đo từng lượt](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-empty-states-20261201.json)
+
+| Trạng thái | Chromium | Firefox |
+| --- | --- | --- |
+| R04 · Đơn chờ rỗng | Tiêu đề → thông báo rỗng **12 px** · liên kết Xem danh sách nhỏ nhất 126,156 × 44 px | Tiêu đề → thông báo rỗng **12 px** · liên kết nhỏ nhất 126,15 × 44 px |
+| R39 · Danh sách thông báo rỗng | Mép dưới thông báo → nội dung đầu của Pager **12 px** · nút nhỏ nhất 72,156 × 44 px | Mép dưới thông báo → nội dung đầu của Pager **12 px** · nút nhỏ nhất 72,167 × 44 px |
+
+R39 giữ đệm đầu và đáy Pager **12 px**. Ở 320 và 390 px, nhãn số kết quả nằm trên hàng nút nên từ mép dưới thông báo đến đầu hàng nút là **38 px**. Ở 768 và 1.440 px, khoảng này là **12 px**. Cả ba nút phân trang đều bị vô hiệu khi danh sách rỗng. Kích thước trong bảng là kích thước hình học của nút. Footer giữ **16/24 px**.
+
 ## Rà component và sửa khoảng cách R01–R67 · 01/12/2026
 
 Ma trận demo đạt **536/536 lượt đo sau sửa** ở 320, 390, 768 và 1.440 CSS px trên Chromium và Firefox. Các role đã có chuẩn vượt qua kiểm tra hình học, gồm Footer 16/24 px trên 63 màn hình dùng Shell. Không ghi nhận tràn ngang cấp trang trong ma trận. Kiểm tra mã nguồn mở rộng đến nhánh điều kiện, Fragment và trạng thái rỗng. [Kết quả theo 67 màn hình](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-component-sweep-20261201.json)
