@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { navigateDemoAndRead, setDemoControl } from './session/demo-controls';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
@@ -45,7 +45,9 @@ test('route read access matches canonical permissions for every demo role', asyn
     const deniedMessage = page.getByText(/Bạn không có quyền truy cập màn hình này trong .+\. Việc kiểm quyền thực thi vẫn thuộc backend\./);
 
     for (const role of roles) {
-        await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+        const session = await navigateDemoAndRead(page, new URL('/s/shop-demo/overview', demoUrl).toString(), response =>
+            response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/session');
+        expect(session.status(), `${role} · phiên demo`).toBe(200);
         await expect(page.locator('#main-content')).toBeVisible();
         if (role !== 'owner')
             await setDemoControl(page, 'role', role);

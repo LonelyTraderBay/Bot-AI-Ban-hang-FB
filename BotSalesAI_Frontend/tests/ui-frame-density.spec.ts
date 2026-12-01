@@ -160,6 +160,8 @@ for (const [route, title] of [
         await expect(search).toBeVisible();
         for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
+            const toolbar = panel.locator('[data-ui-toolbar="afterHeader"]');
+            await expect(toolbar).toHaveCSS('padding-top', '0px');
             expect.soft(await panel.evaluate(el => {
                 const header = el.firstElementChild!;
                 const form = header.nextElementSibling?.querySelector('form');

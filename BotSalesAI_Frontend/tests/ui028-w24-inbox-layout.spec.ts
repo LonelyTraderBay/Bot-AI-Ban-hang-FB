@@ -12,6 +12,33 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
+test('UI028.W24 Inbox header and sidebar fit when the shell narrows before the viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    const composer = page.getByRole('textbox', { name: 'Nội dung trả lời khách' });
+    await expect(page.getByRole('button', { name: 'Thu gọn menu' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Tìm trong menu' })).toBeVisible();
+    await composer.fill('Bản nháp khi thu cửa sổ');
+
+    // Recreate a narrow layout while the renderer still applies the desktop viewport.
+    const narrowShell = await page.addStyleTag({ content: '#root { inline-size: 390px; }' });
+    const shellGeometry = await page.locator('header').evaluate(header => ({
+        right: header.getBoundingClientRect().right,
+        scrollWidth: header.scrollWidth,
+        width: header.clientWidth,
+    }));
+    expect(shellGeometry).toEqual({ right: 390, scrollWidth: 390, width: 390 });
+    await expect(page.getByRole('button', { name: 'Mở menu' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Tìm trong menu' })).toBeHidden();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await narrowShell.evaluate(style => style.remove());
+    await expect(composer).toHaveValue('Bản nháp khi thu cửa sổ');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.getByRole('button', { name: 'Mở menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Điều hướng chính' })).toBeVisible();
+});
+
 test('UI028.W24 Inbox spacing roles remain consistent across breakpoints without losing draft state', async ({ page }) => {
     const pageErrors: string[] = [];
     const writes: string[] = [];

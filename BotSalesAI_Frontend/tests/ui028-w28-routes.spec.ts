@@ -64,7 +64,7 @@ function routePath(route: Route) {
 }
 
 for (const viewport of viewports) {
-    test(`UI028.W28 ${manifest.routes.length} canonical routes render with measured ${viewport.width}px layout geometry`, async ({ page, browserName }) => {
+    test(`UI028.W28 ${manifest.routes.length} canonical routes render with measured ${viewport.width}px layout geometry`, async ({ page, browserName }, testInfo) => {
         test.setTimeout(300_000);
         const pageErrors: string[] = [];
         const issues: string[] = [];
@@ -80,6 +80,7 @@ for (const viewport of viewports) {
             let headingText = '';
             let primaryStatus: number | undefined;
             let geometry: Record<string, number | null> = {};
+            let undersizedTargets: Array<{ name: string; width: number; height: number }> = [];
             let screenshot: string | undefined;
             try {
                 const primary = route.path.startsWith('/s/') ? operations[route.readOperations[0]] : undefined;
@@ -91,6 +92,7 @@ for (const viewport of viewports) {
                 const main = page.locator('main#main-content');
                 const heading = main.getByRole('heading').first();
                 await expect(heading).toBeVisible({ timeout: 15_000 });
+                await expect.poll(() => new URL(page.url()).pathname).toBe(pathName);
                 await expect(page).toHaveTitle(expectedDocumentTitle(route));
                 await expect(main.getByText(/^Đang tải/)).toHaveCount(0, { timeout: 15_000 });
                 await expect(main.getByRole('heading', { name: /^(Không thể mở màn hình|Không tìm thấy trang)$/ })).toHaveCount(0);
@@ -112,15 +114,25 @@ for (const viewport of viewports) {
                     await page.screenshot({ path: screenshot, animations: 'disabled' });
                 }
 
-                geometry = await page.evaluate(() => {
+                const measurement = await page.evaluate(() => {
                     const main = document.querySelector<HTMLElement>('main#main-content');
                     const heading = document.querySelector<HTMLElement>('main#main-content h1, main#main-content [role="heading"][aria-level="1"], h1');
                     const viewportWidth = document.documentElement.clientWidth;
                     const documentWidth = document.documentElement.scrollWidth;
-                    if (!main) return { viewportWidth, documentWidth, pageOverflow: documentWidth - viewportWidth, mainPaddingInlineStart: null, mainPaddingInlineEnd: null, headingInsetFromMainContent: null };
+                    if (!main) throw new Error('Rendered route is missing its main content');
                     const mainStyle = getComputedStyle(main);
                     const mainRect = main.getBoundingClientRect();
                     const headingRect = heading?.getBoundingClientRect();
+                    const footer = document.querySelector('main#main-content + footer');
+                    const footerStyle = footer && getComputedStyle(footer);
+                    const targets = Array.from(document.querySelectorAll<HTMLElement>(
+                        'main#main-content :is(.MuiButton-root, .MuiIconButton-root), header .MuiIconButton-root',
+                    )).filter(node => !node.matches(':disabled, [aria-disabled="true"]') && !node.closest('[hidden], [inert], [aria-hidden="true"]'))
+                        .flatMap(node => {
+                            const { width, height } = node.getBoundingClientRect();
+                            if (!width || !height || getComputedStyle(node).visibility !== 'visible') return [];
+                            return [{ name: (node.getAttribute('aria-label') || node.innerText).trim(), width, height }];
+                        });
                     const firstTable = main.querySelector('table');
                     const primaryRows = Array.from(firstTable?.tBodies[0]?.rows ?? []);
                     const thirdRow = primaryRows[2]?.getBoundingClientRect();
@@ -135,6 +147,11 @@ for (const viewport of viewports) {
                         mainPaddingInlineEnd: Number.parseFloat(mainStyle.paddingInlineEnd) || 0,
                         mainPaddingBlockStart: Number.parseFloat(mainStyle.paddingBlockStart) || 0,
                         mainPaddingBlockEnd: Number.parseFloat(mainStyle.paddingBlockEnd) || 0,
+                        footerPaddingInlineStart: footerStyle ? Number.parseFloat(footerStyle.paddingInlineStart) : null,
+                        footerPaddingInlineEnd: footerStyle ? Number.parseFloat(footerStyle.paddingInlineEnd) : null,
+                        touchTargetCount: targets.length,
+                        // Match the shared density test's tolerance for browser float rounding.
+                        undersizedTargets: targets.filter(({ width, height }) => Math.round(Math.min(width, height) * 1000) < 44_000),
                         headingInsetFromMainContent: headingRect ? Math.round((headingRect.left - mainRect.left - inlineStart) * 100) / 100 : null,
                         headingFont: heading ? Number.parseFloat(getComputedStyle(heading).fontSize) : null,
                         standardHeading: Number(Boolean(heading?.hasAttribute('data-ui-page-title'))),
@@ -145,6 +162,7 @@ for (const viewport of viewports) {
                         hasAlert: Number(hasAlert),
                     };
                 });
+                ({ undersizedTargets, ...geometry } = measurement);
 
                 if (capture !== 'before') {
                     const gutters = [geometry.mainPaddingInlineStart, geometry.mainPaddingInlineEnd, geometry.mainPaddingBlockStart, geometry.mainPaddingBlockEnd];
@@ -153,6 +171,15 @@ for (const viewport of viewports) {
                     const expectedFont = viewport.width === 390 ? 20 : 22;
                     if (geometry.standardHeading !== 1 || geometry.headingFont !== expectedFont)
                         issues.push(`${route.id} ${pathName}: page title font ${geometry.headingFont}px, expected shared ${expectedFont}px`);
+                    if (route.path.startsWith('/s/')) {
+                        const expectedFooter = viewport.width < 768 ? 16 : 24;
+                        if (geometry.footerPaddingInlineStart !== expectedFooter || geometry.footerPaddingInlineEnd !== expectedFooter)
+                            issues.push(`${route.id} ${pathName}: footer inset ${geometry.footerPaddingInlineStart}/${geometry.footerPaddingInlineEnd}px, expected ${expectedFooter}px`);
+                    }
+                    if (route.id !== 'R61' && !geometry.touchTargetCount)
+                        issues.push(`${route.id} ${pathName}: no enabled button targets were measured`);
+                    for (const target of undersizedTargets)
+                        issues.push(`${route.id} ${pathName}: target ${target.name} is ${target.width}×${target.height}px, expected at least 44×44px`);
                     if (profiles.get(route.id) === 'list' && viewport.width === 1440 && geometry.hasAlert === 0
                         && typeof geometry.thirdRowBottom === 'number' && geometry.thirdRowBottom > viewport.height)
                         issues.push(`${route.id} ${pathName}: third primary table row is below the initial viewport`);
@@ -163,13 +190,14 @@ for (const viewport of viewports) {
                 issues.push(`${route.id} ${pathName}: ${(error as Error).message}`);
             }
             observations.push({ routeId: route.id, path: pathName, title: route.title, profile: profiles.get(route.id), heading: headingText,
-                state: errorFixtures.has(route.id) ? 'unknown-job' : 'fixture', primaryStatus, rendered: Boolean(headingText), screenshot, ...geometry });
+                state: errorFixtures.has(route.id) ? 'unknown-job' : route.id === 'R61' ? 'missing-challenge' : 'fixture',
+                primaryStatus, rendered: Boolean(headingText), screenshot, ...geometry, undersizedTargets });
         }
 
         const report = {
             schemaVersion: 1,
             task: 'UI028.W28',
-            scope: 'Local React Frontend with synthetic MSW; route smoke and shared shell geometry only',
+            scope: 'React Frontend with synthetic MSW; route identity, profile geometry, shell and visible enabled MUI button targets',
             browser: browserName,
             viewport,
             routeManifest: '../botsales-kit/contracts/route-manifest.json',
@@ -180,9 +208,10 @@ for (const viewport of viewports) {
             observations,
         };
         const output = captureRoot ? path.join(captureRoot, 'routes.json')
-            : path.join(root, 'evidence/frontend-ui-improvements/UI028/W28', `route-geometry-${browserName}-${viewport.width}-current-${evidenceRunId}.json`);
+            : testInfo.outputPath('route-geometry.json');
         fs.mkdirSync(path.dirname(output), { recursive: true });
         fs.writeFileSync(output, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+        await testInfo.attach('route-geometry', { path: output, contentType: 'application/json' });
         console.log(`[w28-route-geometry] ${JSON.stringify({ browser: browserName, width: viewport.width, routes: report.renderedRoutes, issues: issues.length, pageErrors: pageErrors.length, evidence: path.relative(root, output) })}`);
 
         expect(report.renderedRoutes).toBe(manifest.routes.length);

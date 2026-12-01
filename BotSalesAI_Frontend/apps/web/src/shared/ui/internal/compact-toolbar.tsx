@@ -99,7 +99,7 @@ export default function CompactToolbar({ operation, group, cursorParam, search, 
         setParams(next);
         close();
     };
-    return <Stack data-ui-toolbar sx={[afterHeader ? layoutSx.toolbar.insetAfterHeader : layoutSx.toolbar.inset, layoutSx.toolbar.controlGap]}>
+    return <Stack data-ui-toolbar={afterHeader ? 'afterHeader' : 'full'} sx={[afterHeader ? layoutSx.toolbar.insetAfterHeader : layoutSx.toolbar.inset, layoutSx.toolbar.controlGap]}>
         <Stack ref={bar} direction="row" flexWrap="wrap" alignItems="flex-end" sx={layoutSx.toolbar.controlGap}>
             {search}
             {wide && filters.filter(filter => filter.pinned).map(filter => renderFilter(filter, true))}
