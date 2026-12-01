@@ -16,7 +16,7 @@ function inspect(t, source, extras = {}) {
         }),
         'apps/web/src/shared/ui/layout.ts': `export const layoutSx = { form: { fieldGap: { gap: 2 } }, surface: { inset: { p: 2 }, contentGap: { gap: 1 } } } as const;`,
         'apps/web/src/shared/ui/composition.tsx': `export function FormFields(props: any) { return null; } export function SurfaceContent(props: any) { return null; } export function ActionGroup(props: any) { return null; } export function PageSections(props: any) { return null; } export function SectionGrid(props: any) { return null; }`,
-        'apps/web/src/shared/ui/components.tsx': `export function Panel(props: any) { return null; } export function EditDialog(props: any) { return null; } export function QueryState(props: any) { return props.children; }`,
+        'apps/web/src/shared/ui/components.tsx': `export function Panel(props: any) { return null; } export function EditDialog(props: any) { return null; } export function QueryState(props: any) { return props.children; } export function Toolbar(props: any) { return null; } export function Pager(props: any) { return null; }`,
         'apps/web/src/shared/ui/index.ts': `export { Panel as Surface } from './components'; export { FormFields as Fields } from './composition';`,
         'apps/web/src/modules/probe.tsx': source,
         'node_modules/@mui/material/package.json': JSON.stringify({ name: '@mui/material', types: 'index.d.ts' }),
@@ -37,6 +37,55 @@ function inspect(t, source, extras = {}) {
     const bindings = createUiBindings(root, [sourcePath]);
     return inspectComposition(source, 'apps/web/src/modules/probe.tsx', bindings, sourcePath);
 }
+
+test('rejects duplicate spacing after a Toolbar in the same Panel', t => {
+    const result = inspect(t, `import {Panel, Toolbar as Search, QueryState} from '../shared/ui/components';
+        import {PageSections, SurfaceContent as Content} from '../shared/ui/composition';
+        declare const show: boolean; declare const padded: boolean; declare const query: any;
+        export function UI() { return <PageSections>
+            <Panel><Search operation="listWorkItems"/><Content bodyMode="insetDivider"/></Panel>
+            <Panel><>{show && <Search operation="listWorkItems"/>}</><QueryState query={query}>
+                <Content bodyMode={padded ? 'inset' : 'flush'}/>
+            </QueryState></Panel>
+            <Panel><>{show && <><Search operation="listWorkItems"/><Content bodyMode="inset"/></>}</></Panel>
+            <Panel><Search operation="listWorkItems"/><Search operation="listNotifications"/><Content bodyMode="inset"/></Panel>
+            <Panel><Search operation="listNotifications" filterGroup={{}}/><Content bodyMode="inset"/></Panel>
+        </PageSections>; }`);
+    assert.deepEqual(result.issues.map(issue => issue.rule), Array(5).fill('composition.double-sibling-inset'));
+});
+
+test('allows one owner after Toolbar and independent surface insets', t => {
+    const result = inspect(t, `import {Panel, Toolbar} from '../shared/ui/components';
+        import {PageSections, SurfaceContent} from '../shared/ui/composition'; declare const show: boolean;
+        export function UI() { return <PageSections>
+            <Panel><Toolbar operation="listWorkItems"/><SurfaceContent bodyMode="insetDividerAfterToolbar"/></Panel>
+            <Panel><Toolbar operation="listWorkItems"/><SurfaceContent bodyMode="compactOutlined"/></Panel>
+            <Panel><Toolbar operation="listWorkItems"/><Panel><SurfaceContent bodyMode="insetDivider"/></Panel></Panel>
+            <Panel>{show ? <Toolbar operation="listWorkItems"/> : <SurfaceContent bodyMode="insetDivider"/>}</Panel>
+            <Panel><Toolbar operation="listNotifications"/><SurfaceContent bodyMode="inset"/></Panel>
+        </PageSections>; }`);
+    assert.deepEqual(result.issues, [], JSON.stringify(result));
+});
+
+test('gives a titled header and a Pager sole ownership of their content boundaries', t => {
+    const result = inspect(t, `import {Panel, Toolbar, QueryState, Pager} from '../shared/ui/components';
+        import {PageSections, SurfaceContent as Content} from '../shared/ui/composition';
+        declare const show: boolean; declare const query: any;
+        export function UI() { return <PageSections>
+            <Panel title="Work"><>{show && <Toolbar operation="listWorkItems"/>}</></Panel>
+            <Panel title="Commands"><Content bodyMode="inset"/></Panel>
+            <Panel><QueryState query={query}><Content bodyMode="inset"/><Pager page={query.page}/></QueryState></Panel>
+            <Panel title="Work"><Toolbar operation="listWorkItems" inset="afterHeader"/></Panel>
+            <Panel title="Commands"><Content bodyMode="insetAfterHeader"/></Panel>
+            <Panel title="Independent"><Content bodyMode="compactOutlined"/></Panel>
+            <Panel><Content bodyMode="insetBeforePager"/><Pager page={query.page}/></Panel>
+        </PageSections>; }`);
+    assert.deepEqual(result.issues.map(issue => issue.rule), [
+        'composition.double-header-inset',
+        'composition.double-header-inset',
+        'composition.double-pager-inset',
+    ]);
+});
 
 test('P10/P15 catch alias and neutral-wrapper duplicate insets through fragments and conditionals', t => {
     const result = inspect(t, `import {Panel} from '../shared/ui/components';

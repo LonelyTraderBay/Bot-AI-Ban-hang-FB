@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import ts from 'typescript';
+import operations from '../packages/contracts/src/operations.json' with { type: 'json' };
 import { isScriptSource, uiSourceFiles } from './ui-source-files.mjs';
 import { auditUiImportScope } from './ui-import-scope.mjs';
 import { createUiBindings } from './ui-bindings.mjs';
@@ -23,7 +24,7 @@ export const bodyModes = {
     Panel: new Set(['flush', 'inset']),
     FormFields: new Set(['flush', 'inset', 'outlined']),
     FieldGroup: new Set(['flush', 'toolbar']),
-    SurfaceContent: new Set(['flush', 'inset', 'insetDivider', 'compactOutlined', 'compactControlOutlined']),
+    SurfaceContent: new Set(['flush', 'inset', 'insetDivider', 'insetDividerAfterToolbar', 'insetAfterHeader', 'insetBeforePager', 'compactOutlined', 'compactControlOutlined']),
     ActionGroup: new Set(['flush', 'header']),
 };
 export const finiteProps = {
@@ -33,6 +34,7 @@ export const finiteProps = {
     SurfaceContent: { rhythm: new Set(['content', 'dividedRows']), beforeGap: new Set(['surface']), afterGap: new Set(['notice']) },
     ActionGroup: { density: new Set(['compact', 'comfortable']), beforeGap: new Set(['form', 'surface', 'detail']), afterGap: new Set(['section', 'notice']) },
     EditDialog: { density: new Set(['compact', 'comfortable']) },
+    Toolbar: { inset: new Set(['full', 'afterHeader']) },
     PageSections: { rhythm: new Set(['section', 'major']), beforeGap: new Set(['section']) },
     SectionGrid: { rhythm: new Set(['section', 'content']), component: new Set(['div', 'ul']) },
 };
@@ -40,7 +42,7 @@ export const insetModes = {
     Panel: new Set(['inset']),
     FormFields: new Set(['inset', 'outlined']),
     FieldGroup: new Set(['toolbar']),
-    SurfaceContent: new Set(['inset', 'insetDivider', 'compactOutlined', 'compactControlOutlined']),
+    SurfaceContent: new Set(['inset', 'insetDivider', 'insetDividerAfterToolbar', 'insetAfterHeader', 'insetBeforePager', 'compactOutlined', 'compactControlOutlined']),
     ActionGroup: new Set(['header']),
 };
 export const independentSurfaceModes = {
@@ -220,6 +222,9 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
     };
     const hasPanelBoundary = opening => opening.attributes.properties.some(item => ts.isJsxAttribute(item) && ['beforeGap', 'afterGap'].includes(item.name.getText(sf)));
     const panelGapReported = new Set();
+    const siblingInsetReported = new Set();
+    const headerInsetReported = new Set();
+    const pagerInsetReported = new Set();
     const sectionOwnerCache = new WeakMap();
     const panelRootCache = new WeakMap();
     const jsxOpening = element => ts.isJsxElement(element) ? element.openingElement : ts.isJsxSelfClosingElement(element) ? element : undefined;
@@ -286,6 +291,32 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         const tag = description.exportName || jsxTag(opening);
         if (description.isPanel) {
             const token = { kind: 'panel', node: opening, boundary: hasPanelBoundary(opening) };
+            return { first: [token], last: [token], empty: false };
+        }
+        if (description.owner === 'components' && tag === 'Toolbar' || !bindings && shared.get(jsxTag(opening)) === 'Toolbar') {
+            const operationIds = literalValues(attributeExpression(attribute(opening, 'operation')));
+            const hasNoSearch = operationIds && [...operationIds].every(id =>
+                Object.hasOwn(operations, id) && !operations[id].queryParameters.some(parameter => parameter.name === 'q'));
+            if (hasNoSearch && !attribute(opening, 'filterGroup')) {
+                // Toolbar returns these controls directly when search is unavailable.
+                const controls = ['extra', 'filters'].map(name => attributeExpression(attribute(opening, name))).filter(Boolean);
+                return summarizeChildren(controls, seen, depth);
+            }
+            const inset = literalValues(attributeExpression(attribute(opening, 'inset')));
+            const token = { kind: 'toolbar', node: opening, leadingInset: !inset || inset.has('full') };
+            return { first: [token], last: [token], empty: false };
+        }
+        if (description.owner === 'components' && tag === 'Pager' || !bindings && shared.get(jsxTag(opening)) === 'Pager') {
+            const token = { kind: 'pager', node: opening };
+            return { first: [token], last: [token], empty: false };
+        }
+        if (description.composition === 'SurfaceContent') {
+            const token = {
+                kind: 'surface-content',
+                node: opening,
+                leadingInset: ['inset', 'insetDivider', 'insetBeforePager'].some(mode => description.modes?.has(mode)),
+                trailingInset: ['inset', 'insetAfterHeader'].some(mode => description.modes?.has(mode)),
+            };
             return { first: [token], last: [token], empty: false };
         }
         if (isSectionGapOwner(opening)) {
@@ -365,21 +396,57 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         }
         return false;
     }
-    function checkSiblingPanelGaps(container) {
+    function isPanelFlow(container) {
+        for (let current = container; current; current = current.parent) {
+            if (ts.isJsxAttribute(current) || ts.isFunctionLike(current)) return false;
+            if (!ts.isJsxElement(current)) continue;
+            const description = describeJsx(current.openingElement);
+            if (description.isPanel) return true;
+            if (!description.transparent) return false;
+        }
+        return false;
+    }
+    function checkRenderedSiblingSpacing(container) {
         if (!(ts.isJsxElement(container) || ts.isJsxFragment(container))) return;
         const children = [...container.children];
         const visibleChildren = children.filter(child => !ts.isJsxText(child) || child.text.trim());
-        if (visibleChildren.length < 2 || !visibleChildren.some(child => mayProducePanelRoot(child))) return;
-        if (isInsideSectionOwner(container)) return;
-        let previous = [null];
+        const opening = jsxOpening(container);
+        const title = opening && attribute(opening, 'title');
+        const panelHeader = title && describeJsx(opening).isPanel;
+        if (visibleChildren.length < (panelHeader ? 1 : 2)) return;
+        const checkPanelGaps = visibleChildren.some(child => mayProducePanelRoot(child)) && !isInsideSectionOwner(container);
+        const checkPanelInsets = isPanelFlow(container);
+        if (!checkPanelGaps && !checkPanelInsets) return;
+        let previous = [panelHeader ? { kind: 'panel-header', node: title } : null];
         for (const child of children) {
             const summary = summarizeFlow(child);
             for (const prior of previous) for (const first of summary.first) {
-                if (prior?.kind === 'panel' && first.kind === 'panel' && !prior.boundary && !first.boundary) {
+                if (checkPanelGaps && prior?.kind === 'panel' && first.kind === 'panel' && !prior.boundary && !first.boundary) {
                     const key = first.node.getStart(sf);
                     if (!panelGapReported.has(key)) {
                         panelGapReported.add(key);
                         addIssue(first.node, 'composition.missing-sibling-gap', 'Peer Panels in the rendered sibling flow need one section-gap owner: wrap them in PageSections or declare one supported Panel boundary.');
+                    }
+                }
+                if (checkPanelInsets && prior?.kind === 'toolbar' && first.kind === 'surface-content' && first.leadingInset) {
+                    const key = first.node.getStart(sf);
+                    if (!siblingInsetReported.has(key)) {
+                        siblingInsetReported.add(key);
+                        addIssue(first.node, 'composition.double-sibling-inset', 'Toolbar owns the vertical separation in this Panel. Use a SurfaceContent mode without a leading inset.');
+                    }
+                }
+                if (prior?.kind === 'panel-header' && first.leadingInset) {
+                    const key = first.node.getStart(sf);
+                    if (!headerInsetReported.has(key)) {
+                        headerInsetReported.add(key);
+                        addIssue(first.node, 'composition.double-header-inset', 'Panel header owns the vertical separation. Use Toolbar inset="afterHeader" or SurfaceContent bodyMode="insetAfterHeader".');
+                    }
+                }
+                if (checkPanelInsets && prior?.trailingInset && first.kind === 'pager') {
+                    const key = first.node.getStart(sf);
+                    if (!pagerInsetReported.has(key)) {
+                        pagerInsetReported.add(key);
+                        addIssue(first.node, 'composition.double-pager-inset', 'Pager owns the vertical separation from this list. Use SurfaceContent bodyMode="insetBeforePager".');
                     }
                 }
             }
@@ -390,7 +457,7 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         }
     }
     function jsx(node) {
-        if (ts.isJsxElement(node) || ts.isJsxFragment(node)) checkSiblingPanelGaps(node);
+        if (ts.isJsxElement(node) || ts.isJsxFragment(node)) checkRenderedSiblingSpacing(node);
         if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
             const localName = node.tagName.getText(sf);
             const names = memberPath(node.tagName);

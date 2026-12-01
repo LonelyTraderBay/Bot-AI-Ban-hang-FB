@@ -41,12 +41,19 @@ export function FieldGroup({ bodyMode = 'flush', geometry, ...props }: FlowProps
 
 /** Related content inside a surface; each supported appearance has live consumers. */
 export function SurfaceContent({ bodyMode = 'flush', rhythm = 'content', beforeGap, afterGap, geometry, ...props }: FlowProps & {
-    bodyMode?: 'flush' | 'inset' | 'insetDivider' | 'compactOutlined' | 'compactControlOutlined';
+    bodyMode?: 'flush' | 'inset' | 'insetDivider' | 'insetDividerAfterToolbar' | 'insetAfterHeader' | 'insetBeforePager' | 'compactOutlined' | 'compactControlOutlined';
     rhythm?: 'content' | 'dividedRows';
     beforeGap?: 'surface';
     afterGap?: 'notice';
 }) {
-    return <Stack children={props.children} direction={props.direction} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="surface-content" data-ui-rhythm={rhythm} sx={[rhythm === 'dividedRows' ? layoutSx.detail.dividedListGap : layoutSx.surface.contentGap, layoutSx.composition.childBoundaries, (bodyMode === 'inset' || bodyMode === 'insetDivider') && layoutSx.surface.inset, bodyMode === 'insetDivider' && { borderBottom: 1, borderColor: 'divider' }, (bodyMode === 'compactOutlined' || bodyMode === 'compactControlOutlined') && layoutSx.surface.compactInset, bodyMode === 'compactOutlined' && { border: 1, borderColor: 'divider', borderRadius: `${tokens.radius.card}px` }, bodyMode === 'compactControlOutlined' && { border: 1, borderColor: 'divider', borderRadius: visualSx.radius.control }, beforeGap === 'surface' && layoutSx.surface.sectionBefore, afterGap === 'notice' && layoutSx.notice.afterGap, { width: geometry?.width, minWidth: geometry?.minWidth, maxWidth: geometry?.maxWidth, height: geometry?.height, minHeight: geometry?.minHeight, flex: geometry?.flex, gridColumn: geometry?.gridColumn }]}/>;
+    return <Stack children={props.children} direction={props.direction} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="surface-content" data-ui-rhythm={rhythm} sx={[
+        rhythm === 'dividedRows' ? layoutSx.detail.dividedListGap : layoutSx.surface.contentGap,
+        layoutSx.composition.childBoundaries,
+        (bodyMode === 'inset' || bodyMode === 'insetDivider') && layoutSx.surface.inset,
+        (bodyMode === 'insetDividerAfterToolbar' || bodyMode === 'insetAfterHeader') && layoutSx.surface.insetWithoutTop,
+        bodyMode === 'insetBeforePager' && layoutSx.surface.insetBeforePager,
+        (bodyMode === 'insetDivider' || bodyMode === 'insetDividerAfterToolbar') && { borderBottom: 1, borderColor: 'divider' },
+        (bodyMode === 'compactOutlined' || bodyMode === 'compactControlOutlined') && layoutSx.surface.compactInset, bodyMode === 'compactOutlined' && { border: 1, borderColor: 'divider', borderRadius: `${tokens.radius.card}px` }, bodyMode === 'compactControlOutlined' && { border: 1, borderColor: 'divider', borderRadius: visualSx.radius.control }, beforeGap === 'surface' && layoutSx.surface.sectionBefore, afterGap === 'notice' && layoutSx.notice.afterGap, { width: geometry?.width, minWidth: geometry?.minWidth, maxWidth: geometry?.maxWidth, height: geometry?.height, minHeight: geometry?.minHeight, flex: geometry?.flex, gridColumn: geometry?.gridColumn }]}/>;
 }
 
 /** Related actions use a finite density; placement is semantic, never pixels. */

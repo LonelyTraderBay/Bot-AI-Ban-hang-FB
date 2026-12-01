@@ -33,7 +33,7 @@ export function PromotionsPage() {
         <PageHeader title="Ưu đãi và combo" subtitle="Chọn các SKU phải có trong đơn, mức giảm và thời gian áp dụng."
             actions={<MutationButton permission="catalog.write" variant="contained" disabled={!asOf} onClick={() => setCreating(true)}>Tạo ưu đãi</MutationButton>} />
         <Panel title="Chương trình ưu đãi" action={<RouteLink to={`/s/${shop.id}/products`}>Sản phẩm</RouteLink>}>
-            <Toolbar operation="listPromotions" placeholder="Tìm tên hoặc mã ưu đãi…" />
+            <Toolbar operation="listPromotions" placeholder="Tìm tên hoặc mã ưu đãi…" inset="afterHeader" />
             <QueryState query={result} pendingProfile="section">{result.data && <>
                 <DataTable mobile={{ layout: 'cards', titleKey: 'name', summaryKeys: ['status', 'dates', 'amount'], actionKey: 'actions' }} label="Chương trình ưu đãi" rows={result.data.data} rowKey={item => item.id}
                     empty="Chưa có chương trình ưu đãi." columns={[
