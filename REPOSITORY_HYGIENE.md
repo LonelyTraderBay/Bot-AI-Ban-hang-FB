@@ -102,3 +102,11 @@ Lượt verify đầu gặp giới hạn PATH của terminal, trước khi chạ
 Workflow vệ sinh đầu tiên tại `bda97f21` đạt Ubuntu nhưng Windows lỗi `Filename too long` trong checkout, chưa chạy test. Log lỗi được giữ; sửa bootstrap Windows bằng `core.longpaths=true` trước checkout, giữ nguyên coverage và evidence lịch sử. Kết quả hosted của bản sửa phải được đối chiếu trên SHA mới.
 
 Fixture Windows dùng đường dẫn tuyệt đối 352–353 ký tự tái hiện được lỗi: `core.longpaths=false` làm clone/checkout exit 128; bật `true` thì exit 0 và hash file khớp. Fixture dùng `* -text` như repository để kiểm byte độc lập với cấu hình xuống dòng của máy.
+
+## Đối soát hồ sơ đo khoảng cách ngày 01/12/2026
+
+Lượt đo lịch sử tại a64c7a25 có 3.602 tệp chưa theo dõi, gồm 2.968 ảnh PNG. Mọi ảnh qua kiểm tra cấu trúc và CRC. Có 1.644 nội dung ảnh khác nhau theo SHA-256. Cả 2.610 cặp đường dẫn và hash ảnh ghi trong các phiếu JSON đều khớp. Bản lưu cục bộ chứa 3.604 tệp, gồm hai script collector đã theo dõi để tiện khôi phục. Tất cả tệp được đọc lại từ ZIP và đối chiếu SHA-256 trước khi dọn checkout.
+
+Dữ liệu thô thuộc lượt đo trước bản sửa. Hồ sơ Git giữ bản tóm tắt, collector và kết quả đo API thật, gồm hai trạng thái rỗng R04 và R39. [Báo cáo Frontend](BotSalesAI_Frontend/evidence/REPORT.md)
+
+Dùng cùng đồ thị Graphify MCP để tra bốn tình huống gồm component dùng chung, collector, bộ kiểm S17 và phiếu API thật. Truy vấn từ khóa lấy đúng 1/7 đường dẫn, với 4.422 token đầu ra. Cách áp dụng hướng dẫn Karpathy đối chiếu Git rồi chỉ rõ điểm bắt đầu cho Graphify lấy đúng 7/7, với 2.388 token đầu ra từ MCP và Git. Tính thêm một lần đọc skill (558 token), tổng là 2.946 token, thấp hơn 33,4%. Phép đo dùng o200k_base và chỉ tính nội dung đã nêu. Hai phiếu JSON về API thật được xác định bằng Git vì đồ thị chỉ lập chỉ mục mã.
