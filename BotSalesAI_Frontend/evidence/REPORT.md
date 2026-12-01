@@ -10,6 +10,8 @@ Ca hồi quy giữ viewport 1.280 px rồi giới hạn Shell còn 390 px để 
 
 Audit tại ngưỡng CI báo 0 phát hiện sau khi cập nhật `cross-spawn` lên `7.1.2` trong hai lockfile và React Router lên `7.18.5` ở Frontend. [cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [React Router route manifest](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f) · [React Router deserializer](https://github.com/advisories/GHSA-qhgm-jj2j-75wj)
 
+Trace Firefox của lượt chạy lại ghi nhận `GET /api/v2/session` trả 200 khoảng 150 ms sau khi bài ma trận phân quyền hết 5 giây chờ `#main-content`. Có thể tái hiện bằng cách làm chậm tải module dịch vụ mô phỏng 5,6 giây. Ma trận dùng helper khởi động demo chung để xác nhận phiên 200 trước khi áp dụng 5 giây chờ Shell và kiểm 441 tổ hợp route/quyền. [Trace Firefox](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46708151313/job/142875131639)
+
 ## Đồng bộ quy định và hồi quy UI R01–R67 · 01/12/2026
 
 Chuẩn UI giữ một điểm vào cho workflow. Bảng 54 route nằm trong phần lịch sử. Phạm vi kiểm hiện hành lấy từ manifest. Kế hoạch dẫn đến hồ sơ S17 hiện hành và giữ kết quả kiểm mật độ cũ theo ngày.
