@@ -137,7 +137,6 @@ Khi thay default, migrate mọi consumer liên quan cùng contract; giữ form r
 | `stats.valueGap` | INTERNAL | Stat value content | `apps/web/src/shared/ui/components.tsx` |
 | `surface.insetWithoutTop` | SPACING | SurfaceContent giữ đệm ngang và đáy khi Toolbar hoặc tiêu đề Panel sở hữu khoảng trên | `apps/web/src/shared/ui/composition.tsx` |
 | `surface.insetBeforePager` | SPACING | SurfaceContent giữ đệm đầu và ngang khi Pager sở hữu khoảng cuối danh sách | `apps/web/src/shared/ui/composition.tsx` |
-| `toolbar.insetAfterHeader` | SPACING | Toolbar giữ đệm ngang và đáy khi tiêu đề Panel sở hữu khoảng đầu | `apps/web/src/shared/ui/components.tsx`, `apps/web/src/shared/ui/internal/compact-toolbar.tsx` |
 | `stats.noteGap` | INTERNAL | Stat value-to-note | `apps/web/src/shared/ui/components.tsx` |
 | `pager.actionsGap` | INTERNAL | Pager action siblings/wrap | `apps/web/src/shared/ui/components.tsx` |
 | `notice.afterGap` | SPACING | Notice boundary to following content | `apps/web/src/modules/bot/index.tsx`, `apps/web/src/modules/catalog/index.tsx`, `apps/web/src/modules/finance/index.tsx`, `apps/web/src/modules/integrations/index.tsx`, `apps/web/src/modules/inventory/index.tsx`, `apps/web/src/modules/knowledge/index.tsx`, `apps/web/src/modules/operations/index.tsx`, `apps/web/src/modules/orders/returns.tsx`, `apps/web/src/modules/reports/index.tsx`, `apps/web/src/modules/workspace/index.tsx`, `apps/web/src/shared/ui/components.tsx`, `apps/web/src/shared/ui/composition.tsx` |

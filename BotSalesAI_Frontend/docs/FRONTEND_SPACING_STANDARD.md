@@ -6,8 +6,6 @@
 
 **Phiên bản:** 1.29 · **Ngày:** 09/10/2026 · **Phạm vi:** toàn bộ mã/cấu hình/đầu vào phục vụ React UI trong checkout Frontend và import closure của nó. SPC-001–075 giữ ID ổn định. [Quy trình thống nhất](#unified-workflow) là đường thực hiện duy nhất; [shared catalog](../apps/web/src/shared/ui/README.md) mô tả CURRENT/TARGET contracts; [plan §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan) quy định thứ tự và trạng thái; [§16.17](FRONTEND_UI_IMPROVEMENT_PLAN.md#preimplementation-review-20261007) giữ rationale của review trước source.
 
-<a id="unified-workflow"></a>
-
 ## 0. Hợp đồng và quy trình UI thống nhất
 
 ### 0.1. Một nguồn cho mỗi quyết định
@@ -116,7 +114,7 @@ Phần này làm rõ cách áp dụng SPC hiện có, không tạo scale, workfl
 
 **Thêm UI về sau:** reuse catalog trước; ghi intent/profile/owner/consumer impact; thêm branch/API mới vào inventory và checks áp dụng; chạy workflow §0.2 trước bàn giao. Không tự sửa hoặc bỏ rules để một patch được PASS. Khi thay chuẩn có lý do thật, sửa tại nguồn này theo SPC-072, cập nhật impact/tests và tài liệu phụ thuộc; không miễn trừ cục bộ.
 
-**Bản phác 8 px đã chốt ngày 28/11/2026.** Phạm vi gồm 67 tuyến trong manifest, trong đó tám tuyến R04/R05/R06/R15/R17/R18/R19/R58 là mẫu và 59 tuyến dùng lại theo họ. Shell dùng 8 px ở cả bốn phía, menu thu về 64 px. Tiêu đề PageHeader dùng 20 px dưới tablet và 22 px từ tablet, tiêu đề khối 16 px, thân bài 14 px, nút nhỏ 13 px và nhãn phụ 12 px. Ưu tiên vùng bấm 44 px, mặt nút tạo và lưu đơn 32 px. Hộp thoại gọn dùng bề ngang tối đa 440 px và lề 16 px. Mỗi họ áp thứ tự nhóm, vùng cuộn và tiêu chí dòng đầu từ mẫu tương ứng trong ma trận route. Các bộ lọc và số liệu dùng nguyên hợp đồng API hiện hành.
+**Tám màn hình tham chiếu của đợt 28/11/2026.** R04/R05/R06/R15/R17/R18/R19/R58 minh họa cách sắp xếp nhóm, vùng cuộn và nội dung đầu tiên theo từng họ màn hình. Khi áp dụng, tra preset tại §4, Shell tại §5 và tiêu chí control/dialog tại §6. Typography dùng giá trị chuẩn qua cầu nối `visual.ts`. Bộ lọc và số liệu lấy từ hợp đồng API hiện hành.
 
 ## 1. Mục tiêu, thẩm quyền và giới hạn
 
@@ -227,6 +225,7 @@ const insetCss = `${tokens.space.lg}px`; // dùng ở raw CSS override, không p
 | `dashboard.summaryRowInset` | 12 px ngang | như mobile | như mobile | Dòng đơn tóm tắt được xuống hàng khi chữ lớn hoặc cửa sổ hẹp |
 | `dashboard.footerFlow` | top/gap 16 | top/gap 16 | top/gap 16 | Dashboard warnings and as-of/shop attribution |
 | `toolbar.inset` | 12 | 12 | 12 | Shared Toolbar |
+| `toolbar.insetAfterHeader` | đầu 0, ngang và đáy 12 | như mobile | như mobile | Toolbar đứng đầu thân Panel có tiêu đề. Panel sở hữu khoảng trên Toolbar. |
 | `toolbar.controlGap` | 8 | 8 | 8 | Shared Toolbar |
 | `table.mobileHintInset` | px 8 / pt 4 | px 8 / pt 4 | px 8 / pt 4 | DataTable báo cuộn khi grid thực sự tràn; bảng cũ giữ hướng dẫn mobile |
 | `table.cellInset` | 8 dọc / 12 ngang | như mobile | như mobile | Theme/DataTable |
@@ -322,7 +321,7 @@ Các role riêng cho Shell/fallback/navigation cũng phải theo identity closur
 
 **SPC-012 — Shell co giãn theo nội dung.** Header min-height 56 mobile, 64 tablet/desktop; border có thể cộng thêm 1 px vào rect ngoài. Desktop rail 240 px, thu gọn còn 64 px với tên truy cập; dưới 1280 dùng drawer. Main fill phần còn lại bằng flex/grid; không lấy `minHeight:80vh` làm preset mọi route. Chiều cao phải tăng khi text/error/draft tăng. Safe-area được cộng đúng owner khi cần, không nhân đôi với padding footer/composer.
 
-Form hiện có max-width 850 là geometry giới hạn độ dài dòng, không là spacing scale. Khi chuyển đổi, giới hạn áp vào đúng form surface với `width:'100%'`, `maxWidth:850`, `minWidth:0` và owner rõ; chỉ giữ 850 khi phù hợp độ dài dòng của form. Surface không vượt container; không để card đầy trang nhưng form dạt trái tạo khoảng trắng không giải thích được. Bảng/report có thể dùng full available width. Không ép một max-width cho cả 54 route.
+Form hiện có max-width 850 là geometry giới hạn độ dài dòng, không là spacing scale. Khi chuyển đổi, giới hạn áp vào đúng form surface với `width:'100%'`, `maxWidth:850`, `minWidth:0` và owner rõ; chỉ giữ 850 khi phù hợp độ dài dòng của form. Surface không vượt container; không để card đầy trang nhưng form dạt trái tạo khoảng trắng không giải thích được. Bảng/report có thể dùng full available width. Chọn chiều rộng theo profile của từng route.
 
 ## 6. Quy tắc theo component/workflow
 
@@ -374,7 +373,7 @@ Mục tiêu 44×44 của sản phẩm cao hơn minimum AA 2.5.8 24×24 có ngo�
 
 **Geometry DetailLine (UX15, v1.29):** owner shared dùng grid với nhãn tối thiểu 8ch, mục tiêu 35% chiều rộng; giá trị dùng phần còn lại và wrap. Khi vùng sử dụng ≤20rem, chuyển thành nhãn trên/giá trị dưới bằng container query. Chữ `ch`/`rem` giữ quan hệ với chữ khi resize; không thêm inset/gap hoặc giảm target. Caption ngắn như “Kênh” không được co tách chữ; caption/code dài vẫn phải wrap và kiểm trên viewport hẹp/native zoom.
 
-## 8. Áp dụng đủ 16 module / 54 route
+## 8. HISTORICAL_SNAPSHOT — 16 module và 54 route trước migration
 
 JSON inventory ghi từng route R01–R54, file/component và target profile; profile là đề xuất từ mục đích route, chưa phải đo browser từng route. Bảng dưới là candidate inventory trước migration, không phải số strict debt hiện tại; xem W-ID evidence trong kế hoạch để biết kết quả mới. Số outside gồm cả nhánh responsive; 0 outside không chứng minh ownership/overflow đúng.
 
@@ -423,7 +422,7 @@ Mỗi ngoại lệ ghi ID, file/component/selector, property/value/units, reason
 |---|---|---|
 | SP-G01 | Generated/token fresh; shared presets không fork scale | `generate:check`, token mapping và checker fixtures |
 | SP-G02 | Không unresolved spacing/ownership violation | AST/style audit + exception review; không chỉ đếm token |
-| SP-G03 | Gutter, inset, gap theo semantic profile | 54 route smoke ở 390 và 1440 CSS px, Chromium/Firefox trong matrix đã chọn; shared contracts đo mép nội dung, tolerance tối đa 0.5 CSS px cho làm tròn |
+| SP-G03 | Gutter, inset, gap theo semantic profile | Smoke trên mọi route trong [manifest hiện hành](../../botsales-kit/contracts/route-manifest.json) ở 390 và 1440 CSS px, Chromium và Firefox. Kiểm hồi quy shared đo các mép nội dung liên quan, tolerance tối đa 0.5 CSS px cho làm tròn. |
 | SP-G04 | Breakpoint/reflow không tràn nội dung thường | Representative profiles ở 320/390/767/768/1024/1279/1280/1440/1920; có form, table, inbox, report, auth, dashboard, dialog |
 | SP-G05 | Text resize/spacing override không mất nội dung | Default/200% và override §7; long Vietnamese labels, IDs, error summary; browser zoom thật có evidence riêng |
 | SP-G06 | Target/focus/scroll vẫn thao tác được | Keyboard Tab/Shift-Tab/Enter/Escape, dialog focus return, sticky, busy/disabled, wrapped actions |

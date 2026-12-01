@@ -656,6 +656,11 @@ test('layout role types, runtime values, consumers and ownership documentation s
     assert.match(designFrontmatter[1], /sharedUiCatalog:\s*["']?apps\/web\/src\/shared\/ui\/README\.md/);
     assert.doesNotMatch(designFrontmatter[1], /^(?:colors|typography|rounded|spacing|components):/m, 'DESIGN metadata must not duplicate canonical token values or component/layout rules');
     assert.match(design, /does not duplicate token values or layout rules/);
+    assert.equal(standard.match(/<a id="unified-workflow"><\/a>/g)?.length, 1, 'UI policy must have a single workflow anchor');
+    const routeGate = standard.split(/\r?\n/).find(line => line.startsWith('| SP-G03 |'));
+    const manifestLink = routeGate?.match(/\]\(([^)]+\/route-manifest\.json)\)/)?.[1];
+    assert.ok(manifestLink, 'SP-G03 must link the current canonical route inventory');
+    assert.equal(path.resolve(root, 'docs', manifestLink), path.resolve(root, '../botsales-kit/contracts/route-manifest.json'));
     assert.match(standard, /leaf paths trong `LayoutSxContract` phải khớp chính xác với object runtime `layoutSx`/);
     assert.match(standard, /phân loại\/rationale `SPACING`, `GEOMETRY` hoặc `INTERNAL`/);
     const registry = catalog.split('## 8. Layout owner crosswalk')[1] || '';

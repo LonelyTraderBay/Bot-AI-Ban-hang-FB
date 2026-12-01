@@ -390,7 +390,7 @@ export function Toolbar({ operation, placeholder = 'Tìm kiếm...', extra, filt
         <CompactToolbar operation={operation} group={filterGroup} cursorParam={cursorParam} search={search} afterHeader={afterHeader} Dialog={EditDialog} />
     </Suspense>;
     if (!supportsSearch) return extra || filters ? <>{extra}{filters}</> : null;
-    return <Stack sx={[toolbarInset, layoutSx.toolbar.controlGap]}>{search}{filters}</Stack>;
+    return <Stack data-ui-toolbar={inset} sx={[toolbarInset, layoutSx.toolbar.controlGap]}>{search}{filters}</Stack>;
 }
 const cursorHistoryByList = new Map<string, Array<string | null>>();
 const MAX_CURSOR_HISTORY_LISTS = 100;

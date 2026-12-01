@@ -198,8 +198,14 @@ export function collectGeometry({ routeId, width, shopScoped, state }) {
         }
     }
     for (const frame of all('[data-ui-toolbar]')) {
-        inset(frame, 'toolbar.inset', 'shared/ui/internal/compact-toolbar.tsx', 'SPC-005', 12);
-        gap(frame, 'toolbar.controlGap', 'shared/ui/internal/compact-toolbar.tsx', 'SPC-005', 8);
+        const afterHeader = frame.dataset.uiToolbar === 'afterHeader';
+        const role = afterHeader ? 'toolbar.insetAfterHeader' : 'toolbar.inset';
+        inset(frame, role, shared, 'SPC-005', afterHeader ? null : 12, 12);
+        if (afterHeader) {
+            note(frame, role, shared, 'SPC-014', 'paddingTop', 0);
+            note(frame, role, shared, 'SPC-005', 'paddingBottom', 12);
+        }
+        gap(frame, 'toolbar.controlGap', shared, 'SPC-005', 8);
     }
     for (const button of all('button.MuiIconButton-root[aria-label^="Sao chép "]', document)) {
         if (button.parentElement.classList.contains('MuiStack-root')) gap(button.parentElement, 'code.inlineGap', shared, 'SPC-005', 4);

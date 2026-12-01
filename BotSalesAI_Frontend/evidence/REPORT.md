@@ -1,5 +1,15 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Đồng bộ quy định và hồi quy UI R01–R67 · 01/12/2026
+
+Chuẩn UI giữ một điểm vào cho workflow. Bảng 54 route nằm trong phần lịch sử. Phạm vi kiểm hiện hành lấy từ manifest. Kế hoạch dẫn đến hồ sơ S17 hiện hành và giữ kết quả kiểm mật độ cũ theo ngày.
+
+Graphify MCP đưa Toolbar thường, Toolbar gọn và collector về đúng owner. Collector trước sửa áp đệm đầu 12 px cho biến thể đứng sau tiêu đề Panel, tạo 12 báo sai ở R63, R64 và R66. Hai Toolbar nay công bố biến thể qua DOM. Collector đo đệm đầu 0 px cho biến thể này và giữ đệm ngang, đáy 12 px. Fixture phát hiện khi đệm đầu trở lại 12 px. Khi đưa lại đệm thừa trong bản demo R64, bài hồi quy báo sai lệch 12 px trên cả Chromium và Firefox, rồi đạt 2/2 sau khi khôi phục bản build.
+
+Ma trận gốc mở **536/536** tổ hợp gồm 67 route, hai trình duyệt và bốn chiều rộng 320/390/768/1.440 CSS px. Lượt sau sửa ghi **30.128** quan sát role trên 268 tổ hợp ở 390/1.440 px, với 0 lệch trong phạm vi collector. Hồi quy Playwright đạt **50/50**, gồm 25 Chromium và 25 Firefox. Gate route đối chiếu địa chỉ, mẫu bố cục, tiêu đề 20/22 px, đệm nội dung 8 px, Footer 16/24 px khi có Shell và 2.766 lượt đo nút đang bật theo ngưỡng 44 × 44 CSS px.
+
+Các ca có dữ liệu hợp lệ R14/R36/R61, trạng thái rỗng R04/R39 và sáu ranh giới tiêu đề–Toolbar được kiểm trên cả hai trình duyệt. Các test chạy trong matrix CI hiện hành. Kết quả dùng dữ liệu demo. S17 giữ IN_PROGRESS và 8 mục bằng chứng mở. [Ma trận và số đo](frontend-ui-improvements/ui-governance-rollout-20261007/S17-ui-governance-67-20261201.json)
+
 ## Rà soát hồ sơ và so sánh GitNexus với Graphify · 01/12/2026
 
 Đã rà 26 đường dẫn của PR #50 trên 16a73960 và kiểm kê 3.604 tệp đo lịch sử. Bản công bố giữ số lượt theo 67 màn hình, kết quả 12 role bổ sung, số đo trích dẫn R04/R37 và mã collector có bài kiểm tra. Ảnh, log và dữ liệu thô tiếp tục nằm trong kho cục bộ. [Phiếu rà soát](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-publication-review-20261201.json) · [Test collector](spacing-remeasure-20261130-a64c7a25/check-collector.mjs)

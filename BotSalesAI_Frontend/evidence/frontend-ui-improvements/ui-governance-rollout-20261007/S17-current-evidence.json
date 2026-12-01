@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "step": "S17",
   "scope": "Governance ledger with current source fingerprints after the CI dependency and selector fixes. Existing command records are historical snapshots, including the prior UI pass; current CI/dependency validation is documented in evidence/ci-push-unblock-20261110. Does not close owner, screen-reader, native zoom or hosted acceptance. UI follow-up 20261110 records current source and limited local demo checks; earlier checks remain historical snapshots. S17 is not UI acceptance. Remaining tables and names 20261110: current synthetic demo results cover the affected routes and bounded lookup behavior; prior records remain historical. PR 20 CI correction 20261111: retained actor ID and updated accessible selectors; select values wrap under text stress. Hosted and native acceptance remain separate. Accessibility follow-up 20261111 records selected native zoom, text resize and service-case results; screen-reader and physical mobile acceptance remain open. Inbox follow-up: desktop native text-only initially found clipped conversation list text; final runs retest after wrapping. Shared dialog heading follow-up 20261111 fixes its accessible name; browser semantics and selected reflow checks are not a screen-reader speech verdict. Two named S17 tables received a scoped mobile reflow on 20261112; the remaining tables and acceptance stay open. Data synchronization follow-up 20261112 updates changed source fingerprints; scoped baseline, tests and limitations are in evidence/data-sync-20261112. S17 remains IN_PROGRESS. Module structure follow-up 20261113 updates only impacted fingerprints; scoped baseline and verification are in evidence/module-structure-20261113. S17 remains IN_PROGRESS. Data synchronization follow-up 20261113 updates impacted source fingerprints; current behavioral evidence is in evidence/data-sync-followup-20261113. S17 remains IN_PROGRESS. Return, approval and receipt synchronization follow-up 20261113 updates affected fingerprints; evidence is in evidence/data-sync-return-receipt-20261113. S17 remains IN_PROGRESS. Pilot shipping and exception queue 20261120 refreshes fingerprints for the affected routes and contracts. See evidence/pilot-shipping-exceptions-20261120/REPORT.md for the scoped mock checks. S17 remains IN_PROGRESS. P1 commerce and inventory routes R64-R67 on 20261120 refresh the affected source fingerprints. Scoped results are in evidence/p1-promotion-payments-inventory-20261120/REPORT.md. BE-05 R32 on 2026-11-21 refreshes the workspace consumer fingerprint after scoped Firefox HTTPS live checks on desktop and at 390px. Results and scope are in BotSalesAI_Backend/BACKEND_PLAN.md, Kết quả kiểm BE-05. Prior S17 checks remain historical. BE-06 on 2026-11-21 refreshes the scoped command recovery consumer fingerprints after a Firefox HTTPS live response-loss test at desktop and 390px. Baseline, exact scope and local outcomes are tracked in BotSalesAI_Backend/BACKEND_PLAN.md, Ket qua kiem BE-06. Dependency update for GHSA-6jcc-5g8w-32mx refreshes three fingerprints after a clean install, a clean npm audit and the FE023 Vietnamese localization checks.",
-  "recordedAt": "2026-11-25T10:18:18.501Z",
+  "recordedAt": "2026-12-01T16:52:30.638Z",
   "status": "IN_PROGRESS",
   "checks": [
     {
@@ -3256,6 +3256,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-publication-review-20261201.json",
         "sha256": "9aec4581ff3cdb99db854a96bd52025fe55f8246b9116d01cae8faa9f28794c4"
       }
+    },
+    {
+      "id": "ui-governance-67-20261201",
+      "command": "npm run build:demo with VITE_E2E_MOCK_CONTROL=1, then Playwright tests/ui028-w28-routes.spec.ts tests/ui61-states.spec.ts tests/ui-frame-density.spec.ts tests/ui-inbox-text-resize.spec.ts --project=chromium --project=firefox with BOTSALES_E2E_RUNTIME=preview",
+      "exitCode": 0,
+      "result": "PASS",
+      "expected": "50 targeted Playwright tests passed across Chromium and Firefox; all 268 manifest cases passed the route/profile guard and the corrected collector found zero role drift at 390/1440 px.",
+      "observed": "50 targeted Playwright tests passed across Chromium and Firefox; all 268 manifest cases passed the route/profile guard and the corrected collector found zero role drift at 390/1440 px.",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-ui-governance-67-20261201.json",
+        "sha256": "396e96ecb5f7bf0b1fd6e2ec8e1c48c5147de85dcefca53f22c1e138732ba9c0"
+      }
     }
   ],
   "coverage": [
@@ -4505,6 +4517,13 @@
       "observed": 67,
       "missing": 0,
       "result": "COMPLETE"
+    },
+    {
+      "name": "ui-governance-67-20261201",
+      "expected": 268,
+      "observed": 268,
+      "missing": 0,
+      "result": "COMPLETE"
     }
   ],
   "baseline": {
@@ -4512,8 +4531,8 @@
     "reason": "S17 validates governance evidence and does not change rendered UI. UI comparison baselines are recorded in S11, S12, S15 and S16 artifacts."
   },
   "sourceFingerprints": {
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/internal/compact-toolbar.tsx": "66517e127b717e816d356f7933a2839cf34c999d8b5433644e6b84b3f1385a20",
-    "BotSalesAI_Frontend/tests/ui-frame-density.spec.ts": "957e69ba64be554cf4497a76888b768fd31cf56dc9aa9be82997acae49608393",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/internal/compact-toolbar.tsx": "c9bfba7bcfac498b31ff2de6efef3bf1ce14a9d76bf142b3232e6af755d167ea",
+    "BotSalesAI_Frontend/tests/ui-frame-density.spec.ts": "4d60a0706c0bc32d98ab95acc00268dcc8e4193673cf3ead70bb98a6d78d25c9",
     "BotSalesAI_Frontend/tests/ui-stat-density.spec.ts": "c7a34bbba9c29c801d0c5105bae916f33a60c3e2889f56f25a4ecb94dbdecce8",
     "botsales-kit/design/tokens.json": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0",
     "botsales-kit/execution/frontend-token-extension-record.json": "f3d09a61cb48590afe73c9718f8a8b7df6b2ab6c6168d224992a6f6e97600cc2",
@@ -4611,11 +4630,11 @@
     "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts": "1ec5a32a482a728d7398290a6d2347b7d2a279646af6f1074fc2821ac9a6b5a0",
     "BotSalesAI_Frontend/apps/web/src/shared/model/scope.tsx": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd",
     "BotSalesAI_Frontend/apps/web/src/shared/model/versioned-draft.ts": "2709b663ed7025ada096328573e30c530e9659389af1b548f2380ee764af794b",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "93b7a915084c8208d4ccb6157ff249d3949465ceac51ec7d42ffba1f7ebeec40",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "ae9666391533ff26b30ed0dbdafd20207e90ccfaa5af4bfb2190085e651d6c35",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/composition.tsx": "6a57436cb555e47037a0e02506f24866765f93f7fdfce4f6623d9957094e23cd",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/draft-conflict.tsx": "1c5b6ace9adf7e3abfdb0c0642e81121478bc319c0ba3497f81e45615f799c91",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/layout.ts": "ffa504ffbe3f0d1422a714bdf2efdd1ddeae47826ff09e6b970984e60bbb0983",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/README.md": "a55dac1ddede616a98f9b195237a404000e02203204103c043a51fc4077f05b1",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/README.md": "329a02e1660a385323e00d8b178ba05f3ef333ecdd9225fb65ba109a6ae2b1ab",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/theme.ts": "bd46086e144b833afc3679fa5407d47284281cd1318281f852f951dbba2990c1",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/visual.ts": "94406ce84eec6dbd28fc4e859d37b87092d81a105f80f5f06231c5adaa7600ae",
     "BotSalesAI_Frontend/apps/web/src/vite-env.d.ts": "17aa6ce5560c5568923f41d3e76cb2691818c85e96dfabc7376311671fc2abac",
@@ -4770,7 +4789,7 @@
     "BotSalesAI_Frontend/tests/ui-panel-layout.spec.ts": "65a6e02de533ea4c6b34cd406049961e0a124119cb9c987fe16f9e095f994d32",
     "BotSalesAI_Frontend/tests/ui-procurement-layout.spec.ts": "2ffdd8eac31f7b384fed1adf32669115784f9b60dfdb92c500b209848b3534a7",
     "BotSalesAI_Frontend/tests/ui-query-state-layout.spec.ts": "18c8d5a9cf2efe91f2c21468bdfb762760339c576c628f6743a920ddc165ca83",
-    "BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs": "45188ca7f57b973717a36adaa55d35a9d276bf72f06f49f9a5b7f0f70a8f2d38",
+    "BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs": "1dfd2c328d95fd96db8ec6a32dbf4e1802a4c533f299f4862b7e706a1e5ed3d2",
     "BotSalesAI_Frontend/tests/ui-shell-layout.spec.ts": "5f6385552e9cd3619e7536c341f8f0e49bfb0753ba008368a2c80d7ae60b9306",
     "BotSalesAI_Frontend/tests/ui-source-scope.test.mjs": "fa3480f50d419ea5abac10ffd43085db09cf21da2b3dbe95f3b99997f50cafee",
     "BotSalesAI_Frontend/tests/ui-toolbar-layout.spec.ts": "f7a4f11c81d5c918ccf85712d572ecadfde4c2137acaddd01c5d16f6409e3630",
@@ -4788,7 +4807,7 @@
     "BotSalesAI_Frontend/tests/ui021-permission-edge.spec.ts": "12864edb069ef36409d0b61c0d2d0a36c3887cb04122c9e93cce1983306507ea",
     "BotSalesAI_Frontend/tests/ui028-w24-inbox-layout.spec.ts": "bf12a940008c7a43c61ea8f454ba041768bae0dbe9a8a937d88a446e7cb41604",
     "BotSalesAI_Frontend/tests/ui028-w25-reports-layout.spec.ts": "4a34d9a525181debc24c23119cf54b7d630a46d3e31a20d57c77aab5bf4738bc",
-    "BotSalesAI_Frontend/tests/ui028-w28-routes.spec.ts": "626e1dc75945f84dc385d08a71e785a370730184f4c11205173b9af8eea3b074",
+    "BotSalesAI_Frontend/tests/ui028-w28-routes.spec.ts": "304a0713c84308c86c88a396655e25cc38df3a6fd6cb0e9ee0baffedcb1424fa",
     "BotSalesAI_Frontend/tests/ui028-w29-reflow.spec.ts": "d30929d22f0177ff59c56c62e9eb2584cb8a3528222bcdd4b0cb486de66bc8fd",
     "BotSalesAI_Frontend/tests/ui028-w30-stress.spec.ts": "25d81fd7359a6ec0d25cf8f1cc7e2b2696d211f5b3033825e3bbd38c87137c20",
     "BotSalesAI_Frontend/tests/ux-confirmation-consumers.test.mjs": "f610f5bce899259d03cca4266db35b0c485e7d6e5f2638e0c104e68a161f43aa",
@@ -4810,7 +4829,7 @@
     "BotSalesAI_Frontend/tests/session/playwright-run-isolation.test.mjs": "f0ec45810157c7f08ee1a6c500fc177663370d0648f8dea63ae62def5786a919",
     "BotSalesAI_Frontend/apps/web/tests/command-read-scope.test.ts": "e9689fb72cb698a91fef79d63d5cf1b5b56761fb65466a3fd619862acc723a0a",
     "BotSalesAI_Frontend/apps/web/tests/pager-retention.test.tsx": "92359f1b834e890304bc537e3bd279635a0164e0da92d4e1d4d4c4b6c03e0ba6",
-    "BotSalesAI_Frontend/evidence/REPORT.md": "f611a495f60d28129d81665c7711a6f87d442218e2b5b36a1f964f4f6391cf15",
+    "BotSalesAI_Frontend/evidence/REPORT.md": "01b95e26b87268839f63fb4b8f548a86de664896c7fbef4e5e14e29b49e8cabe",
     "BotSalesAI_Frontend/tests/ui-overlay-theme.spec.ts": "260b947f94b3834990a44b33e1bb2c4712c0e55d1e7f319bf5ba92def3660c76",
     "BotSalesAI_Frontend/apps/web/src/mocks/service-worker-update-recovery.ts": "62cf0f795b6f0415bb319d4d928eed6fcd6ed8266a546da6828955d4f2dad1b4",
     "BotSalesAI_Frontend/apps/web/tests/service-worker-update-recovery.test.ts": "3a5f1376694d85ad1fb65d8e289685a9d5cdb8d021eea0b0a8301f22d0426b38",
@@ -4820,8 +4839,8 @@
     ".github/scripts/require-success.mjs": "b09391b5ae90a20235748995dda3339e14d84b77a93f9db1476d21ced98bbfe5",
     ".github/scripts/require-success.test.mjs": "1504b7d492b901cf2a515da054f32f01466716b8bf210d682acf5349b0e5878c",
     ".github/workflows/repository-hygiene.yml": "e80f6432c70b2584a20fc5192a6b50386374b3ee00295f7faf02b609b83d6f04",
-    "BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md": "bc4d019bb20d549a563377eb9698e240a2690f524def7f6323185d5a1aeb474e",
-    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "6f3da8679fdd40923cc548d20c71f3d23489548401ca82635d268cd5c1558e68",
+    "BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md": "333d207482a6b4a1237defe93363f024d96e02f5c642bdc91da0bb6384003c4d",
+    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "90bcfa69851e1f049124d48e81c852d19ec7423d1c76b787051154d27c0701c8",
     "BotSalesAI_Frontend/evidence/overview-consistency-20261019/refresh-s17.mjs": "cbd340961e9926c6d467ec4faf24f3ca4d9afd35e8dcf2152c753e7b509d9c18",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/report-warnings.tsx": "907021efd2da1157a68bb3fbf9f0163c4a2e63f1d627596c36d2a7f0d2adc6fe",
     "BotSalesAI_Frontend/apps/web/tests/report-warnings.test.tsx": "8c039cbc9ea2eb9f1ab45ff0d3a3123aff9cc7f156004d37f80f271b410021e5",
@@ -4961,7 +4980,9 @@
     "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-inputs.tsx": "f281499a9763c3add2acbd3f9d73c002bba0078a58de678952a21c40b73d9116",
     "BotSalesAI_Frontend/apps/web/src/modules/orders/order-draft-tab.ts": "14b832b1d1f59a295fad9c22261f5729779c5ff23ab2d2d19410d94d0f6ea514",
     "BotSalesAI_Frontend/apps/web/src/modules/orders/use-conversation-draft.ts": "d9cdf000bc4739833a9dd2288d84b1a06a23be96c4244f1537b3b34ec23bdb49",
-    "BotSalesAI_Frontend/tests/ui-shared-layout-rollout.spec.ts": "26e889269e1eec45116884f98410eedd8da3746187c383c6d39b60fcf868c11d"
+    "BotSalesAI_Frontend/tests/ui-shared-layout-rollout.spec.ts": "26e889269e1eec45116884f98410eedd8da3746187c383c6d39b60fcf868c11d",
+    "BotSalesAI_Frontend/evidence/spacing-remeasure-20261130-a64c7a25/check-collector.mjs": "6adfc9a233507e53cfc25961d0d663314d867c2a5fea93786abe37fb45931b66",
+    "BotSalesAI_Frontend/evidence/spacing-remeasure-20261130-a64c7a25/collect-geometry.mjs": "0aaf42e0b23a584956b65217938af276ca58d993e8cee3378811a8693ef78f51"
   },
   "knownLimits": [
     "Passing provenance checks show that referenced files and logs match recorded hashes; the validator cannot prove that browser evidence is genuine or that a declared observation is semantically correct.",
