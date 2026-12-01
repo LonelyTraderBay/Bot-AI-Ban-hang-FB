@@ -1,5 +1,15 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Hồi quy Inbox khi thu cửa sổ · 02/12/2026
+
+Baseline trên `9f82d112`, R06 chi tiết hội thoại mẫu `cv1`. Trace Chromium ghi nhận `documentElement.scrollWidth = 540` khi viewport đã giảm từ 1.280 xuống 390 CSS px. Ảnh cùng thời điểm vẫn có menu desktop, breadcrumb và ô tìm kiếm, trong khi khung chính đã thu hẹp. Hồi quy W24 chạy lại trên Windows đạt 8/8, nên giữ trace CI làm bằng chứng gốc. [Job và trace Chromium](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46700277803/job/142839368553)
+
+`Shell` sở hữu cột menu và các điều khiển trong header. Cột menu, breadcrumb và tìm kiếm phải thích ứng với chiều rộng thực của Shell. R05 và R06 giữ thao tác chọn hội thoại, bản nháp trình soạn thảo, hộp thông tin khách và các giá trị spacing hiện có. Shell dùng chung giữa các trang cửa hàng, nên cần kiểm bố cục desktop/mobile của header, menu và ma trận route sau thay đổi.
+
+Ca hồi quy giữ viewport 1.280 px rồi giới hạn Shell còn 390 px để tái hiện sai lệch trong trace. Trước sửa, cột menu chiếm 240 px, header rộng 150 px và có `scrollWidth` 300 px, tương ứng mép cuộn ngang ở 540 px. Bản sửa áp dụng bố cục mobile khi Shell hẹp hơn breakpoint tablet chuẩn. Ca kiểm đo header 390 px, thu viewport về 390 px, đối chiếu bản nháp và mở lại menu mobile. [Bài kiểm Inbox](../tests/ui028-w24-inbox-layout.spec.ts)
+
+Audit tại ngưỡng CI báo 0 phát hiện sau khi cập nhật `cross-spawn` lên `7.1.2` trong hai lockfile và React Router lên `7.18.5` ở Frontend. [cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [React Router route manifest](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f) · [React Router deserializer](https://github.com/advisories/GHSA-qhgm-jj2j-75wj)
+
 ## Đồng bộ quy định và hồi quy UI R01–R67 · 01/12/2026
 
 Chuẩn UI giữ một điểm vào cho workflow. Bảng 54 route nằm trong phần lịch sử. Phạm vi kiểm hiện hành lấy từ manifest. Kế hoạch dẫn đến hồ sơ S17 hiện hành và giữ kết quả kiểm mật độ cũ theo ngày.
