@@ -41,8 +41,8 @@ function profileFor(route: Route) {
     return 'collection-or-workflow';
 }
 
-test('Shell keeps an 8px content edge on desktop and mobile', async ({ page }) => {
-    for (const viewport of [{ width: 1280, height: 900, header: 64 }, { width: 390, height: 844, header: 56 }]) {
+test('Shell keeps an 8px content edge and responsive footer inset', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 900, header: 64, footerInset: 24 }, { width: 390, height: 844, header: 56, footerInset: 16 }]) {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
         await expect(page.locator('main#main-content')).toBeVisible();
@@ -87,8 +87,8 @@ test('Shell keeps an 8px content edge on desktop and mobile', async ({ page }) =
         expect(metrics.mainLeft).toBe(metrics.navigationWidth + 8);
         expect(metrics.mainRight).toBe(viewport.width - 8);
         expect(metrics.headerToMain).toBeCloseTo(0, 0);
-        expect(metrics.footerLeft).toBe(metrics.navigationWidth + 8);
-        expect(metrics.footerRight).toBe(viewport.width - 8);
+        expect(metrics.footerLeft).toBe(metrics.navigationWidth + viewport.footerInset);
+        expect(metrics.footerRight).toBe(viewport.width - viewport.footerInset);
         expect(metrics.footerBlockInset).toBe('8px');
         expect(metrics.mainFlexGrow).toBe('1');
         expect(metrics.mainBlockInset).toEqual(['8px', '8px']);
