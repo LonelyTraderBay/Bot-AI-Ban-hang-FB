@@ -6,6 +6,9 @@ let server: Awaited<ReturnType<typeof startDemoServer>>;
 test.beforeAll(async () => { server = await startDemoServer(); });
 test.afterAll(async () => server?.close());
 
+// Firefox can represent a 44 CSS pixel size as 43.999969 in a DOM rectangle.
+const cssPixels = (value: number) => Math.round(value * 1000) / 1000;
+
 test('independent desktop panels follow their own content height', async ({ page }) => {
     const cases = [
         ['reports/marketing', 'Câu hỏi khách thường hỏi'],
@@ -104,7 +107,7 @@ test('R37 keeps one search boundary, usable controls and the shared footer inset
             });
             const condition = `${width}px, ${filtered ? 'exceptions only' : 'all work'}`;
             expect.soft(geometry.gap, condition + ' search to exception row').toBeCloseTo(12, 1);
-            expect.soft(Math.min(...geometry.targets), condition + ' smallest control target').toBeGreaterThanOrEqual(44);
+            expect.soft(cssPixels(Math.min(...geometry.targets)), condition + ' smallest control target').toBeGreaterThanOrEqual(44);
             expect.soft(geometry.pagerInset, condition + ' Pager block padding').toEqual(['12px', '12px']);
             const exceptionInset = width < 768 ? '12px' : '16px';
             expect.soft(geometry.exceptionInsets, condition + ' exception row insets').toEqual(['0px', exceptionInset, exceptionInset, exceptionInset]);
@@ -164,7 +167,7 @@ for (const [route, title] of [
                 return form.getBoundingClientRect().top - Math.max(...[...header.children].map(child => child.getBoundingClientRect().bottom));
             }), `${route} at ${width}px`).toBeCloseTo(12, 1);
             const target = (await search.boundingBox())!;
-            expect.soft(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+            expect.soft(cssPixels(Math.min(target.width, target.height))).toBeGreaterThanOrEqual(44);
         }
     });
 }
@@ -194,7 +197,7 @@ test('R37 commands and R39 notifications keep one inset at their content boundar
                 - list.lastElementChild.getBoundingClientRect().bottom;
         }), `R39 at ${width}px`).toBeCloseTo(12, 1);
         const target = (await next.boundingBox())!;
-        expect.soft(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+        expect.soft(cssPixels(Math.min(target.width, target.height))).toBeGreaterThanOrEqual(44);
     }
 });
 

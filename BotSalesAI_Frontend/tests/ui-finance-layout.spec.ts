@@ -65,7 +65,8 @@ test('R59/R60 money disclosures keep a 44px target in their tables', async ({ pa
                 const rect = button.getBoundingClientRect();
                 return Math.min(rect.width, rect.height);
             }));
-            expect.soft(Math.min(...targetSizes), route + ' at ' + width).toBeGreaterThanOrEqual(44);
+            const smallestTarget = Math.round(Math.min(...targetSizes) * 1000) / 1000;
+            expect.soft(smallestTarget, route + ' at ' + width).toBeGreaterThanOrEqual(44);
         }
         await controls.first().click();
         await expect(page.getByRole('dialog')).toBeVisible();
