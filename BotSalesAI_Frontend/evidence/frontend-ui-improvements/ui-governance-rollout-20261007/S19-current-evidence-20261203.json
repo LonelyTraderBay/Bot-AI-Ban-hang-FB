@@ -100,6 +100,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-shared-contract-current-20261203.log",
         "sha256": "ed8b962ce1acfd2b0789568bc14011a2cb1920f74c525c269c9d61e876f60992"
       }
+    },
+    {
+      "id": "r38-natural-empty-height",
+      "command": "node node_modules/@playwright/test/cli.js test tests/fe020.spec.ts --project=chromium --project=firefox --grep='R38 two empty purchase delegation' --reporter=list,json",
+      "expected": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+      "observed": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r38-geometry-20261203.json",
+        "sha256": "3274ced783751211429e1120c1301de8a286463718d85a7cc3507ba1a59be42f"
+      }
     }
   ],
   "coverage": [
@@ -437,7 +449,7 @@
     "BotSalesAI_Frontend/tests/fe018.spec.ts": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c",
     "BotSalesAI_Frontend/tests/fe019.spec.ts": "1acb908d39457a4b28aca7e75c8cabfc252b71d8b60ec60ac1b68f79bf9b999c",
     "BotSalesAI_Frontend/tests/fe020-source-map.test.mjs": "8d0c9f477965008839c44484a628ff6cf904113af172f95f4314fd3000af3fff",
-    "BotSalesAI_Frontend/tests/fe020.spec.ts": "03c5cf6dc0b4c321ac74f2df60bd84d8513dd0230e3d91d88a4c3cbdf94cc7f3",
+    "BotSalesAI_Frontend/tests/fe020.spec.ts": "4edc8c50a5684c78847beb0a3823962c40803ad3cabf6677fe97f15609da2b24",
     "BotSalesAI_Frontend/tests/fe021.spec.ts": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d",
     "BotSalesAI_Frontend/tests/fixtures/finance-management-network.mjs": "a3b1594efbaa86164b6537a5860af89a07e591b8c959f984fc6fb65485a5463b",
     "BotSalesAI_Frontend/tests/fixtures/master-resource-network.mjs": "912277e26b0f268506b7abc01773d15a354be98659314c1fa3cc3c1ae7e6879c",
@@ -584,6 +596,7 @@
     "The tests used the local built demo and MSW; source-only cases explicitly exercise the dev runtime. They do not verify the real backend, external providers or production data.",
     "No hosted GitHub Actions run, screen-reader speech, physical device or owner acceptance is certified by this S19 record.",
     "A role-state shell fixture is reported separately from an observed API command result.",
-    "The first exploratory run failed and remains in the local artifact archive. Per-case closure uses four full partitions and the FE012 and UI61 state replays on the same hashed build."
+    "The first exploratory run failed and remains in the local artifact archive. Per-case closure uses four full partitions and the FE012 and UI61 state replays on the same hashed build.",
+    "The published 783-case Windows inventories precede the test-only R38 geometry correction. The affected case was rerun on both browsers with identical 51 demo build file fingerprints. Hosted results belong to their own run."
   ]
 }

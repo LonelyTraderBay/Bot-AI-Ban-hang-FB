@@ -100,12 +100,19 @@ test('R38 two empty purchase delegation tables stay compact and the create butto
             await expect(status).toBeVisible();
         }
         await expect(statuses).toHaveText(['Chưa có ủy quyền gửi đơn mua.', 'Chưa có lịch sử hạn mức mua tự động.']);
-        const heights = await statuses.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
-        expect(heights).toEqual([45, 45]);
+        const geometry = await statuses.evaluateAll(nodes => nodes.map(node => {
+            const block = node.getBoundingClientRect();
+            const text = node.querySelector('p')!.getBoundingClientRect();
+            return { height: block.height, textHeight: text.height, topInset: text.top - block.top, bottomInset: block.bottom - text.bottom };
+        }));
+        for (const { topInset, bottomInset } of geometry) {
+            expect(topInset, `R38 ${width}px: space above empty text`).toBeCloseTo(12, 1);
+            expect(bottomInset, `R38 ${width}px: space below empty text`).toBeCloseTo(12, 1);
+        }
         await expect(create).toBeEnabled();
         const { width: targetWidth, height: targetHeight } = (await create.boundingBox())!;
         expect(Math.min(targetWidth, targetHeight)).toBeGreaterThanOrEqual(44);
-        measurements.push({ width, heights, targetWidth, targetHeight });
+        measurements.push({ width, geometry, targetWidth, targetHeight });
     }
     await info.attach('delegation-empty-geometry', { body: JSON.stringify(measurements), contentType: 'application/json' });
     await create.click();

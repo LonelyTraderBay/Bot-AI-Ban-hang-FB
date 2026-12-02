@@ -1,0 +1,197 @@
+{
+  "scope": "LOCAL_FRONTEND_WITH_SYNTHETIC_MSW",
+  "actualRunStartedAt": "2026-12-02T18:37:05.058Z",
+  "source": {
+    "file": "BotSalesAI_Frontend/tests/fe020.spec.ts",
+    "previousSha256": "03c5cf6dc0b4c321ac74f2df60bd84d8513dd0230e3d91d88a4c3cbdf94cc7f3",
+    "sha256": "4edc8c50a5684c78847beb0a3823962c40803ad3cabf6677fe97f15609da2b24"
+  },
+  "demoBuildMatchedArchiveFiles": 51,
+  "command": "node node_modules/@playwright/test/cli.js test tests/fe020.spec.ts --project=chromium --project=firefox --grep='R38 two empty purchase delegation' --reporter=list,json",
+  "expected": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+  "observed": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+  "exitCode": 0,
+  "rawReportSha256": "7a3ad5e34b52935d215e02b4527dbca98121d3455e5d7468430c3803be68d159",
+  "cases": [
+    {
+      "id": "5852b20aa2635f190528-faac8731e6390406ba2d",
+      "browser": "chromium",
+      "result": "passed",
+      "measurements": [
+        {
+          "width": 320,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.484375,
+          "targetHeight": 44
+        },
+        {
+          "width": 390,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.484375,
+          "targetHeight": 44
+        },
+        {
+          "width": 768,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.484375,
+          "targetHeight": 44
+        },
+        {
+          "width": 1440,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.484375,
+          "targetHeight": 44
+        }
+      ]
+    },
+    {
+      "id": "5852b20aa2635f190528-ee81b50df7b0e4b50c74",
+      "browser": "firefox",
+      "result": "passed",
+      "measurements": [
+        {
+          "width": 320,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.48333740234375,
+          "targetHeight": 44
+        },
+        {
+          "width": 390,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.48333740234375,
+          "targetHeight": 44
+        },
+        {
+          "width": 768,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.48333740234375,
+          "targetHeight": 44
+        },
+        {
+          "width": 1440,
+          "geometry": [
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            },
+            {
+              "height": 45,
+              "textHeight": 21,
+              "topInset": 12,
+              "bottomInset": 12
+            }
+          ],
+          "targetWidth": 181.48333740234375,
+          "targetHeight": 44
+        }
+      ]
+    }
+  ],
+  "firstHostedFailure": {
+    "run": 46941037688,
+    "chromiumJob": 143675313532,
+    "firefoxJob": 143675313601,
+    "assertedHeights": [
+      45,
+      45
+    ],
+    "observedHeights": [
+      45,
+      66
+    ],
+    "reason": "The test required one 21 CSS px line for both messages. SPC-021 uses 12 CSS px above and below natural text content."
+  }
+}
