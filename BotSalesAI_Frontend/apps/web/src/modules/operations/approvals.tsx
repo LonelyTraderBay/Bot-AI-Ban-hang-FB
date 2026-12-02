@@ -1,27 +1,25 @@
 import { label as businessLabel } from '@/shared/model/labels';
 import { PageSections } from '../../shared/ui/composition';
-import { ActionGroup, FormFields, SurfaceContent } from '../../shared/ui/composition';
+import { ActionGroup, FormFields } from '../../shared/ui/composition';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 import { visualSx } from '@/shared/ui/visual';
-import { Alert, Box, Button, Checkbox, MenuItem, Stack, TextField, Typography } from '@mui/material';
-import { layoutSx } from '../../shared/ui/layout';
-import type { Approval, BudgetPolicy, PurchaseDelegation, PurchaseDelegationReservation, SupplierOffer } from '@botsales/contracts';
+import { Alert, Button, Checkbox, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import type { Approval, BudgetPolicy, PurchaseDelegation, PurchaseDelegationReservation } from '@botsales/contracts';
+import { ApiError, errorMessage } from '@/shared/api/errors';
 import { useApi, usePagedApi, useCommand } from '@/shared/api/hooks';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
-import { PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, Amount, DetailLine, ConfirmDialog } from '@/shared/ui/components';
+import { PageHeader, Panel, DataTable, QueryState, Pager, Status, MutationButton, EditDialog, ErrorNotice, Amount, DetailLine, ConfirmDialog, LookupLoadMore } from '@/shared/ui/components';
 import { roleNames } from './role-labels';
 import { ApprovalBatchDialog } from './approval-batch';
 
 export function ApprovalsPage() {
     const { shop, session, membership } = useScope();
-    return <ApprovalQueue key={JSON.stringify([shop.id, session.user.id, membership.permissionVersion])}
-        toolbar={<Toolbar operation="listApprovals" />} />;
+    return <ApprovalQueue key={JSON.stringify([shop.id, session.user.id, membership.permissionVersion])} />;
 }
 
-function ApprovalQueue({ toolbar }: { toolbar: ReactNode }) {
+function ApprovalQueue() {
     const { shop } = useScope();
     const canDecide = useCanWrite('approvals.decide');
     const list = useApi('listApprovals', { query: useListQuery('listApprovals') });
@@ -46,16 +44,13 @@ function ApprovalQueue({ toolbar }: { toolbar: ReactNode }) {
         <PageHeader title="Cần phê duyệt" subtitle="Quyết định gắn với đúng nội dung, phiên bản và hạn hiệu lực — không phải một nút đồng ý chung." />
         <PageSections>
             <Panel>
-            {toolbar}
             <QueryState query={list} pendingProfile="section">
                 {list.data && <>
-                    {canDecide && <SurfaceContent beforeGap="surface">
-                        <ActionGroup>
-                            <MutationButton permission="approvals.decide" disabled={!selectedOnPage.length || decide.unresolved || decide.pending} onClick={openBatch}>
-                                Duyệt mục đã chọn ({selectedOnPage.length})
-                            </MutationButton>
-                        </ActionGroup>
-                    </SurfaceContent>}
+                    {canDecide && <ActionGroup>
+                        <MutationButton permission="approvals.decide" disabled={!selectedOnPage.length || decide.unresolved || decide.pending} onClick={openBatch}>
+                            Duyệt mục đã chọn ({selectedOnPage.length})
+                        </MutationButton>
+                    </ActionGroup>}
                     <DataTable mobile={{ layout: 'cards', titleKey: 'action', summaryKeys: ['selection', 'amount', 'state'], actionKey: 'actions' }} label="Yêu cầu phê duyệt" rows={list.data.data} rowKey={entry => entry.id} columns={[
                         ...(canDecide ? [{
                             key: 'selection', label: 'Chọn', render: (entry: Approval) => {
@@ -125,6 +120,41 @@ function ApprovalQueue({ toolbar }: { toolbar: ReactNode }) {
     </>;
 }
 
+const delegationLabels = {
+    agent: 'Vai trò mua hàng chịu trách nhiệm',
+    supplier: 'Nhà cung cấp đã duyệt',
+    warehouse: 'Kho đang hoạt động',
+    offers: 'Báo giá nằm trong phạm vi',
+    budget: 'Ngân sách mua hàng đã bật và được duyệt',
+};
+
+function DelegationFieldStatus({ label, pending, error, children }: {
+    label: string;
+    pending?: boolean;
+    error?: Error | null;
+    children: string;
+}) {
+    const message = error ? errorMessage(error) : pending ? 'Đang tải…' : children;
+    return <Typography variant="body2" color={error ? 'error' : 'text.secondary'} role="status">
+        <strong>{label}</strong>{' · '}{message}
+    </Typography>;
+}
+
+function DelegationLookupActions({ label, lookup }: {
+    label: string;
+    lookup: Pick<ReturnType<typeof usePagedApi>,
+        'error' | 'hasMore' | 'isFetching' | 'isFetchNextPageError' | 'isLoadingMore' | 'loadedCount' | 'loadMore' | 'refetch'>;
+}) {
+    if (lookup.error) {
+        if (lookup.error instanceof ApiError && [403, 404].includes(lookup.error.status)) return null;
+        return <ActionGroup><Button size="small" disabled={lookup.isFetching} onClick={() => {
+            void (lookup.isFetchNextPageError ? lookup.loadMore() : lookup.refetch());
+        }}>Thử lại {label}</Button></ActionGroup>;
+    }
+    if (!lookup.hasMore) return null;
+    return <LookupLoadMore label={label} loadedCount={lookup.loadedCount} hasMore busy={lookup.isLoadingMore} onLoadMore={lookup.loadMore} />;
+}
+
 function PurchaseDelegationsPanel() {
     const { shop, session } = useScope();
     const canRead = useCan('procurement.read');
@@ -136,7 +166,7 @@ function PurchaseDelegationsPanel() {
     const warehouses = usePagedApi('listWarehouses', { query: { status: 'active' } }, canManage);
     const offers = usePagedApi('listSupplierOffers', {}, canManage);
     const budgets = usePagedApi('listBudgetPolicies', {}, canManage);
-    const budgetApprovals = useApi('listApprovals', { query: { limit: 100 } }, canManage);
+    const budgetApprovals = usePagedApi('listApprovals', { query: { limit: 100 } }, canManage);
     const create = useCommand('createPurchaseDelegation', ['listPurchaseDelegations']);
     const update = useCommand('updatePurchaseDelegation', ['listPurchaseDelegations', 'listPurchaseDelegationReservations', 'listReorderRules', 'listPurchaseSuggestions']);
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -151,18 +181,27 @@ function PurchaseDelegationsPanel() {
     const [actionStatus, setActionStatus] = useState<'active' | 'paused' | 'revoked'>('paused');
     const readyAgents = agents.data?.data.filter(agent => agent.kind === 'warehouse_buyer' && agent.humanOwnerId === session.user.id) || [];
     const approvedSuppliers = suppliers.data?.data.filter(supplier => supplier.status === 'approved') || [];
-    const eligibleOffers = offers.data?.data.filter(offer => offer.supplierId === supplierId) || [];
+    const activeWarehouses = warehouses.data?.data || [];
+    const selectedAgent = readyAgents.find(agent => agent.id === agentId);
+    const selectedSupplier = approvedSuppliers.find(supplier => supplier.id === supplierId);
+    const selectedWarehouse = activeWarehouses.find(warehouse => warehouse.id === warehouseId);
+    const eligibleOffers = offers.data?.data.filter(offer => offer.supplierId === selectedSupplier?.id) || [];
+    const selectedOfferIds = offerIds.filter(id => eligibleOffers.some(offer => offer.id === id));
     const procurementBudgets = budgets.data?.data.filter((budget: BudgetPolicy) => budget.kind === 'procurement' && budget.enabled && !!budget.limitAmount && !!budget.approvalId && !!budgetApprovals.data?.meta.asOf && budgetApprovals.data.data.some(approval => approval.id === budget.approvalId && approval.status === 'approved' && approval.resource.type === 'budget_policy' && approval.resource.id === budget.id && approval.resourceVersion === budget.version && Date.parse(approval.expiresAt) > Date.parse(budgetApprovals.data?.meta.asOf || '')) ) || [];
-    const selectedBudget = procurementBudgets.find(budget => budget.id === budgetId);
+    const budgetPending = budgets.isPending || budgetApprovals.isPending;
+    const budgetError = budgets.error || budgetApprovals.error;
+    const availableBudgets = budgetPending || budgetError ? [] : procurementBudgets;
+    const selectedBudget = availableBudgets.find(budget => budget.id === budgetId);
     const validAmount = /^\d+$/.test(maxPerOrder) && Number(maxPerOrder) > 0 && !!selectedBudget?.limitAmount && Number(maxPerOrder) <= Number(selectedBudget.limitAmount.amount);
     const expiryValid = Number.isFinite(Date.parse(expiresAt)) && Date.parse(expiresAt) > Date.now();
-    const canCreate = !!agentId && !!supplierId && !!warehouseId && offerIds.length > 0 && !!selectedBudget && validAmount && expiryValid && !create.pending;
+    const canCreate = !!selectedAgent && !!selectedSupplier && !!selectedWarehouse && selectedOfferIds.length > 0
+        && selectedOfferIds.length === offerIds.length && !!selectedBudget && validAmount && expiryValid && !create.pending;
     const openCreate = () => {
         setAgentId(readyAgents[0]?.id || '');
         setSupplierId('');
-        setWarehouseId(warehouses.data?.data[0]?.id || '');
+        setWarehouseId(activeWarehouses[0]?.id || '');
         setOfferIds([]);
-        setBudgetId(procurementBudgets[0]?.id || '');
+        setBudgetId(availableBudgets[0]?.id || '');
         setMaxPerOrder('300000');
         setExpiresAt(localDateTimeInput(Date.now() + 7 * 24 * 60 * 60 * 1000));
         create.clearError();
@@ -188,10 +227,12 @@ function PurchaseDelegationsPanel() {
     };
 
     if (!canRead) return null;
-    return <Panel title="Ủy quyền gửi đơn mua" subtitle="Chỉ owner cấp quyền; mỗi ủy quyền giới hạn theo người phụ trách, nhà cung cấp, kho, báo giá, ngân sách, hạn mức và thời hạn.">
-        <Box sx={layoutSx.surface.bodyInsetAfterHeader}><SurfaceContent>{__MOCK__ && <Alert severity="info">Đây là worker MSW local xác định. Không gọi AI, nhà cung cấp hoặc thanh toán; trạng thái “đã gửi” chỉ là kết quả mô phỏng.</Alert>}
-        {canManage && <ActionGroup direction="row"><MutationButton permission="procurement.delegation.manage" onClick={openCreate}>Tạo ủy quyền có giới hạn</MutationButton></ActionGroup>}</SurfaceContent></Box>
-        <QueryState query={grants} pendingProfile="section">{grants.data && <DataTable mobile={{ layout: 'cards', titleKey: 'scope', summaryKeys: ['state', 'reason'], actionKey: 'actions' }} label="Ủy quyền gửi đơn mua" rows={grants.data.data} rowKey={grant => grant.id} columns={[
+    return <Panel title="Ủy quyền gửi đơn mua" subtitle="Chỉ owner cấp quyền; mỗi ủy quyền giới hạn theo người phụ trách, nhà cung cấp, kho, báo giá, ngân sách, hạn mức và thời hạn."
+        collectionActions={{
+            notice: __MOCK__ && <Alert severity="info">Đây là worker MSW local xác định. Không gọi AI, nhà cung cấp hoặc thanh toán; trạng thái “đã gửi” chỉ là kết quả mô phỏng.</Alert>,
+            controls: canManage && <MutationButton permission="procurement.delegation.manage" onClick={openCreate}>Tạo ủy quyền có giới hạn</MutationButton>,
+        }}>
+        <QueryState query={grants} pendingProfile="section">{grants.data && <DataTable mobile={{ layout: 'cards', titleKey: 'scope', summaryKeys: ['state', 'reason'], actionKey: 'actions' }} label="Ủy quyền gửi đơn mua" empty="Chưa có ủy quyền gửi đơn mua." rows={grants.data.data} rowKey={grant => grant.id} columns={[
             { key: 'scope', label: 'Phạm vi', render: grant => <Stack><Typography fontWeight={visualSx.typography.fontWeight.strong}>{grantLabel(grant)}</Typography><Typography variant="caption">{grant.offerSnapshots.length} báo giá · tối đa {grant.maxPerOrder.amount} {grant.maxPerOrder.currency} / đơn</Typography><Typography variant="caption">Ngân sách · mã chính sách {grant.budgetPolicyId} · {grant.budgetPeriod} · đến {dateTime(grant.expiresAt, shop.timezone)}</Typography></Stack> },
             { key: 'state', label: 'Trạng thái', render: grant => <Status value={Date.parse(grant.expiresAt) <= Date.now() && grant.status === 'active' ? 'expired' : grant.status}/> },
             { key: 'reason', label: 'Lý do gần nhất', render: grant => grant.lastReason || '—' },
@@ -200,7 +241,7 @@ function PurchaseDelegationsPanel() {
                 {grant.status !== 'revoked' && <MutationButton permission="procurement.delegation.manage" color="error" disabled={update.pending} onClick={() => { setActionGrant(grant); setActionStatus('revoked'); }}>Thu hồi</MutationButton>}
             </ActionGroup> },
         ]}/>}</QueryState>
-        <QueryState query={reservations} pendingProfile="section">{reservations.data && <DataTable mobile={{ layout: 'cards', titleKey: 'purchase', summaryKeys: ['amount', 'period', 'status'] }} label="Lịch sử hạn mức mua tự động" rows={reservations.data.data as PurchaseDelegationReservation[]} rowKey={row => row.id} columns={[
+        <QueryState query={reservations} pendingProfile="section">{reservations.data && <DataTable mobile={{ layout: 'cards', titleKey: 'purchase', summaryKeys: ['amount', 'period', 'status'] }} label="Lịch sử hạn mức mua tự động" empty="Chưa có lịch sử hạn mức mua tự động." rows={reservations.data.data as PurchaseDelegationReservation[]} rowKey={row => row.id} columns={[
             { key: 'purchase', label: 'Đơn mua', render: row => row.purchaseOrderId },
             { key: 'amount', label: 'Số tiền', render: row => <Amount value={row.amount}/> },
             { key: 'period', label: 'Kỳ ngân sách', render: row => row.periodKey },
@@ -209,15 +250,46 @@ function PurchaseDelegationsPanel() {
         <ErrorNotice error={create.error || update.error}/>
         <EditDialog open={dialogOpen} title="Tạo ủy quyền mua hàng" description="Ủy quyền tạo ở trạng thái tạm dừng. Kích hoạt chỉ khả dụng sau khi vai trò, báo giá và ngân sách được kiểm tra lại." onClose={() => setDialogOpen(false)} busy={create.pending} actions={<Button variant="contained" disabled={!canCreate} onClick={() => void saveGrant()}>Tạo ở trạng thái tạm dừng</Button>}>
             <ErrorNotice error={create.error}/>
-            <FormFields>
-                <TextField select label="Vai trò mua hàng chịu trách nhiệm" value={agentId} onChange={event => setAgentId(event.target.value)}>{readyAgents.map(agent => <MenuItem key={agent.id} value={agent.id}>{roleNames[agent.kind]} · {agent.id} · {agent.status === 'paused' ? 'đang tạm dừng' : agent.status}</MenuItem>)}</TextField>
-                {readyAgents.length === 0 && <Typography role="status">Không có vai trò warehouse_buyer do tài khoản hiện tại phụ trách.</Typography>}
-                <TextField select label="Nhà cung cấp đã duyệt" value={supplierId} onChange={event => { setSupplierId(event.target.value); setOfferIds([]); }}>{approvedSuppliers.map(supplier => <MenuItem key={supplier.id} value={supplier.id}>{supplier.name}</MenuItem>)}</TextField>
-                <TextField select label="Kho đang hoạt động" value={warehouseId} onChange={event => setWarehouseId(event.target.value)}>{warehouses.data?.data.map(warehouse => <MenuItem key={warehouse.id} value={warehouse.id}>{warehouse.code} · {warehouse.name}</MenuItem>)}</TextField>
-                <TextField select label="Báo giá nằm trong phạm vi" value={offerIds} slotProps={{ select: { multiple: true } }} onChange={event => setOfferIds(typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value)}>{eligibleOffers.map((offer: SupplierOffer) => <MenuItem key={offer.id} value={offer.id}>{offer.id} · Mã biến thể: {offer.variantId} · {offer.unitCost.amount} {offer.unitCost.currency} · MOQ {offer.minimumQuantity}/{offer.packSize}</MenuItem>)}</TextField>
-                {budgetApprovals.isPending && <Typography role="status">Đang đối chiếu phê duyệt ngân sách…</Typography>}{budgetApprovals.isError && <ErrorNotice error={budgetApprovals.error}/>}<TextField select label="Ngân sách mua hàng đã bật và được duyệt" value={budgetId} onChange={event => setBudgetId(event.target.value)}>{procurementBudgets.map(budget => <MenuItem key={budget.id} value={budget.id}>{budget.id} · {budget.limitAmount?.amount} {budget.limitAmount?.currency} · {budget.period}</MenuItem>)}</TextField>{!budgetApprovals.isPending && !budgetApprovals.isError && procurementBudgets.length === 0 && <Typography role="status">Không có ngân sách mua hàng đang bật, còn hiệu lực phê duyệt và khớp phiên bản.</Typography>}
-                <TextField label="Hạn mức mỗi đơn" type="number" value={maxPerOrder} onChange={event => setMaxPerOrder(event.target.value)} inputProps={{ min: 1, step: 1 }} error={maxPerOrder !== '' && !validAmount} helperText={selectedBudget ? `Không vượt ${selectedBudget.limitAmount?.amount} ${shop.currency}.` : 'Chọn ngân sách đã bật trước.'}/>
-                <TextField label="Hết hạn vào" type="datetime-local" value={expiresAt} onChange={event => setExpiresAt(event.target.value)} error={expiresAt !== '' && !expiryValid}/>
+            <FormFields density="compact">
+                {readyAgents.length > 0 ? <TextField select size="small" label={delegationLabels.agent} value={selectedAgent?.id ?? ''} onChange={event => setAgentId(event.target.value)}>
+                    {readyAgents.map(agent => <MenuItem key={agent.id} value={agent.id}>{roleNames[agent.kind]} · {agent.id} · {agent.status === 'paused' ? 'đang tạm dừng' : agent.status}</MenuItem>)}
+                </TextField> : <DelegationFieldStatus label={delegationLabels.agent} pending={agents.isPending} error={agents.error}>
+                    {agents.hasMore ? 'Chưa thấy vai trò mua hàng của bạn trong phần đã tải.' : 'Chưa có vai trò mua hàng do bạn phụ trách.'}
+                </DelegationFieldStatus>}
+                <DelegationLookupActions label="vai trò mua hàng" lookup={agents} />
+                {approvedSuppliers.length > 0 ? <TextField select size="small" label={delegationLabels.supplier} value={selectedSupplier?.id ?? ''} slotProps={{ select: { displayEmpty: true } }}
+                    onChange={event => { setSupplierId(event.target.value); setOfferIds([]); }}>
+                    <MenuItem value="" disabled>Chọn nhà cung cấp</MenuItem>
+                    {approvedSuppliers.map(supplier => <MenuItem key={supplier.id} value={supplier.id}>{supplier.name}</MenuItem>)}
+                </TextField> : <DelegationFieldStatus label={delegationLabels.supplier} pending={suppliers.isPending} error={suppliers.error}>
+                    {suppliers.hasMore ? 'Chưa thấy nhà cung cấp đã duyệt trong phần đã tải.' : 'Chưa có nhà cung cấp đã duyệt.'}
+                </DelegationFieldStatus>}
+                <DelegationLookupActions label="nhà cung cấp" lookup={suppliers} />
+                {activeWarehouses.length > 0 ? <TextField select size="small" label={delegationLabels.warehouse} value={selectedWarehouse?.id ?? ''} onChange={event => setWarehouseId(event.target.value)}>
+                    {activeWarehouses.map(warehouse => <MenuItem key={warehouse.id} value={warehouse.id}>{warehouse.code} · {warehouse.name}</MenuItem>)}
+                </TextField> : <DelegationFieldStatus label={delegationLabels.warehouse} pending={warehouses.isPending} error={warehouses.error}>
+                    {warehouses.hasMore ? 'Chưa thấy kho đang hoạt động trong phần đã tải.' : 'Chưa có kho đang hoạt động.'}
+                </DelegationFieldStatus>}
+                <DelegationLookupActions label="kho đang hoạt động" lookup={warehouses} />
+                {eligibleOffers.length > 0 ? <TextField select size="small" label={delegationLabels.offers} value={selectedOfferIds} slotProps={{ select: { multiple: true } }}
+                    onChange={event => setOfferIds(typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value)}
+                    helperText={selectedOfferIds.length === offerIds.length ? undefined : 'Một số báo giá đã thay đổi. Chọn lại báo giá.'}>
+                    {eligibleOffers.map(offer => <MenuItem key={offer.id} value={offer.id}>{offer.id} · Mã biến thể: {offer.variantId} · {offer.unitCost.amount} {offer.unitCost.currency} · MOQ {offer.minimumQuantity}/{offer.packSize}</MenuItem>)}
+                </TextField> : <DelegationFieldStatus label={delegationLabels.offers} pending={!!selectedSupplier && offers.isPending} error={selectedSupplier ? offers.error : null}>
+                    {!selectedSupplier ? 'Chọn nhà cung cấp để xem báo giá.' : offers.hasMore
+                        ? 'Chưa thấy báo giá phù hợp trong phần đã tải.' : 'Nhà cung cấp này chưa có báo giá phù hợp.'}
+                </DelegationFieldStatus>}
+                {selectedSupplier && <DelegationLookupActions label="báo giá" lookup={offers} />}
+                {availableBudgets.length > 0 ? <TextField select size="small" label={delegationLabels.budget} value={selectedBudget?.id ?? ''} onChange={event => setBudgetId(event.target.value)}>
+                    {availableBudgets.map(budget => <MenuItem key={budget.id} value={budget.id}>{budget.id} · {budget.limitAmount?.amount} {budget.limitAmount?.currency} · {budget.period}</MenuItem>)}
+                </TextField> : <DelegationFieldStatus label={delegationLabels.budget} pending={budgetPending} error={budgetError}>
+                    {budgets.hasMore || budgetApprovals.hasMore ? 'Chưa thấy ngân sách hợp lệ trong phần đã tải.' : 'Chưa có ngân sách mua hàng hợp lệ.'}
+                </DelegationFieldStatus>}
+                <DelegationLookupActions label="ngân sách" lookup={budgets} />
+                <DelegationLookupActions label="phê duyệt ngân sách" lookup={budgetApprovals} />
+                {selectedBudget && <TextField size="small" label="Hạn mức mỗi đơn" type="number" value={maxPerOrder} onChange={event => setMaxPerOrder(event.target.value)}
+                    inputProps={{ min: 1, step: 1 }} error={maxPerOrder !== '' && !validAmount} helperText={`Không vượt ${selectedBudget.limitAmount?.amount} ${shop.currency}.`}/>}
+                <TextField size="small" label="Hết hạn vào" type="datetime-local" value={expiresAt} onChange={event => setExpiresAt(event.target.value)} error={expiresAt !== '' && !expiryValid}/>
                 <Typography variant="caption">Bản ghi lưu snapshot giá/MOQ/quy cách và phiên bản ngân sách. Mọi thay đổi trong scope sẽ chặn lần gửi tiếp theo.</Typography>
             </FormFields>
         </EditDialog>

@@ -6,7 +6,7 @@ import {useScope} from '@/shared/model/scope';
 import {useDraftForm,markDraftClean} from '@/shared/model/dirty-drafts';
 import {codePointLength,dateTime} from '@/shared/model/format';
 import {FormFields} from '@/shared/ui/composition';
-import {DataTable,EditDialog,ErrorNotice,QueryState,RouteLink} from '@/shared/ui/components';
+import {PopupSelect, DataTable,EditDialog,ErrorNotice,QueryState,RouteLink} from '@/shared/ui/components';
 
 export function StatementDialog({onClose}:{onClose:()=>void}) {
     const {shop,online}=useScope(),formats=useApi('listStatementFormats');
@@ -36,8 +36,8 @@ export function StatementDialog({onClose}:{onClose:()=>void}) {
         <ErrorNotice error={upload.error||previewCommand.error||bank.error||cod.error}/>{error&&<Alert severity="error">{error}</Alert>}
         {jobId?<Alert severity="success" role="status">Đã nhận kết quả nhập. Đối soát và ghi sổ vẫn cần thực hiện theo chứng từ; kiểm chi tiết dòng lỗi tại kết quả nhập.</Alert>:<QueryState query={formats}><FormFields component="form" id="statement-import" noValidate ref={node=>{form.current=node;bind(node);}} data-draft-clean={jobId?'true':undefined} onSubmit={e=>{e.preventDefault();void prepare();}}>
             <TextField select label="Loại bảng" value={kind} onChange={e=>{setKind(e.target.value==='cod'?'cod':'bank');setResource('');setFileId('');clearPreview();}}><MenuItem value="bank">Ngân hàng</MenuItem><MenuItem value="cod">COD</MenuItem></TextField>
-            <TextField select label="Định dạng CSV" value={formatId} onChange={e=>{setFormat(e.target.value);clearPreview();}}>{formats.data?.data.filter(f=>f.kind===kind).map(f=><MenuItem key={f.id} value={f.formatId}>{f.name}</MenuItem>)}</TextField>
-            <TextField id="statement-source" select label="Tài khoản / đơn vị vận chuyển" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'statement-source-label' } }} value={resource} onChange={e=>{setResource(e.target.value);setFileId('');clearPreview();}}><MenuItem value="">Chọn nguồn đối soát</MenuItem>{descriptor?.resourceOptions.map(r=><MenuItem key={r.id} value={r.id}>{r.label}</MenuItem>)}</TextField>
+            <PopupSelect lookup={formats} emptyText="Chưa có định dạng CSV cho loại bảng đã chọn." label="Định dạng CSV" value={formatId} onChange={e=>{setFormat(e.target.value);clearPreview();}}>{formats.data?.data.filter(f=>f.kind===kind).map(f=><MenuItem key={f.id} value={f.formatId}>{f.name}</MenuItem>)}</PopupSelect>
+            <PopupSelect id="statement-source" emptyText={descriptor ? "Chưa có nguồn đối soát phù hợp." : "Chọn định dạng CSV để xem nguồn đối soát."} label="Tài khoản / đơn vị vận chuyển" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'statement-source-label' } }} value={resource} onChange={e=>{setResource(e.target.value);setFileId('');clearPreview();}}><MenuItem value="">Chọn nguồn đối soát</MenuItem>{descriptor?.resourceOptions.map(r=><MenuItem key={r.id} value={r.id}>{r.label}</MenuItem>)}</PopupSelect>
             <Button variant="outlined" onClick={()=>input.current?.click()}>{file?file.name:'Chọn CSV'}</Button><input ref={input} hidden type="file" accept=".csv,text/csv" aria-label="Tệp CSV" onChange={e=>{setFile(e.target.files?.[0]||null);setFileId('');clearPreview();}}/>
             {descriptor&&<Alert severity="info">CSV tối đa {descriptor.maxBytes} byte / {descriptor.maxRows} dòng. Cột bắt buộc: {descriptor.requiredColumns.join(', ')}. <a href={`/samples/${kind==='bank'?'bank-transactions':'cod-settlements'}.csv`} download>Tải CSV mẫu</a></Alert>}
             <TextField label="Mã đợt nhập duy nhất" value={batch} onChange={e=>{setBatch(e.target.value);clearPreview();}} helperText="1–200 ký tự. Nguồn lặp sẽ có lỗi theo từng dòng, không tạo tiền hoặc chứng từ trùng."/>

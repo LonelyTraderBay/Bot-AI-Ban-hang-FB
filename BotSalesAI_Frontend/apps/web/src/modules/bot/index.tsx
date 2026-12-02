@@ -2,16 +2,17 @@ import { ActionGroup, FormFields, SectionGrid, SurfaceContent } from '../../shar
 import { useState } from 'react';
 import { Alert, Box, Button, Chip, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import type { AgentRole, BotConfig, BotRevision, BudgetPolicy, Evaluation, PlaygroundResult } from '@botsales/contracts';
-import { useApi, useCommand } from '../../shared/api/hooks';
+import { ApiError } from '../../shared/api/errors';
+import { useApi, useCommand, usePagedApi } from '../../shared/api/hooks';
 import { useCan, useScope } from '../../shared/model/scope';
 import { useListQuery } from '../../shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
 import { layoutSx } from '../../shared/ui/layout';
-import { Amount, ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '../../shared/ui/components';
+import { PopupSelect, Amount, ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, LookupLoadMore, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '../../shared/ui/components';
 export function BotConfigPage() {
     const { shop } = useScope();
     const get = useApi('getBotConfig');
-    const connections = useApi('listAIConnections', {}, true);
+    const connections = usePagedApi('listAIConnections', { query: { limit: 25 } });
     const versions = useApi('listBotRevisions');
     const update = useCommand('updateBotDraft', ['getBotConfig', 'listBotRevisions', 'getBotRevision']);
     const publish = useCommand('publishBotConfig', ['getBotConfig', 'listBotRevisions', 'getBotRevision']);
@@ -28,6 +29,9 @@ export function BotConfigPage() {
     const publicationBlocked = toolCallingUnsupported || (checkToolCapability && selectedConnection.isPending);
     const unsupportedReason = 'Kết nối đang chọn không hỗ trợ gọi công cụ cho cấu hình này.';
     const [editing, setEdit] = useState<BotConfig | null>(null), [instructions, setInstructions] = useState(''), [connection, setConnection] = useState(''), [budget, setBudget] = useState(''), [steps, setSteps] = useState('4'), [knowledge, setKnowledge] = useState(''), [action, setAction] = useState<'publish' | 'pause' | null>(null), [evalId, setEval] = useState(''), [reason, setReason] = useState(''), [restoreVersion, setRestore] = useState<BotRevision | null>(null);
+    const connectionChoices = connections.data?.data ?? [];
+    const retainedConnection = connection && !connectionChoices.some(choice => choice.id === connection);
+    const canRetryConnections = connections.isError && !(connections.error instanceof ApiError && [403, 404].includes(connections.error.status));
     return <><PageHeader title="Cấu hình Admin" subtitle="Tách cấu hình đang chạy và cấu hình đang soạn. Không bật tự động chỉ vì lưu prompt." actions={<RouteLink to={`/s/${shop.id}/bot/playground`}>Thử bot</RouteLink>}/><QueryState query={get} pendingProfile="section">{b && <Panel title="Cấu hình hiện hành" action={<ActionGroup><Status value={b.status}/></ActionGroup>} bodyMode="inset"><Box><DetailLine label="Bản nháp">{b.draftRevision}</DetailLine><DetailLine label="Bản đang chạy">{b.liveRevision || 'Chưa có'}</DetailLine><DetailLine label="Mã kết nối AI">{b.connectionId || 'Chưa chọn'}</DetailLine><DetailLine label="Giới hạn chi phí mỗi ngày"><Amount wrap value={b.dailyBudget}/></DetailLine><DetailLine label="Giới hạn bước công cụ">{b.maxToolSteps}</DetailLine><DetailLine label="Xuất bản lúc">{dateTime(b.publishedAt, shop.timezone)}</DetailLine><Typography sx={[layoutSx.page.sectionBefore, layoutSx.page.sectionAfter, { whiteSpace: 'pre-wrap' }]}>{b.instructions || 'Chưa có chỉ dẫn.'}</Typography><Alert severity="info">Đơn do AI đề xuất vẫn cần người có quyền kiểm tra và xác nhận. Lưu bản nháp không thay đổi cấu hình đang chạy hoặc tự chốt đơn.</Alert>{connections.data?.data.length === 0 && <Alert severity="info" role="status">Không có kết nối AI trong danh sách hiện tại; mã kết nối cấu hình đang giữ {b.connectionId || 'chưa chọn'} chưa được đối chiếu.</Alert>}{toolCallingUnsupported && <Alert severity="warning" role="status" sx={layoutSx.page.sectionBefore}>{unsupportedReason}</Alert>}<ActionGroup direction="row" beforeGap="form"><MutationButton permission="bot.configure" onClick={() => { setEdit(b); setInstructions(b.instructions); setConnection(b.connectionId || ''); setBudget(b.dailyBudget?.amount || ''); setSteps(String(b.maxToolSteps)); setKnowledge(b.knowledgeRevisionIds.join('\n')); }}>Sửa bản nháp</MutationButton><MutationButton permission="bot.publish" variant="contained" disabled={publicationBlocked} onClick={() => setAction('publish')}>Duyệt & xuất bản</MutationButton><MutationButton permission="bot.publish" color="error" onClick={() => setAction('pause')}>Tạm dừng bot</MutationButton></ActionGroup></Box></Panel>}</QueryState><Panel title="Các phiên bản" beforeGap={"section"}><QueryState query={versions} pendingProfile="section"><DataTable mobile={{ layout: 'cards', titleKey: 'revision', summaryKeys: ['state', 'updated'], actionKey: 'action' }} label="Lịch sử cấu hình AI" rows={versions.data?.data || []} rowKey={r => `${r.id}-${r.revision}`} columns={[
         { key: 'revision', label: 'Phiên bản', render: r => `#${r.revision}` }, { key: 'state', label: 'Trạng thái', render: r => <Status value={r.status}/> }, { key: 'updated', label: 'Cập nhật', render: r => dateTime(r.updatedAt, shop.timezone) },
         {
@@ -54,7 +58,17 @@ export function BotConfigPage() {
             } });
         setEdit(null);
     }
-    catch { /* visible */ } }}>Lưu nháp</Button>}><ErrorNotice error={update.error}/><FormFields ><TextField label="Kết nối AI" select value={connection} onChange={e => setConnection(e.target.value)}>{connections.data?.data.map(c => <MenuItem key={c.id} value={c.id}>{c.name} · {c.status}</MenuItem>)}</TextField><TextField label="Chỉ dẫn tư vấn đã duyệt" multiline minRows={8} value={instructions} onChange={e => setInstructions(e.target.value)}/><TextField label="Mã phiên bản kiến thức (mỗi dòng một mã)" multiline minRows={3} value={knowledge} onChange={e => setKnowledge(e.target.value)}/><TextField label={`Ngân sách ngày (${shop.currency})`} value={budget} onChange={e => setBudget(e.target.value)}/><TextField type="number" label="Số bước công cụ tối đa" value={steps} inputProps={{ min: 0, max: 20 }} onChange={e => setSteps(e.target.value)}/></FormFields></EditDialog>
+    catch { /* visible */ } }}>Lưu nháp</Button>}><ErrorNotice error={update.error}/><FormFields >
+        <PopupSelect label="Kết nối AI" lookup={connections} emptyText="Chưa có kết nối AI để chọn." value={connection} onChange={e => setConnection(e.target.value)}>
+            {retainedConnection && <MenuItem value={connection}>Đang giữ · {selectedConnection.data?.data.id === connection ? selectedConnection.data.data.name : connection}</MenuItem>}
+            {connectionChoices.map(c => <MenuItem key={c.id} value={c.id}>{c.name} · {c.status}</MenuItem>)}
+        </PopupSelect>
+        {connections.hasMore && !connections.isError && <LookupLoadMore label="kết nối AI" loadedCount={connections.loadedCount}
+            hasMore busy={connections.isLoadingMore} onLoadMore={connections.loadMore} />}
+        {canRetryConnections && <ActionGroup><Button size="small" disabled={connections.isFetching} onClick={() => {
+            void (connections.isFetchNextPageError ? connections.loadMore() : connections.refetch());
+        }}>Thử lại danh sách kết nối AI</Button></ActionGroup>}
+        <TextField label="Chỉ dẫn tư vấn đã duyệt" multiline minRows={8} value={instructions} onChange={e => setInstructions(e.target.value)}/><TextField label="Mã phiên bản kiến thức (mỗi dòng một mã)" multiline minRows={3} value={knowledge} onChange={e => setKnowledge(e.target.value)}/><TextField label={`Ngân sách ngày (${shop.currency})`} value={budget} onChange={e => setBudget(e.target.value)}/><TextField type="number" label="Số bước công cụ tối đa" value={steps} inputProps={{ min: 0, max: 20 }} onChange={e => setSteps(e.target.value)}/></FormFields></EditDialog>
  <EditDialog open={action === 'publish'} title="Xuất bản cấu hình đã đánh giá" description={toolCallingUnsupported ? unsupportedReason : undefined} onClose={() => setAction(null)} busy={publish.pending} actions={<Button variant="contained" disabled={publicationBlocked || !evalId || codePointLength(reason) < 5 || publish.pending} onClick={async () => { try {
         await publish.execute({ body: { expectedVersion: b?.version || 1, draftRevision: b?.draftRevision || 1, evaluationRunId: evalId, reason } });
         setAction(null);

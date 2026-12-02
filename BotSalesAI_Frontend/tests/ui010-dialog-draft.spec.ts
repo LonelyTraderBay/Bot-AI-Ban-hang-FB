@@ -12,6 +12,92 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
+test('R54 only blocks navigation and close while the selected request kind differs from its opening value', async ({ page }) => {
+    await page.goto(new URL('/s/shop-demo/customers', demoUrl).toString());
+    await page.getByRole('link', { name: 'Chăm sóc sau bán', exact: true }).click();
+    await page.getByRole('button', { name: 'Tạo yêu cầu', exact: true }).click();
+    const editor = page.getByRole('dialog', { name: 'Yêu cầu mới' });
+    await expect(editor.getByRole('combobox', { name: 'Khách hàng' })).toBeVisible();
+    const kind = editor.getByRole('combobox', { name: 'Loại yêu cầu' });
+    const selectKind = async (name: string) => {
+        await kind.click();
+        await page.getByRole('option', { name, exact: true }).click();
+        await expect(kind).toHaveText(name);
+    };
+    const blocksUnload = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+
+    await selectKind('Khiếu nại');
+    await expect(editor).toHaveAttribute('data-draft-dirty', 'true');
+    expect(await blocksUnload()).toBe(true);
+    await page.goBack();
+    const navigationWarning = page.getByRole('dialog', { name: 'Rời màn hình chưa lưu?' });
+    await expect(navigationWarning).toBeVisible();
+    await navigationWarning.getByRole('button', { name: 'Tiếp tục chỉnh sửa', exact: true }).click();
+    await expect(page).toHaveURL(/\/service-cases$/);
+
+    await selectKind('Câu hỏi');
+    await expect(editor).not.toHaveAttribute('data-draft-dirty', 'true');
+    expect(await blocksUnload()).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(editor).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' })).toHaveCount(0);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/customers$/);
+});
+
+test('R54 preserves the create draft when continuing and clears it after confirmed discard', async ({ page }) => {
+    await page.goto(new URL('/s/shop-demo/service-cases', demoUrl).toString());
+    const trigger = page.getByRole('button', { name: 'Tạo yêu cầu', exact: true });
+    await trigger.click();
+    const editor = page.getByRole('dialog', { name: 'Yêu cầu mới' });
+    const customer = editor.getByRole('combobox', { name: 'Khách hàng' });
+    const order = editor.getByRole('combobox', { name: 'Đơn hàng liên quan (không bắt buộc)' });
+    const kind = editor.getByRole('combobox', { name: 'Loại yêu cầu' });
+    const summary = editor.getByRole('textbox', { name: 'Nội dung' });
+    await customer.click();
+    await page.getByRole('option', { name: 'Linh (khách mẫu)', exact: true }).click();
+    await order.click();
+    const orderOption = page.getByRole('option', { name: /DH-1001/ });
+    const orderText = await orderOption.innerText();
+    await orderOption.click();
+    await kind.click();
+    await page.getByRole('option', { name: 'Khiếu nại', exact: true }).click();
+    const draft = 'Nội dung của yêu cầu chưa lưu';
+    await summary.fill(draft);
+
+    const cancel = editor.getByRole('button', { name: 'Hủy', exact: true });
+    const warning = page.getByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' });
+    await cancel.click();
+    await warning.getByRole('button', { name: 'Tiếp tục sửa', exact: true }).click();
+    await expect(summary).toHaveValue(draft);
+    await expect(customer).toHaveText('Linh (khách mẫu)');
+    await expect(order).toHaveText(orderText);
+    await expect(kind).toHaveText('Khiếu nại');
+
+    await cancel.click();
+    await warning.getByRole('button', { name: 'Bỏ thay đổi', exact: true }).click();
+    await expect(editor).toHaveCount(0);
+    await trigger.click();
+    await expect(summary).toHaveValue('');
+    await expect(customer).toHaveText('Chọn khách hàng');
+    await expect(order).toHaveCount(0);
+    await expect(kind).toHaveText('Câu hỏi');
+});
+
+test('a temporary filter selection does not block leaving its list', async ({ page }) => {
+    await page.goto(new URL('/s/shop-demo/customers', demoUrl).toString());
+    await page.getByRole('link', { name: 'Đơn hàng', exact: true }).click();
+    await page.getByRole('button', { name: 'Bộ lọc', exact: true }).click();
+    const filters = page.getByRole('dialog', { name: 'Bộ lọc đơn hàng' });
+    const status = filters.getByRole('combobox', { name: 'Trạng thái đơn' });
+    await status.click();
+    await page.getByRole('option', { name: 'Chờ xử lý', exact: true }).click();
+    await expect(status).toHaveText('Trạng thái đơn · Chờ xử lý');
+    await expect(filters).not.toHaveAttribute('data-draft-dirty', 'true');
+    await page.goBack();
+    await expect(page).toHaveURL(/\/customers$/);
+});
+
 test('UI010 a discarded confirmation reason is cleared before the dialog opens again', async ({ page }) => {
     const takeoverRequests: string[] = [];
     page.on('request', request => {

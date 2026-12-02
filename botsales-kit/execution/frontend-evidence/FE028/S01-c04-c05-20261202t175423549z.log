@@ -1,0 +1,311 @@
+{
+  "executedAt": "2026-12-02T17:56:41.779Z",
+  "receipt": "FE028.S01",
+  "command": "Evidence ledger reviewed by individual FE-G01..FE-G09 gate in local technical handoff.",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Evidence ledger reviewed by individual FE-G01..FE-G09 gate in local technical handoff. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "08673b312bb0c6ae8c21a60485fa12080219d3e98c776b0c7b65cb9b514c7415"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "0bc5836243b40ce12997d4808b04c1f6715d2232f95e9097d7b4a5f507201020"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "87da490b588469feac7d76fb16c451ff2e2af0eed370edca38c681dae91813e6"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "31de67e1064a96c24bdb4d3d306e9a66697c2ca36e83807d1fef180334ebd4e8"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "route-role-matrix.spec.ts",
+      "title": "^route read access matches canonical permissions for every demo role$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b898981ec1c3af50c09a-15511650e78817cd42f6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "^(the built demo artifact|a thousand synthetic customers)",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-1b893c04986e2c39f112",
+            "line": 40,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-0d4f5ddb33bc54cc411a",
+            "line": 103,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-a6436451eed731bbb1ac",
+            "line": 40,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-bfbcebd892dd8e2b2d24",
+            "line": 103,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-verify.log.exit",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "location": "published"
+    },
+    {
+      "name": "final-ci.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-ci.log",
+      "sha256": "e5fdb92bb4c1e798b59ad3a43ba2dfaf219677b5c9ac966b442bc0f7db63ecc7",
+      "originalSha256": "b0b1f25d95aa028a80cdb2d6b9c577be2a6143ee6b4b9212664aa4923dc96ece",
+      "location": "published"
+    },
+    {
+      "name": "final-ci.log.exit",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-ci.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "location": "published"
+    },
+    {
+      "name": "final-ci-lock.sha256",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-ci-lock.sha256",
+      "sha256": "27476b770c240c4770176d13413ebb9ad2b267df75731c122f17c5215943412b",
+      "originalSha256": "27476b770c240c4770176d13413ebb9ad2b267df75731c122f17c5215943412b",
+      "location": "published"
+    },
+    {
+      "name": "final-audit.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-audit.json",
+      "sha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa",
+      "originalSha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa",
+      "location": "published"
+    },
+    {
+      "name": "final-audit.exit",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-audit.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "location": "published"
+    },
+    {
+      "name": "final-audit-lock.sha256",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-audit-lock.sha256",
+      "sha256": "27476b770c240c4770176d13413ebb9ad2b267df75731c122f17c5215943412b",
+      "originalSha256": "27476b770c240c4770176d13413ebb9ad2b267df75731c122f17c5215943412b",
+      "location": "published"
+    },
+    {
+      "name": "final-route-implementation.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6",
+      "location": "local-only"
+    },
+    {
+      "name": "route-state-role-matrix.json",
+      "file": "BotSalesAI_Frontend/docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda",
+      "originalSha256": "123fa45833fe9eb0e0cec74d0f06424f523e60a2d8cdd9f04393160d462f8836",
+      "location": "published"
+    },
+    {
+      "name": "final-route-states.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-route-states.log",
+      "sha256": "1b03ae12eab79567963f25129adf490297fd529bb74d9a521a68428db3fd721c",
+      "originalSha256": "94056db615fceb39b66c407ca817d8af7132ecbe0b52e8a47f54678863cc5e16",
+      "location": "published"
+    },
+    {
+      "name": "fe006-native-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "ae93d1c411371478e297577251321396694b57c90aabe4feb09b3f1f6af1ad9e",
+      "location": "local-only"
+    },
+    {
+      "name": "fe006-visual-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/fe006-visual-final.json",
+      "sha256": "bd4832f8743b47b52ed36d940ed913e0038439b577cddfebced46adcb9ee8c2a",
+      "originalSha256": "2dec4b0b068b38939b76d5f96432fee9414f140754006eb3d7048428fdb84bab",
+      "location": "published"
+    },
+    {
+      "name": "S19-handoff-20261203.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md",
+      "sha256": "8ec493b43a5941d1f29f3f680e232ffc10522af8374fc81dc2b46eceb024fca2",
+      "originalSha256": "ea5512303a767647405d239b41794cfd928a5b477131308a3db828bb28cc018b",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

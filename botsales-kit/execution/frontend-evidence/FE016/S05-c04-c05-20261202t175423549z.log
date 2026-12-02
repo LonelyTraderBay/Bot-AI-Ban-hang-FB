@@ -1,0 +1,777 @@
+{
+  "executedAt": "2026-12-02T17:55:25.151Z",
+  "receipt": "FE016.S05",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Both engines exercise narrow/mobile and keyboard draft navigation, exact cursor/query history, label readability and attachment flows. Terminal cases passed 68/68.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/inbox/index.tsx",
+      "sha256": "8d8b848fd9b67d86a8ee77fdd4100f23fd279151393f273147af9d8357021de3"
+    },
+    {
+      "path": "apps/web/src/modules/inbox/conversation-components.tsx",
+      "sha256": "fbae79b147a37d09e2b45fd7f2786fdc50b8dc5c8dea93e530f00ce557d0eecd"
+    },
+    {
+      "path": "apps/web/src/modules/orders/conversation-draft-panel.tsx",
+      "sha256": "5325084037fffb9bb3f89999d7789577541789e93df87a14c8c24c1539938ba5"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/files.ts",
+      "sha256": "7750a9eccf136ee653fa4594d72b3919e3fc9b63237ac5b0f6b8994161cda78d"
+    },
+    {
+      "path": "apps/web/src/mocks/conversation-drafts.ts",
+      "sha256": "8a65520bba515acfc01856d56ba330d1faf7df6d9c9c35d1d46302110395b352"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "b9611c7110aaf1b4ec2a5ea050a0162da356a393d98c5d3914cd9b4298c6e2a3"
+    },
+    {
+      "path": "tests/fe016.spec.ts",
+      "sha256": "d387fb5a7d20c00a036ae8f6443b971acf8ca6345aca97d1da6c2840a368f26d"
+    },
+    {
+      "path": "tests/ui-inbox-parity.spec.ts",
+      "sha256": "a8dfcee1e0831759a520cfb68d2abd58b33a9310bd9587880ef89b7b65722e36"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe016.spec.ts",
+      "title": "^(?:UI015 inbox stays within narrow viewports without demo controls|FE016 conversation fills desktop height and keeps its composer usable|FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft|FE016 drawer keeps the selected assignee and submits the assignment once|FE016\\.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details|Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery|FE016\\.AC01 list cursor is isolated from message cursor and restored on back navigation|UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change|SC-036 prepends older messages without moving the reading position or announcing them as new|UI002 mobile keeps the list page while messages page and Back restores it|UI002 Inbox search resets only the list cursor while a message page is open|UI002 deep link, refresh and mobile Back preserve their own cursors|UI002 list and message panel errors remain isolated|UI002 send, invalidation and resync keep both cursors and send only once|FE016\\.AC01 takeover and reply use current versions and show API send state without claiming delivery|FE016\\.AC02 internal notes render HTML-like text inert and feedback creates only a review draft|FE016\\.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends|FE016\\.AC04 role without customer/order permissions cannot open those cross-module references|FE016\\.S03 stale takeover preserves reason and reports the version conflict|FE016\\.B05 cross-sell reads effective promotions without changing the conversation or order|FE016\\.B08 capability-driven image, voice and document media upload and send by scoped file IDs|FE016\\.B09 pending media send preserves newer text and blocks blind retry after unknown outcome|FE016\\.B10 a channel without an explicit media policy keeps text composer and denies attachments|FE027\\.B03 order capture links the active customer and conversation into the manual order form|FE027\\.B04 automatic order confirmation stays unavailable until policy and customer evidence exist)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "84a836a5364b05e4ab7c-242085bc03af3755a779",
+            "line": 93,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI015 inbox stays within narrow viewports without demo controls"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-6dabf314d8c6a4f8710c",
+            "line": 116,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 conversation fills desktop height and keeps its composer usable"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-3357c01049c4406e172b",
+            "line": 236,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-2d294f95889209c2b60e",
+            "line": 311,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 drawer keeps the selected assignee and submits the assignment once"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-da89eb1ced104f082c66",
+            "line": 337,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-4c5361c6c96fa6ce17cb",
+            "line": 365,
+            "titlePath": [
+              "fe016.spec.ts",
+              "Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-543ddaffda2eeee983ec",
+            "line": 438,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 list cursor is isolated from message cursor and restored on back navigation"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-8a7052b90e84bda9e254",
+            "line": 457,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-b8db5cc4cec1739610ef",
+            "line": 552,
+            "titlePath": [
+              "fe016.spec.ts",
+              "SC-036 prepends older messages without moving the reading position or announcing them as new"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-3fe5348efa8bb1330cfc",
+            "line": 605,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 mobile keeps the list page while messages page and Back restores it"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-93c4bc5099ed07cba9ec",
+            "line": 649,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 Inbox search resets only the list cursor while a message page is open"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-633065df72232e1177b9",
+            "line": 706,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 deep link, refresh and mobile Back preserve their own cursors"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-da378343c9fc0bbe0975",
+            "line": 760,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 list and message panel errors remain isolated"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5d1b21c5b399ece48fd1",
+            "line": 784,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 send, invalidation and resync keep both cursors and send only once"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-437f9c962391a6602898",
+            "line": 844,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 takeover and reply use current versions and show API send state without claiming delivery"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-4bb41bf93e9053aa85f2",
+            "line": 871,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC02 internal notes render HTML-like text inert and feedback creates only a review draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-f223d4b103dbdace2ffd",
+            "line": 904,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-b3f583461c14571a9a67",
+            "line": 930,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC04 role without customer/order permissions cannot open those cross-module references"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-bcf038d969ee001b5c0a",
+            "line": 942,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.S03 stale takeover preserves reason and reports the version conflict"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-4c45a795cee7ea15ddb8",
+            "line": 958,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B05 cross-sell reads effective promotions without changing the conversation or order"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5781d49e58fafc52e299",
+            "line": 975,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B08 capability-driven image, voice and document media upload and send by scoped file IDs"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-606716f942ac03d53a44",
+            "line": 1066,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B09 pending media send preserves newer text and blocks blind retry after unknown outcome"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5e53e1fb26e2cc3f625b",
+            "line": 1110,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B10 a channel without an explicit media policy keeps text composer and denies attachments"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-a4829c56285546ce6c37",
+            "line": 1167,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE027.B03 order capture links the active customer and conversation into the manual order form"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-8784e8ea8a8eddd20efa",
+            "line": 1178,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE027.B04 automatic order confirmation stays unavailable until policy and customer evidence exist"
+            ],
+            "result": "passed"
+          }
+        ],
+        "firefox": [
+          {
+            "id": "84a836a5364b05e4ab7c-b5ca737f6691b04d241b",
+            "line": 93,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI015 inbox stays within narrow viewports without demo controls"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-a538955165e852c8708f",
+            "line": 116,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 conversation fills desktop height and keeps its composer usable"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-b5b6c36c7f4c6419b607",
+            "line": 236,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-3802951065985a762e03",
+            "line": 311,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016 drawer keeps the selected assignee and submits the assignment once"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-8774f03a23a9299a2b9c",
+            "line": 337,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-51a16206e458a594274b",
+            "line": 365,
+            "titlePath": [
+              "fe016.spec.ts",
+              "Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-c640571c4d39d6177c96",
+            "line": 438,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 list cursor is isolated from message cursor and restored on back navigation"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-e0ee8828cf5cb52f6cc8",
+            "line": 457,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-29c36a44a9b913602304",
+            "line": 552,
+            "titlePath": [
+              "fe016.spec.ts",
+              "SC-036 prepends older messages without moving the reading position or announcing them as new"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-2e9c690bad44cbc9a5fc",
+            "line": 605,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 mobile keeps the list page while messages page and Back restores it"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5acce80c28ca8e329290",
+            "line": 649,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 Inbox search resets only the list cursor while a message page is open"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-61d5845180c5f038a648",
+            "line": 706,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 deep link, refresh and mobile Back preserve their own cursors"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-1c2a3538cbcb9ab01c35",
+            "line": 760,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 list and message panel errors remain isolated"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-af61b4ddd38b7f43ccb0",
+            "line": 784,
+            "titlePath": [
+              "fe016.spec.ts",
+              "UI002 send, invalidation and resync keep both cursors and send only once"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-c52ded49ae5d755c6b93",
+            "line": 844,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC01 takeover and reply use current versions and show API send state without claiming delivery"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-c0709def64af837d1c87",
+            "line": 871,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC02 internal notes render HTML-like text inert and feedback creates only a review draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-7db711f8a86a7ed3efa6",
+            "line": 904,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-84806c24ff3f7226f95f",
+            "line": 930,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.AC04 role without customer/order permissions cannot open those cross-module references"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-218a98a4e3d2e616e82b",
+            "line": 942,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.S03 stale takeover preserves reason and reports the version conflict"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5217ad775ee6ca6f92f1",
+            "line": 958,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B05 cross-sell reads effective promotions without changing the conversation or order"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-5e7d442e2c41cefff92b",
+            "line": 975,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B08 capability-driven image, voice and document media upload and send by scoped file IDs"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-d8afa1255b0804a2a4a2",
+            "line": 1066,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B09 pending media send preserves newer text and blocks blind retry after unknown outcome"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-7b07e7df97fa7885bca5",
+            "line": 1110,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE016.B10 a channel without an explicit media policy keeps text composer and denies attachments"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-c4014ed30b1ace27457c",
+            "line": 1167,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE027.B03 order capture links the active customer and conversation into the manual order form"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "84a836a5364b05e4ab7c-05575276b9f14b60adde",
+            "line": 1178,
+            "titlePath": [
+              "fe016.spec.ts",
+              "FE027.B04 automatic order confirmation stays unavailable until policy and customer evidence exist"
+            ],
+            "result": "passed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui-inbox-parity.spec.ts",
+      "title": "^(?:Inbox list can be resized by mouse and keyboard and keeps its width within the tab|desktop Inbox previews the first filtered result and creates a draft only after a click|a read-only order draft shows saved details and resumes on mobile|realtime can reorder the desktop queue without switching the preview|narrow Inbox starts with the list and keeps the composer and reading area visible|keyboard Tạo đơn focuses its tab and reports a changed permission to edit|keyboard order creation from customer details moves focus into the selected draft|draft conversion dialog shows the customer and quantities with estimate available|draft conversion dialog shows the customer and quantities with estimate unavailable)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a14ca6b6757d9d455318-e69cb977a9dc7722e0ac",
+            "line": 4,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "Inbox list can be resized by mouse and keyboard and keeps its width within the tab"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-19c065cc17d9099872b6",
+            "line": 53,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "desktop Inbox previews the first filtered result and creates a draft only after a click"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-3fc0306bff22213a3946",
+            "line": 115,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "a read-only order draft shows saved details and resumes on mobile"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-69aa3be37d146e51bbbc",
+            "line": 172,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "realtime can reorder the desktop queue without switching the preview"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-6a51b23224dd9c5f58b0",
+            "line": 235,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "narrow Inbox starts with the list and keeps the composer and reading area visible"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-69d1a5e3851cf3dd4dbd",
+            "line": 266,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "keyboard Tạo đơn focuses its tab and reports a changed permission to edit"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-ca5bd49b963ede6128f2",
+            "line": 291,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "keyboard order creation from customer details moves focus into the selected draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-411fa03aec2a31c4593b",
+            "line": 315,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "draft conversion dialog shows the customer and quantities with estimate available"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-054aed2f2a92fcfeaf40",
+            "line": 315,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "draft conversion dialog shows the customer and quantities with estimate unavailable"
+            ],
+            "result": "passed"
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a14ca6b6757d9d455318-5b3f0750f76f49e1051c",
+            "line": 4,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "Inbox list can be resized by mouse and keyboard and keeps its width within the tab"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-beed1484832cbac4d080",
+            "line": 53,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "desktop Inbox previews the first filtered result and creates a draft only after a click"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-e75d477990a97c8fbc6a",
+            "line": 115,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "a read-only order draft shows saved details and resumes on mobile"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-1aff13d85d124119dee6",
+            "line": 172,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "realtime can reorder the desktop queue without switching the preview"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-6923717ae69711d8b89d",
+            "line": 235,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "narrow Inbox starts with the list and keeps the composer and reading area visible"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-b188b1b1abee925ac016",
+            "line": 266,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "keyboard Tạo đơn focuses its tab and reports a changed permission to edit"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-25d34a810028adf2c2a7",
+            "line": 291,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "keyboard order creation from customer details moves focus into the selected draft"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-2032bc5ed944555de507",
+            "line": 315,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "draft conversion dialog shows the customer and quantities with estimate available"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a14ca6b6757d9d455318-ef1532f5bffe08205415",
+            "line": 315,
+            "titlePath": [
+              "ui-inbox-parity.spec.ts",
+              "draft conversion dialog shows the customer and quantities with estimate unavailable"
+            ],
+            "result": "passed"
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "fe009-fe020.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "38cc7437e97fdbfcdcfa3f7c622a715a56c6f97aa153407e637c1444504169a8",
+      "location": "local-only"
+    },
+    {
+      "name": "fe009-fe020-crosswalk.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "c8db001099be197c233643651b02b386d43a9015c2bd0e39021630253c8b7d05",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

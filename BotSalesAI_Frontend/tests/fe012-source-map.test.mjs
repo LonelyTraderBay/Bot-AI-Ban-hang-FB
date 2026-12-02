@@ -25,7 +25,7 @@ test('FE012 routes, operations, permissions and DTO limits map to canonical cont
     const r19 = byId.get('R19');
     const r43 = byId.get('R43');
     assert.deepEqual([r17.path, r17.readPermission, ...r17.readOperations], ['/s/:shopId/orders', 'orders.read', 'listOrders']);
-    assert.deepEqual([r18.path, r18.readPermission, ...r18.readOperations], ['/s/:shopId/orders/new', 'orders.write', 'listCustomers', 'listProducts', 'getShop']);
+    assert.deepEqual([r18.path, r18.readPermission, ...r18.readOperations], ['/s/:shopId/orders/new', 'orders.write', 'listCustomers', 'listProducts', 'getShop', 'listPromotions']);
     assert.equal(r19.readPermission, 'orders.read');
     assert.deepEqual([r43.path, r43.module, r43.readPermission, ...r43.readOperations], ['/s/:shopId/returns', 'orders', 'orders.read', 'listReturnCases', 'getReturnCase']);
     assert.deepEqual(r43.actions.map(action => [action.operationId, action.permission]), [['createReturnCase', 'orders.return'], ['inspectReturn', 'inventory.adjust']]);
@@ -59,7 +59,7 @@ test('FE012 routes, operations, permissions and DTO limits map to canonical cont
     assert.match(fulfillment, /useCommand\('handoverShipment'/);
     assert.match(commandRecovery, /request\('getCommand'/);
     assert.match(mockFulfillment, /acceptedQuantity <= num\(line\.quantity\)/);
-    assert.match(mockFulfillment, /BigInt\(acceptedQuantity\)/);
+    assert.match(mockFulfillment, /refundShare \* BigInt\(prior \+ acceptedQuantity\) \/ sold - refundShare \* BigInt\(prior\) \/ sold/);
     const inspectionOrder = seed.orders.find(order => order.id === 'DH-DEMO-RETURN-02');
     const inspectionReturn = seed.returns.find(item => item.id === 'seed-returncase-10036');
     assert.deepEqual([inspectionOrder?.fulfillmentState, inspectionOrder?.lines[0]?.quantity, inspectionReturn?.state, inspectionReturn?.lines[0]?.quantity], ['delivered', 2, 'received', 2]);
@@ -67,7 +67,7 @@ test('FE012 routes, operations, permissions and DTO limits map to canonical cont
     assert.match(orders, /q: productSearch\.trim\(\)/);
     assert.match(orders, /useCan\('customers\.read'\)/);
     assert.match(orders, /useCan\('catalog\.read'\)/);
-    assert.match(orders, /disabled=\{!confirmation \|\| quoteExpired \|\| confirmationExpired\}/);
+    assert.match(orders, /disabled=\{!confirmation \|\| quoteExpired \|\| confirmationExpired \|\| quoteOp\.pending\}/);
     assert.match(orders, /useCommand\('quoteOrder', \['getOrder'\]\)/);
     assert.match(orders, /permission="orders\.confirm" allowedActions=\{order\.allowedActions\} action="confirm"/);
     assert.match(orders, /useCommand\('confirmOrder'/);
@@ -86,7 +86,7 @@ test('FE012 routes, operations, permissions and DTO limits map to canonical cont
     console.log(JSON.stringify({
         taskId: 'FE012', scope: 'FRONTEND_WITH_SYNTHETIC_MOCK_API',
         routes: [r17.id, r18.id, r19.id, r43.id],
-        operations: ['listOrders', 'getOrder', 'getShop', 'listCustomers', 'listProducts', 'listConversations', 'createOrder', 'updateOrderDraft', 'quoteOrder', 'recordCustomerConfirmation', 'confirmOrder', 'cancelOrder', 'listReturnCases', 'getReturnCase', 'createReturnCase', 'inspectReturn', 'getCommand', 'handoverShipment', 'payOrder', 'refundOrder'],
+        operations: ['listOrders', 'getOrder', 'getShop', 'listCustomers', 'listProducts', 'listPromotions', 'listConversations', 'createOrder', 'updateOrderDraft', 'quoteOrder', 'recordCustomerConfirmation', 'confirmOrder', 'cancelOrder', 'listReturnCases', 'getReturnCase', 'createReturnCase', 'inspectReturn', 'getCommand', 'handoverShipment', 'payOrder', 'refundOrder'],
         contractEvidence: 'OrderDraft carries required IDs and 1..100 lines, integer quantity 1..1000000 and notes up to 2000; confirmation requires quote hash/version and customer message evidence; return inspection is line-scoped.',
         permissionBoundary: 'Customer/product pickers are enabled only with read capability; write actions follow orders.write, orders.confirm, orders.return and inventory.adjust.',
         limitations: 'No address CRUD endpoint is introduced; shippingAddressId remains an external verified ID and mock confirmation is only a demo simulation.',

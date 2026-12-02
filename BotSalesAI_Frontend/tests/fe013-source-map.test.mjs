@@ -6,14 +6,14 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const readText = async path => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('FE013 routes, permissions, DTOs and state transitions map to canonical contracts and fulfillment source', async () => {
-    const [manifest, openapi, operations, fulfillment, mockFulfillment, orders, shell, router] = await Promise.all([
+    const [manifest, openapi, operations, fulfillment, mockFulfillment, orders, permissions, router] = await Promise.all([
         readJson('../../botsales-kit/contracts/route-manifest.json'),
         readJson('../../botsales-kit/contracts/openapi.json'),
         readJson('../packages/contracts/src/operations.json'),
         readText('../apps/web/src/modules/fulfillment/index.tsx'),
         readText('../apps/web/src/mocks/fulfillment.ts'),
         readText('../apps/web/src/modules/orders/index.tsx'),
-        readText('../apps/web/src/app/Shell.tsx'),
+        readJson('../packages/contracts/src/permissions.json'),
         readText('../apps/web/src/app/router.tsx'),
     ]);
     const checks = [];
@@ -24,8 +24,8 @@ test('FE013 routes, permissions, DTOs and state transitions map to canonical con
     const prep = byId.get('R41');
     const shipment = byId.get('R42');
 
-    eq([prep.path, prep.module, prep.readPermission, ...prep.readOperations], ['/s/:shopId/fulfillment', 'fulfillment', 'fulfillment.read', 'listPrepJobs', 'getPrepJob'], 'R41 is the canonical preparation route');
-    eq(prep.actions.map(action => [action.operationId, action.permission]), [['pickPrepLine', 'fulfillment.write'], ['packPrepJob', 'fulfillment.write']], 'R41 mutation capabilities come from the route manifest');
+    eq([prep.path, prep.module, prep.readPermission, ...prep.readOperations], ['/s/:shopId/fulfillment', 'fulfillment', 'fulfillment.read', 'listPrepJobs', 'getPrepJob', 'getFile'], 'R41 is the canonical preparation route');
+    eq(prep.actions.map(action => [action.operationId, action.permission]), [['pickPrepLine', 'fulfillment.write'], ['packPrepJob', 'fulfillment.write'], ['uploadFile', 'fulfillment.write']], 'R41 mutation capabilities come from the route manifest');
     eq([shipment.path, shipment.module, shipment.readPermission, ...shipment.readOperations], ['/s/:shopId/shipments', 'fulfillment', 'fulfillment.read', 'listShipments', 'getShipment'], 'R42 reads list and detail shipment resources');
     eq(shipment.actions.map(action => [action.operationId, action.permission]), [['createShipment', 'fulfillment.write'], ['handoverShipment', 'fulfillment.handover'], ['recordShipmentEvent', 'fulfillment.write']], 'R42 action capabilities come from the route manifest');
 
@@ -52,8 +52,9 @@ test('FE013 routes, permissions, DTOs and state transitions map to canonical con
     eq(schemas.ShipmentEventWrite.required, ['expectedVersion', 'externalEventId', 'eventType', 'occurredAt', 'evidenceRef'], 'carrier events require a version, unique source ID, time and evidence');
     eq(schemas.Shipment.properties.state.enum, ['planned', 'label_pending', 'unknown', 'label_ready', 'handed_over', 'in_transit', 'part_delivered', 'delivered', 'failed', 'returning', 'returned', 'cancelled'], 'shipment lifecycle uses canonical states');
 
-    for (const id of ['listPrepJobs', 'getPrepJob', 'getWorkItem', 'claimWorkItem', 'pickPrepLine', 'packPrepJob', 'listShipments', 'getShipment', 'createShipment', 'handoverShipment', 'recordShipmentEvent'])
+    for (const id of ['listPrepJobs', 'getPrepJob', 'getFile', 'uploadFile', 'getWorkItem', 'claimWorkItem', 'pickPrepLine', 'packPrepJob', 'listShipments', 'getShipment', 'createShipment', 'handoverShipment', 'recordShipmentEvent'])
         match(fulfillment, new RegExp(`(?:useApi|useCommand)\\('${id}'`), `fulfillment UI calls ${id}`);
+    match(fulfillment, /form\.append\('purpose', 'preparation_issue_image'\)/, 'preparation uploads use the canonical evidence purpose');
     match(fulfillment, /membership\.permissions\.includes\('operations\.claim'\)/, 'claim is hidden without operations.claim');
     match(fulfillment, /workItem\.allowedActions\.includes\('claim'\)/, 'claim follows current WorkItem allowedActions');
     match(fulfillment, /expectedVersion: shipment\.version/, 'shipment mutations use detail resource version');
@@ -63,7 +64,8 @@ test('FE013 routes, permissions, DTOs and state transitions map to canonical con
     match(mockFulfillment, /shipment\.state = 'handed_over'[\s\S]*order\.fulfillmentState = 'dispatched'/, 'handover is separate from delivery state');
     match(mockFulfillment, /order\.paymentMethod === 'cod'/, 'delivery does not imply COD payment was received');
     match(orders, /order\.allowedActions\.includes\('request_return'\)/, 'return obligation remains sourced by the order allowedActions');
-    match(shell, /'warehouse'/, 'warehouse role is represented in mock permission selection');
+    ok(permissions.rolePresets.warehouse.includes('fulfillment.read'), 'canonical warehouse role can read fulfillment');
+    ok(!permissions.rolePresets.warehouse.includes('operations.claim'), 'canonical warehouse role cannot claim work');
     match(router, /FulfillmentPage[\s\S]*ShipmentsPage/, 'both route pages use the fulfillment module entry points');
     ok(!/\bfetch\s*\(|\baxios\b/.test(fulfillment), 'feature UI uses the shared API boundary');
 
@@ -71,7 +73,7 @@ test('FE013 routes, permissions, DTOs and state transitions map to canonical con
         taskId: 'FE013',
         scope: 'FRONTEND_WITH_SYNTHETIC_MOCK_API',
         routes: ['R41', 'R42'],
-        operations: ['listPrepJobs', 'getPrepJob', 'getWorkItem', 'claimWorkItem', 'pickPrepLine', 'packPrepJob', 'listShipments', 'getShipment', 'createShipment', 'handoverShipment', 'recordShipmentEvent'],
+        operations: ['listPrepJobs', 'getPrepJob', 'getFile', 'uploadFile', 'getWorkItem', 'claimWorkItem', 'pickPrepLine', 'packPrepJob', 'listShipments', 'getShipment', 'createShipment', 'handoverShipment', 'recordShipmentEvent'],
         permissionBoundary: 'fulfillment.read gates route data, operations.claim gates WorkItem claim, fulfillment.write gates picks/pack/events/shipment creation, and fulfillment.handover gates stock-consuming handover.',
         stateBoundary: 'Claim/pick/pack/handover/delivery/payment remain separate states; return eligibility continues to come from the order API.',
         checks: checks.length,

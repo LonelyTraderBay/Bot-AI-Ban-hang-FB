@@ -11,7 +11,7 @@ import { ApiError } from '@/shared/api/errors';
 import { useScope, useCan } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
-import { PageHeader, Panel, Stats, Stat, DataTable, Empty, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, RouteLink, DetailLine, ConfirmDialog, LookupLoadMore } from '@/shared/ui/components';
+import { PopupSelect, PageHeader, Panel, Stats, Stat, DataTable, Empty, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, RouteLink, DetailLine, ConfirmDialog, LookupLoadMore } from '@/shared/ui/components';
 import { roleNames } from './role-labels';
 import { ApprovalsPage as ApprovalsView } from './approvals';
 import { CommandDetails, commandNames } from './command-details';
@@ -31,7 +31,7 @@ function CommandsPanel() {
                 { key: 'status', label: 'Trạng thái', render: command => <Status value={command.status}/> },
                 { key: 'updated', label: 'Cập nhật', render: command => dateTime(command.updatedAt, shop.timezone) },
                 { key: 'detail', label: 'Thao tác', render: command => <Button onClick={() => setCommandId(command.id)}>Chi tiết thao tác</Button> },
-            ]}/><Pager page={list.data.page} cursorParam="commandCursor"/>
+            ]}/><Pager page={list.data.page} cursorParam="commandCursor" siblingCursorParams={['cursor']} />
         </>}</QueryState>
         {commandId && <CommandDetails commandId={commandId} close={() => setCommandId('')} />}
     </Panel>;
@@ -50,6 +50,7 @@ export function OperationsPage() {
     const [exceptionsOnly, setExceptionsOnly] = useState(false);
     const canManageMembers = useCan('members.manage');
     const canReadCommands = useCan('jobs.read');
+    const canReadFulfillment = useCan('fulfillment.read');
     const canClaimWork = useCan('operations.claim');
     const canManageWork = useCan('operations.manage');
     const [memberSearchInput, setMemberSearchInput] = useState(''), [memberSearch, setMemberSearch] = useState('');
@@ -60,6 +61,7 @@ export function OperationsPage() {
     const members = usePagedApi('listMembers', { query: { status: 'active', q: memberSearch || undefined } }, canManageMembers);
     const availableActions = item?.allowedActions.filter((candidate): candidate is WorkItemAction => workItemActions.includes(candidate as WorkItemAction) && (candidate !== 'reassign' || Boolean(members.data?.data.length || members.hasMore))) || [];
     const workItems = list.data?.data || [];
+    const hasCurrentResults = list.isSuccess && list.fetchStatus === 'idle';
     const asOf = list.data?.meta.asOf;
     const isException = (task: WorkItem) => {
         if (task.state === 'completed' || task.state === 'cancelled') return false;
@@ -69,6 +71,8 @@ export function OperationsPage() {
     };
     const exceptionItems = workItems.filter(isException);
     const visibleItems = exceptionsOnly ? exceptionItems : workItems;
+    const filterLabel = exceptionsOnly ? 'Hiện mọi công việc' : 'Chỉ xem ngoại lệ';
+    const filterCount = exceptionsOnly ? workItems.length : exceptionItems.length;
     const rowActions = (task: WorkItem) => {
         const updateActions = task.allowedActions.filter(candidate => workItemActions.includes(candidate as WorkItemAction));
         const take = canClaimWork && task.allowedActions.includes('claim') ? <MutationButton permission="operations.claim"
@@ -76,7 +80,7 @@ export function OperationsPage() {
             onClick={() => void claim.execute({ path: { resourceId: task.id }, body: { expectedVersion: task.version } }).catch(() => undefined)}>
             Tôi nhận việc
         </MutationButton> : null;
-        const prepare = task.kind === 'prepare_order' ? <RouteLink to={`/s/${shop.id}/fulfillment`}>Chuẩn bị hàng</RouteLink> : null;
+        const prepare = task.kind === 'prepare_order' && canReadFulfillment ? <RouteLink to={`/s/${shop.id}/fulfillment`}>Chuẩn bị hàng</RouteLink> : null;
         const manage = task.kind !== 'prepare_order' && canManageWork && updateActions.length > 0 ? <MutationButton permission="operations.manage"
             onClick={() => {
                 setItem(task);
@@ -113,10 +117,10 @@ export function OperationsPage() {
                         <Typography variant="body2" color="text.secondary">Lọc việc bị chặn, chưa nhận, quá hạn hoặc sai lệch thanh toán trong trang hiện tại.</Typography>
                     </Box>
                     <Button variant={exceptionsOnly ? 'contained' : 'outlined'} aria-pressed={exceptionsOnly} onClick={() => setExceptionsOnly(value => !value)}>
-                        {exceptionsOnly ? `Hiện mọi công việc (${workItems.length})` : `Chỉ xem ngoại lệ (${exceptionItems.length})`}
+                        {hasCurrentResults ? `${filterLabel} (${filterCount})` : filterLabel}
                     </Button>
                 </Stack>
-                {exceptionsOnly && exceptionItems.length === 0 && <Alert severity="success">Không có ngoại lệ trong trang dữ liệu hiện tại.</Alert>}
+                {hasCurrentResults && exceptionsOnly && exceptionItems.length === 0 && <Alert severity="success">Không có ngoại lệ trong trang dữ liệu hiện tại.</Alert>}
             </SurfaceContent>
             <QueryState query={list} pendingProfile="section">
                 {list.data && <>
@@ -146,7 +150,7 @@ export function OperationsPage() {
                             },
                         },
                     ]} />
-                    <Pager page={list.data.page} />
+                    <Pager page={list.data.page} siblingCursorParams={['commandCursor']} />
                 </>}
             </QueryState>
         </Panel>
@@ -168,10 +172,10 @@ export function OperationsPage() {
                 </TextField>}
                 {action === 'reassign' && <>
                     <TextField label="Tìm thành viên đang hoạt động" value={memberSearchInput} onChange={event => setMemberSearchInput(event.target.value)} disabled={!canManageMembers} helperText="Tìm kiếm dùng q của listMembers; trang tiếp dùng cursor." />
-                    <TextField select label="Người phụ trách" value={assignee} onChange={event => setAssignee(event.target.value)} disabled={!canManageMembers || (members.isPending && !members.data)}>
+                    <PopupSelect lookup={canManageMembers ? members : undefined} emptyText={canManageMembers ? "Chưa có thành viên đang hoạt động phù hợp." : "Vai trò này không có quyền xem danh sách thành viên."} label="Người phụ trách" value={assignee} onChange={event => setAssignee(event.target.value)} disabled={!canManageMembers || (members.isPending && !members.data)}>
                         {assignee && !members.data?.data.some(member => member.userId === assignee) && <MenuItem value={assignee}>{assignee}</MenuItem>}
                         {members.data?.data.filter(member => member.status === 'active').map(member => <MenuItem key={member.id} value={member.userId}>{member.userId}</MenuItem>)}
-                    </TextField>
+                    </PopupSelect>
                     <LookupLoadMore label="thành viên" loadedCount={members.loadedCount} hasMore={members.hasMore} busy={members.isLoadingMore} onLoadMore={members.loadMore}/>
                     {members.isError && <SurfaceContent ><ErrorNotice error={members.error}/><Button size="small" onClick={() => { void (members.isFetchNextPageError ? members.loadMore() : members.refetch()); }}>Thử lại danh sách thành viên</Button></SurfaceContent>}
                 </>}

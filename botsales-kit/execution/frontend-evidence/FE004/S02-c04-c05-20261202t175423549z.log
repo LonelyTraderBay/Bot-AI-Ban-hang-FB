@@ -1,0 +1,35 @@
+{
+  "executedAt": "2026-12-02T17:54:34.735Z",
+  "receipt": "FE004.S02",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Không any, type suppression, exclude module lỗi hoặc declaration giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current strict typecheck, lint, source/AST scans. Required terminal evidence observed. ",
+  "sources": [
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "da77a7cc404d19e9128ab6ce1428d1cc4872b97d3316fe08cb192e6b1b7574b1"
+    },
+    {
+      "path": "scripts/check-source.mjs",
+      "sha256": "593b95de828d54edfd04e0dd847007a71d36175b7fe7b9bc1cb83bea88af6fd3"
+    },
+    {
+      "path": "tests/source-checker.test.mjs",
+      "sha256": "bdc53b8f7d154e9b4126d7f0b7670198c85a0686b9b616598b2583f195f9df7e"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

@@ -99,7 +99,8 @@ test('Fulfillment prep, shipment-create, detail and event dialogs fit mobile and
         await page.getByRole('button', { name: 'Tạo vận đơn', exact: true }).click();
         const createDialog = page.getByRole('dialog', { name: 'Tạo vận đơn' });
         await expect(createDialog.getByRole('textbox', { name: 'Tìm đơn hàng' })).toBeVisible();
-        await expect(createDialog.getByRole('combobox', { name: 'Đơn đã đóng gói' })).toBeVisible();
+        await expect(createDialog.getByRole('status').filter({ hasText: 'Đơn đã đóng gói' })).toContainText('Chưa có đơn đã đóng gói phù hợp.');
+        await expect(createDialog.getByRole('combobox', { name: 'Đơn đã đóng gói' })).toHaveCount(0);
         await expectDialogWithinViewport(page, createDialog, width, height);
         await page.keyboard.press('Escape');
 

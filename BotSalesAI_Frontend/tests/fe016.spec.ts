@@ -411,6 +411,8 @@ test('Shared consolidation Inbox preserves selected filters and composer draft t
     await filterToggle.click();
     const filters = page.getByRole('group', { name: 'Bộ lọc hội thoại', exact: true });
     const status = filters.getByRole('combobox', { name: /^Trạng thái(?: |$)/ });
+    await expect(status).toHaveText('Trạng thái · Đang mở');
+    await expect(filters.getByRole('combobox', { name: 'Nhân viên', exact: true })).toHaveText('Nhân viên · Chủ shop (mẫu)');
     const search = page.getByRole('textbox', { name: 'Tìm kiếm', exact: true });
     await expect(search).toHaveValue('');
     await search.fill('Linh'); await expect(search).toHaveValue('Linh');

@@ -84,11 +84,12 @@ test('customer create validates fields, submits through mock HTTP, and preserves
     await expect(page.getByRole('heading',{name:'Thông tin khách hàng'})).toBeVisible();
     const createCall=calls.find(call=>call.method==='POST'&&call.path.endsWith('/shops/shop-demo/customers'));
     expect(JSON.parse(createCall?.body||'null')).toMatchObject({displayName:'Khách FE009 mới',phone:'02012345678',email:'fe009@example.test'});
-    await expect(page.getByLabel('Số điện thoại (không bắt buộc)')).toHaveValue('02012345678');
+    await expect(page.getByText('02012345678', { exact: true })).toBeVisible();
 
     const updatedName='Khách FE009 đổi tên';
-    await page.getByLabel('Tên khách hàng').fill(updatedName);
     await setDemoControl(page, 'fault', 'conflict');
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
+    await page.getByLabel('Tên khách hàng').fill(updatedName);
     const staleSave=page.waitForResponse(response=>response.request().method()==='PATCH'&&new URL(response.url()).pathname.includes('/shops/shop-demo/customers/'));
     await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();
     expect((await staleSave).status()).toBe(412);
@@ -130,15 +131,19 @@ test('customer detail keeps redacted contact fields read-only and does not overw
     await page.setViewportSize({width:320,height:800});
     await gotoDemo(page,'/s/shop-demo/customers/c1');
     await expect(page.getByRole('heading',{name:'Linh (khách mẫu)',exact:true})).toBeVisible();
+    await expect(page.getByText('Ẩn theo quyền', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Yêu cầu hỗ trợ'})).toBeVisible();
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     const phone=page.getByLabel('Số điện thoại (không bắt buộc)');
     await expect(phone).toBeDisabled();
     await expect(page.getByText(/Một số trường bị ẩn theo quyền/)).toBeVisible();
-    await expect(page.getByRole('heading',{name:'Yêu cầu hỗ trợ'})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
     await page.getByLabel('Tên khách hàng').fill('Linh đã cập nhật');
     await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();
+    await expect(page.getByRole('dialog', { name: 'Chỉnh sửa hồ sơ', exact: true })).toBeHidden();
     await expect(page.getByRole('heading',{name:'Linh đã cập nhật',exact:true})).toBeVisible();
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     await expect(phone).toBeDisabled();
     await expect(phone).toHaveValue('09•• ••• 121');
 });
@@ -258,7 +263,8 @@ test('FE009.B06 after-sale cases only link orders loaded for the selected custom
     await expect(relatedOrder).toBeEnabled();
     await chooseMockOption(page,'Đơn hàng liên quan (không bắt buộc)','DH-DEMO-PAID-01 · Hoàn tất');
     await chooseMockOption(page,'Khách hàng','Minh (khách mẫu)');
-    await expect(relatedOrder).not.toContainText('DH-DEMO-PAID-01');
+    await expect(dialog.getByRole('status').filter({ hasText: 'Đơn hàng liên quan' })).toContainText('Chưa có đơn phù hợp');
+    await expect(relatedOrder).toHaveCount(0);
     await chooseMockOption(page,'Khách hàng','Linh (khách mẫu)');
     await chooseMockOption(page,'Đơn hàng liên quan (không bắt buộc)','DH-DEMO-PAID-01 · Hoàn tất');
     await chooseMockOption(page,'Loại yêu cầu','Yêu cầu trả hàng');

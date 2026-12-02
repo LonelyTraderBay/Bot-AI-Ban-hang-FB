@@ -1,0 +1,43 @@
+{
+  "taskId": "FE002",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:29.667Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Node/dependencies/lock/worker được kiểm trên máy thực; setup không ghi đè env đã có. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual setup generates 15 outputs and installed MSW worker hash matches the dependency; existing synthetic env unchanged. Separate canonical doctor command reports all 9 checks PASS.",
+  "command": "npm.cmd --script-shell=powershell.exe run setup",
+  "commandId": "setup",
+  "cwd": "<local-artifacts>\\fe002-patched-install\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 11,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "scripts/generate.mjs",
+      "sha256": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c"
+    },
+    {
+      "path": "apps/web/public/mockServiceWorker.js",
+      "sha256": "3e3b8fd4d49f22241f1782e15474251074ab5e9ad129fdffc8a3192630941ccc"
+    }
+  ],
+  "sourceSnapshotSha256": "8417c7fb43566e2900c2801429d8ec8f150bf02f07c282cef93179949c872dd8",
+  "logFile": "execution/frontend-evidence/FE002/S04-c04-c05-20261202t175423549z.log",
+  "logSha256": "648930d73b1dd3a4083939fb6145d2de802821eee62c1aa0ef7bf20463a5ff2b"
+}

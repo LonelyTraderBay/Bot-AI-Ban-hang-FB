@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
+import { navigateDemoAndRead } from './session/demo-controls';
 
 let demoUrl = '';
 let closeDemo: (() => Promise<void>) | undefined;
@@ -11,6 +12,60 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => closeDemo?.());
+
+for (const width of [320, 390, 1440]) {
+    test(`R05 compact filters reclaim label space and keep 44px targets at ${width}px`, async ({ page }, info) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.addInitScript(() => sessionStorage.setItem('botsales:inbox-list-width', '400'));
+        const conversations = await navigateDemoAndRead(page, new URL('/s/shop-demo/inbox', demoUrl).toString(), response =>
+            response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/conversations');
+        expect(conversations.status()).toBe(200);
+        await expect(page.getByRole('link', { name: /Linh \(khách mẫu\)/ })).toBeVisible();
+        if (width < 1280) await page.getByRole('button', { name: 'Bộ lọc', exact: true }).click();
+        const filters = page.getByRole('group', { name: 'Bộ lọc hội thoại' });
+        const controls = filters.getByRole('combobox');
+        await expect(controls).toHaveCount(4);
+        const group = (await filters.boundingBox())!;
+        const boxes = await Promise.all((await controls.all()).map(control => control.boundingBox()));
+        const rowGap = boxes[2]!.y - (boxes[0]!.y + boxes[0]!.height);
+        await info.attach('inbox-filter-geometry', { body: JSON.stringify({ group, boxes, rowGap }), contentType: 'application/json' });
+        await info.attach('inbox-filter-preview', { body: await filters.screenshot(), contentType: 'image/png' });
+        expect(group.height).toBeCloseTo(100, 0);
+        expect(rowGap).toBeCloseTo(12, 0);
+        expect(boxes[0]!.y).toBe(boxes[1]!.y);
+        expect(boxes[2]!.y).toBe(boxes[3]!.y);
+
+        for (const name of ['Trạng thái', 'Chế độ', 'Kênh', 'Nhân viên']) {
+            const control = filters.getByRole('combobox', { name, exact: true });
+            await expect(control).toHaveText(name);
+            const target = (await control.boundingBox())!;
+            expect(Math.min(target.height, target.width)).toBeGreaterThanOrEqual(44);
+            await control.press('Enter');
+            const menu = page.getByRole('listbox', { name, exact: true });
+            await expect(menu.getByRole('option', { name: 'Tất cả', selected: true })).toBeVisible();
+            // MUI Grow transforms the options during the opening transition.
+            await expect.poll(() => menu.getByRole('option').evaluateAll(options => options.length ? Math.min(...options.map(option => {
+                const { width, height } = option.getBoundingClientRect();
+                return Math.min(width, height);
+            })) : 0)).toBeGreaterThanOrEqual(44);
+            await page.keyboard.press('Escape');
+            await expect(menu).toBeHidden();
+            await expect(control).toBeFocused();
+        }
+
+        const status = filters.getByRole('combobox', { name: 'Trạng thái', exact: true });
+        await status.click();
+        await page.getByRole('option', { name: 'Đang mở', exact: true }).click();
+        await expect(status).toHaveText('Trạng thái · Đang mở');
+        await expect(status).toBeFocused();
+        await expect(page).toHaveURL(url => url.searchParams.get('status') === 'open');
+        await status.press('Enter');
+        await page.getByRole('option', { name: 'Tất cả', exact: true }).press('Enter');
+        await expect(status).toHaveText('Trạng thái');
+        await expect(page).toHaveURL(url => !url.searchParams.has('status'));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+}
 
 test('UI028.W24 Inbox header and sidebar fit when the shell narrows before the viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 844 });

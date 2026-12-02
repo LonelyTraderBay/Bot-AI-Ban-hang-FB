@@ -1,0 +1,80 @@
+{
+  "executedAt": "2026-12-02T17:54:57.605Z",
+  "receipt": "FE011.S01",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Mapped R15/R16 snapshots, movements, shop and adjustment to validated operations and preset permissions.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/inventory/index.tsx",
+      "sha256": "cc014eee450402653e93bab1da39b27f196bc745a40f73ab3294b6e9014170b9"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "tests/fe011-source-map.test.mjs",
+      "sha256": "422db817da901192ee2a80924aebef3115ddf7c00b45ae4297e58ce782e9fef9"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "fe009-fe020.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "38cc7437e97fdbfcdcfa3f7c622a715a56c6f97aa153407e637c1444504169a8",
+      "location": "local-only"
+    },
+    {
+      "name": "fe009-fe020-crosswalk.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "c8db001099be197c233643651b02b386d43a9015c2bd0e39021630253c8b7d05",
+      "location": "local-only"
+    },
+    {
+      "name": "final-fe-source-map.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "cf247a91bc84c3ea3c06d1cd3ec3a89851e5755830cf0a00966c377ee59d6619",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

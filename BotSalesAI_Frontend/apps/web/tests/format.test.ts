@@ -1,8 +1,22 @@
 import {describe,it,expect} from 'vitest';
-import {dateTime,formatDateOnly,formatMoney,safeInternalPath,csvCell,codePointLength,limitCodePoints} from '../src/shared/model/format';
+import {dateTime,formatDateOnly,formatMoney,safeInternalPath,csvCell,codePointLength,limitCodePoints,productNameWithoutSku,productSkuLabel} from '../src/shared/model/format';
 import {assertSchema} from '../src/shared/api/validation';
 import {operationUrl} from '../src/shared/api/client';
+import {ApiError} from '../src/shared/api/errors';
+import {referenceLabel} from '../src/shared/api/reference-label';
 describe('Frontend boundary helpers',()=>{
+ it('reflects an unavailable or forbidden reference even when an older name is cached',()=>{
+  expect(referenceLabel('kho',{isPending:false,error:new ApiError(403,'FORBIDDEN','')},'Kho cũ')).toBe('Không có quyền xem kho');
+  expect(referenceLabel('kho',{isPending:false,error:new ApiError(404,'NOT_FOUND','')},'Kho cũ')).toBe('Không tìm thấy kho');
+  expect(referenceLabel('nhà cung cấp',{isPending:true,error:null})).toBe('Đang tải thông tin nhà cung cấp…');
+  expect(referenceLabel('nhà cung cấp',{isPending:false,error:null},'Xưởng hàng mẫu')).toBe('Xưởng hàng mẫu');
+ });
+ it('keeps product and variant names while showing the exact SKU once',()=>{
+  expect(productSkuLabel('Áo mẫu · L · SKU-01','SKU-01')).toBe('Áo mẫu · L · SKU-01');
+  expect(productSkuLabel('SKU-01 · Áo mẫu · SKU-01','SKU-01')).toBe('Áo mẫu · SKU-01');
+  expect(productSkuLabel('SKU-01','SKU-01')).toBe('SKU-01');
+  expect(productNameWithoutSku('Dòng SKU-01 mới','SKU-01')).toBe('Dòng SKU-01 mới');
+ });
  it('counts and limits Unicode code points consistently with customer and privacy contracts',()=>{
   expect(codePointLength('')).toBe(0);
   expect(codePointLength('Việt')).toBe(4);

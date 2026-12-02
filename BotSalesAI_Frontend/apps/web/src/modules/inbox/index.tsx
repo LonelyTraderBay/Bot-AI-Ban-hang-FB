@@ -7,10 +7,12 @@ import { Alert, Avatar, Box, Button, Drawer, LinearProgress, List, ListItem, Lis
 import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import type { Conversation, Message, Product, StockSnapshot } from '@botsales/contracts';
 import { colors, tokens } from '@botsales/tokens';
+import { ApiError } from '@/shared/api/errors';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { dateTime } from '@/shared/model/format';
 import { PageHeader, Panel, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, ConfirmDialog, RouteLink, Empty, DataTable, Amount } from '@/shared/ui/components';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 import { layoutSx } from '@/shared/ui/layout';
 import { desktopAndUpQuery } from '@/shared/ui/theme';
 import { ConversationComposer, ConversationContextPanel, ConversationMessageList } from './conversation-components';
@@ -23,6 +25,15 @@ type OrderDraftSlot = ComponentType<{
 const minimumSideBySideWidth = 900;
 const inboxListWidth = { initial: 256, min: 224, max: 400, step: 16 };
 const inboxListWidthKey = 'botsales:inbox-list-width';
+const inboxStatusOptions = [
+    { value: 'open', label: 'Đang mở' },
+    { value: 'resolved', label: 'Đã giải quyết' },
+] as const;
+const inboxModeOptions = [
+    { value: 'bot', label: 'Bot' },
+    { value: 'human', label: 'Nhân viên' },
+    { value: 'paused', label: 'Tạm dừng' },
+] as const;
 
 function InboxListResizeHandle({ listId, width, setWidth }: {
     listId: string;
@@ -94,14 +105,14 @@ export function InboxPage({ orderDraft }: { orderDraft?: OrderDraftSlot } = {}) 
         if (!conversationId) setFiltersOpen(false);
     }, [conversationId]);
     const q = params.get('q') || '';
-    const rawMode = params.get('mode');
-    const mode = (['bot', 'human', 'paused'] as const).find(value => value === rawMode);
-    const status = (['open', 'resolved'] as const).find(value => value === params.get('status'));
+    const mode = inboxModeOptions.find(option => option.value === params.get('mode'))?.value;
+    const status = inboxStatusOptions.find(option => option.value === params.get('status'))?.value;
     const channelId = params.get('channelId') || undefined;
     const assignedUserId = params.get('assignedUserId') || undefined;
     const listCursorParam = conversationId ? 'listCursor' : 'cursor';
     const cursor = params.get(listCursorParam) || undefined;
     const metadata = useApi('getInboxMetadata');
+    const metadataUnavailable = metadata.error instanceof ApiError && [403, 404].includes(metadata.error.status);
     const list = useApi('listConversations', { query: { q: q || undefined, status, mode, channelId, assignedUserId, cursor, limit: 40 } });
     const listKey = JSON.stringify([q, status, mode, channelId, assignedUserId, cursor]);
     const pinnedId = preview?.listKey === listKey ? preview.id : undefined;
@@ -134,25 +145,33 @@ export function InboxPage({ orderDraft }: { orderDraft?: OrderDraftSlot } = {}) 
         const query = next.toString();
         return `/s/${shop.id}/inbox/${id}${query ? `?${query}` : ''}`;
     };
-    const appliedFilters = [
-        status && (status === 'open' ? 'Đang mở' : 'Đã giải quyết'),
-        mode && ({ bot: 'Bot', human: 'Nhân viên', paused: 'Tạm dừng' })[mode],
-        channelId && (metadata.data?.data.channels.find(channel => channel.id === channelId)?.displayName || 'Kênh đã chọn'),
-        assignedUserId && (metadata.data?.data.assignees.find(user => user.userId === assignedUserId)?.displayName || 'Nhân viên đã chọn'),
-    ].filter(Boolean).join(' · ');
+    const conversationFilters = [
+        { name: 'status', label: 'Trạng thái', value: status, options: inboxStatusOptions },
+        { name: 'mode', label: 'Chế độ', value: mode, options: inboxModeOptions },
+        {
+            name: 'channelId', label: 'Kênh', value: channelId, unavailableLabel: 'Đã chọn', lookup: true,
+            options: metadata.data?.data.channels.map(channel => ({ value: channel.id, label: channel.displayName })) ?? [],
+        },
+        {
+            name: 'assignedUserId', label: 'Nhân viên', value: assignedUserId, unavailableLabel: 'Đã chọn', lookup: true,
+            options: metadata.data?.data.assignees.map(assignee => ({ value: assignee.userId, label: assignee.displayName })) ?? [],
+        },
+    ];
+    const appliedFilters = conversationFilters.map(({ label, value, options }) =>
+        value && (options.find(option => option.value === value)?.label || `${label} đã chọn`)).filter(Boolean).join(' · ');
     const filterFields = <SectionGrid columns={{ xs: 'repeat(2, minmax(0, 1fr))' }} rhythm="content" shrinkChildren role="group" aria-label="Bộ lọc hội thoại">
-        <TextField id="inbox-status" select size="small" label="Trạng thái" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'inbox-status-label' } }} value={status || ''} onChange={event => updateFilter('status', event.target.value)}>
-            <MenuItem value="">Tất cả</MenuItem><MenuItem value="open">Đang mở</MenuItem><MenuItem value="resolved">Đã giải quyết</MenuItem>
-        </TextField>
-        <TextField id="inbox-mode" select size="small" label="Chế độ" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'inbox-mode-label' } }} value={mode || ''} onChange={event => updateFilter('mode', event.target.value)}>
-            <MenuItem value="">Tất cả</MenuItem><MenuItem value="bot">Bot</MenuItem><MenuItem value="human">Nhân viên</MenuItem><MenuItem value="paused">Tạm dừng</MenuItem>
-        </TextField>
-        <TextField id="inbox-channel" select size="small" label="Kênh" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'inbox-channel-label' } }} value={channelId || ''} onChange={event => updateFilter('channelId', event.target.value)}>
-            <MenuItem value="">Tất cả</MenuItem>{metadata.data?.data.channels.map(channel => <MenuItem key={channel.id} value={channel.id}>{channel.displayName}</MenuItem>)}
-        </TextField>
-        <TextField id="inbox-assignee" select size="small" label="Nhân viên" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'inbox-assignee-label' } }} value={assignedUserId || ''} onChange={event => updateFilter('assignedUserId', event.target.value)}>
-            <MenuItem value="">Tất cả</MenuItem>{metadata.data?.data.assignees.map(assignee => <MenuItem key={assignee.userId} value={assignee.userId}>{assignee.displayName}</MenuItem>)}
-        </TextField>
+        {conversationFilters.filter(({ lookup, value }) => !lookup || metadata.data || value)
+            .map(({ name, label, value, options, unavailableLabel }) =>
+            <CompactFilterSelect key={name} label={label} value={value} options={options}
+                unavailableLabel={unavailableLabel} fullWidth onChange={next => updateFilter(name, next)} />)}
+        {metadata.isPending && <Typography role="status" variant="body2" color="text.secondary" sx={{ gridColumn: '1 / -1' }}>
+            Đang tải bộ lọc Kênh và Nhân viên…
+        </Typography>}
+        {metadata.isError && <Alert severity={metadata.data ? 'warning' : 'error'} role="alert" sx={{ gridColumn: '1 / -1' }}
+            action={metadataUnavailable ? undefined : <Button size="small" color="inherit" disabled={metadata.isFetching}
+                onClick={() => { void metadata.refetch(); }}>Thử lại bộ lọc</Button>}>
+            {metadata.data ? 'Không cập nhật được bộ lọc Kênh và Nhân viên. Đang dùng danh sách đã tải.' : 'Không tải được bộ lọc Kênh và Nhân viên.'}
+        </Alert>}
     </SectionGrid>;
     // On desktop the workspace grows with the shell. On short windows its minimum remains scrollable.
     return <>
@@ -190,7 +209,8 @@ export function InboxPage({ orderDraft }: { orderDraft?: OrderDraftSlot } = {}) 
                                 </ListItem>)}
                             </List>
                             {!list.data?.data.length && <Empty text="Chưa có hội thoại phù hợp." />}
-                            {(cursor || list.data?.page.hasMore) && <Pager page={list.data?.page} cursorParam={listCursorParam} />}
+                            {(cursor || list.data?.page.hasMore) && <Pager page={list.data?.page} cursorParam={listCursorParam}
+                                siblingCursorParams={conversationId ? ['cursor'] : undefined} />}
                         </QueryState>
                     </Box>
                 </Panel>
@@ -221,6 +241,7 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
     }, [arrivedFromPreview, location.pathname, location.search, location.hash, navigate]);
     const paneId = useId();
     const draftTab = useRef<HTMLDivElement>(null);
+    const draftAside = useRef<HTMLElement>(null);
     const readOrders = useCan('orders.read');
     const writeOrders = useCanWrite('orders.write');
     const canAssign = useCan('conversations.assign');
@@ -342,9 +363,9 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
         setActivePane('draft');
         setOpenRequest({ action: draftAction });
     };
-    const openDraft = (focusTab = false) => {
+    const openDraft = (moveFocus = false) => {
         requestDraftAccess('open');
-        if (focusTab && !previewHref) draftTab.current?.focus();
+        if (moveFocus && !previewHref) (draftTab.current ?? draftAside.current)?.focus();
     };
     const canOpenFromChat = hasOrderPane && writeOrders && canReply && conversation?.status === 'open'
         && (conversation.assignedUserId === null ? canAssign : conversation.assignedUserId === session.user.id && conversation.mode === 'human');
@@ -379,7 +400,7 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
                                 </Stack>
                                 <ActionGroup direction="row" flexWrap="wrap">
                                     {previewHref ? <Button component={RouterLink} to={previewHref} variant="outlined">Mở hội thoại</Button> : <>
-                                        <ConversationDetails conversation={conversation} onCreateOrder={canOpenFromChat ? () => openDraft() : undefined} />
+                                        <ConversationDetails conversation={conversation} onCreateOrder={canOpenFromChat ? () => openDraft(true) : undefined} />
                                         <MutationButton permission="conversations.assign" variant="outlined" onClick={() => setAction(conversation.mode === 'human' ? 'release' : 'takeover')}>
                                             {conversation.mode === 'human' ? 'Trả lại bot' : 'Tiếp quản'}
                                         </MutationButton>
@@ -423,7 +444,8 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
                                         />
                                     </Stack>
                                     {!messages.data?.data.length && <Empty text="Chưa có tin nhắn." />}
-                                    {!previewHref && (messageCursor || history.firstPage?.page.hasMore) && <Pager page={messageCursor ? bookmarked.data?.page : history.firstPage?.page} />}
+                                    {!previewHref && (messageCursor || history.firstPage?.page.hasMore) && <Pager page={messageCursor ? bookmarked.data?.page : history.firstPage?.page}
+                                        siblingCursorParams={['listCursor']} />}
                                 </QueryState>
                             </Box>
                             <Box role="status" aria-live="polite" aria-atomic="true"
@@ -438,7 +460,8 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
                     {hasOrderPane && OrderDraft && <Box id={`${paneId}-draft`} role={showOrderTabs ? 'tabpanel' : undefined}
                         aria-labelledby={showOrderTabs ? `${paneId}-draft-tab` : undefined}
                         sx={{ display: wideWorkspace || activePane === 'draft' ? 'block' : 'none', minWidth: 0, minHeight: 0, contain: 'size' }}>
-                        <Box component="aside" aria-label="Đơn đang nhập" sx={{ height: '100%' }}>
+                        <Box component="aside" ref={draftAside} tabIndex={-1} aria-label="Đơn đang nhập"
+                            sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                             <Suspense fallback={<LinearProgress aria-label="Đang tải bản đang nhập" />}>
                                 <OrderDraft conversationId={conversationId} customerId={conversation.customerId} customerName={conversation.displayName}
                                     openRequest={openRequest} fromPreview={fromPreview}
@@ -528,6 +551,7 @@ function ConversationDetails({ conversation, onCreateOrder }: { conversation: Co
     const title = useRef<HTMLHeadingElement>(null);
     const salesButton = useRef<HTMLButtonElement>(null);
     const returnToSalesButton = useRef(false);
+    const createOrderAfterClose = useRef(false);
     const open = drawer?.open ?? false;
     const showSales = drawer?.view === 'sales';
 
@@ -550,10 +574,17 @@ function ConversationDetails({ conversation, onCreateOrder }: { conversation: Co
                     role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'inbox-drawer-title',
                     sx: { width: { xs: '100%', md: showSales ? 640 : 420 }, maxWidth: '100%', overflow: 'hidden' },
                 },
-                transition: { onEntered: () => {
-                    const heading = title.current;
-                    if (heading && heading.closest('[role="dialog"]') === document.activeElement) heading.focus();
-                } },
+                transition: {
+                    onEntered: () => {
+                        const heading = title.current;
+                        if (heading && heading.closest('[role="dialog"]') === document.activeElement) heading.focus();
+                    },
+                    onExited: () => {
+                        if (!createOrderAfterClose.current) return;
+                        createOrderAfterClose.current = false;
+                        onCreateOrder?.();
+                    },
+                },
             }}>
             <ActionGroup bodyMode="header" alignItems="center" justifyContent="space-between" flexWrap="wrap" geometry={{ flex: '0 0 auto' }}>
                 <Typography ref={title} tabIndex={-1} id="inbox-drawer-title" variant="h6" component="h2">
@@ -567,7 +598,10 @@ function ConversationDetails({ conversation, onCreateOrder }: { conversation: Co
                     <Button type="button" onClick={() => setDrawer({ ...drawer, open: false })}>Đóng</Button>
                 </ActionGroup>
             </ActionGroup>
-            <ConversationContextPanel conversation={conversation} hidden={showSales} onCreateOrder={onCreateOrder ? () => { setDrawer({ ...drawer, open: false }); onCreateOrder(); } : undefined}>
+            <ConversationContextPanel conversation={conversation} hidden={showSales} onCreateOrder={onCreateOrder ? () => {
+                createOrderAfterClose.current = true;
+                setDrawer({ ...drawer, open: false });
+            } : undefined}>
                 <ActionGroup density="comfortable" flexWrap="wrap">
                     <KnowledgeScriptLink />
                     {__MOCK__ && <Button ref={salesButton} type="button"

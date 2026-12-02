@@ -1,0 +1,376 @@
+{
+  "executedAt": "2026-12-02T17:54:48.307Z",
+  "receipt": "FE007.S03",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Không data shop trước hiện ở scope mới; form không mất âm thầm; token không localStorage. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Fresh scoped unit and actual deferred network/shop/logout/revoke/dirty draft checks. Required terminal evidence observed. Browser cases selected=22.",
+  "sources": [
+    {
+      "path": "apps/web/tests/scope-events.test.tsx",
+      "sha256": "dfbde54a6080a4b484a5a87fc17f317981baed8a97c9d0894fc5ae26a5531498"
+    },
+    {
+      "path": "apps/web/tests/command-lifetime.test.tsx",
+      "sha256": "b0467874b192c3d80d62cdcc77d6e0b4fbded7c132752c4c5c335dfa11076ded"
+    },
+    {
+      "path": "apps/web/tests/versioned-draft.test.tsx",
+      "sha256": "664d2c84a48ed012aee2039b70cd322fa63186e254b5cd246f86edc803b81ee8"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "dirty drafts|switching shops|logout asks",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-a84ab8a15a389e92c43b",
+            "line": 71,
+            "titlePath": [
+              "dirty drafts block in-app navigation and preserve input until the user decides"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-62db7031b91dbe11ff26",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-1f08a97c647dc78d3fb9",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-c616a324a1d9238d5587",
+            "line": 71,
+            "titlePath": [
+              "dirty drafts block in-app navigation and preserve input until the user decides"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-9b2acab0d4be86979cfa",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-1eef52f4550373d5d50b",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/session-revocation.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "d52393ea1ee08ed8c82a-4472f13b8dce3117d51a",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "d52393ea1ee08ed8c82a-e52ed2040da1202719c6",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui009-scope-regression.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "cf692f7c4e894d615048-848d6e3da5ae11b365f0",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "cf692f7c4e894d615048-09c35ab6b43d3b77a88f",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui010-dialog-draft.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "e8992c0f7d2295b1941a-b84e27a1ecea677fb214",
+            "line": 15,
+            "titlePath": [
+              "R54 only blocks navigation and close while the selected request kind differs from its opening value"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-a9b0fac998c890d60b56",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-866c8d26bffac89688f5",
+            "line": 87,
+            "titlePath": [
+              "a temporary filter selection does not block leaving its list"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-2923288fcdfe85f1a765",
+            "line": 101,
+            "titlePath": [
+              "UI010 a discarded confirmation reason is cleared before the dialog opens again"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-145a030d803ed9f22f3d",
+            "line": 147,
+            "titlePath": [
+              "the discard confirmation can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-bd441650d06091cb2bea",
+            "line": 164,
+            "titlePath": [
+              "the dirty navigation warning can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "e8992c0f7d2295b1941a-2fbbd9ef66e3d8077531",
+            "line": 15,
+            "titlePath": [
+              "R54 only blocks navigation and close while the selected request kind differs from its opening value"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-c3c5a0233fd6ceff3c74",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-952a9e7e46ecc45cd671",
+            "line": 87,
+            "titlePath": [
+              "a temporary filter selection does not block leaving its list"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-d817e225c4845b1228aa",
+            "line": 101,
+            "titlePath": [
+              "UI010 a discarded confirmation reason is cleared before the dialog opens again"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-618c228e1ca1ee6d4801",
+            "line": 147,
+            "titlePath": [
+              "the discard confirmation can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-f75d70bf4e3bdc0a24c1",
+            "line": 164,
+            "titlePath": [
+              "the dirty navigation warning can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

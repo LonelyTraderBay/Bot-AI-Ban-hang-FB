@@ -1,0 +1,67 @@
+{
+  "taskId": "FE023",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:56:08.364Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Giữ input, focus error và lựa chọn xử lý; không chỉ lookup 100 dòng cho mọi dữ liệu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Version and focus errors, paged lookup, navigation/dirty dialog preservation and explicit discard. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "commandId": "e2e-c04-preview-20261203",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 17,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "88f7353f3db709149b10fd4ec9e2bc62278ed98aacd419152b924766a7d83ab0"
+    },
+    {
+      "path": "tests/ui010-dialog-draft.spec.ts",
+      "sha256": "2d95b16b68d76baca05cd521868f0f8cec578f289b90666edb2d038084defbc0"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "sourceSnapshotSha256": "79ebaf6a1abd66f028b9b6cc99f393acf1901ac3f3bef11b1a2b39a924154051",
+  "logFile": "execution/frontend-evidence/FE023/S03-c04-c05-20261202t175423549z.log",
+  "logSha256": "8d7ef10a562321069d3721151093bbc28ffda26fe21c270a57c99d76b1f07d4a"
+}

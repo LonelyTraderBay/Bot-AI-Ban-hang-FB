@@ -32,6 +32,7 @@ const detailIds: Record<string, string> = {
     knowledgeId: 'k1', jobId: 'missing-job',
 };
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }] as const;
+type TableEmptyMeasurement = { label: string | null; paddingStart: string; paddingEnd: string; gap: string; height: number; contentHeight: number; hasDecoration: boolean };
 const families = {
     overview: ['R04', 'R20', 'R22', 'R31', 'R52', 'R53'],
     workspace: ['R05', 'R06', 'R13', 'R25', 'R27', 'R35', 'R37', 'R38', 'R41', 'R43', 'R45', 'R46', 'R47', 'R49', 'R50', 'R63', 'R65'],
@@ -81,6 +82,10 @@ for (const viewport of viewports) {
             let primaryStatus: number | undefined;
             let geometry: Record<string, number | null> = {};
             let undersizedTargets: Array<{ name: string; width: number; height: number }> = [];
+            let leadingPanelMargins: Array<{ panel: string; margin: number }> = [];
+            let tableEmpties: TableEmptyMeasurement[] = [];
+            let missingTableEmpties: Array<string | null> = [];
+            let panelBoundaryIssues: string[] = [];
             let screenshot: string | undefined;
             try {
                 const primary = route.path.startsWith('/s/') ? operations[route.readOperations[0]] : undefined;
@@ -139,6 +144,61 @@ for (const viewport of viewports) {
                     const firstControl = main.querySelector('input,select,button');
                     const hasAlert = Boolean(main.querySelector('[role="alert"]'));
                     const inlineStart = Number.parseFloat(mainStyle.paddingInlineStart) || 0;
+                    const panelBoundaryIssues: string[] = [];
+                    let panelBoundariesMeasured = 0;
+                    const panelStarts = Array.from(main.querySelectorAll('[data-ui-density]')).flatMap(panel => {
+                        const flow = Array.from(panel.children).filter(child => {
+                            const { width, height } = child.getBoundingClientRect();
+                            const { position, visibility } = getComputedStyle(child);
+                            return width > 0 && height > 0 && visibility === 'visible'
+                                && position !== 'absolute' && position !== 'fixed';
+                        });
+                        const [first, body, next] = flow;
+                        if (!first) return [];
+                        const panelName = panel.querySelector('h2')?.textContent?.trim()
+                            || first.textContent?.trim().slice(0, 80) || first.tagName;
+                        const closeTo = (actual: number, expected: number) => Math.abs(actual - expected) < 0.01;
+                        if (first.hasAttribute('data-ui-panel-header') && body) {
+                            const headerEnd = Math.max(...Array.from(first.children, node => node.getBoundingClientRect().bottom));
+                            if (body.hasAttribute('data-ui-toolbar') && body.firstElementChild) {
+                                panelBoundariesMeasured++;
+                                const gap = body.firstElementChild.getBoundingClientRect().top - headerEnd;
+                                const expected = panel.getAttribute('data-ui-density') === 'comfortable' ? 16 : 12;
+                                if (!closeTo(gap, expected)) panelBoundaryIssues.push(`${panelName}: header to toolbar is ${gap}px, expected ${expected}px`);
+                            }
+                            const actionGroup = '[data-ui-composition="action-group"], .MuiButton-root';
+                            const controls = body.matches(actionGroup) ? body : body.querySelector(`:scope > [data-ui-composition="action-group"], :scope > .MuiButton-root`);
+                            const button = '.MuiButton-root, button, [role="button"]';
+                            if (!body.hasAttribute('data-ui-toolbar') && controls && (controls.matches(button) || controls.querySelector(button))
+                                && next?.hasAttribute('data-ui-table-layout') && panel.getAttribute('data-ui-density') === 'compact') {
+                                panelBoundariesMeasured++;
+                                const start = controls === body ? headerEnd : controls.previousElementSibling?.getBoundingClientRect().bottom ?? headerEnd;
+                                const above = controls.getBoundingClientRect().top - start;
+                                const below = next.getBoundingClientRect().top - controls.getBoundingClientRect().bottom;
+                                if (body.getAttribute('data-ui-collection-actions') !== 'compact' || !closeTo(above, 8) || !closeTo(below, 8))
+                                    panelBoundaryIssues.push(`${panelName}: expected the shared collection action slot with 8px above and below, measured ${above}px/${below}px`);
+                            }
+                        }
+                        return [{ panel: panelName, margin: Number.parseFloat(getComputedStyle(first).marginBlockStart) }];
+                    });
+                    const missingTableEmpties: Array<string | null> = [];
+                    const tableEmpties = Array.from(main.querySelectorAll('[data-ui-table-layout]')).flatMap(region => {
+                        const table = region.querySelector<HTMLTableElement>(':scope > table');
+                        if (table?.tBodies[0]?.rows.length || (!table && region.querySelector('ul[role="list"]'))) return [];
+                        const empty = table ? region.nextElementSibling : region.firstElementChild;
+                        const label = region.getAttribute('aria-label');
+                        if (!empty?.matches('[role="status"][aria-live="polite"]')) {
+                            missingTableEmpties.push(label);
+                            return [];
+                        }
+                        const style = getComputedStyle(empty);
+                        const children = Array.from(empty.children);
+                        const contentHeight = children.reduce((height, child) => height + child.getBoundingClientRect().height, 0)
+                            + Math.max(0, children.length - 1) * Number.parseFloat(style.rowGap);
+                        return [{ label, paddingStart: style.paddingBlockStart, paddingEnd: style.paddingBlockEnd, gap: style.rowGap,
+                            height: empty.getBoundingClientRect().height, contentHeight,
+                            hasDecoration: children.some(child => child.getAttribute('aria-hidden') === 'true') }];
+                    });
                     return {
                         viewportWidth,
                         documentWidth,
@@ -160,9 +220,15 @@ for (const viewport of viewports) {
                         firstControlTop: firstControl ? Math.round(firstControl.getBoundingClientRect().top) : null,
                         thirdRowBottom: thirdRow ? Math.round(thirdRow.bottom) : null,
                         hasAlert: Number(hasAlert),
+                        panelStartsMeasured: panelStarts.length,
+                        leadingPanelMargins: panelStarts.filter(({ margin }) => margin > 0),
+                        panelBoundariesMeasured,
+                        panelBoundaryIssues,
+                        tableEmpties,
+                        missingTableEmpties,
                     };
                 });
-                ({ undersizedTargets, ...geometry } = measurement);
+                ({ undersizedTargets, leadingPanelMargins, tableEmpties, missingTableEmpties, panelBoundaryIssues, ...geometry } = measurement);
 
                 if (capture !== 'before') {
                     const gutters = [geometry.mainPaddingInlineStart, geometry.mainPaddingInlineEnd, geometry.mainPaddingBlockStart, geometry.mainPaddingBlockEnd];
@@ -180,6 +246,16 @@ for (const viewport of viewports) {
                         issues.push(`${route.id} ${pathName}: no enabled button targets were measured`);
                     for (const target of undersizedTargets)
                         issues.push(`${route.id} ${pathName}: target ${target.name} is ${target.width}×${target.height}px, expected at least 44×44px`);
+                    for (const { panel, margin } of leadingPanelMargins)
+                        issues.push(`${route.id} ${pathName}: first rendered block in "${panel}" has a ${margin}px leading margin`);
+                    for (const issue of panelBoundaryIssues) issues.push(`${route.id} ${pathName}: ${issue}`);
+                    for (const label of missingTableEmpties)
+                        issues.push(`${route.id} ${pathName}: "${label}" is missing its empty announcement`);
+                    for (const empty of tableEmpties) {
+                        if (empty.paddingStart !== '12px' || empty.paddingEnd !== '12px' || empty.gap !== '8px' || empty.hasDecoration
+                            || Math.abs(empty.height - empty.contentHeight - 24) > 0.1)
+                            issues.push(`${route.id} ${pathName}: "${empty.label}" empty is not compact (${empty.height}px, padding ${empty.paddingStart}/${empty.paddingEnd}, gap ${empty.gap})`);
+                    }
                     if (profiles.get(route.id) === 'list' && viewport.width === 1440 && geometry.hasAlert === 0
                         && typeof geometry.thirdRowBottom === 'number' && geometry.thirdRowBottom > viewport.height)
                         issues.push(`${route.id} ${pathName}: third primary table row is below the initial viewport`);
@@ -191,13 +267,13 @@ for (const viewport of viewports) {
             }
             observations.push({ routeId: route.id, path: pathName, title: route.title, profile: profiles.get(route.id), heading: headingText,
                 state: errorFixtures.has(route.id) ? 'unknown-job' : route.id === 'R61' ? 'missing-challenge' : 'fixture',
-                primaryStatus, rendered: Boolean(headingText), screenshot, ...geometry, undersizedTargets });
+                primaryStatus, rendered: Boolean(headingText), screenshot, ...geometry, undersizedTargets, leadingPanelMargins, tableEmpties, missingTableEmpties, panelBoundaryIssues });
         }
 
         const report = {
             schemaVersion: 1,
             task: 'UI028.W28',
-            scope: 'React Frontend with synthetic MSW; route identity, profile geometry, shell and visible enabled MUI button targets',
+            scope: 'React Frontend with synthetic MSW; route identity, profile geometry, Panel starts, empty DataTables, shell and visible enabled MUI button targets',
             browser: browserName,
             viewport,
             routeManifest: '../botsales-kit/contracts/route-manifest.json',

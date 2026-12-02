@@ -7,9 +7,9 @@ type LayoutSxContract = {
     page: { majorSectionGap: LayoutSx; gutter: LayoutSx; contentInsetBlock: LayoutSx; sectionGap: LayoutSx; sectionBefore: LayoutSx; sectionAfter: LayoutSx };
     composition: { childBoundaries: LayoutSx };
     pageHeader: { titleDescriptionGap: LayoutSx; columnsGap: LayoutSx; afterGap: LayoutSx; actionsGap: LayoutSx };
-    surface: { comfortableInset: LayoutSx; comfortableHeaderInset: LayoutSx; comfortableBodyInsetAfterHeader: LayoutSx; inset: LayoutSx; insetWithoutTop: LayoutSx; insetBeforePager: LayoutSx; compactInset: LayoutSx; compactContentGap: LayoutSx; headerInset: LayoutSx; bodyInsetAfterHeader: LayoutSx; sectionBefore: LayoutSx; titleDescriptionGap: LayoutSx; headerFlowGap: LayoutSx; contentGap: LayoutSx };
+    surface: { comfortableInset: LayoutSx; comfortableHeaderInset: LayoutSx; comfortableBodyInsetAfterHeader: LayoutSx; inset: LayoutSx; insetWithoutTop: LayoutSx; insetBeforePager: LayoutSx; compactInset: LayoutSx; compactContentGap: LayoutSx; headerInset: LayoutSx; bodyInsetAfterHeader: LayoutSx; actionHeaderInset: LayoutSx; actionBodyInsetAfterHeader: LayoutSx; sectionBefore: LayoutSx; titleDescriptionGap: LayoutSx; headerFlowGap: LayoutSx; contentGap: LayoutSx };
     form: { compactFieldGap: LayoutSx; fieldGap: LayoutSx; inlineGap: LayoutSx; labelMetaGap: LayoutSx; standardWidth: LayoutSx; transactionWidth: LayoutSx; shortTextarea: LayoutSx };
-    actions: { inlineGap: LayoutSx; beforeGap: LayoutSx; relatedLinksGap: LayoutSx; linkTarget: LayoutSx; compactFace: LayoutSx };
+    actions: { inlineGap: LayoutSx; beforeGap: LayoutSx; relatedLinksGap: LayoutSx; footerInset: LayoutSx; linkTarget: LayoutSx; compactFace: LayoutSx };
     grid: { gutter: LayoutSx };
     stats: { gutter: LayoutSx; compactGutter: LayoutSx; strip: LayoutSx; afterGap: LayoutSx; titleGap: LayoutSx; valueGap: LayoutSx; noteGap: LayoutSx };
     code: { inlineGap: LayoutSx };
@@ -17,14 +17,14 @@ type LayoutSxContract = {
     lookup: { loadMoreRow: LayoutSx };
     toolbar: { inset: LayoutSx; insetAfterHeader: LayoutSx; controlGap: LayoutSx };
     pager: { inset: LayoutSx; actionsGap: LayoutSx };
-    empty: { insetBlock: LayoutSx; insetInline: LayoutSx; contentGap: LayoutSx };
+    empty: { insetBlock: LayoutSx; insetInline: LayoutSx; contentGap: LayoutSx; tableInsetBlock: LayoutSx; tableActionGap: LayoutSx };
     notice: { afterGap: LayoutSx; contentGap: LayoutSx; compactInset: LayoutSx };
     dialog: { compactInset: LayoutSx; inset: LayoutSx; viewportMargin: LayoutSx; compactWidth: LayoutSx; formWidth: LayoutSx; wideWidth: LayoutSx; confirmWidth: LayoutSx; formTitleInset: LayoutSx; formActionsInset: LayoutSx; descriptionAfterGap: LayoutSx; actionsGap: LayoutSx };
     auth: { surfaceInset: LayoutSx; brandMarkGap: LayoutSx; brandTitleGap: LayoutSx };
     footer: { insetInline: LayoutSx; insetBlock: LayoutSx };
     shell: { headerHeight: LayoutSx; mainFill: LayoutSx; statusBanner: LayoutSx; pageFallbackInset: LayoutSx; centeredFallback: LayoutSx; searchIconInset: LayoutSx };
     navigation: { brandInset: LayoutSx; brandGap: LayoutSx; brandMarkShape: LayoutSx; shopInset: LayoutSx; listInset: LayoutSx; groupGap: LayoutSx; groupLabelInset: LayoutSx; groupLabelGap: LayoutSx; itemGap: LayoutSx; itemInsetBlock: LayoutSx; itemShape: LayoutSx; accountInset: LayoutSx; accountGap: LayoutSx };
-    inbox: { paneInset: LayoutSx; bubbleInset: LayoutSx; messageContentGap: LayoutSx; messageMetaGap: LayoutSx; messageGroupGap: LayoutSx; composerInset: LayoutSx; composerActionGap: LayoutSx; composerControlsBeforeGap: LayoutSx; listInset: LayoutSx; listContentGap: LayoutSx; unreadCountInset: LayoutSx; listStatusBeforeGap: LayoutSx; contextInset: LayoutSx };
+    inbox: { paneInset: LayoutSx; draftEditorInset: LayoutSx; bubbleInset: LayoutSx; messageContentGap: LayoutSx; messageMetaGap: LayoutSx; messageGroupGap: LayoutSx; composerInset: LayoutSx; composerActionGap: LayoutSx; composerControlsBeforeGap: LayoutSx; listInset: LayoutSx; listContentGap: LayoutSx; unreadCountInset: LayoutSx; listStatusBeforeGap: LayoutSx; contextInset: LayoutSx };
     report: { contextGap: LayoutSx; listSurfaceInset: LayoutSx; listMarkerInset: LayoutSx; listItemGap: LayoutSx; chartViewportInset: LayoutSx; emptyStateInset: LayoutSx; subheadingAfterGap: LayoutSx };
     dashboard: { actionTarget: LayoutSx; footerFlow: LayoutSx; summaryRowInset: LayoutSx };
     detail: { dividedListGap: LayoutSx; rowInsetBlock: LayoutSx; valueGap: LayoutSx; relatedItemGap: LayoutSx; relatedItemInset: LayoutSx; relatedContentGap: LayoutSx };
@@ -104,6 +104,8 @@ export const layoutSx = {
         compactContentGap: { gap: factor.sm },
         headerInset: { px: factor.md, pt: factor.md, pb: factor.md },
         bodyInsetAfterHeader: { px: factor.md, pb: factor.md },
+        actionHeaderInset: { px: factor.md, pt: factor.md, pb: factor.sm },
+        actionBodyInsetAfterHeader: { px: factor.md, pb: factor.sm },
         sectionBefore: { mt: factor.lg },
         titleDescriptionGap: { mt: factor.xs },
         headerFlowGap: { gap: factor.lg, flexWrap: 'wrap' },
@@ -122,6 +124,7 @@ export const layoutSx = {
         inlineGap: { gap: factor.sm, flexWrap: 'wrap' },
         beforeGap: { mt: factor.lg },
         relatedLinksGap: { gap: factor.md, flexWrap: 'wrap' },
+        footerInset: { px: factor.md, pt: factor.md, pb: factor.sm },
         linkTarget: { minHeight: tokens.layout.touchTarget, px: factor.lg, py: factor.sm, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
         compactFace: compactActionFace,
     },
@@ -163,6 +166,8 @@ export const layoutSx = {
         insetBlock: { py: { xs: factor.xl, md: factor.xxl } },
         insetInline: { px: factor.lg },
         contentGap: { gap: factor.lg },
+        tableInsetBlock: { py: factor.md },
+        tableActionGap: { gap: factor.sm },
     },
     notice: {
         afterGap: { mb: factor.md },
@@ -179,7 +184,7 @@ export const layoutSx = {
         compactInset: { p: factor.lg },
         inset: { p: { xs: factor.lg, md: factor.xl } },
         viewportMargin: { mx: { xs: factor.lg, md: factor.xxl } },
-        descriptionAfterGap: { mb: factor.lg },
+        descriptionAfterGap: { '&:not(:last-child)': { mb: factor.lg } },
         actionsGap: { gap: factor.sm, flexWrap: 'wrap' },
     },
     auth: {
@@ -216,6 +221,7 @@ export const layoutSx = {
     },
     inbox: {
         paneInset: { p: factor.md },
+        draftEditorInset: { px: factor.md },
         bubbleInset: { p: factor.md },
         messageContentGap: { gap: factor.xs },
         messageMetaGap: { gap: factor.sm },

@@ -61,7 +61,9 @@ test('FE014 procurement routes, permissions, DTOs and current source follow cano
     match(procurement, /useApi\('getGoodsReceipt'/, 'receipt posting loads the latest receipt version');
     match(procurement, /useApi\('getPurchaseOrder'/, 'receipt drafting loads the current purchase-order version');
     match(procurement, /p\.intentHash/, 'purchase send binds the approved intent hash');
-    match(procurement, /useSyncExternalStore\(subscribeIntents, intentSnapshot[\s\S]*sendPurchaseOrder/, 'unresolved send intent is observed reactively by the purchase detail');
+    match(procurement, /useCommand\('sendPurchaseOrder'[\s\S]*const unresolvedSend = send\.unresolved;/, 'purchase send reads the shared unresolved-intent state');
+    const commandHooks = await readText('../apps/web/src/shared/api/hooks.ts');
+    match(commandHooks, /useSyncExternalStore\(subscribeIntents, intentSnapshot[\s\S]*const unresolved = intents\.some\(intent => intentInScope\(intent, scope\.shop\.id, scope\.session\.user\.id\) && intent\.operation === op\)/, 'shared command hook observes unresolved intents for this shop, actor and operation');
     match(procurement, /disabled=\{unresolvedSend\}[\s\S]*Gửi đơn mua/, 'purchase send action disappears while a prior result remains unresolved');
     match(procurement, /if \(error instanceof UnknownResultError\) setAction\(null\)/, 'unknown send closes its confirmation dialog and preserves the error in the purchase detail');
     match(procurement, /permission="procurement\.send"/, 'send permission is distinct from purchase write');

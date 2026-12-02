@@ -1,0 +1,123 @@
+{
+  "taskId": "FE009",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:51.838Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Luồng âm giữ dữ liệu người dùng và hiện lý do phù hợp; không hành động vượt allowedActions hoặc báo thành công giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Cases verify stale customer draft values, redacted fields, scoped member revoke with If-Match, blocked owner revoke, delayed cross-shop response, revoked session and privacy denial of OIDC bypass. Terminal cases passed 14/14.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 14,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/index.tsx",
+      "sha256": "9eb204e8cd171108f04533235729af5b06b1ba73fd9078384aa933d015ace75b"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/privacy.tsx",
+      "sha256": "362ebe9c7d04e7f59e9d0868436fa9a8b2c227f708583eb3211cb88abd63716f"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/shop-settings.tsx",
+      "sha256": "578f0f2fd2ff71cfc2826560d5adda76b0746f25e842221fec26bdf2b018a330"
+    },
+    {
+      "path": "apps/web/src/modules/customers/index.tsx",
+      "sha256": "fe2565c9a02ba5769635640ba88134fbcaee71023e7353d815993594b289cba1"
+    },
+    {
+      "path": "apps/web/src/modules/customers/addresses.tsx",
+      "sha256": "6d086ac1384cf0594ad577edab64c0c7a3c07e8ac232cef22a3cabb19caf06ff"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/privacy.ts",
+      "sha256": "2197656e217f166be1f86b6455fc265e12db65014e74ebbf91f55bc76edd6490"
+    },
+    {
+      "path": "apps/web/src/mocks/masters.ts",
+      "sha256": "2ff6ee3005f5dd72f619c9aa49db29705b7fb6a8a8e8e7c26b7fe3f2281c9fcb"
+    },
+    {
+      "path": "apps/web/src/mocks/shop-closure.ts",
+      "sha256": "356fac625179cd35a54b1c78198a7dd84acde704451f3a92cee012990e34ce73"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "b9611c7110aaf1b4ec2a5ea050a0162da356a393d98c5d3914cd9b4298c6e2a3"
+    },
+    {
+      "path": "tests/fe009.spec.ts",
+      "sha256": "1a6507f07f75fbb889c1df3a63acecd256a5db7f37b78fe729f083c011107b1d"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/session/session-revocation.spec.ts",
+      "sha256": "50f8a1bd10f7c037c2f839d4cc6eb829d73b2447c27ed45769b66517e9042805"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/app/Shell.tsx",
+      "sha256": "b9fc31c2d96135ed9ee7bb89987eb4a307d6400b7e7ac258b030f642d488b025"
+    }
+  ],
+  "sourceSnapshotSha256": "69dec575d35e7b93342cff08e049cfa62fb4eddb629b599ea663a7220d375003",
+  "logFile": "execution/frontend-evidence/FE009/S03-c04-c05-20261202t175423549z.log",
+  "logSha256": "2b1b41b09f2f517f2a80e2c3f23f9bdbf4cf5af106b23718a7a5244fb90c7f97"
+}

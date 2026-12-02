@@ -147,6 +147,11 @@ test.describe('route read states render under every role allowed by the canonica
                         await expect(main.getByRole('table', { name: 'Sổ cái theo chứng từ' }).getByRole('row')).toHaveCount(5);
                     } else if (route.id === 'R18') {
                         await expect(main.getByText('Không tìm thấy khách phù hợp.', { exact: true }), `${route.id} should explain the empty customer lookup for ${role}`).toBeVisible();
+                    } else if (route.id === 'R08') {
+                        await expect(main.getByRole('heading', { level: 1, name: 'Linh (khách mẫu)', exact: true })).toBeVisible();
+                        await expect(main.getByRole('status').filter({ hasText: 'Chưa có địa chỉ khách hàng.' })).toBeVisible();
+                        await expect(main.getByRole('status').filter({ hasText: 'Khách hàng này chưa có đơn hàng.' }))
+                            .toHaveCount(permissionCatalog.rolePresets[role].includes('orders.read') ? 1 : 0);
                     } else if (['R05', 'R06', 'R10', 'R11'].includes(route.id)) {
                         const emptyCopy = route.id === 'R05' ? 'Chưa có hội thoại phù hợp.' : route.id === 'R06' ? 'Chưa có tin nhắn.' : 'Cửa hàng chưa có danh mục.';
                         await expect(main.getByRole('status').filter({ hasText: emptyCopy }), `${route.id} should announce the empty lookup for ${role}`).toBeVisible();
@@ -208,7 +213,7 @@ test.describe('route loading state appears for every readable route with route-o
                             console.log(`BROWSER=${browser} ROLE_STATE_NA=loading ROLE=${role} ROUTE=${route.id} REASON=shared-shell-snapshot RESULT=PASS`);
                             continue;
                         }
-                        await expect(loading.first(), `${route.id} should expose at least one pending route read for ${role}`).toBeVisible({ timeout: 10_000 });
+                        await expect(loading.filter({ visible: true }).first(), `${route.id} should expose at least one pending route read for ${role}`).toBeVisible({ timeout: 10_000 });
                         await barrier.release();
                         await expect(loading, `${route.id} should leave the pending state after its released response for ${role}`).toHaveCount(0, { timeout: 10_000 });
                         await expect(main.getByRole('heading').first(), `${route.id} should render page content after loading for ${role}`).toBeVisible();

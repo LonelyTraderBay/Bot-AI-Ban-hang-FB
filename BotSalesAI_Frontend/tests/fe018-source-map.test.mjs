@@ -14,7 +14,7 @@ const operations = Object.fromEntries(Object.values(openapi.paths).flatMap(metho
 const bot = readText('apps/web/src/modules/bot/index.tsx');
 const mock = readText('apps/web/src/mocks/auxiliary.ts');
 const service = readText('apps/web/src/mocks/service.ts');
-const shell = readText('apps/web/src/app/Shell.tsx');
+const notices = readText('apps/web/src/shared/ui/components.tsx');
 const permissions = readJson('packages/contracts/src/permissions.json');
 
 test('FE018 R26/R27/R28/R51 actions use canonical routes, operation IDs, and permissions', () => {
@@ -30,7 +30,7 @@ test('FE018 R26/R27/R28/R51 actions use canonical routes, operation IDs, and per
         assert.equal(route.module, 'bot');
         for (const operationId of operationIds) {
             assert.ok(operations[operationId], `${operationId} exists in OpenAPI`);
-            assert.match(bot, new RegExp(`use(?:Api|Command)\\('${operationId}'`), `${operationId} is wired in the bot module`);
+            assert.match(bot, new RegExp(`use(?:Api|PagedApi|Command)\\('${operationId}'`), `${operationId} is wired in the bot module`);
         }
         for (const action of route.actions) {
             assert.ok(operations[action.operationId], `${action.operationId} exists in OpenAPI`);
@@ -58,8 +58,8 @@ test('FE018 capability, tool permissions, human confirmation, and evaluation lab
     assert.match(mock, /body\.scope === 'shop' && body\.action === 'pause'/);
     assert.match(service, /BUDGET_EXCEEDED/);
     assert.match(service, /TOOL_NOT_ALLOWED/);
-    assert.match(shell, /Hết hạn mức AI mô phỏng/);
-    assert.match(shell, /Công cụ bị từ chối/);
+    assert.match(notices, /'BUDGET_EXCEEDED', 'TOOL_NOT_ALLOWED'/);
+    assert.match(bot, /<ErrorNotice error=\{run\.error\}/);
 });
 
 console.log(JSON.stringify({ taskId: 'FE018', scope: 'FRONTEND_WITH_SYNTHETIC_MOCK_API', routes: ['R26', 'R27', 'R28', 'R51'], operations: 18, checks: 2, knownRouteMappingGap: 'R51 omits updateBudgetPolicy; UI uses canonical operation permission operations.manage' }));

@@ -1,0 +1,459 @@
+{
+  "executedAt": "2026-12-02T17:56:15.247Z",
+  "receipt": "FE024.S03",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Data/action UI không vượt fixture allowedActions; unknown không sinh duplicate intent. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual stale/cross-scope and unknown-command states, expected no duplicate mutation. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/states/route-role-command-unknown-master-actions.spec.ts",
+      "sha256": "2917e736833b3e0493b68978a8f4de4c6cb899c7f352e6adcafae34b9ab6b436"
+    },
+    {
+      "path": "tests/session/session-revocation.spec.ts",
+      "sha256": "50f8a1bd10f7c037c2f839d4cc6eb829d73b2447c27ed45769b66517e9042805"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "^switching shops cancels a delayed request and loads only the new shop scope$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-62db7031b91dbe11ff26",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-9b2acab0d4be86979cfa",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "frontend.spec.ts",
+      "title": "^role changes remove restricted navigation and the route guard explains denied access$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-ee5a5b5b1259c71f080d",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-cb858b6202d00e9b3439",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "frontend.spec.ts",
+      "title": "^logout asks before discarding a draft and retains the session when logout fails$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-1f08a97c647dc78d3fb9",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-1eef52f4550373d5d50b",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe018.spec.ts",
+      "title": "^FE018\\.AC05 unknown role command ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "338689ad21395ee74d4c-7459961aa1e0c42279c2",
+            "line": 495,
+            "titlePath": [
+              "FE018.AC05 unknown role command stays unresolved and does not claim successful resumption"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "338689ad21395ee74d4c-8bab97e0e7d8643fe55e",
+            "line": 495,
+            "titlePath": [
+              "FE018.AC05 unknown role command stays unresolved and does not claim successful resumption"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE015\\.AC03 unknown journal posting ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-f23ff1ca59e06f57458b",
+            "line": 557,
+            "titlePath": [
+              "FE015.AC03 unknown journal posting is not resent from the same draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-ff39da0a35e82626f3e5",
+            "line": 557,
+            "titlePath": [
+              "FE015.AC03 unknown journal posting is not resent from the same draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "states/route-role-command-unknown-master-actions.spec.ts",
+      "title": "^R49 matchSettlement remains unknown for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "7b431dc716861464b744-f7dcb0f915c9682eb872",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-d0058fdb92343d450973",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "7b431dc716861464b744-1743fd0a2aba9ea3b47a",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-21a69eed3b932f9cac4d",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "session/session-revocation.spec.ts",
+      "title": "^session\\.revoked SSE closes",
+      "expected": {
+        "chromium": [
+          {
+            "id": "d52393ea1ee08ed8c82a-4472f13b8dce3117d51a",
+            "line": 20,
+            "titlePath": [
+              "session\\session-revocation.spec.ts",
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "d52393ea1ee08ed8c82a-e52ed2040da1202719c6",
+            "line": 20,
+            "titlePath": [
+              "session\\session-revocation.spec.ts",
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE015\\.E04 permission changes clear a statement preview",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-095f5ff2e52b559fd7f0",
+            "line": 312,
+            "titlePath": [
+              "FE015.E04 permission changes clear a statement preview before writes resume"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-f45f9dccecca75035822",
+            "line": 312,
+            "titlePath": [
+              "FE015.E04 permission changes clear a statement preview before writes resume"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-verify.log.exit",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

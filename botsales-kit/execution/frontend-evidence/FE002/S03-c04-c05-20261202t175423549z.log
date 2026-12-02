@@ -1,0 +1,56 @@
+{
+  "executedAt": "2026-12-02T17:54:29.077Z",
+  "receipt": "FE002.S03",
+  "command": "npm.cmd --script-shell=powershell.exe install",
+  "cwd": "<local-artifacts>\\fe002-patched-install\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Install thành công, manifest/lock khớp; không lockfile tự viết hoặc stub thư viện. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual isolated npm install on candidate lock exit 0 and unchanged digest. Baseline 2 advisories retained in old install log, patched advisory check totals 0. Lock prefix 8140ec0a1d4f.",
+  "sources": [
+    {
+      "path": "package.json",
+      "sha256": "8ef33141174b4bdab719627723b5242bd842b15999fbfc81fde27c9aedfb9299"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "fe002-patched-inputs.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "0fa1618494203a297b6446c2a5691d538b0f17563ab5261ee2990a2ae2f4a3bd",
+      "location": "local-only"
+    },
+    {
+      "name": "fe002-patched-install.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "b08a27c600edbc74d94745280328ba0cb447b24862db9231f63273028d8bdc4f",
+      "location": "local-only"
+    },
+    {
+      "name": "fe024-lock-patch-audit.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa",
+      "location": "local-only"
+    },
+    {
+      "name": "fe002-install.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "e04d8fa7993eddaf3c30797a9a9d5dc8b98f43f5752905c81fa7b0cbdf55ab69",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

@@ -47,6 +47,27 @@ test('R39/R40 Notifications routes fit the supported page-width boundaries', asy
     }
 });
 
+test('R40 rules panel sizes to content beside independent device settings', async ({ page }, info) => {
+    await openRoute(page, routes[1].path, routes[1].heading);
+    await expect(page.getByRole('checkbox', { name: 'Cho phép thông báo khẩn vượt giờ yên lặng' })).toBeVisible();
+    const rules = page.getByRole('heading', { name: 'Quy tắc nhận và nhắc việc', exact: true })
+        .locator('xpath=ancestor::*[@data-ui-density][1]');
+    for (const width of [390, 1279, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const geometry = await rules.evaluate(node => {
+            const parent = node.parentElement!;
+            const peer = parent.firstElementChild!;
+            return { alignment: getComputedStyle(parent).alignItems, gap: getComputedStyle(parent).gap,
+                rules: node.getBoundingClientRect().height, peer: peer.getBoundingClientRect().height };
+        });
+        await info.attach('r40-' + width, { body: JSON.stringify(geometry), contentType: 'application/json' });
+        expect.soft(geometry.alignment).toBe('start');
+        expect.soft(geometry.gap).toBe('16px');
+        if (width >= 1280) expect.soft(geometry.peer).toBeLessThan(geometry.rules);
+        await expectDocumentFits(page, width);
+    }
+});
+
 test('R40 revoke-device confirmation stays inside mobile and desktop viewports', async ({ page }) => {
     for (const { width, height } of [
         { width: 320, height: 844 },

@@ -1,6 +1,7 @@
 import {useRef,useState} from 'react';
 import type { ReactNode } from 'react';
 import {useSearchParams} from 'react-router-dom';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 import {Alert,Button,MenuItem,TextField,Typography,useMediaQuery} from '@mui/material';
 import {useForm,useWatch,useFieldArray} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
@@ -12,10 +13,10 @@ import {useScope,useCan,useCanWrite} from '@/shared/model/scope';
 import {useListQuery} from '@/shared/model/filters';
 import {useDraftForm,markDraftClean} from '@/shared/model/dirty-drafts';
 import {useVersionedDraft,draftEqual} from '@/shared/model/versioned-draft';
-import {dateTime,dateOnlyInTimezone,isValidDateOnly,codePointLength,formatDateOnly,formatMoney} from '@/shared/model/format';
+import {dateTime,dateOnlyInTimezone,isValidDateOnly,codePointLength,formatDateOnly,formatMoney,productNameWithoutSku} from '@/shared/model/format';
 import {DraftConflict} from '@/shared/ui/draft-conflict';
-import {ActionGroup,FormFields,SurfaceContent} from '@/shared/ui/composition';
-import {Amount,ConfirmDialog,DataTable,DetailLine,EditDialog,ErrorNotice,LookupLoadMore,MutationButton,PageHeader,Pager,Panel,QueryState,RouteLink,Stat,Stats,Status,Toolbar} from '@/shared/ui/components';
+import {ActionGroup,FormFields,SectionGrid,SurfaceContent} from '@/shared/ui/composition';
+import {PopupSelect, Amount,ConfirmDialog,DataTable,DetailLine,EditDialog,ErrorNotice,LookupLoadMore,MutationButton,PageHeader,Pager,Panel,QueryState,RouteLink,Stat,Stats,Status,Toolbar} from '@/shared/ui/components';
 import {layoutSx} from '@/shared/ui/layout';
 import {tabletAndUpQuery} from '@/shared/ui/theme';
 import {useReportRange,ReportRangeFields} from './report-range';
@@ -95,18 +96,15 @@ export function LedgerPage() {
     const filters = <>
         <ReportRangeFields density="compact" range={range.range} timezone={shop.timezone} setFrom={range.setFrom} setTo={range.setTo}/>
         <FormFields density="compact" afterGap="section">
-            <TextField id="ledger-account" select label="Tài khoản sổ cái" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'ledger-account-label' } }}
-                value={accountId || ''} onChange={event => {
+            <CompactFilterSelect label="Tài khoản sổ cái" value={accountId} fullWidth
+                options={accounts.data?.data.map(account => ({ value: account.id, label: `${account.code} · ${account.name}` })) ?? []}
+                unavailableLabel={`Đang giữ tài khoản ${accountId}`} onChange={value => {
                     const next = new URLSearchParams(params);
                     next.delete('cursor');
-                    if (event.target.value) next.set('accountId', event.target.value);
+                    if (value) next.set('accountId', value);
                     else next.delete('accountId');
                     setParams(next);
-                }}>
-                <MenuItem value="">Tất cả tài khoản</MenuItem>
-                {accountId && !accounts.data?.data.some(account => account.id === accountId) && <MenuItem value={accountId}>Đang giữ tài khoản {accountId}</MenuItem>}
-                {accounts.data?.data.map(account => <MenuItem key={account.id} value={account.id}>{account.code} · {account.name}</MenuItem>)}
-            </TextField>
+                }} />
             <ErrorNotice error={accounts.error}/>
             <LookupLoadMore label="tài khoản" loadedCount={accounts.loadedCount} hasMore={accounts.hasMore} busy={accounts.isLoadingMore} onLoadMore={accounts.loadMore}/>
             {accounts.data?.data.length === 0 && !accounts.isError && <Alert severity="info" role="status">Chưa có tài khoản sổ cái để lọc. Báo cáo hiển thị tất cả chứng từ.</Alert>}
@@ -274,22 +272,29 @@ export function OpeningBalancesPage() {
             <ErrorNotice error={create.error||update.error||detail.error||accounts.error||warehouses.error||products.error}/><DraftConflict editor={editor} labels={{effectiveDate:'Ngày hiệu lực',policyVersion:'Chính sách',reason:'Lý do',lines:'Toàn bộ số dư tài khoản',inventory:'Toàn bộ tồn đầu kỳ'}} busy={busy}/>
             <FormFields component="form" id="opening-form" noValidate onSubmit={submit} ref={node=>{formRef.current=node;bind(node);}} data-draft-clean={!dirty?'true':undefined}>
                 <Alert severity="info">Số dư bằng 0 được phép để trống dòng. Giá trị tồn phải khớp tài khoản 156; số dư cần cân bằng và chỉ ghi trong kỳ đang mở.</Alert>
-                <TextField type="date" label="Ngày mở sổ" {...form.register('effectiveDate')} error={Boolean(form.formState.errors.effectiveDate)} helperText={form.formState.errors.effectiveDate?.message}/>
-                <TextField label="Chính sách mở sổ" value="synthetic-policy-1" InputProps={{readOnly:true}}/>
+                <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                    <TextField size="small" type="date" label="Ngày mở sổ" {...form.register('effectiveDate')} error={Boolean(form.formState.errors.effectiveDate)} helperText={form.formState.errors.effectiveDate?.message}/>
+                    <TextField size="small" label="Chính sách mở sổ" value="synthetic-policy-1" InputProps={{readOnly:true}}/>
+                </SectionGrid>
                 <LookupLoadMore label="tài khoản mở sổ" loadedCount={accounts.loadedCount} hasMore={accounts.hasMore} busy={accounts.isLoadingMore} onLoadMore={accounts.loadMore}/>
                 {lines.fields.map((field,i)=><SurfaceContent key={field.id} bodyMode="compactOutlined"><FormFields>
-                    <TextField id={`opening-account-${field.id}`} select label={`Tài khoản số dư ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-account-${field.id}-label` } }} {...form.register(`lines.${i}.accountId`)} value={form.watch(`lines.${i}.accountId`)} error={Boolean(form.formState.errors.lines?.[i]?.accountId)} helperText={form.formState.errors.lines?.[i]?.accountId?.message}><MenuItem value="">Chọn tài khoản</MenuItem>{accounts.data?.data.map(a=><MenuItem key={a.id} value={a.id}>{a.code} · {a.name}</MenuItem>)}</TextField>
-                    {(['debit','credit'] as const).map(side=><TextField key={side} label={`${side==='debit'?'Nợ':'Có'} số dư ${i+1} (${shop.currency})`} {...form.register(`lines.${i}.${side}.amount`)} error={Boolean(form.formState.errors.lines?.[i]?.[side]?.amount)} helperText={form.formState.errors.lines?.[i]?.[side]?.amount?.message} inputProps={{inputMode:'decimal'}}/>)}
-                    <TextField label={`Diễn giải số dư ${i+1}`} {...form.register(`lines.${i}.description`)} error={Boolean(form.formState.errors.lines?.[i]?.description)} helperText={form.formState.errors.lines?.[i]?.description?.message}/><Button onClick={()=>lines.remove(i)}>Bỏ số dư {i+1}</Button>
+                    <PopupSelect id={`opening-account-${field.id}`} lookup={accounts} emptyText="Chưa có tài khoản đang hoạt động để chọn." label={`Tài khoản số dư ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-account-${field.id}-label` } }} {...form.register(`lines.${i}.accountId`)} value={form.watch(`lines.${i}.accountId`)} error={Boolean(form.formState.errors.lines?.[i]?.accountId)} helperText={form.formState.errors.lines?.[i]?.accountId?.message}><MenuItem value="">Chọn tài khoản</MenuItem>{accounts.data?.data.map(a=><MenuItem key={a.id} value={a.id}>{a.code} · {a.name}</MenuItem>)}</PopupSelect>
+                    <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                        {(['debit','credit'] as const).map(side=><TextField size="small" key={side} label={`${side==='debit'?'Nợ':'Có'} số dư ${i+1} (${shop.currency})`} {...form.register(`lines.${i}.${side}.amount`)} error={Boolean(form.formState.errors.lines?.[i]?.[side]?.amount)} helperText={form.formState.errors.lines?.[i]?.[side]?.amount?.message} inputProps={{inputMode:'decimal'}}/>)}
+                    </SectionGrid>
+                    <TextField size="small" label={`Diễn giải số dư ${i+1}`} {...form.register(`lines.${i}.description`)} error={Boolean(form.formState.errors.lines?.[i]?.description)} helperText={form.formState.errors.lines?.[i]?.description?.message}/><Button onClick={()=>lines.remove(i)}>Bỏ số dư {i+1}</Button>
                 </FormFields></SurfaceContent>)}
                 {form.formState.errors.lines?.message&&<Alert severity="error">{form.formState.errors.lines.message}</Alert>}
                 <Button onClick={()=>lines.append({accountId:'',debit:{amount:'0',currency:shop.currency},credit:{amount:'0',currency:shop.currency},description:''})}>Thêm số dư tài khoản</Button>
                 <LookupLoadMore label="kho mở sổ" loadedCount={warehouses.loadedCount} hasMore={warehouses.hasMore} busy={warehouses.isLoadingMore} onLoadMore={warehouses.loadMore}/><LookupLoadMore label="sản phẩm mở sổ" loadedCount={products.loadedCount} hasMore={products.hasMore} busy={products.isLoadingMore} onLoadMore={products.loadMore}/>
                 {inventory.fields.map((field,i)=><SurfaceContent key={field.id} bodyMode="compactOutlined"><FormFields>
-                    <TextField id={`opening-warehouse-${field.id}`} select label={`Kho tồn đầu ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-warehouse-${field.id}-label` } }} {...form.register(`inventory.${i}.warehouseId`)} value={form.watch(`inventory.${i}.warehouseId`)} error={Boolean(form.formState.errors.inventory?.[i]?.warehouseId)} helperText={form.formState.errors.inventory?.[i]?.warehouseId?.message}><MenuItem value="">Chọn kho</MenuItem>{warehouses.data?.data.map(w=><MenuItem key={w.id} value={w.id}>{w.code} · {w.name}</MenuItem>)}</TextField>
-                    <TextField id={`opening-variant-${field.id}`} select label={`Biến thể tồn đầu ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-variant-${field.id}-label` } }} {...form.register(`inventory.${i}.variantId`)} value={form.watch(`inventory.${i}.variantId`)} error={Boolean(form.formState.errors.inventory?.[i]?.variantId)} helperText={form.formState.errors.inventory?.[i]?.variantId?.message}><MenuItem value="">Chọn biến thể</MenuItem>{products.data?.data.flatMap(p=>p.variants.map(v=><MenuItem key={v.id} value={v.id}>{v.sku} · {p.name}</MenuItem>))}</TextField>
-                    <TextField label={`Số lượng tồn đầu ${i+1}`} {...form.register(`inventory.${i}.quantity`,{valueAsNumber:true})} error={Boolean(form.formState.errors.inventory?.[i]?.quantity)} helperText={form.formState.errors.inventory?.[i]?.quantity?.message} inputProps={{inputMode:'numeric'}}/>
-                    <TextField label={`Giá vốn đơn vị ${i+1} (${shop.currency})`} {...form.register(`inventory.${i}.unitCost.amount`)} error={Boolean(form.formState.errors.inventory?.[i]?.unitCost?.amount)} helperText={form.formState.errors.inventory?.[i]?.unitCost?.amount?.message} inputProps={{inputMode:'decimal'}}/><Button onClick={()=>inventory.remove(i)}>Bỏ tồn đầu {i+1}</Button>
+                    <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                        <PopupSelect id={`opening-warehouse-${field.id}`} lookup={warehouses} emptyText="Chưa có kho đang hoạt động để chọn." label={`Kho tồn đầu ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-warehouse-${field.id}-label` } }} {...form.register(`inventory.${i}.warehouseId`)} value={form.watch(`inventory.${i}.warehouseId`)} error={Boolean(form.formState.errors.inventory?.[i]?.warehouseId)} helperText={form.formState.errors.inventory?.[i]?.warehouseId?.message}><MenuItem value="">Chọn kho</MenuItem>{warehouses.data?.data.map(w=><MenuItem key={w.id} value={w.id}>{w.code} · {w.name}</MenuItem>)}</PopupSelect>
+                        <PopupSelect id={`opening-variant-${field.id}`} lookup={products} emptyText="Chưa có biến thể đang hoạt động để chọn." label={`Biến thể tồn đầu ${i+1}`} SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `opening-variant-${field.id}-label` } }} {...form.register(`inventory.${i}.variantId`)} value={form.watch(`inventory.${i}.variantId`)} error={Boolean(form.formState.errors.inventory?.[i]?.variantId)} helperText={form.formState.errors.inventory?.[i]?.variantId?.message}><MenuItem value="">Chọn biến thể</MenuItem>{products.data?.data.flatMap(p=>p.variants.map(v=><MenuItem key={v.id} value={v.id}>{[v.sku, productNameWithoutSku(p.name, v.sku)].filter(Boolean).join(' · ')}</MenuItem>))}</PopupSelect>
+                        <TextField size="small" label={`Số lượng tồn đầu ${i+1}`} {...form.register(`inventory.${i}.quantity`,{valueAsNumber:true})} error={Boolean(form.formState.errors.inventory?.[i]?.quantity)} helperText={form.formState.errors.inventory?.[i]?.quantity?.message} inputProps={{inputMode:'numeric'}}/>
+                        <TextField size="small" label={`Giá vốn đơn vị ${i+1} (${shop.currency})`} {...form.register(`inventory.${i}.unitCost.amount`)} error={Boolean(form.formState.errors.inventory?.[i]?.unitCost?.amount)} helperText={form.formState.errors.inventory?.[i]?.unitCost?.amount?.message} inputProps={{inputMode:'decimal'}}/>
+                    </SectionGrid>
+                    <Button onClick={()=>inventory.remove(i)}>Bỏ tồn đầu {i+1}</Button>
                 </FormFields></SurfaceContent>)}
                 <Button onClick={()=>inventory.append({warehouseId:'',variantId:'',quantity:0,unitCost:{amount:'0',currency:shop.currency}})}>Thêm tồn đầu kỳ</Button>
                 <TextField label="Lý do mở sổ" multiline minRows={2} {...form.register('reason')} error={Boolean(form.formState.errors.reason)} helperText={form.formState.errors.reason?.message}/>

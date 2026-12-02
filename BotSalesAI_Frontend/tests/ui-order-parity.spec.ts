@@ -37,6 +37,63 @@ test('R17 keeps dense desktop rows and primary order information on mobile', asy
     await expect(main.getByRole('region', { name: 'Đơn đang nhập' })).toBeVisible();
 });
 
+test('R17 retains each tab’s page history while paging the other tab', async ({ page }) => {
+    await page.addInitScript(() => {
+        const original = window.fetch;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            const list = url.origin === location.origin && /\/api\/v2\/shops\/shop-demo\/(orders|conversation-order-drafts)$/.exec(url.pathname);
+            if (!list) return original.call(window, input, init);
+            const cursor = url.searchParams.get('cursor');
+            url.searchParams.delete('cursor');
+            const response = await original.call(window, url, init);
+            if (!response.ok) return response;
+            const body = await response.json();
+            return Response.json({ ...body, page: { ...body.page, hasMore: !cursor, nextCursor: cursor ? null : list[1] + '-page-2' } });
+        };
+    });
+    await page.goto(server.url + '/s/shop-demo/orders');
+    const main = page.getByRole('main');
+    const orderList = main.getByRole('region', { name: 'Danh sách đơn hàng', exact: true }).locator('..');
+    const draftList = main.getByRole('region', { name: 'Đơn đang nhập', exact: true }).locator('..');
+    const orders = main.getByRole('tab', { name: 'Đơn hàng', exact: true });
+    const drafts = main.getByRole('tab', { name: 'Đang nhập', exact: true });
+    const hasBothCursors = (url: URL) => url.searchParams.get('cursor') === 'orders-page-2'
+        && url.searchParams.get('draftCursor') === 'conversation-order-drafts-page-2';
+    await orderList.getByRole('button', { name: 'Trang tiếp', exact: true }).click();
+    await expect(page).toHaveURL(/cursor=orders-page-2/);
+
+    await drafts.click();
+    await expect(page).toHaveURL(url => url.searchParams.get('tab') === 'drafts' && url.searchParams.get('cursor') === 'orders-page-2');
+    await draftList.getByRole('button', { name: 'Trang tiếp', exact: true }).click();
+    await expect(page).toHaveURL(hasBothCursors);
+    await orders.click();
+    await expect(page).toHaveURL(url => !url.searchParams.has('tab') && hasBothCursors(url));
+    const previousOrderPage = orderList.getByRole('button', { name: 'Trang trước', exact: true });
+    await expect(previousOrderPage).toBeEnabled();
+    await previousOrderPage.click();
+    await expect(page).not.toHaveURL(/[?&]cursor=/);
+    await expect(page).toHaveURL(/draftCursor=conversation-order-drafts-page-2/);
+
+    await drafts.click();
+    await expect(page).toHaveURL(url => url.searchParams.get('tab') === 'drafts' && !url.searchParams.has('cursor')
+        && url.searchParams.get('draftCursor') === 'conversation-order-drafts-page-2');
+    const previousDraftPage = draftList.getByRole('button', { name: 'Trang trước', exact: true });
+    await expect(previousDraftPage).toBeEnabled();
+    await previousDraftPage.click();
+    await expect(page).not.toHaveURL(/[?&]draftCursor=/);
+
+    // Model a history update whose search params the router has not rendered yet.
+    await orders.evaluate(tab => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('cursor', 'orders-page-2');
+        url.searchParams.set('draftCursor', 'conversation-order-drafts-page-2');
+        window.history.replaceState(window.history.state, '', url);
+        (tab as HTMLButtonElement).click();
+    });
+    await expect(page).toHaveURL(url => !url.searchParams.has('tab') && hasBothCursors(url));
+});
+
 test('R18 shows products and leaves the draft submission within reach on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${server.url}/s/shop-demo/orders/new`);
@@ -103,6 +160,124 @@ test('R19 links to its conversation and reveals and copies the full server order
     await expect(conversation).toBeVisible();
     await setDemoControl(page, 'role', 'warehouse');
     await expect(main.getByRole('link', { name: 'Mở hội thoại' })).toHaveCount(0);
+});
+
+test('R19 cancelled order keeps the total card compact and shows each reference once', async ({ page }) => {
+    const sku = 'SKU-R19-REFERENCE-01';
+    await page.goto(server.url + '/s/shop-demo/overview');
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.evaluate(async ({ id, sku }) => {
+        const database = '/src/mocks/database.ts';
+        const { find, insert } = await import(database);
+        const order = find('orders', 'DH-1001', 'shop-demo');
+        insert('orders', 'Order', 'shop-demo', {
+            ...order, id, version: 4, orderState: 'cancelled', prepTaskId: 'seed-workitem-10009', allowedActions: [],
+            lines: [{ ...order.lines[0], sku, name: sku + ' · Sản phẩm hồi quy' }],
+        });
+        const next = '/s/shop-demo/orders/' + id;
+        window.history.pushState({}, '', next);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, { id: orderId, sku });
+
+    const main = page.getByRole('main');
+    const shipping = main.getByRole('heading', { name: 'Khách và giao hàng', exact: true }).locator('xpath=ancestor::*[@data-ui-density][1]');
+    const value = main.getByRole('heading', { name: 'Giá trị đơn hàng', exact: true }).locator('xpath=ancestor::*[@data-ui-density][1]');
+    await expect(shipping).toBeVisible();
+    await expect.soft(main.getByText('Kho chính · dữ liệu tổng hợp · MAIN', { exact: true })).toBeVisible({ timeout: 3_000 });
+    await expect.soft(main.getByRole('link', { name: 'Chuẩn bị đơn', exact: true })).toHaveCount(0, { timeout: 1_000 });
+    await expect(main.getByText('Phiên bản 4', { exact: true })).toBeVisible();
+    const header = shipping.locator('[data-ui-panel-header]');
+    await expect.soft(header.getByRole('link', { name: 'Linh (khách mẫu)', exact: true })).toBeVisible({ timeout: 3_000 });
+
+    for (const width of [1440, 768, 767, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        const total = await value.evaluate(panel => {
+            const bottom = panel.querySelector('[data-ui-detail-line]')!.getBoundingClientRect().bottom;
+            return { extra: panel.getBoundingClientRect().bottom - bottom, gap: getComputedStyle(panel.parentElement!).gap };
+        });
+        expect.soft(total.extra, 'Giữ đúng đệm và viền dưới Tổng tiền tại ' + width).toBeCloseTo(13, 0);
+        expect.soft(total.gap).toBe('16px');
+        const viewport = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
+        expect.soft(viewport.content).toBeLessThanOrEqual(viewport.viewport);
+        const customer = main.getByRole('link', { name: 'Linh (khách mẫu)', exact: true });
+        const target = (await customer.boundingBox())!;
+        expect.soft(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+        const title = (await shipping.getByRole('heading', { name: 'Khách và giao hàng' }).boundingBox())!;
+        if (width < 768) expect.soft(target.x).toBeCloseTo(title.x, 1);
+        else expect.soft(target.y + target.height / 2).toBeCloseTo(title.y + title.height / 2, 1);
+        const products = main.getByRole('heading', { name: 'Sản phẩm trong đơn', exact: true }).locator('xpath=ancestor::*[@data-ui-density][1]');
+        await expect.soft(products.getByText('Sản phẩm hồi quy', { exact: true })).toHaveCount(1, { timeout: 1_000 });
+        await expect.soft(products.getByText(sku, { exact: true })).toHaveCount(1);
+        await expect.soft(products.getByText(sku + ' · Sản phẩm hồi quy', { exact: true })).toHaveCount(0, { timeout: 1_000 });
+    }
+});
+
+test('R19 keeps a fresh quote valid after the order has been open past the quote lifetime', async ({ page }) => {
+    await page.clock.install();
+    await page.goto(server.url + '/s/shop-demo/orders/DH-1001');
+    const issueQuote = page.getByRole('button', { name: 'Lấy báo giá hiện tại', exact: true });
+    await expect(issueQuote).toBeVisible();
+    await page.clock.fastForward(16 * 60_000);
+    const quoteResponse = page.waitForResponse(response =>
+        response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/orders/DH-1001/quote'));
+    await issueQuote.click();
+    const response = await quoteResponse;
+    expect(response.ok()).toBe(true);
+    const { data, meta } = await response.json();
+    const validityMs = Date.parse(data.expiresAt) - Date.parse(meta.asOf);
+    expect(validityMs).toBeGreaterThan(2_000);
+    await expect(page.getByRole('heading', { name: 'Báo giá và xác nhận khách', exact: true })).toBeVisible();
+    await page.clock.fastForward(2_000);
+    const expired = page.getByText(/Báo giá đã hết hạn\. Lấy báo giá mới/);
+    await expect(expired).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Mô phỏng khách đồng ý báo giá', exact: true }).click();
+    const confirm = page.getByRole('button', { name: 'Xác nhận đơn & giữ hàng', exact: true });
+    await expect(confirm).toBeEnabled();
+    await page.clock.fastForward(validityMs + 1_000);
+    await expect(expired).toBeVisible();
+    await expect(confirm).toBeDisabled();
+});
+
+test('R19 groups preparation navigation and uses the existing warehouse read permission', async ({ page }) => {
+    const url = server.url + '/s/shop-demo/orders/DH-DEMO-PAID-01';
+    await page.goto(url);
+    const main = page.getByRole('main');
+    const prep = main.getByRole('link', { name: 'Chuẩn bị đơn', exact: true });
+    await expect(prep).toHaveAttribute('href', '/s/shop-demo/fulfillment');
+    expect.soft(await prep.evaluate(link => getComputedStyle(link.parentElement!).columnGap)).toBe('8px');
+    expect((await prep.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect.soft(main.getByText('Kho chính · dữ liệu tổng hợp · MAIN', { exact: true })).toBeVisible({ timeout: 3_000 });
+
+    await page.goto(server.url + '/s/shop-demo/overview');
+    await setDemoControl(page, 'role', 'accountant');
+    const lookups: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/api/v2/shops/shop-demo/warehouses/')) lookups.push(path);
+    });
+    await page.evaluate(() => {
+        window.history.pushState({}, '', '/s/shop-demo/orders/DH-DEMO-PAID-01');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    });
+    await expect.soft(main.getByText('Không có quyền xem kho', { exact: true })).toBeVisible({ timeout: 3_000 });
+    await expect.soft(prep).toHaveCount(0, { timeout: 1_000 });
+    expect(lookups).toEqual([]);
+});
+
+test('R19 uses a readable warehouse fallback when its saved warehouse is unavailable', async ({ page }) => {
+    await page.goto(server.url + '/s/shop-demo/overview');
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.evaluate(async id => {
+        const database = '/src/mocks/database.ts';
+        const { find, insert } = await import(database);
+        insert('orders', 'Order', 'shop-demo', { ...find('orders', 'DH-1001', 'shop-demo'), id, warehouseId: 'warehouse-missing-r19' });
+        window.history.pushState({}, '', '/s/shop-demo/orders/' + id);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, orderId);
+    const main = page.getByRole('main');
+    await expect.soft(main.getByText('Không tìm thấy kho', { exact: true })).toBeVisible({ timeout: 3_000 });
+    await expect.soft(main.getByText('warehouse-missing-r19', { exact: true })).toHaveCount(0, { timeout: 1_000 });
 });
 
 test('R18 focuses the visible control for a server field error and preserves the draft', async ({ page }) => {

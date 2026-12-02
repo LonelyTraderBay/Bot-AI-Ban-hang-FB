@@ -194,6 +194,15 @@ export function dateTime(value: string | null | undefined, timezone: string): st
         return 'Thời gian không hợp lệ';
     return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: timezone }).format(d);
 }
+export function productNameWithoutSku(name: string, sku: string): string {
+    const code = sku.trim();
+    return name.split(' · ').map(part => part.trim()).filter(part => part && part !== code).join(' · ');
+}
+
+export function productSkuLabel(name: string, sku: string): string {
+    return [productNameWithoutSku(name, sku), sku.trim()].filter(Boolean).join(' · ');
+}
+
 export function safeInternalPath(input: string | null, fallback = '/workspaces'): string {
     if (!input || !input.startsWith('/') || input.startsWith('//') || /[\\\r\n]/.test(input) || input.includes('\0'))
         return fallback;

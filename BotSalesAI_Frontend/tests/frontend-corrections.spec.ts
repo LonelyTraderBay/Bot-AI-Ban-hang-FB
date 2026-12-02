@@ -48,6 +48,7 @@ async function whileMutationPending(page: Page, method: string, pathname: RegExp
 
 test('F01 preserves a customer draft, compares three snapshots, and PATCHes only chosen changes', async ({ page }) => {
     await visit(page, 'customers/c1');
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     const name = page.getByLabel('Tên khách hàng', { exact: true });
     const notes = page.getByLabel('Ghi chú (không bắt buộc)', { exact: true });
     await expect(name).toHaveValue('Linh (khách mẫu)');
@@ -76,6 +77,7 @@ test('F01 preserves a customer draft, compares three snapshots, and PATCHes only
 
 test('F01 requires an explicit choice for a field changed by both editors', async ({ page }) => {
     await visit(page, 'customers/c1');
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     await expect(page.getByLabel('Tên khách hàng', { exact: true })).toHaveValue('Linh (khách mẫu)');
     await page.getByLabel('Tên khách hàng', { exact: true }).fill('Mine');
     expect((await mutate(page, 'customers/c1', { displayName: 'Theirs' }, 'PATCH', 1)).status).toBe(200);
@@ -335,6 +337,7 @@ test('F01 supplier preserves a concurrent server-only term and PATCHes the local
 
 test('F08 customer update enforces 4000/4001 before HTTP and retains a 422 draft', async ({ page }) => {
     await visit(page, 'customers/c1');
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     const notes = page.getByLabel('Ghi chú (không bắt buộc)', { exact: true });
     await notes.fill('b'.repeat(4001));
     let writes = 0;
@@ -357,7 +360,8 @@ test('F08 customer update enforces 4000/4001 before HTTP and retains a 422 draft
     await page.evaluate(async () => (await import('/src/mocks/service.ts')).setOperationFailure('updateCustomer', null));
     const accepted = page.waitForResponse(response => response.request().method() === 'PATCH' && new URL(response.url()).pathname.endsWith('/customers/c1'));
     await page.getByRole('button', { name: 'Lưu thay đổi', exact: true }).click(); expect((await accepted).status()).toBe(200);
-    await expect(notes).toHaveValue('😀'.repeat(4000));
+    await expect(page.getByRole('dialog', { name: 'Chỉnh sửa hồ sơ', exact: true })).toBeHidden();
+    await expect(page.getByText('😀'.repeat(4000), { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => (await (await fetch('/api/v2/shops/shop-demo/customers/c1')).json()).data.notes)).toBe('😀'.repeat(4000));
 });
 
@@ -492,6 +496,7 @@ test('F01 analogous return-inspection draft does not adopt a refetched version w
 
 test('F01 comparison supports keyboard choices, server changes again, axe and 320px reflow with long content', async ({ page }) => {
     await visit(page, 'customers/c1');
+    await page.getByRole('button', { name: 'Chỉnh sửa hồ sơ', exact: true }).click();
     await page.getByLabel('Tên khách hàng', { exact: true }).fill('Mine');
     expect((await mutate(page, 'customers/c1', { displayName: 'Server second', notes: 'LongContent'.repeat(350) }, 'PATCH', 1)).status).toBe(200);
     await page.getByRole('button', { name: 'Đối chiếu', exact: true }).click();

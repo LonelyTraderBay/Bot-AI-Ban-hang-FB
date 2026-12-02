@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Alert, Box, Button, MenuItem, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Typography } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import type { PaymentReview } from '@botsales/contracts';
 import { useApi, useCommand } from '@/shared/api/hooks';
@@ -7,12 +7,20 @@ import { authorizedDownloadHref } from '@/shared/model/download';
 import { useListQuery } from '@/shared/model/filters';
 import { dateTime } from '@/shared/model/format';
 import { useCan, useScope } from '@/shared/model/scope';
-import { ActionGroup, FieldGroup, FormFields } from '@/shared/ui/composition';
+import { ActionGroup, FormFields, SectionGrid } from '@/shared/ui/composition';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 import { Amount, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
 
 const reviewLabels: Record<PaymentReview['status'], string> = {
     unpaid: 'Chờ xác minh thu', partial: 'Đã xác minh một phần', cod_pending: 'Chờ đối soát COD',
     refund_due: 'Còn phải hoàn', settled: 'Đã xử lý', needs_check: 'Cần đối chiếu dữ liệu',
+};
+const reviewKindLabels = { collection: 'Thu tiền', refund: 'Hoàn tiền' };
+
+const emptyReviewText = {
+    open: 'Không có khoản cần xử lý theo bộ lọc hiện tại.',
+    settled: 'Không có khoản đã xử lý theo bộ lọc hiện tại.',
+    all: 'Không có khoản tiền theo bộ lọc hiện tại.',
 };
 
 export function PaymentReviewsPage() {
@@ -34,24 +42,20 @@ export function PaymentReviewsPage() {
         <PageHeader title="Xác minh thu và hoàn tiền" subtitle="Theo dõi chứng từ, số còn lại và khoản cần đối chiếu theo đơn."
             actions={<RouteLink to={`/s/${shop.id}/finance/reconciliation`}>Đối soát ngân hàng &amp; COD</RouteLink>} />
         <Panel title="Hàng đợi thu và hoàn tiền" subtitle="Số đã xác minh được lấy từ chứng từ hoặc công nợ đã đối chiếu.">
-            <Toolbar operation="listPaymentReviews" placeholder="Tìm mã đơn hoặc chứng từ…" inset="afterHeader" filters={<FieldGroup direction={{ xs: 'column', sm: 'row' }} role="group" aria-label="Bộ lọc thu và hoàn tiền">
-                <TextField select label="Loại khoản tiền" value={kind} onChange={event => updateFilter('kind', event.target.value)}>
-                    <MenuItem value="">Tất cả</MenuItem>
-                    <MenuItem value="collection">Thu tiền</MenuItem>
-                    <MenuItem value="refund">Hoàn tiền</MenuItem>
-                </TextField>
-                <TextField select label="Tình trạng xử lý" value={stage} onChange={event => updateFilter('stage', event.target.value)}>
-                    <MenuItem value="open">Cần xử lý</MenuItem>
-                    <MenuItem value="settled">Đã xử lý</MenuItem>
-                    <MenuItem value="all">Tất cả</MenuItem>
-                </TextField>
-            </FieldGroup>} />
+            <Toolbar operation="listPaymentReviews" placeholder="Tìm mã đơn hoặc chứng từ…" inset="afterHeader"
+                filters={<SectionGrid role="group" aria-label="Bộ lọc thu và hoàn tiền" rhythm="content" shrinkChildren
+                    columns={{ xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(2, minmax(0, 15em))' }}>
+                    <CompactFilterSelect label="Loại khoản tiền" value={kind} fullWidth onChange={value => updateFilter('kind', value)}
+                        options={[{ value: 'collection', label: 'Thu tiền' }, { value: 'refund', label: 'Hoàn tiền' }]} />
+                    <CompactFilterSelect label="Tình trạng xử lý" value={stage} allValue="all" fullWidth onChange={value => updateFilter('stage', value)}
+                        options={[{ value: 'open', label: 'Cần xử lý' }, { value: 'settled', label: 'Đã xử lý' }]} />
+                </SectionGrid>} />
             <QueryState query={list} pendingProfile="section">{list.data && <>
                 <DataTable mobile={{ layout: 'cards', titleKey: 'order', summaryKeys: ['status', 'remaining', 'due'], actionKey: 'action' }} label="Hàng đợi thu và hoàn tiền" rows={list.data.data} rowKey={row => row.id}
-                    empty="Chưa có khoản tiền theo bộ lọc." columns={[
+                    empty={emptyReviewText[stage]} columns={[
                         { key: 'order', label: 'Đơn hàng', render: row => row.orderId },
                         { key: 'status', label: 'Tình trạng', render: row => <>
-                            <Typography variant="body2">{row.kind === 'refund' ? 'Hoàn tiền' : 'Thu tiền'}</Typography>
+                            <Typography variant="body2">{reviewKindLabels[row.kind]}</Typography>
                             <Status value={row.status} labelText={reviewLabels[row.status]} />
                             {!!row.pendingTransferImages?.length && <Typography variant="caption" display="block">{row.pendingTransferImages.length} ảnh chờ đối chiếu</Typography>}
                         </> },
@@ -75,10 +79,10 @@ function PaymentReviewDetails({ row, close }: { row: PaymentReview; close: () =>
     const canReadWork = useCan('operations.read');
     const canReconcile = useCan('finance.reconcile');
     const shopPath = `/s/${shop.id}`;
-    return <EditDialog open title={`Chứng từ đơn ${row.orderId}`} onClose={close} dirtyGuard={false} cancelLabel="Đóng" actions={null}>
+    return <EditDialog open title={`Chứng từ đơn ${row.orderId} · ${reviewKindLabels[row.kind]}`} onClose={close} dirtyGuard={false} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Tình trạng"><Status value={row.status} labelText={reviewLabels[row.status]} /></DetailLine>
-            <DetailLine label="Phải thu/hoàn"><Amount wrap value={row.expected} /></DetailLine>
+            <DetailLine label={row.kind === 'refund' ? 'Phải hoàn' : 'Phải thu'}><Amount wrap value={row.expected} /></DetailLine>
             <DetailLine label="Đã xác minh"><Amount wrap value={row.verified} /></DetailLine>
             <DetailLine label="Còn lại"><Amount wrap value={row.remaining} /></DetailLine>
             <DetailLine label="Phiếu đổi trả">{row.returnIds.join(', ') || 'Chưa có'}</DetailLine>

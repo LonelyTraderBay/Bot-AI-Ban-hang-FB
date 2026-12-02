@@ -1,0 +1,250 @@
+{
+  "executedAt": "2026-12-02T17:54:38.915Z",
+  "receipt": "FE005.S04",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Field errors giữ form; 202 chưa success; unsupported enum không map thành trạng thái tốt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Named actual 202/409/412/422/428/429, malformed DTO, timeout and unresolved state cases from current unit/terminal tests. Required terminal evidence observed. Browser cases selected=12.",
+  "sources": [
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    },
+    {
+      "path": "apps/web/tests/contract-validation.test.ts",
+      "sha256": "bc8ab9ebe319689521eec47f39f346b65fa44705fef964e23091fd315242fea4"
+    },
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe010.spec.ts",
+      "title": "412 conflict|stored SKU conflict",
+      "expected": {
+        "chromium": [
+          {
+            "id": "59431c4a7c0e5fe1b501-1373962c631c7f1d2c02",
+            "line": 177,
+            "titlePath": [
+              "SC-013 stored SKU conflict marks the edit field and accepts a corrected draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "59431c4a7c0e5fe1b501-ab37aec34fa1b2d28a84",
+            "line": 206,
+            "titlePath": [
+              "product update sends If-Match and keeps edits visible after a 412 conflict"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "59431c4a7c0e5fe1b501-5f7e9d01893b5c4f6f3a",
+            "line": 177,
+            "titlePath": [
+              "SC-013 stored SKU conflict marks the edit field and accepts a corrected draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "59431c4a7c0e5fe1b501-ce1c74e35bdd6b84503d",
+            "line": 206,
+            "titlePath": [
+              "product update sends If-Match and keeps edits visible after a 412 conflict"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "422 response",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui007-query-states.spec.ts",
+      "title": "retries only that query|operation-specific recovery",
+      "expected": {
+        "chromium": [
+          {
+            "id": "07dea56f30afaf6913a6-6cebdc2e04cbe41eea3a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-2a1390617286b7566ead",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "07dea56f30afaf6913a6-2173c60c34a1580b2e6a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-8a242f2421ff7da7f8fe",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "fe018.spec.ts",
+      "title": "synthetic budget and tool denials",
+      "expected": {
+        "chromium": [
+          {
+            "id": "338689ad21395ee74d4c-29adafa95fb645f21fac",
+            "line": 335,
+            "titlePath": [
+              "FE018.S03 synthetic budget and tool denials retain the prompt and never show a generated answer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "338689ad21395ee74d4c-f8d0fa8f7852dce6c0b7",
+            "line": 335,
+            "titlePath": [
+              "FE018.S03 synthetic budget and tool denials retain the prompt and never show a generated answer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

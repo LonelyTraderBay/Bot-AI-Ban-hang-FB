@@ -16,6 +16,7 @@ export const compositionOwners = {
     'detail.dividedListGap': 'SurfaceContent',
     'actions.inlineGap': 'ActionGroup',
     'actions.relatedLinksGap': 'ActionGroup',
+    'actions.footerInset': 'ActionGroup',
     'page.sectionGap': 'PageSections',
     'page.majorSectionGap': 'PageSections',
     'grid.gutter': 'SectionGrid',
@@ -25,7 +26,7 @@ export const bodyModes = {
     FormFields: new Set(['flush', 'inset', 'outlined']),
     FieldGroup: new Set(['flush', 'toolbar']),
     SurfaceContent: new Set(['flush', 'inset', 'insetDivider', 'insetDividerAfterToolbar', 'insetAfterHeader', 'insetBeforePager', 'compactOutlined', 'compactControlOutlined']),
-    ActionGroup: new Set(['flush', 'header']),
+    ActionGroup: new Set(['flush', 'header', 'footer']),
 };
 export const finiteProps = {
     Stats: { afterGap: new Set(['section', 'none']) },
@@ -43,7 +44,7 @@ export const insetModes = {
     FormFields: new Set(['inset', 'outlined']),
     FieldGroup: new Set(['toolbar']),
     SurfaceContent: new Set(['inset', 'insetDivider', 'insetDividerAfterToolbar', 'insetAfterHeader', 'insetBeforePager', 'compactOutlined', 'compactControlOutlined']),
-    ActionGroup: new Set(['header']),
+    ActionGroup: new Set(['header', 'footer']),
 };
 export const independentSurfaceModes = {
     FormFields: new Set(['outlined']),
@@ -222,6 +223,7 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
     };
     const hasPanelBoundary = opening => opening.attributes.properties.some(item => ts.isJsxAttribute(item) && ['beforeGap', 'afterGap'].includes(item.name.getText(sf)));
     const panelGapReported = new Set();
+    const leadingGapReported = new Set();
     const siblingInsetReported = new Set();
     const headerInsetReported = new Set();
     const pagerInsetReported = new Set();
@@ -289,6 +291,7 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         if (!opening) return other;
         const description = describeJsx(opening);
         const tag = description.exportName || jsxTag(opening);
+        if (description.owner === 'components' && tag === 'ErrorNotice') return summaryUnion(empty, other);
         if (description.isPanel) {
             const token = { kind: 'panel', node: opening, boundary: hasPanelBoundary(opening) };
             return { first: [token], last: [token], empty: false };
@@ -412,8 +415,19 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         const visibleChildren = children.filter(child => !ts.isJsxText(child) || child.text.trim());
         const opening = jsxOpening(container);
         const title = opening && attribute(opening, 'title');
-        const panelHeader = title && describeJsx(opening).isPanel;
-        if (visibleChildren.length < (panelHeader ? 1 : 2)) return;
+        const panel = opening && describeJsx(opening).isPanel;
+        const panelHeader = panel && title;
+        if (visibleChildren.length < (panel ? 1 : 2)) return;
+        if (opening && describeJsx(opening).composition === 'SectionGrid' && isSectionGridSection(opening)) {
+            const panelColumns = visibleChildren.filter(child => mayProducePanelRoot(child) ||
+                (ts.isJsxElement(child) && describeJsx(child.openingElement).composition === 'PageSections' &&
+                    child.children.some(item => mayProducePanelRoot(item))));
+            if (panelColumns.length >= 2) {
+                const alignment = literalValues(attributeExpression(attribute(opening, 'alignItems')));
+                if (!alignment?.size || [...alignment].some(value => value !== 'start' && value !== 'stretch'))
+                    addIssue(opening, 'composition.panel-grid-alignment', 'Peer Panel columns need explicit alignItems="start" for natural content height or "stretch" for an intentional equal-height layout.');
+            }
+        }
         const checkPanelGaps = visibleChildren.some(child => mayProducePanelRoot(child)) && !isInsideSectionOwner(container);
         const checkPanelInsets = isPanelFlow(container);
         if (!checkPanelGaps && !checkPanelInsets) return;
@@ -421,6 +435,17 @@ export function inspectComposition(source, file = 'apps/web/src/modules/example/
         for (const child of children) {
             const summary = summarizeFlow(child);
             for (const prior of previous) for (const first of summary.first) {
+                if (panel && !prior) {
+                    const block = ts.isJsxOpeningElement(first.node) ? first.node : jsxOpening(first.node);
+                    const beforeGap = block && attribute(block, 'beforeGap');
+                    if (beforeGap && !leadingGapReported.has(beforeGap)) {
+                        const owner = describeJsx(block);
+                        if (owner.isPanel || owner.composition) {
+                            leadingGapReported.add(beforeGap);
+                            addIssue(beforeGap, 'composition.leading-sibling-gap', 'A first rendered block in an untitled Panel has no preceding sibling for beforeGap.');
+                        }
+                    }
+                }
                 if (checkPanelGaps && prior?.kind === 'panel' && first.kind === 'panel' && !prior.boundary && !first.boundary) {
                     const key = first.node.getStart(sf);
                     if (!panelGapReported.has(key)) {

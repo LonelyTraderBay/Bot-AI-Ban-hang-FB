@@ -462,14 +462,25 @@ test('UI001 reconciliation cursors stay scoped and dialogs load choices beyond t
     const postMatchCase = page.getByRole('row').nth(1);
     await expect(postMatchCase).toBeVisible();
     const postMatchBankDetailResponse = page.waitForResponse(response => response.request().method() === 'GET' && /\/bank-transactions\/[^/?]+$/.test(new URL(response.url()).pathname));
+    const postMatchDebtsResponse = page.waitForResponse(response => response.request().method() === 'GET' && new URL(response.url()).pathname.endsWith('/debts'));
     await postMatchCase.getByRole('button', { name: 'Ghép giao dịch' }).click();
     const postMatchDialog = page.getByRole('dialog', { name: 'Ghép giao dịch với công nợ' });
     const postMatchBankDetail = await postMatchBankDetailResponse;
     expect((await postMatchBankDetail.json()).data.externalTransactionId).toBe('FE015-UI001-POSTMATCH-BANK');
     await expect(postMatchDialog.getByRole('textbox', { name: 'Giao dịch ngoài hệ thống' })).toHaveValue('FE015-UI001-POSTMATCH-BANK');
-    await postMatchDialog.getByRole('combobox', { name: 'Khoản công nợ' }).click();
-    await expect(page.getByRole('option', { name: /seed-debtitem-10028/ })).toHaveCount(0);
-    await page.keyboard.press('Escape');
+    const postMatchDebts = await postMatchDebtsResponse;
+    expect(postMatchDebts.status()).toBe(200);
+    const debts = await postMatchDebts.json();
+    expect(debts.page.hasMore).toBe(false);
+    expect(debts.data).toContainEqual(expect.objectContaining({
+        id: 'seed-debtitem-10028',
+        outstandingAmount: { amount: '0', currency: 'VND' },
+    }));
+    await expect(postMatchDialog.getByRole('status').filter({ hasText: 'Chưa có khoản công nợ chưa tranh chấp phù hợp.' })).toBeVisible();
+    await expect(postMatchDialog.getByRole('combobox', { name: 'Khoản công nợ' })).toHaveCount(0);
+    await expect(postMatchDialog.getByRole('button', { name: 'Ghi kết quả đối soát' })).toBeDisabled();
+    await postMatchDialog.getByRole('button', { name: 'Đóng' }).click();
+    await expect(postMatchDialog).toBeHidden();
 
     await page.goBack();
     expect(new URL(page.url()).searchParams.has('bankCursor')).toBe(false);

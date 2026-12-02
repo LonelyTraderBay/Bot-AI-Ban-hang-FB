@@ -1,0 +1,236 @@
+{
+  "executedAt": "2026-12-02T17:54:49.629Z",
+  "receipt": "FE007.S05",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "React app thật chạy đúng; live missing backend hiện unavailable, không tự bật mock. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual Live missing-session behavior, shell E2E and built production mock exclusion. Required terminal evidence observed. Browser cases selected=12.",
+  "sources": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "live mode reports|catalog create uses",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-87e78f5622725fb63e4e",
+            "line": 36,
+            "titlePath": [
+              "catalog create uses the HTTP mock and successful save clears the draft guard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-b739fea83e961312bbbf",
+            "line": 292,
+            "titlePath": [
+              "live mode reports an unavailable session API without enabling mock data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-46206a447e8ee3a88c4f",
+            "line": 36,
+            "titlePath": [
+              "catalog create uses the HTTP mock and successful save clears the draft guard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-4232c65a38d58529d73e",
+            "line": 292,
+            "titlePath": [
+              "live mode reports an unavailable session API without enabling mock data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/demo-worker-startup.spec.ts",
+      "title": "startup explains|conditional module",
+      "expected": {
+        "chromium": [
+          {
+            "id": "45100dbb874e938c8229-e14666cc0b22a7326fe7",
+            "line": 18,
+            "titlePath": [
+              "demo conditional module requests return complete exports without changing live or non-asset caching"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "45100dbb874e938c8229-5906b1d0d75bc1bf8506",
+            "line": 206,
+            "titlePath": [
+              "demo startup explains the required setup when the browser blocks Service Workers"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "45100dbb874e938c8229-eb17e2fb33452ccd6526",
+            "line": 18,
+            "titlePath": [
+              "demo conditional module requests return complete exports without changing live or non-asset caching"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "45100dbb874e938c8229-fa5bfdbc231504fe98ba",
+            "line": 206,
+            "titlePath": [
+              "demo startup explains the required setup when the browser blocks Service Workers"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "production artifact|synthetic API",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-1b893c04986e2c39f112",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-d42c2adf9d7b4d9b4159",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-a6436451eed731bbb1ac",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-09fb4cdb66f546158a09",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

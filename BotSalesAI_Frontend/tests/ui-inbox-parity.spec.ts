@@ -50,7 +50,7 @@ test('Inbox list can be resized by mouse and keyboard and keeps its width within
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test('desktop Inbox previews the first filtered result and creates a draft only after a click', async ({ page }) => {
+test('desktop Inbox previews the first filtered result and creates a draft only after a click', async ({ page }, info) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const writes: Array<{ method: string; path: string; action?: string }> = [];
     page.on('request', request => {
@@ -88,13 +88,83 @@ test('desktop Inbox previews the first filtered result and creates a draft only 
     await page.goBack();
     await expect(page).toHaveURL(/\/inbox\?q=Linh$/);
     await expect(draft.getByText('Chỉ xem', { exact: true })).toBeVisible();
-    await expect(draft.getByRole('textbox', { name: 'Ghi chú giao hàng' })).toBeDisabled();
+    const preview = await draft.evaluate(element => {
+        const panel = element.querySelector('[data-ui-density]')!.getBoundingClientRect();
+        const subtotal = [...element.querySelectorAll('[data-ui-detail-line]')].at(-1)!.getBoundingClientRect();
+        return { height: panel.height, bottomSpace: panel.bottom - subtotal.bottom };
+    });
+    await info.attach('order-draft-read-only-geometry', { body: JSON.stringify(preview), contentType: 'application/json' });
+    await info.attach('order-draft-read-only', { body: await draft.locator('[data-ui-density]').first().screenshot(), contentType: 'image/png' });
+    await expect(draft.getByRole('textbox')).toHaveCount(0);
+    await expect(draft.getByRole('combobox')).toHaveCount(0);
+    await expect(draft.getByRole('button', { name: 'Thêm dòng' })).toHaveCount(0);
+    await expect(draft.locator('[data-ui-detail-line]').filter({ hasText: 'Địa chỉ giao hàng' })).toContainText('Chưa chọn');
+    await expect(draft.getByText('Chọn sản phẩm và số lượng để tính')).toBeVisible();
+    expect(preview.bottomSpace).toBeLessThanOrEqual(16);
+    const resume = draft.getByRole('button', { name: 'Tiếp tục chỉnh sửa', exact: true });
+    const { width, height } = await resume.evaluate(element => element.getBoundingClientRect().toJSON());
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
     expect(writes).toEqual(writesBeforePreview);
 
     await page.getByRole('link', { name: /Linh \(khách mẫu\)/ }).click();
     await expect(page).toHaveURL(/\/inbox\/cv1\?q=Linh$/);
     await expect(draft.getByRole('textbox', { name: 'Ghi chú giao hàng' })).toBeEditable();
     expect(writes).toEqual([...writesBeforePreview, { ...writeAccess, action: 'renew' }]);
+});
+
+test('a read-only order draft shows saved details and resumes on mobile', async ({ page }) => {
+    const note = 'Giao sau 17 giờ.\n' + 'Gọi khách trước khi giao.\n'.repeat(36).trimEnd();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/s/shop-demo/inbox?q=Linh');
+    const draft = page.getByRole('complementary', { name: 'Đơn đang nhập' });
+    await draft.getByRole('button', { name: 'Tạo đơn', exact: true }).click();
+    await expect(page).toHaveURL(/\/inbox\/cv1\?q=Linh$/);
+    await draft.getByRole('textbox', { name: 'Tìm sản phẩm hoặc SKU' }).fill('AO-002');
+    await draft.getByRole('button', { name: 'Áo thun Essential · AO-002', exact: true }).click();
+    await draft.getByRole('textbox', { name: 'Số lượng' }).fill('2');
+    await draft.getByRole('combobox', { name: /^Địa chỉ giao hàng/ }).click();
+    await page.getByRole('option', { name: 'Địa chỉ giao hàng mẫu', exact: true }).click();
+    const saved = page.waitForResponse(response => {
+        const request = response.request();
+        return request.method() === 'PATCH' && response.url().includes('/order-draft/')
+            && request.postDataJSON()?.values?.notes === note;
+    });
+    await draft.getByRole('textbox', { name: 'Ghi chú giao hàng' }).fill(note);
+    const response = await saved;
+    expect(response.status()).toBe(200);
+    const { data } = await response.json();
+    await expect(draft.getByRole('status').filter({ hasText: /^Đã lưu$/ })).toBeVisible();
+    await page.goBack();
+    await expect(draft.getByText('Chỉ xem', { exact: true })).toBeVisible();
+    await expect(draft.getByRole('listitem')).toHaveText('Áo thun Essential · AO-002 · 2');
+    await expect(draft.getByText('Kho chính · dữ liệu tổng hợp', { exact: true })).toBeVisible();
+    await expect(draft.getByText('Địa chỉ giao hàng mẫu', { exact: true })).toBeVisible();
+    await expect(draft.getByText('COD', { exact: true })).toBeVisible();
+    await expect(draft.getByText(/498\.000/)).toBeVisible();
+
+    await page.evaluate(id => sessionStorage.removeItem(`botsales.order-draft-tab:${id}`), data.id);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('link', { name: /Linh \(khách mẫu\)/ }).click();
+    await page.getByRole('tab', { name: 'Đơn đang nhập', exact: true }).click();
+    await expect(draft.getByText('Chỉ xem', { exact: true })).toBeVisible();
+    await expect(draft.getByText('Giao sau 17 giờ.', { exact: false })).toBeVisible();
+    const subtotal = draft.getByText(/498\.000/);
+    await subtotal.scrollIntoViewIfNeeded();
+    await expect(subtotal).toBeInViewport();
+    expect(await subtotal.evaluate(element => {
+        let parent = element.parentElement;
+        while (parent && getComputedStyle(parent).overflowY !== 'auto') parent = parent.parentElement;
+        return parent?.scrollTop ?? 0;
+    })).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+    const resumed = page.waitForResponse(result => result.request().method() === 'POST'
+        && result.url().endsWith('/order-draft/access') && result.request().postDataJSON()?.action === 'resume');
+    await draft.getByRole('button', { name: 'Tiếp tục chỉnh sửa', exact: true }).press('Enter');
+    expect((await resumed).status()).toBe(200);
+    await expect(draft.getByRole('textbox', { name: 'Số lượng' })).toHaveValue('2');
+    await expect(draft.getByRole('textbox', { name: 'Ghi chú giao hàng' })).toHaveValue(note);
+    await expect(draft.getByRole('combobox', { name: /^Địa chỉ giao hàng/ })).toContainText('Địa chỉ giao hàng mẫu');
 });
 
 type PreviewStream = Window & { publishInboxEvent?: (payload: Record<string, unknown>) => void };
@@ -216,6 +286,29 @@ test('keyboard Tạo đơn focuses its tab and reports a changed permission to e
     const draftPane = page.getByRole('tabpanel', { name: 'Đơn đang nhập' });
     await expect(draftPane).toHaveAttribute('id', (await draftTab.getAttribute('aria-controls'))!);
     await expect(draftPane.getByRole('alert')).toHaveText('Chưa thể mở quyền sửa bản đang nhập. Kiểm tra trạng thái hội thoại và thử lại.');
+});
+
+test('keyboard order creation from customer details moves focus into the selected draft', async ({ page }) => {
+    const tab = page.getByRole('tab', { name: 'Đơn đang nhập' });
+    for (const width of [705, 1920]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto('/s/shop-demo/inbox/cv1');
+        if (width === 1920) {
+            const layout = page.getByTestId('inbox-conversation-layout');
+            await expect.poll(() => layout.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
+        }
+        await page.getByRole('button', { name: 'Thông tin khách', exact: true }).press('Enter');
+        const drawer = page.getByRole('dialog', { name: 'Thông tin khách', exact: true });
+        await drawer.getByRole('button', { name: 'Tạo đơn từ hội thoại', exact: true }).press('Enter');
+        await expect(drawer).toBeHidden();
+        if (width === 705) {
+            await expect(tab).toHaveAttribute('aria-selected', 'true');
+            await expect(tab).toBeFocused();
+        } else {
+            await expect(tab).toHaveCount(0);
+            await expect(page.getByRole('complementary', { name: 'Đơn đang nhập', exact: true })).toBeFocused();
+        }
+    }
 });
 
 for (const estimateAvailable of [true, false]) {

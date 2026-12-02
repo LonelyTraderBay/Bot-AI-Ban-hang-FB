@@ -12,6 +12,7 @@ import type { DeviceSubscription, NotificationEventPriorities, NotificationPolic
 import { colors, tokens } from '@botsales/tokens';
 import { layoutSx } from '../../shared/ui/layout';
 import { useApi, usePagedApi, useCommand } from '@/shared/api/hooks';
+import { ApiError } from '@/shared/api/errors';
 import { useCan, useScope } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { limitCodePoints, dateTime } from '@/shared/model/format';
@@ -118,6 +119,19 @@ export function DevicesPage() {
             setPending(false);
         }
     };
+    const checkDevice = async (device: DeviceSubscription) => {
+        setDeviceTestMessage('');
+        try {
+            await test.execute({ path: { resourceId: device.id }, body: { expectedVersion: device.version } });
+            setDeviceTestMessage(__MOCK__
+                ? 'Mô phỏng: chưa gửi Push thật; thiết bị vẫn chờ xác minh.'
+                : 'Yêu cầu kiểm tra đã được tiếp nhận; xem trạng thái backend trước khi kết luận đã gửi.');
+        } catch (failure) {
+            if (__MOCK__ && failure instanceof ApiError && failure.code === 'COMMAND_FAILED') {
+                setDeviceTestMessage('Mô phỏng: không gửi Push thật; kiểm tra bị từ chối và trạng thái thiết bị không đổi.');
+            }
+        }
+    };
     const telegramAvailable = !!devices.data?.data.some(d => d.channel === 'telegram' && d.status === 'active');
     const telegramAvailabilityPending = !telegramAvailable && (!devices.data || devices.hasMore || devices.isError);
     const policyError = validatePolicy({ enabled, minutes, max, primary, quiet, quietStart, quietEnd, channel, telegramAvailable });
@@ -134,7 +148,7 @@ export function DevicesPage() {
     const knownUsers = members.data?.data.filter(m => m.status === 'active').map(m => ({ id: m.userId, label: m.userId === session.user.id ? 'Bạn' : m.userId })) || [{ id: session.user.id, label: 'Bạn' }];
     const selectedUserIds = [...new Set([...primary, ...fallback])];
     const retainedUsers = selectedUserIds.filter(id => !knownUsers.some(user => user.id === id)).map(id => ({ id, label: `${id} (đã lưu, chưa tải thành viên)` }));
-    return <><PageHeader title="Điện thoại & lịch trực" subtitle="Thiết bị, xác nhận nhận việc, giờ yên lặng và người dự phòng."/><PageSections><SectionGrid columns={{ xs: '1fr', lg: '1.2fr 1fr' }} shrinkChildren geometry={{minWidth: 0}}><PageSections shrinkChildren geometry={{minWidth: 0}}><Panel title="Thiết bị nhận thông báo" bodyMode="inset"><SurfaceContent ><ErrorNotice error={error || register.error || test.error || pair.error}/>{deviceTestMessage && <Alert severity="info">{deviceTestMessage}</Alert>}<SurfaceContent direction="row"  alignItems="center"><SmartphoneRounded sx={{ fontSize: tokens.iconSizes.devicePreview, color: 'primary.main' }}/><Typography>Thông báo tối giản trên màn hình khóa; xem địa chỉ khách sau khi đăng nhập.</Typography></SurfaceContent>
+    return <><PageHeader title="Điện thoại & lịch trực" subtitle="Thiết bị, xác nhận nhận việc, giờ yên lặng và người dự phòng."/><PageSections><SectionGrid alignItems="start" columns={{ xs: '1fr', lg: '1.2fr 1fr' }} shrinkChildren geometry={{minWidth: 0}}><PageSections shrinkChildren geometry={{minWidth: 0}}><Panel title="Thiết bị nhận thông báo" bodyMode="inset"><SurfaceContent ><ErrorNotice error={error || register.error || test.error || pair.error}/>{deviceTestMessage && <Alert severity="info">{deviceTestMessage}</Alert>}<SurfaceContent direction="row"  alignItems="center"><SmartphoneRounded sx={{ fontSize: tokens.iconSizes.devicePreview, color: 'primary.main' }}/><Typography>Thông báo tối giản trên màn hình khóa; xem địa chỉ khách sau khi đăng nhập.</Typography></SurfaceContent>
         {!__MOCK__ && <>
             <Typography variant="body2" role="status">{pushAvailability.message}</Typography>
             <Typography variant="body2" color="text.secondary">Cài ứng dụng từ menu trình duyệt nếu có mục Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Sau đó mở lại trang này để bật thông báo.</Typography>
@@ -142,7 +156,7 @@ export function DevicesPage() {
         <TextField label="Tên thiết bị" value={deviceName} onChange={e => setDeviceName(limitCodePoints(e.target.value, 120))} /><MutationButton permission="notifications.manage" variant="contained" busy={pending} disabled={!deviceName.trim() || (!__MOCK__ && !pushAvailability.available)} onClick={() => void deviceRegister()}>{__MOCK__ ? 'Mô phỏng đăng ký thiết bị' : 'Bật thông báo trên thiết bị này'}</MutationButton>{__MOCK__ && <Alert severity="info">Mô phỏng không yêu cầu quyền hệ điều hành, không đăng ký Push thật và giữ thiết bị ở trạng thái chờ xác minh.</Alert>}</SurfaceContent>{devices.isError && !devices.data ? null : <QueryState query={devices} pendingProfile="section">{devices.data && <DataTable mobile={{ layout: 'cards', titleKey: 'name', summaryKeys: ['state'], actionKey: 'actions' }} label="Thiết bị nhận thông báo" rows={devices.data.data} rowKey={d => d.id} columns={[
         { key: 'name', label: 'Thiết bị', render: d => d.deviceName }, { key: 'state', label: 'Trạng thái', render: d => <Status value={d.status}/> },
         {
-            key: 'actions', label: 'Thao tác', render: d => <ActionGroup flexWrap="wrap"><MutationButton permission="notifications.manage" disabled={d.status === 'revoked'} busy={test.pending} onClick={async () => { try { await test.execute({ path: { resourceId: d.id }, body: { expectedVersion: d.version } }); setDeviceTestMessage(__MOCK__ ? 'Mô phỏng: chưa gửi Push thật; thiết bị vẫn chờ xác minh.' : 'Yêu cầu kiểm tra đã được tiếp nhận; xem trạng thái backend trước khi kết luận đã gửi.'); } catch { setDeviceTestMessage(__MOCK__ ? 'Mô phỏng: không gửi Push thật; kiểm tra bị từ chối và trạng thái thiết bị không đổi.' : ''); } }}>{__MOCK__ ? 'Kiểm tra mô phỏng' : 'Gửi thử'}</MutationButton><MutationButton permission="notifications.manage" color="error" disabled={d.status === 'revoked'} onClick={() => setSelected(d)}>Thu hồi</MutationButton></ActionGroup>
+            key: 'actions', label: 'Thao tác', render: d => <ActionGroup flexWrap="wrap"><MutationButton permission="notifications.manage" disabled={d.status === 'revoked'} busy={test.pending} onClick={() => void checkDevice(d)}>{__MOCK__ ? 'Kiểm tra mô phỏng' : 'Gửi thử'}</MutationButton><MutationButton permission="notifications.manage" color="error" disabled={d.status === 'revoked'} onClick={() => setSelected(d)}>Thu hồi</MutationButton></ActionGroup>
         }
     ]}/>}</QueryState>}<LookupLoadMore label="thiết bị" loadedCount={devices.loadedCount} hasMore={devices.hasMore} busy={devices.isLoadingMore} onLoadMore={devices.loadMore}/>{devices.isError && <SurfaceContent ><ErrorNotice error={devices.error}/><Button size="small" onClick={() => { void (devices.isFetchNextPageError ? devices.loadMore() : devices.refetch()); }}>Thử lại danh sách thiết bị</Button></SurfaceContent>}</Panel><Panel title="Telegram dự phòng" bodyMode="inset"><SurfaceContent ><Typography color="text.secondary">Chỉ liên kết qua mã một lần. Không dán bot token vào trình duyệt.</Typography><MutationButton permission="notifications.manage" variant="outlined" busy={pair.pending} onClick={async () => { try {
         const r = await pair.execute();

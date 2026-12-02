@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 <measured-checkout>/BotSalesAI_Frontend
+
+ ❯ apps/web/tests/shared-ui-render-contract.test.tsx (58 tests | 1 failed | 57 skipped) 303ms
+   ❯ S10 shared component rendered-slot contract (34)
+     × EditDialog treats controls loaded by a read action as clean until edited 302ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog treats controls loaded by a read action as clean until edited
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ ❯ apps/web/tests/shared-ui-render-contract.test.tsx:347:23
+    345|         expect(screen.getByRole('textbox', { name: 'Số lượng đã lấy' }…
+    346|         await user.click(screen.getByRole('button', { name: 'Hủy', exa…
+    347|         expect(close).toHaveBeenCalledOnce();
+       |                       ^
+    348|         expect(screen.queryByRole('dialog', { name: 'Rời biểu mẫu chưa…
+    349|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 57 skipped (58)
+   Start at  23:59:59
+   Duration  2.98s (import 39%, transform 33%, environment 14%, tests 11%, setup 4%)

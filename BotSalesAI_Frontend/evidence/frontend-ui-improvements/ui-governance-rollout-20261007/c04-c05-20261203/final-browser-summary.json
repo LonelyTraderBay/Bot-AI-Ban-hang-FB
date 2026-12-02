@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "counts": {
+    "chromium": 783,
+    "firefox": 783
+  },
+  "execution": "Four complete-suite Playwright partitions on one application build. The FE012 and UI61-state test files were replayed in both engines after test-only synchronization edits. The first-run failures remain in the native reports.",
+  "sourceFingerprints": 401,
+  "checkedSourceDelta": [
+    "BotSalesAI_Frontend/tests/fe012.spec.ts",
+    "BotSalesAI_Frontend/tests/ui61-states.spec.ts"
+  ],
+  "buildFingerprints": {
+    "dist": 39,
+    "dist-demo": 51
+  },
+  "receipts": [
+    {
+      "name": "c04-final-1-chromium",
+      "project": "chromium",
+      "exit": 1,
+      "selected": 379,
+      "passed": 378,
+      "failed": [
+        {
+          "id": "22a3e277578a5616c14f-1eb544b5f541672eec77",
+          "file": "fe012.spec.ts",
+          "title": "FE012.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation",
+          "results": [
+            {
+              "status": "timedOut",
+              "error": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "startTime": "2026-12-02T17:26:45.562Z",
+        "duration": 1160392.824,
+        "expected": 378,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportFile": "c04-final-1-chromium.json",
+      "reportHash": "d2f09ce767be3263f978e6303c5aef16453849557696844d3ef4bd625789c71e",
+      "logFile": "c04-final-1-chromium.log",
+      "logHash": "8080690f68d33d2e78f8edd14678e13142bf97673e5706ef4599c1f0e413ba07",
+      "inventoryFile": "c04-final-1-chromium-inventory.json",
+      "inventoryHash": "4a4af71ec6a7e9c7554d8e2914b8661e6ffbec9b9c2c449b9c3b82a7502fa605"
+    },
+    {
+      "name": "c04-final-2-chromium",
+      "project": "chromium",
+      "exit": 0,
+      "selected": 404,
+      "passed": 404,
+      "failed": [],
+      "stats": {
+        "startTime": "2026-12-02T17:26:45.514Z",
+        "duration": 944265.39,
+        "expected": 404,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportFile": "c04-final-2-chromium.json",
+      "reportHash": "8758363da1193b9b1498fe2fccbcca3ff2a192371f4d2164311b27e258140cd3",
+      "logFile": "c04-final-2-chromium.log",
+      "logHash": "22141b6f3d86bcd79125fe82588e35f09a4dc392198aaf495977b880061c9ee1",
+      "inventoryFile": "c04-final-2-chromium-inventory.json",
+      "inventoryHash": "b3f8a389f78abbd0bd341506683747380d539c0cc6ceb2e4075f221904bf5e82"
+    },
+    {
+      "name": "c04-final-1-firefox",
+      "project": "firefox",
+      "exit": 0,
+      "selected": 361,
+      "passed": 361,
+      "failed": [],
+      "stats": {
+        "startTime": "2026-12-02T17:26:45.510Z",
+        "duration": 1396684.1330000001,
+        "expected": 361,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportFile": "c04-final-1-firefox.json",
+      "reportHash": "4ca398a88838ff8d8765cb3a73e75f629ff9c2ffa4fe26b4b84e195c00e23984",
+      "logFile": "c04-final-1-firefox.log",
+      "logHash": "0da0ed32f1f481cb21e4318d21d1b8e59e000a94d500e2bed2404e425f3c25e9",
+      "inventoryFile": "c04-final-1-firefox-inventory.json",
+      "inventoryHash": "12ad49d41ae3234328b7045f6368d8a0ff1a0c022cd2d1b6fb877facf7c0a215"
+    },
+    {
+      "name": "c04-final-2-firefox",
+      "project": "firefox",
+      "exit": 1,
+      "selected": 422,
+      "passed": 421,
+      "failed": [
+        {
+          "id": "21d97287e5393193c257-5adf8bb157e4ed271c79",
+          "file": "ui61-states.spec.ts",
+          "title": "UI61 R36 valid export job retains intrinsic status and reflow without downloading",
+          "results": [
+            {
+              "status": "failed",
+              "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main h1')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('main h1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n"
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "startTime": "2026-12-02T17:26:45.479Z",
+        "duration": 1413955.806,
+        "expected": 421,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportFile": "c04-final-2-firefox.json",
+      "reportHash": "0c541cd7c9a78b6636e60d9f96b3ebdac51d1810b02821bfeb5cb927bcf3c12a",
+      "logFile": "c04-final-2-firefox.log",
+      "logHash": "b271a039c9610eb4225a6b76211f57bc193c9070d276d5ada8ef5b971b0f0c27",
+      "inventoryFile": "c04-final-2-firefox-inventory.json",
+      "inventoryHash": "65da09f283ca93bef0cda467578e7fd9e54b557c0f5896663b74e7b0fde8ee6e"
+    }
+  ],
+  "replays": [
+    {
+      "engine": "chromium",
+      "testFile": "fe012.spec.ts",
+      "exit": 0,
+      "count": 11,
+      "ids": [
+        "22a3e277578a5616c14f-94d3eac428f3b612a772",
+        "22a3e277578a5616c14f-a7624c9ae30b6d2aeeb0",
+        "22a3e277578a5616c14f-1eb544b5f541672eec77",
+        "22a3e277578a5616c14f-1617e5d2030aa9720d87",
+        "22a3e277578a5616c14f-f6e209b7c1e21bdf232c",
+        "22a3e277578a5616c14f-1194d6add6bb5ff55bd1",
+        "22a3e277578a5616c14f-2fd6051c22b391b7be5b",
+        "22a3e277578a5616c14f-e8b1a9eb54094e8ecc78",
+        "22a3e277578a5616c14f-fe79142f17c0cee98c5a",
+        "22a3e277578a5616c14f-2fa18e87223b38e73339",
+        "22a3e277578a5616c14f-dea9c63606241c86a0dd"
+      ],
+      "originalFailures": [
+        "22a3e277578a5616c14f-1eb544b5f541672eec77"
+      ],
+      "report": {
+        "file": "c04-fe012-replay-chromium.json",
+        "sha256": "e337e447dc8163a2b0084f7251ee569e60ba4bc2c670a54b1f5aadccff3f400d"
+      },
+      "inventory": {
+        "file": "c04-fe012-replay-chromium-inventory.json",
+        "sha256": "8d9963ce422b429186e94afb92a0809e3be8b20d18b0eac95df7b64a493cf792"
+      },
+      "log": {
+        "file": "c04-fe012-replay-chromium.log",
+        "sha256": "be6b7b32883f862a02f2ffa7226e71e6922428566692fbd847855bbe2f8d533b"
+      }
+    },
+    {
+      "engine": "chromium",
+      "testFile": "ui61-states.spec.ts",
+      "exit": 0,
+      "count": 6,
+      "ids": [
+        "21d97287e5393193c257-c52181e7c8e55d2020b6",
+        "21d97287e5393193c257-46b10b71de9daf9d0744",
+        "21d97287e5393193c257-6f3dfc20f2742264629a",
+        "21d97287e5393193c257-030e0a0abe2938cca99f",
+        "21d97287e5393193c257-d8ea6d41b05098bfcb5c",
+        "21d97287e5393193c257-29d471ed9f597698da99"
+      ],
+      "originalFailures": [],
+      "report": {
+        "file": "c04-ui61-replay-chromium.json",
+        "sha256": "aa0c612c7077aea0b53b4a1114ac49f1e653923249090288c3074db9c6905a65"
+      },
+      "inventory": {
+        "file": "c04-ui61-replay-chromium-inventory.json",
+        "sha256": "ebeeaa0be10f13d71f809d7d1024abdc5bf76d910f1e777403c7b0b61b7f36d7"
+      },
+      "log": {
+        "file": "c04-ui61-replay-chromium.log",
+        "sha256": "dcb5c0fa89154f8cbb8f583981e4eeea6d7007e4585fe83e6bf46361b1a67f98"
+      }
+    },
+    {
+      "engine": "firefox",
+      "testFile": "fe012.spec.ts",
+      "exit": 0,
+      "count": 11,
+      "ids": [
+        "22a3e277578a5616c14f-09d7a823c78a8c77e615",
+        "22a3e277578a5616c14f-76359efaf22da0413b08",
+        "22a3e277578a5616c14f-79558d28261cc3a412b8",
+        "22a3e277578a5616c14f-c367f72f7277b86571de",
+        "22a3e277578a5616c14f-3115dbcb980ed2955037",
+        "22a3e277578a5616c14f-458753e46f2856d44738",
+        "22a3e277578a5616c14f-6de673140ea61865a4bf",
+        "22a3e277578a5616c14f-f0d895e16e96b6427bd1",
+        "22a3e277578a5616c14f-5f6d240499e84c57acc5",
+        "22a3e277578a5616c14f-fa48474e86c90b0b2ece",
+        "22a3e277578a5616c14f-aab62b4b422e6b0af33b"
+      ],
+      "originalFailures": [],
+      "report": {
+        "file": "c04-fe012-replay-firefox.json",
+        "sha256": "43e4c1c1560cd8588588f8d863d932f1d0df45d39df2d344b40454212d6bcdea"
+      },
+      "inventory": {
+        "file": "c04-fe012-replay-firefox-inventory.json",
+        "sha256": "9bc9d71423d4ef3a64569b2ba15ad8e30c3ad473e66b965fda94e80e1c444af9"
+      },
+      "log": {
+        "file": "c04-fe012-replay-firefox.log",
+        "sha256": "3484d9c3d6e9e426fbf14a80a9a3765a6d1ed360bf0e49475a2753276e0d77d5"
+      }
+    },
+    {
+      "engine": "firefox",
+      "testFile": "ui61-states.spec.ts",
+      "exit": 0,
+      "count": 6,
+      "ids": [
+        "21d97287e5393193c257-c7142afc7889052cab1f",
+        "21d97287e5393193c257-5adf8bb157e4ed271c79",
+        "21d97287e5393193c257-ba2273c78cf861f2046e",
+        "21d97287e5393193c257-cd769c8e32cfc4fb2d8a",
+        "21d97287e5393193c257-da69cb419515950e3e5f",
+        "21d97287e5393193c257-0ab632dd6334a259b9ad"
+      ],
+      "originalFailures": [
+        "21d97287e5393193c257-5adf8bb157e4ed271c79"
+      ],
+      "report": {
+        "file": "c04-ui61-replay-firefox.json",
+        "sha256": "f335f0c81c995cef552e1d8337587d2e61287be9e7146a83b328b5eb936bba7b"
+      },
+      "inventory": {
+        "file": "c04-ui61-replay-firefox-inventory.json",
+        "sha256": "0e8efdcc995f83323aa6ccfdc590ad7bd17dcf6b3c74b17452f1b4518c367d1d"
+      },
+      "log": {
+        "file": "c04-ui61-replay-firefox.log",
+        "sha256": "0e725534f2e93336af6dbd2edcad9b77a6fbf8795843344e9461f4013797603b"
+      }
+    }
+  ]
+}

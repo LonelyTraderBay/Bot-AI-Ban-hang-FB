@@ -1,6 +1,7 @@
 import { setDemoControl } from './session/demo-controls';
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
+import { expectCompactTableEmpty } from './session/assert-empty-table';
 
 let demoUrl = '';
 let closeDemo: (() => Promise<void>) | undefined;
@@ -16,6 +17,100 @@ test.afterAll(async () => closeDemo?.());
 async function gotoDemo(page: import('@playwright/test').Page, path: string) {
     await page.goto(new URL(path, demoUrl).toString());
 }
+
+async function expectApprovalBatchGeometry(button: Locator) {
+    await expect(button).toBeVisible();
+    const { gap, width, height } = await button.evaluate(control => {
+        const panel = control.closest('[data-ui-density]')!;
+        const row = control.closest('[data-ui-composition="action-group"]')!;
+        const panelEdge = panel.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(panel).borderTopWidth);
+        const { width, height } = control.getBoundingClientRect();
+        return { gap: row.getBoundingClientRect().top - panelEdge, width, height };
+    });
+    expect(gap).toBe(0);
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+}
+
+test('R38 enabled approval selection meets the 44 px target at both layouts', async ({ page }) => {
+    await page.addInitScript(() => {
+        const fetcher = window.fetch;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+            const response = await fetcher(input, init);
+            if (!response.ok || method !== 'GET' || url.origin !== location.origin || !url.pathname.endsWith('/approvals'))
+                return response;
+            const body = await response.json();
+            return Response.json({ ...body, data: body.data.map((entry: { status: string }, index: number) =>
+                index === 0 ? { ...entry, status: 'pending' } : entry) });
+        };
+    });
+    await gotoDemo(page, '/s/shop-demo/approvals');
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const checkbox = page.getByRole('checkbox', { name: /Chọn phê duyệt/ }).and(page.locator(':enabled')).first();
+        await expect(checkbox).toBeVisible();
+        const target = await checkbox.boundingBox();
+        expect(Math.min(target!.width, target!.height), `R38 at ${width}px`).toBeGreaterThanOrEqual(44);
+        await checkbox.check();
+        await expect(page.getByRole('button', { name: 'Duyệt mục đã chọn (1)' })).toBeEnabled();
+        await checkbox.uncheck();
+    }
+});
+
+test('R38 empty approval list keeps the batch button at the Panel start and at least 44 px', async ({ page }) => {
+    await gotoDemo(page, '/s/shop-demo/overview');
+    await setDemoControl(page, 'fault', 'empty_persistent');
+    const read = page.waitForResponse(response => response.request().method() === 'GET'
+        && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/approvals');
+    await page.evaluate(() => {
+        window.history.pushState({}, '', '/s/shop-demo/approvals');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    });
+    const response = await read;
+    expect(response.status()).toBe(200);
+    expect((await response.json()).data).toEqual([]);
+    const batch = page.getByRole('button', { name: 'Duyệt mục đã chọn (0)', exact: true });
+    await expect(batch).toBeDisabled();
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectApprovalBatchGeometry(batch);
+    }
+});
+
+test('R38 two empty purchase delegation tables stay compact and the create button keeps its hit target', async ({ page }, info) => {
+    const reads = ['purchase-delegations', 'purchase-delegation-reservations'].map(endpoint =>
+        page.waitForResponse(response => response.request().method() === 'GET'
+            && new URL(response.url()).pathname === `/api/v2/shops/shop-demo/${endpoint}`));
+    await gotoDemo(page, '/s/shop-demo/approvals');
+    for (const response of await Promise.all(reads)) {
+        expect(response.status()).toBe(200);
+        expect((await response.json()).data).toEqual([]);
+    }
+
+    const panel = page.locator('[data-ui-density]').filter({ has: page.getByRole('heading', { name: 'Ủy quyền gửi đơn mua', exact: true }) });
+    const statuses = panel.getByRole('status').filter({ hasText: /Chưa có/ });
+    const create = panel.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true });
+    const measurements = [];
+    for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(statuses).toHaveCount(2);
+        for (const status of await statuses.all()) {
+            await expectCompactTableEmpty(status, `R38 ${width}px`);
+            await expect(status).toBeVisible();
+        }
+        await expect(statuses).toHaveText(['Chưa có ủy quyền gửi đơn mua.', 'Chưa có lịch sử hạn mức mua tự động.']);
+        const heights = await statuses.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+        expect(heights).toEqual([45, 45]);
+        await expect(create).toBeEnabled();
+        const { width: targetWidth, height: targetHeight } = (await create.boundingBox())!;
+        expect(Math.min(targetWidth, targetHeight)).toBeGreaterThanOrEqual(44);
+        measurements.push({ width, heights, targetWidth, targetHeight });
+    }
+    await info.attach('delegation-empty-geometry', { body: JSON.stringify(measurements), contentType: 'application/json' });
+    await create.click();
+    await expect(page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' })).toBeVisible();
+});
 
 async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp) {
     await page.getByRole('combobox', { name: label }).click();
@@ -112,7 +207,9 @@ test('F04 batch records each decision and excludes a changed source while approv
     for (const item of [stale, valid]) {
         await page.getByRole('checkbox', { name: 'Chọn phê duyệt ' + item.purchaseId, exact: true }).check();
     }
-    await page.getByRole('button', { name: 'Duyệt mục đã chọn (2)', exact: true }).click();
+    const batch = page.getByRole('button', { name: 'Duyệt mục đã chọn (2)', exact: true });
+    await expectApprovalBatchGeometry(batch);
+    await batch.click();
     const dialog = page.getByRole('dialog', { name: 'Duyệt các hồ sơ đã chọn' });
     const confirm = dialog.getByRole('button', { name: 'Xác nhận duyệt 2 hồ sơ' });
     await expect(confirm).toBeDisabled();
@@ -252,6 +349,73 @@ test('FE020.F03 operations exception filter groups overdue, blocked, and unclaim
     expect(writes).toEqual([]);
 });
 
+async function expectCompactDelegationDialog(dialog: Locator, fieldCount: number) {
+    const form = dialog.locator('[data-ui-composition="form-fields"]');
+    await expect(form).toHaveCSS('row-gap', '12px');
+    await expect(form.locator('.MuiInputBase-root')).toHaveCount(fieldCount);
+    const targets = dialog.locator('.MuiInputBase-root, .MuiDialogTitle-root button, .MuiDialogActions-root button');
+    await expect(targets).toHaveCount(fieldCount + 3);
+    await expect.poll(() => targets.evaluateAll(nodes => Math.min(...nodes.map(node => {
+        const { width, height } = node.getBoundingClientRect();
+        return Math.round(Math.min(width, height) * 1000);
+    })))).toBeGreaterThanOrEqual(44_000);
+}
+
+test('R38 delegation dialog keeps missing prerequisites compact with no empty select or early amount error', async ({ page }) => {
+    await gotoDemo(page, '/s/shop-demo/overview');
+    await setDemoControl(page, 'fault', 'empty_persistent');
+    await page.evaluate(() => {
+        window.history.pushState({}, '', '/s/shop-demo/approvals');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    });
+    await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
+    await expect(dialog.getByText('Chưa có nhà cung cấp đã duyệt.', { exact: false })).toBeVisible();
+    await expect(dialog.getByText('Chọn nhà cung cấp để xem báo giá.', { exact: false })).toBeVisible();
+    await expect(dialog.getByText('Chưa có ngân sách mua hàng hợp lệ.', { exact: false })).toBeVisible();
+    await expect(dialog.getByRole('combobox')).toHaveCount(0);
+    await expect(dialog.getByRole('spinbutton', { name: 'Hạn mức mỗi đơn' })).toHaveCount(0);
+    await expect(dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true })).toBeDisabled();
+    for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expectCompactDelegationDialog(dialog, 1);
+    }
+    await dialog.getByRole('button', { name: 'Hủy', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+});
+
+test('R38 delegation can find an offer after the first lookup page', async ({ page }) => {
+    await page.addInitScript(() => {
+        const fetcher = window.fetch;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            if (url.origin !== location.origin || !url.pathname.endsWith('/supplier-offers')) return fetcher(input, init);
+            const cursor = url.searchParams.get('cursor');
+            url.searchParams.delete('cursor');
+            const response = await fetcher(url.href, init);
+            if (!response.ok) return response;
+            const body = await response.json();
+            if (cursor) return Response.json({ ...body, page: { ...body.page, hasMore: false, nextCursor: null } });
+            const [offer] = body.data;
+            return Response.json({
+                ...body,
+                data: [{ ...offer, id: 'r38-other-offer', supplierId: 'r38-other-supplier' }],
+                page: { ...body.page, hasMore: true, nextCursor: 'r38-offer-second-page' },
+            });
+        };
+    });
+    await gotoDemo(page, '/s/shop-demo/approvals');
+    await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
+    await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu');
+    await expect(dialog.getByText('Chưa thấy báo giá phù hợp trong phần đã tải.', { exact: false })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Tải thêm báo giá', exact: true }).click();
+    await expect(dialog.getByRole('combobox', { name: 'Báo giá nằm trong phạm vi' })).toBeVisible();
+    await chooseOption(page, 'Báo giá nằm trong phạm vi', /offer-p1/);
+    await page.keyboard.press('Escape');
+    await expect(dialog.getByRole('combobox', { name: 'Báo giá nằm trong phạm vi' })).toContainText('offer-p1');
+});
+
 test('FE020.F05 purchase delegation is bounded, saved paused, and requires a separate activation decision', async ({ page }) => {
     const writes: string[] = [];
     page.on('request', request => {
@@ -277,14 +441,21 @@ test('FE020.F05 purchase delegation is bounded, saved paused, and requires a sep
     await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
     await expect(dialog).toContainText('Ủy quyền tạo ở trạng thái tạm dừng');
+    await expect(dialog.getByRole('combobox', { name: 'Báo giá nằm trong phạm vi' })).toHaveCount(0);
     await chooseOption(page, 'Vai trò mua hàng chịu trách nhiệm', /agent-2/);
     await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu');
     await chooseOption(page, 'Kho đang hoạt động', /warehouse-01|MAIN/);
     await chooseOption(page, 'Báo giá nằm trong phạm vi', /offer-p1/);
     await page.keyboard.press('Escape');
     await chooseOption(page, 'Ngân sách mua hàng đã bật và được duyệt', /budget-2/);
-    await dialog.getByRole('spinbutton', { name: 'Hạn mức mỗi đơn' }).fill('300000');
+    const amount = dialog.getByRole('spinbutton', { name: 'Hạn mức mỗi đơn' });
+    await amount.fill('300000');
+    await expect(amount).toHaveAccessibleDescription(/Không vượt/);
     await expect(dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true })).toBeEnabled();
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectCompactDelegationDialog(dialog, 7);
+    }
     expect(writes).toEqual([]);
 
     const response = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/purchase-delegations'));

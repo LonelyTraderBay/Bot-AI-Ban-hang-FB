@@ -1,0 +1,39 @@
+{
+  "taskId": "FE007",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:48.307Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Không data shop trước hiện ở scope mới; form không mất âm thầm; token không localStorage. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Fresh scoped unit and actual deferred network/shop/logout/revoke/dirty draft checks. Required terminal evidence observed. Browser cases selected=22.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 23,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/scope-events.test.tsx",
+      "sha256": "dfbde54a6080a4b484a5a87fc17f317981baed8a97c9d0894fc5ae26a5531498"
+    },
+    {
+      "path": "apps/web/tests/command-lifetime.test.tsx",
+      "sha256": "b0467874b192c3d80d62cdcc77d6e0b4fbded7c132752c4c5c335dfa11076ded"
+    },
+    {
+      "path": "apps/web/tests/versioned-draft.test.tsx",
+      "sha256": "664d2c84a48ed012aee2039b70cd322fa63186e254b5cd246f86edc803b81ee8"
+    }
+  ],
+  "sourceSnapshotSha256": "dd5e612f6cafb4ba1bee094460ec01883bc79e7c9edaeda0022060d7e2543d6b",
+  "logFile": "execution/frontend-evidence/FE007/S03-c04-c05-20261202t175423549z.log",
+  "logSha256": "df75dad7f00943c7e4eba00e73940708d09641ec24afdee02e6d39a912534e6a"
+}

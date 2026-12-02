@@ -51,10 +51,17 @@ test('empty collection responses render accessible empty states on canonical lis
                 expect(response.status()).toBe(200);
                 expect((await response.json()).data).toEqual([]);
             }
-            if (route.id === 'R29' || route.id === 'R30') {
+            if (route.id === 'R08') {
+                await expect(main.getByRole('heading', { name: 'Linh (khách mẫu)', exact: true })).toBeVisible();
+                const empty = main.getByRole('status');
+                await expect(empty.filter({ hasText: 'Chưa có địa chỉ khách hàng.' })).toBeVisible();
+                await expect(empty.filter({ hasText: 'Khách hàng này chưa có đơn hàng.' })).toBeVisible();
+            } else if (route.id === 'R29' || route.id === 'R30') {
                 const emptyCopy = route.id === 'R29' ? 'Chưa có Page kết nối.' : 'Chưa có kết nối AI.';
                 const actionName = route.id === 'R29' ? 'Kết nối Page' : 'Thêm kết nối AI';
-                await expect(main.getByRole('status').filter({ hasText: emptyCopy }), `${route.id} should expose an accessible empty card state`).toBeVisible();
+                const sectionEmpty = main.getByRole('status').filter({ hasText: emptyCopy });
+                await expect(sectionEmpty, `${route.id} should expose an accessible empty card state`).toBeVisible();
+                await expect(sectionEmpty).toHaveCSS('padding-block', '32px');
                 await expect(main.getByRole('button', { name: actionName, exact: true }), `${route.id} should keep the action inside the empty state and avoid a duplicate header action`).toHaveCount(1);
             } else if (route.id === 'R39') {
                 await expect(main.getByRole('status').filter({ hasText: 'Chưa có thông báo.' }), `${route.id} should expose a polite empty-state announcement for the card list`).toBeVisible();

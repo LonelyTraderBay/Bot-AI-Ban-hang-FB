@@ -1,0 +1,210 @@
+{
+  "executedAt": "2026-12-02T17:54:47.642Z",
+  "receipt": "FE007.S02",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Một Router/QueryClient/theme provider; 401/403 không giả empty success. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current root provider/keys, named 401/403/role and unavailable-vs-empty browser checks. Required terminal evidence observed. Browser cases selected=10.",
+  "sources": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "role changes remove restricted|logout clears",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-ee5a5b5b1259c71f080d",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-54f5cd6099cf4760f4c2",
+            "line": 169,
+            "titlePath": [
+              "deep links survive browser refresh and logout clears the mock session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-cb858b6202d00e9b3439",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-0a049c58f5d9966f22b7",
+            "line": 169,
+            "titlePath": [
+              "deep links survive browser refresh and logout clears the mock session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/session-unauthorized.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "2d5a9dae3bcef82c9a20-8a12b137428a0f31247f",
+            "line": 30,
+            "titlePath": [
+              "expired live session redirects to login and preserves the requested shop route"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "2d5a9dae3bcef82c9a20-432645ea3f81a94ff274",
+            "line": 45,
+            "titlePath": [
+              "a protected API 401 invalidates a loaded session without a stream event"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "2d5a9dae3bcef82c9a20-a0a46318e38096030643",
+            "line": 30,
+            "titlePath": [
+              "expired live session redirects to login and preserves the requested shop route"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "2d5a9dae3bcef82c9a20-867723a70465441307f3",
+            "line": 45,
+            "titlePath": [
+              "a protected API 401 invalidates a loaded session without a stream event"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui007-query-states.spec.ts",
+      "title": "forbid|403",
+      "expected": {
+        "chromium": [
+          {
+            "id": "07dea56f30afaf6913a6-fcaeb3300112fd18c212",
+            "line": 98,
+            "titlePath": [
+              "UI007 forbidden order query is an access state and a successful empty query is distinct"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "07dea56f30afaf6913a6-e5fac711e0ffb73904e7",
+            "line": 98,
+            "titlePath": [
+              "UI007 forbidden order query is an access state and a successful empty query is distinct"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

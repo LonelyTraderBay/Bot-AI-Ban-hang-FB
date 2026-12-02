@@ -7,7 +7,7 @@ import { useScope } from '@/shared/model/scope';
 import { codePointLength, dateTime } from '@/shared/model/format';
 import { ActionGroup, FormFields } from '@/shared/ui/composition';
 import { ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
-import { StockPositionPicker, WarehouseLookupStatus, WarehousePicker, stockReads, useActiveWarehouses } from './warehouse-forms';
+import { StockPositionPicker, WarehouseLookupStatus, WarehousePicker, WarehouseReference, stockReads, useActiveWarehouses } from './warehouse-forms';
 import type { PickedSku } from './warehouse-forms';
 
 const statuses = { counting: 'Đang kiểm đếm', submitted: 'Chờ duyệt', posted: 'Đã ghi tồn', cancelled: 'Đã hủy' };
@@ -45,7 +45,7 @@ export function StocktakesPage() {
                 <DataTable mobile={{ layout: 'cards', titleKey: 'session', summaryKeys: ['warehouse', 'state', 'items'], actionKey: 'actions' }} label="Các phiên kiểm kê" rows={query.data.data} rowKey={session => session.id}
                     empty="Chưa có phiên kiểm kê." columns={[
                         { key: 'session', label: 'Phiên', render: session => session.id },
-                        { key: 'warehouse', label: 'Kho', render: session => warehouses.data?.data.find(item => item.id === session.warehouseId)?.name ?? session.warehouseId },
+                        { key: 'warehouse', label: 'Kho', render: session => warehouses.data?.data.find(item => item.id === session.warehouseId)?.name ?? ('Mã kho: ' + session.warehouseId) },
                         { key: 'state', label: 'Trạng thái', render: session => <Status value={session.status} labelText={statuses[session.status]} /> },
                         { key: 'items', label: 'Đã đếm', render: session => `${session.lines.filter(line => line.counted !== null).length}/${session.lines.length} SKU` },
                         { key: 'updated', label: 'Cập nhật', render: session => dateTime(session.updatedAt, shop.timezone) },
@@ -131,7 +131,7 @@ function StocktakeDetails({ session, close }: { session: Stocktake; close: () =>
     return <EditDialog open title={`Phiên ${session.id}`} onClose={close} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Trạng thái"><Status value={session.status} labelText={statuses[session.status]} /></DetailLine>
-            <DetailLine label="Kho">{session.warehouseId}</DetailLine>
+            <DetailLine label="Kho"><WarehouseReference warehouseId={session.warehouseId}/></DetailLine>
             <DetailLine label="Lý do">{session.reason}</DetailLine>
             <DetailLine label="Kết quả duyệt">{session.reviewReason ?? 'Chưa có'}</DetailLine>
             <DataTable mobile={{ layout: 'comparison' }} label="Số liệu kiểm kê" rows={session.lines} rowKey={line => line.variantId} columns={[

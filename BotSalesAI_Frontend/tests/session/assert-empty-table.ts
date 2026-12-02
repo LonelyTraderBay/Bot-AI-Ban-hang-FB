@@ -13,8 +13,14 @@ export async function assertEmptyTable(main: Locator, context: string) {
     await expect(table.locator('tbody tr')).toHaveCount(0);
     const empty = region.locator('xpath=following-sibling::*[1]');
     await expect(empty, `${context}: visible empty announcement after the table region`).toBeVisible();
+    await expectCompactTableEmpty(empty, context);
+    expect(await empty.evaluate(node => Boolean(node.closest('table'))), `${context}: announcement outside table`).toBe(false);
+}
+
+export async function expectCompactTableEmpty(empty: Locator, context: string) {
     await expect(empty).toHaveAttribute('role', 'status');
     await expect(empty).toHaveAttribute('aria-live', 'polite');
+    await expect(empty, `${context}: table empty padding`).toHaveCSS('padding-block', '12px', { timeout: 2_000 });
     await expect(empty.locator('p').first(), `${context}: explanatory empty-state text`).toHaveText(/\S/);
-    expect(await empty.evaluate(node => Boolean(node.closest('table'))), `${context}: announcement outside table`).toBe(false);
+    await expect(empty.locator(':scope > [aria-hidden="true"]'), `${context}: no decorative block`).toHaveCount(0);
 }

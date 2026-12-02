@@ -1,0 +1,42 @@
+{
+  "taskId": "FE003",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:32.203Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Test runner và config được nạp; testfail ghi CHƯA ĐẠT, không nhận gate PASS. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current Vitest/RTL/MSW/Playwright/a11y configs reviewed. Full per-engine JSON retains exact observed terminal results: [{\"expected\":783,\"skipped\":0,\"unexpected\":0,\"flaky\":0,\"duration\":2167888.759,\"completed\":783,\"errors\":0},{\"expected\":783,\"skipped\":0,\"unexpected\":0,\"flaky\":0,\"duration\":2915644.517,\"completed\":783,\"errors\":0}]. First failures remain auditable and do not get relabeled PASS.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify + current preview full runs",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 5,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/vitest.config.ts",
+      "sha256": "55e2e7a9ecec1fd1319eed6c44556ad98362e4849524dafbb434114c2d8f9286"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    }
+  ],
+  "sourceSnapshotSha256": "b14e1c3f090c8116d9e6d3d1a8b7c322e8f63110e4921412ef2ef987e77e0b35",
+  "logFile": "execution/frontend-evidence/FE003/S03-c04-c05-20261202t175423549z.log",
+  "logSha256": "791a8ef689456feaa2137ca17ff9cb82ca59713e3cdd5e6188d5f5b40be8aa9b"
+}

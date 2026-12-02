@@ -1,0 +1,569 @@
+{
+  "executedAt": "2026-12-02T17:55:56.985Z",
+  "receipt": "FE021.S05",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "All named report/export runs and keyboard path on both preview engines. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "fa0b6547c3b7a07d374ad15e848a199102e79c7eb28187fd8b6db3bc3a2523f7"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe021.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-16173f1d66d8a1b66455",
+            "line": 30,
+            "titlePath": [
+              "FE021 dashboard keeps independent panels usable and hides finance fields without finance.read"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-489d085bee5c281e2625",
+            "line": 42,
+            "titlePath": [
+              "FE021 timezone and privacy validation waits for interaction and blocks invalid writes"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-b1af0d5b2a3fb7b72ea3",
+            "line": 78,
+            "titlePath": [
+              "FE021 approval and shipment work queues appear before sample previews"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-9db86777cf33f5625835",
+            "line": 100,
+            "titlePath": [
+              "FE021 marketing filters preserve API-side aggregates, URL context and missing actual spend"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-2ff062ff0f4db277237d",
+            "line": 165,
+            "titlePath": [
+              "R53 shows evidence links and keeps estimated attribution distinct without a write"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-71ccc2065efe0efe2156",
+            "line": 197,
+            "titlePath": [
+              "FE021 marketing filters preserve edits while the default period response is pending"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-f443b433c3bb09121763",
+            "line": 197,
+            "titlePath": [
+              "FE021 marketing filters preserve edits while the canonical period response is pending"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-96977c31c50870261d32",
+            "line": 261,
+            "titlePath": [
+              "FE021 invalid marketing deep links mark the responsible field and never send the invalid range"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-14de80bc774ec6ba0d64",
+            "line": 275,
+            "titlePath": [
+              "FE021 export uses inclusive shop-local boundaries, safe CSV, API jobs and cursor pagination"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-120c02c1bdd66d481a2a",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-5cefea980e1fda09e6c5",
+            "line": 352,
+            "titlePath": [
+              "FE021 mock rejects an invalid report timezone before creating an export job"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-4e296f5170cf41c39793",
+            "line": 372,
+            "titlePath": [
+              "FE021 ambiguous export result preserves the selected dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-8a8a1f80029276c120b5",
+            "line": 385,
+            "titlePath": [
+              "FE021 empty report and marketing payloads render explicit empty states"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-1db1cedfb5c938bda785",
+            "line": 404,
+            "titlePath": [
+              "FE021 stale export conflict preserves dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-9e9ba8e88a2ce0a24aa2",
+            "line": 30,
+            "titlePath": [
+              "FE021 dashboard keeps independent panels usable and hides finance fields without finance.read"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-a03dd503e25c250011e7",
+            "line": 42,
+            "titlePath": [
+              "FE021 timezone and privacy validation waits for interaction and blocks invalid writes"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-51ade7220d3271b46e6c",
+            "line": 78,
+            "titlePath": [
+              "FE021 approval and shipment work queues appear before sample previews"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-0a1252aa5bbfaa0fe8f5",
+            "line": 100,
+            "titlePath": [
+              "FE021 marketing filters preserve API-side aggregates, URL context and missing actual spend"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-7d3008b6907d79d0052a",
+            "line": 165,
+            "titlePath": [
+              "R53 shows evidence links and keeps estimated attribution distinct without a write"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-b6de6ea99fa535b0cde9",
+            "line": 197,
+            "titlePath": [
+              "FE021 marketing filters preserve edits while the default period response is pending"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-78aa63bd5c0512aab249",
+            "line": 197,
+            "titlePath": [
+              "FE021 marketing filters preserve edits while the canonical period response is pending"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-bd9800e90d9e61d9cc6d",
+            "line": 261,
+            "titlePath": [
+              "FE021 invalid marketing deep links mark the responsible field and never send the invalid range"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-21ccf6f2042a6edd0cfc",
+            "line": 275,
+            "titlePath": [
+              "FE021 export uses inclusive shop-local boundaries, safe CSV, API jobs and cursor pagination"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-1247bd9789eee1bedd43",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-9f89a8f84619f88f78db",
+            "line": 352,
+            "titlePath": [
+              "FE021 mock rejects an invalid report timezone before creating an export job"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-1a7ee8d8eb598db88f3e",
+            "line": 372,
+            "titlePath": [
+              "FE021 ambiguous export result preserves the selected dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-13a41823c51097a10c22",
+            "line": 385,
+            "titlePath": [
+              "FE021 empty report and marketing payloads render explicit empty states"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "68d53999e02757805843-2415cab018017fb58ba8",
+            "line": 404,
+            "titlePath": [
+              "FE021 stale export conflict preserves dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 14
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE021\\.E08 report explanation is mock-only,",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-04088656b490b74eaac1",
+            "line": 111,
+            "titlePath": [
+              "FE021.E08 report explanation is mock-only, cites the filtered P&L snapshot, and never writes finance data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-2e91a90cbe6c2b75b724",
+            "line": 111,
+            "titlePath": [
+              "FE021.E08 report explanation is mock-only, cites the filtered P&L snapshot, and never writes finance data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "^UI012 keyboard can reach the marketing chart",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-c872276545a21ed436cb",
+            "line": 306,
+            "titlePath": [
+              "UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-6c34fab8e044186977d8",
+            "line": 306,
+            "titlePath": [
+              "UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

@@ -1,0 +1,386 @@
+
+> botsales-frontend@0.1.0 test
+> vitest run --config apps/web/vitest.config.ts --reporter=verbose
+
+
+ RUN  v5.0.3 <measured-checkout>/BotSalesAI_Frontend
+
+ ✓ apps/web/tests/versioned-draft.test.tsx > F01/F02/F03 keeps the baseline version and draft across unrelated and conflicting server changes 15ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > F01 requires choices for both-side changes and treats arrays as one field 0ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > F01 rejects outdated comparison choices when the server changes again 2ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > F01 removes newly hidden fields from comparison and outgoing patches 2ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > F05-style save completion preserves edits made after submission and commits the authoritative version 1ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > fingerprints ignore object key order but preserve array order, null and empty values 0ms
+ ✓ apps/web/tests/versioned-draft.test.tsx > F01 releases a dismissed editor baseline before reopening the same resource with newer data 2ms
+ ✓ apps/web/tests/route-metadata.test.ts > UX07 canonical route metadata > uses router ranking to distinguish static create/review pages from detail parameters 3ms
+ ✓ apps/web/tests/route-metadata.test.ts > UX07 canonical route metadata > resolves every canonical route without putting object identities in tab titles 21ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > defaults to 30 inclusive shop-local calendar days and returns API aggregates 13ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > uses the shop-local current date when the UTC instant crosses midnight locally 2ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > filters inclusively on the API side and keeps unavailable spend null 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > groups days into calendar weeks clipped to the requested inclusive range 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > groups by calendar month and returns zero/null values for empty periods 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > does not borrow sample marketing data across shops 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > rejects invalid range or bucket {"fromDate":"2026-09-01"} 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > rejects invalid range or bucket {"fromDate":"2026-02-30","toDate":"2026-03-01"} 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > rejects invalid range or bucket {"fromDate":"2026-09-02","toDate":"2026-09-01"} 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > rejects invalid range or bucket {"fromDate":"2025-10-01","toDate":"2026-10-02"} 1ms
+ ✓ apps/web/tests/marketing-report.test.ts > Marketing report read model > rejects invalid range or bucket {"fromDate":"2026-09-01","toDate":"2026-09-10","bucket":"quarter"} 1ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > converts inclusive date-only filters using the shop timezone 11ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > preserves daylight-saving offsets across the selected local day 0ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > uses the shared first local-day instant when midnight is skipped 0ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > derives defaults from the API snapshot in the shop timezone 0ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > limits download names to report enums and date-only values 1ms
+ ✓ apps/web/tests/report-utils.test.ts > report date and download boundaries > rejects unsafe schemes and insecure external download targets 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > derives a calendar date and datetime-local value from the shop timezone 10ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > converts shop-local wall time to the matching UTC instant 1ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > converts a date-only boundary using the selected calendar date and timezone 1ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > keeps the start of a daylight-saving day at local midnight 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > uses the first valid instant when a DST transition skips local midnight 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > rejects malformed dates, skipped whole dates and invalid timezones for day boundaries 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > rejects malformed dates and local times skipped by a daylight-saving transition 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > chooses the earlier instant when a fall-back transition repeats a local time 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > accepts only real calendar dates from URL state 0ms
+ ✓ apps/web/tests/timezone.test.ts > shop-timezone date and time fields > validates shop timezones without exposing Intl exceptions to form state 1ms
+ ✓ apps/web/tests/report-warnings.test.tsx > ReportWarnings preserves 0 complete source notices without an empty wrapper 11ms
+ ✓ apps/web/tests/report-warnings.test.tsx > ReportWarnings preserves 1 complete source notices without an empty wrapper 43ms
+ ✓ apps/web/tests/report-warnings.test.tsx > ReportWarnings preserves 8 complete source notices without an empty wrapper 90ms
+ ✓ apps/web/tests/report-warnings.test.tsx > ReportWarnings keeps duplicate warnings and the caller severity 9ms
+ ✓ apps/web/tests/command-read-scope.test.ts > command history and details require the originating action permission in addition to jobs.read 14ms
+ ✓ apps/web/tests/command-read-scope.test.ts > command reads fail closed for unknown kinds and keep foreign-shop IDs outside the current shop 4ms
+ ✓ apps/web/tests/command-read-scope.test.ts > jobs.read is still required for the history itself 1ms
+ ✓ apps/web/tests/pilot-shipping-exceptions.test.ts > stores a versioned rule per shop and rejects duplicate zones, lost updates, and unauthorized writes 12ms
+ ✓ apps/web/tests/pilot-shipping-exceptions.test.ts > uses the configured address zone, requires fresh confirmation, and carries the fixed rate into the shipment 15ms
+ ✓ apps/web/tests/pilot-shipping-exceptions.test.ts > filters the entire scoped work list before paginating and filters commands by kind and status 5ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > renders a bounded loading state and does not show success content before data arrives 58ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > keeps text-only contract and sends image metadata using same-shop file IDs 115ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > denies absent channel policy, cross-shop scope, MIME spoofing, and missing reply permission 5ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > rejects unsupported and oversized media and rechecks the upload purpose at send time 12ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > rechecks attachment count, resource scope, purpose, and scan-ready status at send time 8ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > requires read permission for scoped getFile and revokes ephemeral URLs on mock reset 4ms
+ ✓ apps/web/tests/media-inbox.test.ts > Inbox media contract and MSW validation > retains the stored command and attachment metadata for an unknown send result 3ms
+ ✓ apps/web/tests/composition.test.tsx > Shared content ownership > keeps section headings semantic and KPI values out of the heading outline 73ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > keeps a requested challenge pending and does not create consent until customer confirmation 16ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > does not mutate challenge state on GET and refuses a client-supplied identity 3ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > rejects expired, identity-changed, content-changed and replayed challenges 7ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > suppresses a pre-opt-out marketing queue item at dispatch while preserving service delivery 2ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > keeps the actual consent record when a customer declines a withdrawal request 2ms
+ ✓ apps/web/tests/privacy-consent.test.ts > consent challenge ownership and lifecycle > requires the same idempotency key to replay a successful response 2ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > maps the approved dark tokens, typography, radii, and responsive breakpoints 2ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > keeps primary, secondary, status, and control contrast above their design thresholds 0ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > applies semantic token surfaces to standard alerts 45ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > loads canonical dark tokens and bootstrap before application JavaScript 1ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > keeps the application theme and source palette dark-only and token-owned 45ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > approves an eligible combo, stores its exact quote discount, rejects stale approval, and reports confirmed sales 47ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > rejects a combo below approved margin and keeps an expired programme out of effective reads 5ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > creates paused grants and refuses activation while the worker role is paused 12ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > blocks amounts above the per-order cap without creating a purchase or reservation 12ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > serializes concurrent evaluation and retains an unknown order/reservation instead of retrying it 23ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > blocks manager writes and cross-shop references, then rechecks budget and offer snapshots 9ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > does not reactivate a revoked grant 4ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > rechecks agent generation and refuses a new order after the role is paused 26ms
+ ✓ apps/web/tests/purchase-delegation.test.ts > bounded purchase.send delegation > reserves the period budget atomically across different SKU rules 32ms
+ ✓ apps/web/tests/shop-closure.test.ts > preserves the owner’s shop, moves it between filtered lists and replays a transition once 200ms
+ ✓ apps/web/tests/shop-closure.test.ts > returns actionable blocker groups and keeps the seeded shop active 7ms
+ ✓ apps/web/tests/shop-closure.test.ts > keeps draft prepay deposits open until the posted refund covers the collection 4ms
+ ✓ apps/web/tests/shop-closure.test.ts > keeps draft cod deposits open until the posted refund covers the collection 3ms
+ ✓ apps/web/tests/shop-closure.test.ts > keeps cancelled prepay deposits open until the posted refund covers the collection 3ms
+ ✓ apps/web/tests/shop-closure.test.ts > keeps cancelled cod deposits open until the posted refund covers the collection 3ms
+ ✓ apps/web/tests/shop-closure.test.ts > allows privacy requests and membership revocation while closed, then removes the revoked shop from discovery 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 stops polling and keeps exact recovery metadata after unmount 16ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 stops polling and keeps exact recovery metadata after scope-cancel 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 stops polling and keeps exact recovery metadata after permission-change 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 stops polling and keeps exact recovery metadata after shop-change 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 stops polling and keeps exact recovery metadata after logout 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 aborts an active mutation request and never starts another poll 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 aborts an active poll request and never starts another poll 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 rejects a retained execute function from a previous scope before HTTP 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 does not report success when the scope closes while authoritative cache refresh is pending 2ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 rejects a pre-aborted execution without sending or recording an unknown mutation 1ms
+ ✓ apps/web/tests/command-lifetime.test.tsx > F04 only completes after authoritative success while the StrictMode scope remains alive 2ms
+ ✓ apps/web/tests/components.test.tsx > Graphite Gold theme contract > rejects copied HEX values and non-dark theme modes with negative fixtures 25ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 narrows identified Inbox events and ignores duplicate/out-of-order/foreign-shop events 10ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for gap 2ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for resync 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for unrecognized 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for invalid 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for open 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 preserves full authoritative resync for reconnect 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 revocation closes the stream and refreshes the session even when its sequence is old 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > F09 rejects callbacks from a disposed stream after shop/permission changes or unmount 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C05 resource event warehouse.updated refreshes its consumers without unrelated reads 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C05 resource event customer_address.updated refreshes its consumers without unrelated reads 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C05 resource event account.updated refreshes its consumers without unrelated reads 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > financial event journal.updated refreshes dashboard figures 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > financial event opening_balance.updated refreshes dashboard figures 0ms
+ ✓ apps/web/tests/scope-events.test.tsx > reconnect also refreshes the active Shell shop snapshot 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > gap also refreshes the active Shell shop snapshot 0ms
+ ✓ apps/web/tests/scope-events.test.tsx > opening balance also refreshes the active Shell shop snapshot 0ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > keeps the loaded data visible after a failed refetch and identifies it as potentially stale 137ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > shows forbidden as an access state without offering a meaningless retry 14ms
+ ✓ apps/web/tests/scope-events.test.tsx > refetches active dashboard and Shell data after a financial event and reconnect 91ms
+ ✓ apps/web/tests/scope-events.test.tsx > C07 event consent_challenge.updated refreshes only its consent read model 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C07 event customer_consent.updated refreshes only its consent read model 0ms
+ ✓ apps/web/tests/scope-events.test.tsx > C08 event purchase_delegation.updated refreshes only related purchase read models 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C08 event purchase_reservation.updated refreshes only related purchase read models 1ms
+ ✓ apps/web/tests/scope-events.test.tsx > C08 event purchase_suggestion.updated refreshes only related purchase read models 0ms
+ ✓ apps/web/tests/scope-events.test.tsx > C08 event purchase.updated refreshes only related purchase read models 0ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > projects collection and refund evidence by order and exposes conflicts without inventing balances 72ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > counts independent debt receipt 0 and only counts its order payment once 4ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > counts independent debt receipt 50000 and only counts its order payment once 6ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > requires recount after stock changes and posts only the approved difference once 88ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > serializes product status and category filters from the canonical operation contract 2ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > uses the generated same-origin base path and validates a successful response 1ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > invalidates the session on a protected API 401 and preserves it on a public 401 4ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves contract nulls, adds CSRF and idempotency headers, and validates the response DTO 1ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > sends only the headers declared by an operation contract 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a successful HTTP status that differs from the operation contract 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > marks a mismatched successful mutation status as unresolved instead of treating it as committed 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > sets If-Match from the required typed version option 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > fails closed when a contract-required version or CSRF token is missing 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects invalid CSRF and idempotency values using generated header schemas 1ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > validates path and query values against generated operation parameter schemas 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a missing contract-required request body before sending 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a request body that violates its canonical schema before sending 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects missing required query parameters before sending 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 409 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 412 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 422 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 428 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 429 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > does not send a caller-aborted request 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > aborts an in-flight read when the caller AbortSignal fires 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > classifies a mutation timeout as an unknown result and a read timeout as retryable transport failure 2ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > marks a successful HTTP response with an invalid DTO as unknown for mutations 0ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects an unsupported command status instead of treating it as successful 1ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > keeps copyable identifiers wrapped, spaced by the semantic role, and announces clipboard feedback 108ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > uses the canonical touch target for primary controls 20ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > uses the approved card radius rather than MUI spacing-scaled radius 12ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > renders semantic status text and a keyboard-navigable, named table region 29ms
+ ✓ apps/web/tests/p1-commerce-inventory.test.ts > holds transferred units in transit, receives a subset, blocks duplicate/oversize receipts, and accounts for shortages 83ms
+ ✓ apps/web/tests/confirmation.test.tsx > UX03 shared confirmation > keeps compatible default and supports an explicit business verb 155ms
+ ✓ apps/web/tests/confirmation.test.tsx > UX03 shared confirmation > locks duplicate requests and close while pending, then closes only on acknowledgement 57ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > maps 422 errors to a field, focuses it, and preserves the user input 40ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > presents HTTP 412 with an actionable Vietnamese state 7ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > presents HTTP 428 with an actionable Vietnamese state 9ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > presents HTTP 404 with an actionable Vietnamese state 13ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > does not describe a business-rule 409 as a stale-version conflict 10ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > keeps an unknown mutation outcome distinct and includes the reconciliation command ID 10ms
+ ✓ apps/web/tests/confirmation.test.tsx > UX03 shared confirmation > keeps the reason and exposes a rejected request even without a caller error prop 186ms
+ ✓ apps/web/tests/confirmation.test.tsx > UX03 shared confirmation > a late acknowledgement cannot close a different confirmation 76ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > keeps contextual empty actions inside the shared table empty state 37ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > keeps status and empty states understandable without relying on color 16ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > shows a reserved loading state and a retryable error state 83ms
+ ✓ apps/web/tests/ui-audit-fixes.test.tsx > UI audit regressions > shows the empty filter option and retains normal selection 492ms
+ ✓ apps/web/tests/ui-audit-fixes.test.tsx > UI audit regressions > explains the exclusive end and shows unambiguous Vietnamese dates 33ms
+ ✓ apps/web/tests/composition.test.tsx > Shared content ownership > retains native form refs, submission, labels and draft attributes 378ms
+ ✓ apps/web/tests/composition.test.tsx > Shared content ownership > maps field, page and surface rhythms to canonical token units 35ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > uses semantic layout roles for empty, loading, and notice states 39ms
+ ✓ apps/web/tests/fe021-source-map.test.ts > FE021 route, contract, and frontend ownership map > maps dashboard, reports, and marketing to canonical route operations and capabilities 2ms
+ ✓ apps/web/tests/fe021-source-map.test.ts > FE021 route, contract, and frontend ownership map > keeps report summaries honest and exposes the approved marketing date aggregation contract 1ms
+ ✓ apps/web/tests/fe021-source-map.test.ts > FE021 route, contract, and frontend ownership map > binds screens and export rules to the mock/API owners without HTML rendering 1ms
+stderr | apps/web/tests/report-location-focus.test.tsx > getReportSummary defaults preserve a newly focused live fragment before router state catches up
+MUI: You have provided an out-of-range value `orders` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+MUI: You have provided an out-of-range value `orders` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+
+ ✓ apps/web/tests/push-capabilities.test.ts > Push registration guards > rejects insecure or unsupported browser contexts before creating a subscription 1ms
+ ✓ apps/web/tests/push-capabilities.test.ts > Push registration guards > requires explicit operating-system notification consent 0ms
+ ✓ apps/web/tests/push-capabilities.test.ts > Push registration guards > reports browser, build configuration and permission state before asking for notification access 1ms
+ ✓ apps/web/tests/domain-labels.test.ts > domain labels > separates stock receipt from finance receipt and period open from case open 1ms
+ ✓ apps/web/tests/domain-labels.test.ts > domain labels > uses operational warnings rather than a block for stock availability 0ms
+ ✓ apps/web/tests/domain-labels.test.ts > domain labels > labels the canonical enums used for state/kind/status presentation 3ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > waits for command completion after HTTP 202 before resolving useCommand 411ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > catalog import file boundary > requires the advertised CSV extension 1ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > catalog import file boundary > rejects files over the demo limit before upload 0ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > catalog import file boundary > leaves live size limits to the API contract 0ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > catalog import file boundary > accepts XLSX in live mode and rejects other extensions 0ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > product image file boundary > allows supported images and rejects other media types 0ms
+ ✓ apps/web/tests/catalog-import-file.test.ts > product image file boundary > rejects images above the demo upload limit 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > reflects an unavailable or forbidden reference even when an older name is cached 1ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > keeps product and variant names while showing the exact SKU once 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > counts and limits Unicode code points consistently with customer and privacy contracts 1ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > formats the same instant using the required shop timezone 8ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > formats date-only values as calendar dates without timezone shifting 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > formats exact amounts without floating point rounding 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > does not turn missing amounts into zero 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > rejects external return path //evil.example 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > rejects external return path /\evil.example 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > rejects external return path https://evil.example 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > rejects NUL bytes in internal return paths 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > quotes spreadsheet formula cells 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > rejects malformed amount contracts 0ms
+ ✓ apps/web/tests/format.test.ts > Frontend boundary helpers > accepts opaque contract IDs and rejects path traversal values 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > recognizes the exact failed update only while that mock worker controls the document 1ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves no active controller unhandled 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves a different active worker unhandled 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves a different registration scope unhandled 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves a different worker script unhandled 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves an unrelated rejection unhandled 0ms
+ ✓ apps/web/tests/service-worker-update-recovery.test.ts > recoverable MSW worker update rejection > leaves a truncated update error unhandled 0ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > sets dialog insets and action gap explicitly instead of inheriting button margins 128ms
+ ✓ apps/web/tests/navigation.test.ts > active navigation > selects the most specific matching section for detail routes 1ms
+ ✓ apps/web/tests/navigation.test.ts > active navigation > does not match partial segments or another shop 0ms
+ ✓ apps/web/tests/list-return.test.ts > scoped list return > preserves committed contract filters and cursor 1ms
+ ✓ apps/web/tests/list-return.test.ts > scoped list return > rejects cross-shop, arbitrary destinations and malformed state 0ms
+ ✓ apps/web/tests/list-return.test.ts > scoped list return > direct detail routes have a predictable list fallback 0ms
+stderr | apps/web/tests/report-location-focus.test.tsx > getMarketingSummary defaults preserve a newly focused live fragment before router state catches up
+The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ apps/web/tests/report-location-focus.test.tsx > getReportSummary defaults preserve a newly focused live fragment before router state catches up 182ms
+ ✓ apps/web/tests/report-location-focus.test.tsx > getMarketingSummary defaults preserve a newly focused live fragment before router state catches up 143ms
+ ✓ apps/web/tests/team-display-name.test.tsx > staff names > uses an authorized directory name 374ms
+ ✓ apps/web/tests/team-display-name.test.tsx > staff names > does not expose cached directory names without permission 29ms
+ ✓ apps/web/tests/team-display-name.test.tsx > staff names > falls back to ID when the lookup fails 24ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > DraftConflict requires a two-sided choice, excludes hidden data, and applies only to the draft 692ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > PageHeader renders its eyebrow, h1, description and action slots 25ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Panel owns title, subtitle, action and inset body without hiding its child 17ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Panel collection actions render only when the controls or notice have content 18ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Stat keeps ReactNode values, icon and note in non-heading semantic slots 21ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Stats renders all children in its responsive grid owner 12ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Amount formats supported money and its null fallback through the shared owner 10ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > CopyableCode announces clipboard failure without losing the code slot 66ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Status maps positive, warning and unknown values to readable text 14ms
+ ✓ apps/web/tests/api-client.test.tsx > typed HTTP boundary > keeps an accepted command unresolved when command status polling fails 405ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > DataTable renders a ReactNode column callback and its empty-state slot 32ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Empty renders an optional action slot with its live status message 13ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > QueryState preserves stale children while exposing refresh feedback and retry 64ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > QueryState keeps loaded children visible during a background refresh 12ms
+ ✓ apps/web/tests/contract-validation.test.ts > precompiled OpenAPI validators > matches the previous validator across all named schemas 1012ms
+ ✓ apps/web/tests/contract-validation.test.ts > precompiled OpenAPI validators > matches the previous validator for every parameter shape used by the operation registry 20ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > clears search, cursor, and returns focus while preserving other filters 395ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > binds list query fields and search controls to each OpenAPI operation 27ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > ErrorNotice renders the unknown-result command slot 12ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Toolbar preserves extra and filters when search is unsupported and omits an empty form 16ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Toolbar places independent filters outside the search form and retains inline extra 46ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > Pager treats a missing page as absent and labels a page without total 19ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > LookupLoadMore distinguishes exhausted, complete and busy lookup states 17ms
+ ✓ apps/web/tests/pager-retention.test.tsx > bounds one long list to 100 recent cursors and keeps an honest first-page fallback with its filters 1262ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > RouteLink navigates with an accessible named link target 65ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > MutationButton respects permission, action allowlist, online and busy states 32ms
+ ✓ apps/web/tests/dashboard-labels.test.ts > dashboard labels from API-provided identity values > labels known agent-role kinds and does not invent a name for an unknown or empty kind 1ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > moves between cursor pages without dropping unrelated query filters 190ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > keeps a deep-linked cursor usable with an explicit first-list fallback 79ms
+ ✓ apps/web/tests/pager-retention.test.tsx > isolates sibling lists and their identical cursor tokens while keeping filter-specific history 65ms
+ ✓ apps/web/tests/pager-retention.test.tsx > keeps sibling changes made before Router rerenders and ignores stale pagination after a filter change 30ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > asks before closing a dialog with a dirty field and keeps the field until discard is chosen 1133ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > exposes partial data and unavailable capability as explicit, accessible states 11ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > maps CAPABILITY_UNAVAILABLE to the capability-unavailable state instead of a permission or generic API error 7ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > maps BUDGET_EXCEEDED to the capability-unavailable state instead of a permission or generic API error 6ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > maps TOOL_NOT_ALLOWED to the capability-unavailable state instead of a permission or generic API error 7ms
+ ✓ apps/web/tests/states/fe023-state.test.tsx > FE023 shared state and form behavior > has a complete Vietnamese translation for every registered common and feature UI key 2ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > CompactFilterSelect keeps its accessible name and permits clearing a retained choice 230ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > PopupSelect replaces empty lookup states and keeps a retained choice 33ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog exposes its content and actions while busy blocks closing controls 58ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > disables next when the page claims more results but has no usable cursor (null) 22ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > disables next when the page claims more results but has no usable cursor () 15ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > does not submit an unfinished IME composition 19ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > associates form errors with the visible label and returns focus after dialog close 315ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the footer close path for dirty and busy states 592ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the icon close path for dirty and busy states 522ms
+stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the Escape close path for dirty and busy states
+An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the Escape close path for dirty and busy states
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the Escape close path for dirty and busy states 576ms
+stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the backdrop close path for dirty and busy states
+An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the backdrop close path for dirty and busy states 490ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog clears stale controls from its baseline after a successful save removes the form 268ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog treats controls loaded by a read action as clean until edited 252ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog tracks buttons that explicitly add or remove draft fields 532ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > PartialDataNotice and CapabilityUnavailable render their declared message slots 16ms
+[BABEL] Note: The code generator has deoptimised the styling of .local-windows-profile\AppData\Local\Temp\botsales-vite-cache\ea27c7577456f6009d55\direct-vite\mode-demo\deps\react-dom_client.js?v=13678917 as it exceeds the max of 500KB.
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > has no axe violations in the shared table, status, and search states 103ms
+ ✓ apps/web/tests/components.test.tsx > Accessible shared presentation > reflows the real mock application from 320px to 1440px and passes browser axe 3170ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > ConfirmDialog validates the reason and keeps a rejected action visible 1022ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > ConfirmDialog closes only after a successful confirmation 93ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > DetailLine renders its label, ReactNode value and row separator 17ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > W04 DetailLine occupies one logical child including its divider in flow and plain containers 17ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FormFields retains the div ref and native metadata branch 6ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FormFields renders the finite flush body profile 7ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FormFields renders the finite inset body profile 6ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FormFields renders the finite outlined body profile 13ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FieldGroup forwards its accessible group name and owns compact control spacing 14ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > FieldGroup applies its toolbar inset only to the toolbar profile 22ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SurfaceContent renders each finite body mode and children 7ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SurfaceContent renders each finite body mode and children 5ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SurfaceContent renders each finite body mode and children 10ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SurfaceContent renders each finite body mode and children 10ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SurfaceContent renders each finite body mode and children 12ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > ActionGroup applies its finite semantic density 16ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > ActionGroup applies its finite semantic density 17ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > ActionGroup header mode owns its header boundary and keeps action order 16ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > PageSections owns the boundary for conditional peer sections 11ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared composition rendered variants > SectionGrid retains responsive columns and named content rhythm 13ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > EditDialog pending content ownership > locks content unless the editor explicitly retains late edits: false 32ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > EditDialog pending content ownership > locks content unless the editor explicitly retains late edits: true 30ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > FormFields preserves its compact profile 11ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > FormFields preserves its comfortable profile 19ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > SurfaceContent preserves its content rhythm 14ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > SurfaceContent preserves its dividedRows rhythm 19ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > PageSections preserves its section rhythm 20ms
+ ✓ apps/web/tests/shared-ui-render-contract.test.tsx > Operational density finite profiles > PageSections preserves its major rhythm 15ms
+
+ Test Files  35 passed (35)
+      Tests  300 passed (300)
+   Start at  00:26:11
+   Duration  8.79s (transform 30%, tests 25%, import 20%, environment 20%, setup 4%)
+
+  Transform  transforming modules took 23.90s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

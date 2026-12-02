@@ -1,0 +1,39 @@
+{
+  "taskId": "FE008",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:44.236Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "UI dùng cùng transport; không fixture trong JSX hoặc mock fallback live. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current canonical HTTP registry, schema-valid paging, stale/unknown outcomes and production exclusion. Required terminal evidence observed. Browser cases selected=8. Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 9,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "229b5dcabda8a75df09d69f7453bbc3c6f4c4238561586cc36ee66a3f5a0585c"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "344afc20533af1041f13cd1ee638a4c8d0b774af56267e37a0e1c5b220c70d7a"
+    }
+  ],
+  "sourceSnapshotSha256": "f7284683bcefbb347693bce4d84a389ea2e8e0628070a2455959a26abe44713b",
+  "logFile": "execution/frontend-evidence/FE008/S02-c04-c05-20261202t175423549z.log",
+  "logSha256": "9cfa25e370bd9119d9f10a8c457b8dec8a82b61c11ced0987351278c4f2b3950"
+}

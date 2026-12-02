@@ -5,7 +5,7 @@ import { useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useCan, useCanWrite, useScope } from '@/shared/model/scope';
 import { limitCodePoints } from '@/shared/model/format';
 import { FormFields } from '@/shared/ui/composition';
-import { ErrorNotice, LookupLoadMore, MutationButton, Panel, RouteLink } from '@/shared/ui/components';
+import { PopupSelect, ErrorNotice, LookupLoadMore, MutationButton, Panel, RouteLink } from '@/shared/ui/components';
 
 const productLabels = {
     sourceOwner: 'Chủ nguồn nội dung', features: 'Điểm nổi bật có nguồn', sizeUse: 'Kích cỡ và cách sử dụng',
@@ -41,21 +41,21 @@ export function KnowledgeTemplateFields({ value, onChange }: {
     return <FormFields>
         <ErrorNotice error={products.error} />
         {canReadProducts ? <>
-            <TextField select label="Sản phẩm nguồn" value={value.productId}
+            <PopupSelect lookup={products} emptyText="Chưa có sản phẩm nguồn để chọn." label="Sản phẩm nguồn" value={value.productId}
                 onChange={event => onChange({ ...value, productId: event.target.value, imageFileId: undefined })}>
                 <MenuItem value="">Chọn sản phẩm</MenuItem>
                 {value.productId && !productRows.some(row => row.id === value.productId) && <MenuItem value={value.productId}>{value.productId}</MenuItem>}
                 {productRows.map(row => <MenuItem key={row.id} value={row.id}>{row.name}</MenuItem>)}
-            </TextField>
+            </PopupSelect>
             <LookupLoadMore label="sản phẩm nguồn" loadedCount={products.loadedCount} hasMore={products.hasMore}
                 busy={products.isLoadingMore} onLoadMore={products.loadMore} />
-            {value.productId && <TextField select label="Ảnh nguồn" value={value.imageFileId ?? ''}
+            {value.productId && <PopupSelect lookup={products} emptyText="Sản phẩm này chưa có ảnh nguồn để chọn." label="Ảnh nguồn" value={value.imageFileId ?? ''}
                 onChange={event => onChange({ ...value, imageFileId: event.target.value || undefined })}>
                 <MenuItem value="">Không chọn ảnh</MenuItem>
                 {value.imageFileId && !imageIds.includes(value.imageFileId) &&
                     <MenuItem value={value.imageFileId}>Ảnh đã chọn ở phiên bản này</MenuItem>}
                 {imageIds.map((id, index) => <MenuItem key={id} value={id}>Ảnh {index + 1} trong danh mục</MenuItem>)}
-            </TextField>}
+            </PopupSelect>}
             {value.productId && <RouteLink to={`/s/${shop.id}/products/${encodeURIComponent(value.productId)}`}>Xem ảnh và thông tin sản phẩm nguồn</RouteLink>}
         </> : <Alert severity="info">Cần quyền đọc sản phẩm để chọn nguồn.</Alert>}
         {(Object.keys(productLabels) as (keyof typeof productLabels)[]).map(key =>

@@ -171,28 +171,11 @@ test('UI006.C05 lookup and table cursors reach records after 150 synthetic suppl
 
     const targetOfferLabel = 'v-p1 · 123456 VND · MOQ 1 / quy cách 1';
     const offerSelect = purchaseDialog.getByRole('combobox', { name: 'Báo giá dòng 1' });
-    let foundTargetOffer = false;
-    for (let pageNumber = 0; pageNumber < 12; pageNumber++) {
-        await offerSelect.click();
-        const targetOption = page.getByRole('option', { name: targetOfferLabel, exact: true });
-        if (await targetOption.count()) {
-            await targetOption.click();
-            foundTargetOffer = true;
-            break;
-        }
-        await page.keyboard.press('Escape');
-        await loadAllLookup(page, purchaseDialog, 'báo giá', 'supplier-offers');
-        await offerSelect.click();
-        const loadedTargetOption = page.getByRole('option', { name: targetOfferLabel, exact: true });
-        if (await loadedTargetOption.count()) {
-            await loadedTargetOption.click();
-            foundTargetOffer = true;
-            break;
-        }
-        await page.keyboard.press('Escape');
-        break;
-    }
-    expect(foundTargetOffer).toBeTruthy();
+    await expect(purchaseDialog.getByRole('status').filter({ hasText: 'Báo giá dòng 1' })).toContainText('Chưa có báo giá phù hợp');
+    await expect(offerSelect).toHaveCount(0);
+    await loadAllLookup(page, purchaseDialog, 'báo giá', 'supplier-offers');
+    await offerSelect.click();
+    await page.getByRole('option', { name: targetOfferLabel, exact: true }).click();
 
     const purchaseRequest = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/purchase-orders'));
     const purchaseResponse = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/purchase-orders'));

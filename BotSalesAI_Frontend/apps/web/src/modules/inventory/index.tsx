@@ -1,4 +1,5 @@
 import { ActionGroup, FormFields, SurfaceContent } from '../../shared/ui/composition';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 export { WarehousesPage } from './warehouses';
 import { useEffect, useState } from 'react';
 import { visualSx } from '@/shared/ui/visual';
@@ -6,16 +7,17 @@ import { useSearchParams } from 'react-router-dom';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Alert, Button, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
 import type { StockMovement, StockSnapshot } from '@botsales/contracts';
 export { StocktakesPage } from './stocktakes';
 export { StockTransfersPage } from './stock-transfers';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useCan, useScope } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
-import { limitCodePoints, codePointLength, dateTime } from '@/shared/model/format';
+import { limitCodePoints, codePointLength, dateTime, productSkuLabel } from '@/shared/model/format';
 import { PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, Amount, MutationButton, EditDialog, ErrorNotice, RouteLink, LookupLoadMore, CopyableCode, DetailLine } from '@/shared/ui/components';
 import { layoutSx } from '@/shared/ui/layout';
+import { WarehouseReference } from './warehouse-forms';
 
 const adjustmentSchema = z.object({
     quantityDelta: z.string().trim().min(1, 'Nhập số lượng cần điều chỉnh').regex(/^-?\d+$/, 'Số lượng phải là số nguyên'),
@@ -65,7 +67,11 @@ function InventoryMovementFilters() {
 
     return <FormFields direction={{ xs: 'column', sm: 'row' }}  alignItems={{ sm: 'center' }} flexWrap="wrap">
         <FormFields direction={{ xs: 'column', sm: 'row' }} >
-            <TextField id="inventory-warehouse" select size="small" label="Kho" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'inventory-warehouse-label' } }} value={warehouseId} onChange={event => setWarehouseId(event.target.value)} sx={{ minWidth: { sm: 150 } }}><MenuItem value="">Tất cả kho</MenuItem>{warehouseId && !warehouses.data?.data.some(w => w.id === warehouseId) && <MenuItem value={warehouseId}>Đang giữ bộ lọc {warehouseId}</MenuItem>}{warehouses.data?.data.map(w => <MenuItem key={w.id} value={w.id}>{w.code} · {w.name}</MenuItem>)}</TextField><LookupLoadMore label="kho" loadedCount={warehouses.loadedCount} hasMore={warehouses.hasMore} busy={warehouses.isLoadingMore} onLoadMore={warehouses.loadMore}/><ErrorNotice error={warehouses.error}/>
+            <CompactFilterSelect label="Kho" value={warehouseId} fullWidth onChange={setWarehouseId}
+                options={warehouses.data?.data.map(w => ({ value: w.id, label: `${w.code} · ${w.name}` })) ?? []}
+                unavailableLabel={`Đang giữ bộ lọc ${warehouseId}`} />
+            <LookupLoadMore label="kho" loadedCount={warehouses.loadedCount} hasMore={warehouses.hasMore} busy={warehouses.isLoadingMore} onLoadMore={warehouses.loadMore}/>
+            <ErrorNotice error={warehouses.error}/>
             <TextField size="small" label="Mã biến thể" value={variantId} onChange={event => setVariantId(limitCodePoints(event.target.value, 120))} sx={{ minWidth: { sm: 160 } }}/>
         </FormFields>
         <ActionGroup direction="row" >
@@ -118,7 +124,7 @@ export function InventoryPage() {
         catch { /* Keep the entered values; unknown outcomes stay locked by useCommand recovery. */ }
     };
     const submitting = adjust.pending || isSubmitting;
-    const warehouseName = (warehouseId: string) => warehouses.data?.data.find(warehouse => warehouse.id === warehouseId)?.name ?? warehouseId;
+    const warehouseName = (warehouseId: string) => warehouses.data?.data.find(warehouse => warehouse.id === warehouseId)?.name ?? ('Mã kho: ' + warehouseId);
 
     return <>
         <PageHeader title="Tồn kho" subtitle="Tồn thực tế, đã giữ cho đơn và số còn có thể bán." actions={<ActionGroup flexWrap="wrap">
@@ -140,7 +146,7 @@ export function InventoryPage() {
         }}/><QueryState query={list} pendingProfile="section">{list.data && <>
             <DataTable density="compact" mobile={{ layout: 'comparison', appearance: 'grid', pinnedKey: 'sku' }} label="Tồn kho theo vị trí" rows={list.data.data} rowKey={row => row.id} columns={[
                 { key: 'sku', label: 'SKU', width: 110, render: row => <Button size="small" aria-haspopup="dialog" aria-label={`Xem chi tiết SKU ${row.sku}`}
-                    sx={{ minWidth: 0, maxWidth: '100%' }} onClick={() => setDetails(row)}>
+                    sx={{ maxWidth: '100%' }} onClick={() => setDetails(row)}>
                     <Typography component="span" variant="inherit" fontWeight={visualSx.typography.fontWeight.strong} noWrap>{row.sku}</Typography>
                 </Button> },
                 { key: 'onHand', label: 'Thực tế', width: 70, align: 'right', render: row => row.onHand },
@@ -170,7 +176,7 @@ export function InventoryPage() {
                 </FormFields>
             </> : details && <SurfaceContent>
                 <DetailLine label="SKU"><CopyableCode label="SKU" value={details.sku}/></DetailLine>
-                <DetailLine label="Kho">{warehouseName(details.warehouseId)}</DetailLine>
+                <DetailLine label="Kho"><WarehouseReference warehouseId={details.warehouseId}/></DetailLine>
                 <DetailLine label="Cập nhật">{dateTime(details.asOf, shop.timezone)}</DetailLine>
                 <DetailLine label="Ngưỡng cảnh báo">{details.lowStockThreshold}</DetailLine>
                 {canFinance && <DetailLine label="Giá vốn/đơn vị"><Amount wrap value={details.unitCost}/></DetailLine>}
@@ -189,7 +195,7 @@ export function MovementsPage() {
     const products = useApi('listProducts', { query: { limit: 100 } }, canReadCatalog);
     const warehouses = useApi('listWarehouses', { query: { limit: 100 } });
     const people = useApi('getInboxMetadata', {}, canReadConversations);
-    const variants = new Map((canReadCatalog && !products.isError ? products.data?.data : [])?.flatMap(product => product.variants.map(variant => [variant.id, `${product.name} · ${variant.name} · ${variant.sku}`] as const)) || []);
+    const variants = new Map((canReadCatalog && !products.isError ? products.data?.data : [])?.flatMap(product => product.variants.map(variant => [variant.id, productSkuLabel(product.name + ' · ' + variant.name, variant.sku)] as const)) || []);
     const warehouseNames = new Map((!warehouses.isError ? warehouses.data?.data : [])?.map(warehouse => [warehouse.id, `${warehouse.code} · ${warehouse.name}`] as const) || []);
     const actorNames = new Map((canReadConversations && !people.isError ? people.data?.data.assignees : [])?.map(person => [person.userId, person.displayName] as const) || []);
     return <>

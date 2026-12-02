@@ -5,9 +5,9 @@ import { useApi, useCommand } from '@/shared/api/hooks';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
 import { useCanWrite, useScope } from '@/shared/model/scope';
-import { ActionGroup, FieldGroup, FormFields } from '@/shared/ui/composition';
+import { ActionGroup, FieldGroup, FormFields, SurfaceContent } from '@/shared/ui/composition';
 import { ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
-import { StockPositionPicker, WarehouseLookupStatus, WarehousePicker, stockReads, useActiveWarehouses } from './warehouse-forms';
+import { StockPositionPicker, WarehouseLookupStatus, WarehousePicker, WarehouseReference, stockReads, useActiveWarehouses } from './warehouse-forms';
 import type { PickedSku } from './warehouse-forms';
 
 const statuses = { draft: 'Bản nháp', in_transit: 'Đang chuyển', completed: 'Đã nhận đủ', closed_short: 'Đã đóng thiếu', cancelled: 'Đã hủy' };
@@ -26,16 +26,18 @@ export function StockTransfersPage() {
     const confirmationTitle = { dispatch: 'Xuất chuyển kho', close_short: 'Đóng phiếu thiếu', cancel: 'Hủy phiếu chuyển', receive: '', detail: '' }[selected?.task ?? 'detail'];
     const close = () => { setCreating(false); setSelected(null); };
     const open = (transfer: StockTransfer, task: TransferTask) => { change.clearError(); setSelected({ transfer, task }); };
-    const warehouseName = (id: string) => warehouses.data?.data.find(warehouse => warehouse.id === id)?.name ?? id;
+    const warehouseName = (id: string) => warehouses.data?.data.find(warehouse => warehouse.id === id)?.name ?? ('Mã kho: ' + id);
     const tooFewWarehouses = Boolean(warehouses.data && warehouses.data.data.length < 2 && !warehouses.hasMore);
     return <>
         <PageHeader title="Phiếu chuyển kho" subtitle="Theo dõi hàng đã xuất, đang chuyển, đã nhận và còn thiếu."
             actions={<MutationButton permission="inventory.adjust" variant="contained" disabled={tooFewWarehouses || !warehouses.data}
                 onClick={() => setCreating(true)}>Tạo phiếu chuyển</MutationButton>} />
         <Panel title="Điều chuyển giữa kho" action={<RouteLink to={`/s/${shop.id}/settings/warehouses`}>Quản trị kho</RouteLink>}>
-            {tooFewWarehouses && <Alert severity="info">Cần ít nhất hai kho đang hoạt động trong cửa hàng để tạo phiếu.</Alert>}
-            <ErrorNotice error={warehouses.error} />
-            <Toolbar operation="listStockTransfers" placeholder="Tìm mã phiếu, kho hoặc SKU…" />
+            {(tooFewWarehouses || warehouses.error) && <SurfaceContent afterGap="notice">
+                {tooFewWarehouses && <Alert severity="info">Cần ít nhất hai kho đang hoạt động trong cửa hàng để tạo phiếu.</Alert>}
+                <ErrorNotice error={warehouses.error} />
+            </SurfaceContent>}
+            <Toolbar operation="listStockTransfers" inset="afterHeader" placeholder="Tìm mã phiếu, kho hoặc SKU…" />
             <QueryState query={query} pendingProfile="section">{query.data && <>
                 <DataTable mobile={{ layout: 'cards', titleKey: 'transfer', summaryKeys: ['warehouses', 'status', 'transit'], actionKey: 'actions' }} label="Danh sách phiếu chuyển kho" rows={query.data.data} rowKey={row => row.id} empty="Chưa có phiếu chuyển kho." columns={[
                     { key: 'transfer', label: 'Phiếu', render: row => row.id },
@@ -135,8 +137,8 @@ function TransferDetails({ transfer, close }: { transfer: StockTransfer; close: 
     return <EditDialog open title={`Phiếu ${transfer.id}`} onClose={close} cancelLabel="Đóng" actions={null}>
         <FormFields>
             <DetailLine label="Trạng thái"><Status value={transfer.status} labelText={statuses[transfer.status]} /></DetailLine>
-            <DetailLine label="Kho gửi">{transfer.fromWarehouseId}</DetailLine>
-            <DetailLine label="Kho nhận">{transfer.toWarehouseId}</DetailLine>
+            <DetailLine label="Kho gửi"><WarehouseReference warehouseId={transfer.fromWarehouseId}/></DetailLine>
+            <DetailLine label="Kho nhận"><WarehouseReference warehouseId={transfer.toWarehouseId}/></DetailLine>
             <DetailLine label="Lý do">{transfer.reason}</DetailLine>
             <DetailLine label="Xác nhận thiếu">{transfer.discrepancyReason ?? '—'}</DetailLine>
             <DataTable mobile={{ layout: 'comparison' }} label="SKU theo phiếu chuyển" rows={transfer.lines} rowKey={line => line.variantId} columns={[
