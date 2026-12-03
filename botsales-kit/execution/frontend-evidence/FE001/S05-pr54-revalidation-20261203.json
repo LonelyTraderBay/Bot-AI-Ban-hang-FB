@@ -1,0 +1,36 @@
+{
+  "taskId": "FE001",
+  "stepId": "S05",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "expected": "28 task frontend bắt đầu 0%; ledger 84 task giữ nguyên trạng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Canonical validate/status/next recorded 0/140 effective checkpoints, 28 tasks and first eligible FE001; separate full-product ledger is clean.",
+  "command": "node botsales-kit/scripts/progress.mjs validate / status / next",
+  "commandId": null,
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 4,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/scripts/progress.mjs",
+      "sha256": "e8ec5daefa29d9770cf18caf592043fe74f98dc2d5e000ee7f0c5f8267a6f228"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE001/S05-pr54-revalidation-20261203.log",
+  "logSha256": "12d169a9159cb508fab38d39a85055644087643a2b33cbd4a2e2428921a00c8c",
+  "sourceSnapshotSha256": "2e238dc5bb46c76877e3a40693ccbb5059753e2fb9322d40feebfe584181a4b7"
+}

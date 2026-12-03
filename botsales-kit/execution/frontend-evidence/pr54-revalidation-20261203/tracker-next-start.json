@@ -1,0 +1,159 @@
+{
+  "id": "FE001",
+  "phase": "F00",
+  "priority": 1,
+  "title": "Tiếp nhận source và khóa phạm vi frontend",
+  "kind": "repository_intake",
+  "dependsOn": [],
+  "featureIds": [
+    "H07",
+    "H08"
+  ],
+  "routeIds": [],
+  "operationIds": [],
+  "sourceTaskIds": [
+    "T001",
+    "T002",
+    "T004",
+    "T006"
+  ],
+  "verificationLevel": "V0–V3; V4 theo rủi ro frontend; API synthetic",
+  "readFirst": [
+    "../BotSalesAI_Frontend/AGENTS.md",
+    "../BotSalesAI_Frontend/AI_RULES.md",
+    "../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md",
+    "../BotSalesAI_Frontend/docs/PROJECT_CONTEXT.md",
+    "docs/02_ARCHITECTURE.md",
+    "docs/06_API_AND_REALTIME.md",
+    "docs/18_CODING_STANDARDS.md",
+    "../BotSalesAI_Frontend/evidence/REPORT.md",
+    "../BotSalesAI_Frontend/docs/KNOWN_GAPS.md",
+    "../BotSalesAI_Frontend/docs/route-implementation.json"
+  ],
+  "writeScope": [
+    "docs/PROJECT_CONTEXT.md",
+    "docs/FRONTEND_SCOPE.md",
+    "docs/KNOWN_GAPS.md",
+    "../botsales-kit/execution/SESSION_HANDOFF.md"
+  ],
+  "deliverables": [
+    "docs/PROJECT_CONTEXT.md",
+    "docs/FRONTEND_SCOPE.md",
+    "docs/KNOWN_GAPS.md",
+    "../botsales-kit/execution/SESSION_HANDOFF.md"
+  ],
+  "implementationSteps": [
+    {
+      "id": "S01",
+      "weight": 1,
+      "action": "Đọc hướng dẫn có hiệu lực, xác minh cwd/Git root/revision/diff và quyền docs/implement của lượt hiện tại.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true
+    },
+    {
+      "id": "S02",
+      "weight": 3,
+      "action": "Map 54 route và 16 module hiện có qua route-implementation.json; phân biệt source có sẵn với browser chưa xác minh.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Mỗi route trỏ file/component thực hoặc gap rõ; không dựng lại scaffold. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true
+    },
+    {
+      "id": "S03",
+      "weight": 2,
+      "action": "Đối chiếu REPORT/KNOWN_GAPS/package.json; ghi kiểm đã chạy, chưa chạy và lỗi nền theo môi trường.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Kết quả lịch sử không biến thành PASS hiện tại; không suy DNS cũ vẫn bị chặn hôm nay. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true
+    },
+    {
+      "id": "S04",
+      "weight": 2,
+      "action": "Chọn mục tiêu frontend đầu tiên, scope file, API/route và các mức V0–V4 cần chạy; ghi Change Budget.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true
+    },
+    {
+      "id": "S05",
+      "weight": 2,
+      "action": "Bàn giao hiện trạng và xác nhận ledger frontend riêng; đọc validate/status/next, không nhận task toàn sản phẩm.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "28 task frontend bắt đầu 0%; ledger 84 task giữ nguyên trạng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true
+    }
+  ],
+  "acceptanceCases": [
+    "FE001.AC01 — Scope nghiệm thu mock frontend được ghi nhất quán.",
+    "FE001.AC02 — Baseline và ma trận source đúng repo/diff.",
+    "FE001.AC03 — Không xóa/ghi đè source có sẵn hoặc nhận backend DONE."
+  ],
+  "stopConditions": [
+    "Chặn phần thiếu contract hoặc quyết định nghiệp vụ bắt buộc; ghi gap cụ thể, không tự tạo endpoint/quyền.",
+    "Thiếu toolchain/test frontend hoặc evidence đúng diff: CHƯA XÁC MINH; tiếp tục task độc lập đủ dependency.",
+    "Backend/provider thật nằm ngoài phạm vi; không đòi credentials thật để nghiệm thu mock frontend, không đánh dấu tích hợp thật PASS."
+  ],
+  "handoff": "execution/frontend-evidence/FE001/handoff.md",
+  "commandPolicy": "Lệnh app tại root frontend, từ package.json và frontend-command-map.json; chỉ đăng ký VERIFIED_AVAILABLE sau khi chạy thành công có log. Ghi evidence và snapshot của source/test/fixture/config liên quan. Không checkpoint ledger toàn sản phẩm.",
+  "status": "STALE",
+  "owner": "Codex",
+  "blockedReason": "Tái xác minh Frontend/mock trên source cuối bằng full browser, owner cases, unit/domain/native/cold checks và hash thực; giữ mẫu số FE 140.",
+  "earned": 0,
+  "total": 10,
+  "percent": 0,
+  "done": false,
+  "dependencyReady": true,
+  "steps": [
+    {
+      "id": "S01",
+      "weight": 1,
+      "action": "Đọc hướng dẫn có hiệu lực, xác minh cwd/Git root/revision/diff và quyền docs/implement của lượt hiện tại.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true,
+      "status": "STALE",
+      "note": "Changed source package-lock.json"
+    },
+    {
+      "id": "S02",
+      "weight": 3,
+      "action": "Map 54 route và 16 module hiện có qua route-implementation.json; phân biệt source có sẵn với browser chưa xác minh.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Mỗi route trỏ file/component thực hoặc gap rõ; không dựng lại scaffold. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true,
+      "status": "STALE",
+      "note": "Previous checkpoint is not verified"
+    },
+    {
+      "id": "S03",
+      "weight": 2,
+      "action": "Đối chiếu REPORT/KNOWN_GAPS/package.json; ghi kiểm đã chạy, chưa chạy và lỗi nền theo môi trường.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Kết quả lịch sử không biến thành PASS hiện tại; không suy DNS cũ vẫn bị chặn hôm nay. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true,
+      "status": "STALE",
+      "note": "Changed source evidence/REPORT.md"
+    },
+    {
+      "id": "S04",
+      "weight": 2,
+      "action": "Chọn mục tiêu frontend đầu tiên, scope file, API/route và các mức V0–V4 cần chạy; ghi Change Budget.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true,
+      "status": "STALE",
+      "note": "Previous checkpoint is not verified"
+    },
+    {
+      "id": "S05",
+      "weight": 2,
+      "action": "Bàn giao hiện trạng và xác nhận ledger frontend riêng; đọc validate/status/next, không nhận task toàn sản phẩm.",
+      "requiredEvidenceKind": "artifact_review",
+      "verification": "28 task frontend bắt đầu 0%; ledger 84 task giữ nguyên trạng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+      "required": true,
+      "status": "STALE",
+      "note": "Previous checkpoint is not verified"
+    }
+  ]
+}

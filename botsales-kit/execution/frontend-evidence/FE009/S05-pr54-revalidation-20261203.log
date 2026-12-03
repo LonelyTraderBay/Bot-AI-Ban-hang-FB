@@ -1,0 +1,471 @@
+{
+  "taskId": "FE009",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Owner flows include responsive customer overview and mobile team revoke; route, keyboard and accessible query behavior are exercised by the named two-engine cases. Terminal cases passed 30/30.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 30,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/index.tsx",
+      "sha256": "9eb204e8cd171108f04533235729af5b06b1ba73fd9078384aa933d015ace75b"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/privacy.tsx",
+      "sha256": "362ebe9c7d04e7f59e9d0868436fa9a8b2c227f708583eb3211cb88abd63716f"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/shop-settings.tsx",
+      "sha256": "578f0f2fd2ff71cfc2826560d5adda76b0746f25e842221fec26bdf2b018a330"
+    },
+    {
+      "path": "apps/web/src/modules/customers/index.tsx",
+      "sha256": "fe2565c9a02ba5769635640ba88134fbcaee71023e7353d815993594b289cba1"
+    },
+    {
+      "path": "apps/web/src/modules/customers/addresses.tsx",
+      "sha256": "6d086ac1384cf0594ad577edab64c0c7a3c07e8ac232cef22a3cabb19caf06ff"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/privacy.ts",
+      "sha256": "2197656e217f166be1f86b6455fc265e12db65014e74ebbf91f55bc76edd6490"
+    },
+    {
+      "path": "apps/web/src/mocks/masters.ts",
+      "sha256": "2ff6ee3005f5dd72f619c9aa49db29705b7fb6a8a8e8e7c26b7fe3f2281c9fcb"
+    },
+    {
+      "path": "apps/web/src/mocks/shop-closure.ts",
+      "sha256": "356fac625179cd35a54b1c78198a7dd84acde704451f3a92cee012990e34ce73"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "b9611c7110aaf1b4ec2a5ea050a0162da356a393d98c5d3914cd9b4298c6e2a3"
+    },
+    {
+      "path": "tests/fe009.spec.ts",
+      "sha256": "1a6507f07f75fbb889c1df3a63acecd256a5db7f37b78fe729f083c011107b1d"
+    },
+    {
+      "path": "tests/ui-customers-layout.spec.ts",
+      "sha256": "7974a2ec415122aff184ba7afae014caed81dada3ed2c4f2c7bd31e7ff8427da"
+    },
+    {
+      "path": "tests/ui-team-mobile-dialog.spec.ts",
+      "sha256": "5224d56670193ca1e759c726a055c08b7bf60e19ab13174c55eaa627c30c26a0"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe009.spec.ts",
+      "title": "^(?:workspace onboarding creates a shop with an active membership and returns to its scoped route|customer create validates fields, submits through mock HTTP, and preserves edits after a stale version|customer detail keeps redacted contact fields read-only and does not overwrite them on save|job detail follows an export created in the current synthetic shop and can refetch it|FE009\\.G01 saves only the explicit business country and keeps dependent live readiness separate|FE009\\.G03 saves text policy dates and displays them on the revision|FE009\\.G05 consent management persists challenges without granting consent before customer action|FE009\\.H06 audit screen distinguishes available fields from missing contract detail|FE009\\.B06 after-sale cases only link orders loaded for the selected customer and customer profile shows their shipment|team invitation and membership revoke stay shop-scoped and protect the active owner|privacy delete requests remain pending approval with no frontend step-up shortcut)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a71f08c679f96116f290-b4128b401684370a29ef",
+            "line": 36,
+            "titlePath": [
+              "fe009.spec.ts",
+              "workspace onboarding creates a shop with an active membership and returns to its scoped route"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-200835b34da026915d5a",
+            "line": 61,
+            "titlePath": [
+              "fe009.spec.ts",
+              "customer create validates fields, submits through mock HTTP, and preserves edits after a stale version"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-56782f650d1506ba708b",
+            "line": 130,
+            "titlePath": [
+              "fe009.spec.ts",
+              "customer detail keeps redacted contact fields read-only and does not overwrite them on save"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-faa1f5296de02bb04dd5",
+            "line": 151,
+            "titlePath": [
+              "fe009.spec.ts",
+              "job detail follows an export created in the current synthetic shop and can refetch it"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-a06946843d604a79e6e9",
+            "line": 186,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G01 saves only the explicit business country and keeps dependent live readiness separate"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-8d5ddb8057f219ae5036",
+            "line": 207,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G03 saves text policy dates and displays them on the revision"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-95eac71f4becb693637c",
+            "line": 235,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G05 consent management persists challenges without granting consent before customer action"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-d6d9f0465254b275152c",
+            "line": 245,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.H06 audit screen distinguishes available fields from missing contract detail"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-c3a1d0d0cd604a98d888",
+            "line": 254,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.B06 after-sale cases only link orders loaded for the selected customer and customer profile shows their shipment"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-a9ec62097df07f5ad12a",
+            "line": 287,
+            "titlePath": [
+              "fe009.spec.ts",
+              "team invitation and membership revoke stay shop-scoped and protect the active owner"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-c99eb74682761e3eeba1",
+            "line": 323,
+            "titlePath": [
+              "fe009.spec.ts",
+              "privacy delete requests remain pending approval with no frontend step-up shortcut"
+            ],
+            "result": "passed"
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a71f08c679f96116f290-9bba8e96127a48b2eaf7",
+            "line": 36,
+            "titlePath": [
+              "fe009.spec.ts",
+              "workspace onboarding creates a shop with an active membership and returns to its scoped route"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-bbd635b5f22c5e690f3a",
+            "line": 61,
+            "titlePath": [
+              "fe009.spec.ts",
+              "customer create validates fields, submits through mock HTTP, and preserves edits after a stale version"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-31c3fc9c48c3a10bda9a",
+            "line": 130,
+            "titlePath": [
+              "fe009.spec.ts",
+              "customer detail keeps redacted contact fields read-only and does not overwrite them on save"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-9163a7f4d062f8528cd0",
+            "line": 151,
+            "titlePath": [
+              "fe009.spec.ts",
+              "job detail follows an export created in the current synthetic shop and can refetch it"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-cf2765fbdebe4a02667b",
+            "line": 186,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G01 saves only the explicit business country and keeps dependent live readiness separate"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-23c20a6abc8f05b74a44",
+            "line": 207,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G03 saves text policy dates and displays them on the revision"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-fbef8b59a85d9c297906",
+            "line": 235,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.G05 consent management persists challenges without granting consent before customer action"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-2c24aa49291a650456b5",
+            "line": 245,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.H06 audit screen distinguishes available fields from missing contract detail"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-23f2e1d8b846f84aa2e9",
+            "line": 254,
+            "titlePath": [
+              "fe009.spec.ts",
+              "FE009.B06 after-sale cases only link orders loaded for the selected customer and customer profile shows their shipment"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-5b8a5037dfee1bc6b065",
+            "line": 287,
+            "titlePath": [
+              "fe009.spec.ts",
+              "team invitation and membership revoke stay shop-scoped and protect the active owner"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a71f08c679f96116f290-c6674dcb9f9d14e28bf6",
+            "line": 323,
+            "titlePath": [
+              "fe009.spec.ts",
+              "privacy delete requests remain pending approval with no frontend step-up shortcut"
+            ],
+            "result": "passed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui-customers-layout.spec.ts",
+      "title": "^(?:Customers R07/R08/R54 layouts fit the shell at every responsive boundary|R08 opens as a profile and keeps the customer context in recent orders|Customer create and service-case dialogs stay in the viewport without submitting)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "65dde8f78a2b69ca9c34-8c11f1839557d02061c2",
+            "line": 30,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "Customers R07/R08/R54 layouts fit the shell at every responsive boundary"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "65dde8f78a2b69ca9c34-f0e22bf016250455d857",
+            "line": 59,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "R08 opens as a profile and keeps the customer context in recent orders"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "65dde8f78a2b69ca9c34-c361400f726573cf2308",
+            "line": 119,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "Customer create and service-case dialogs stay in the viewport without submitting"
+            ],
+            "result": "passed"
+          }
+        ],
+        "firefox": [
+          {
+            "id": "65dde8f78a2b69ca9c34-54cfbfedeb6dc9d26dfb",
+            "line": 30,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "Customers R07/R08/R54 layouts fit the shell at every responsive boundary"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "65dde8f78a2b69ca9c34-bb61f344bdc123ccfc39",
+            "line": 59,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "R08 opens as a profile and keeps the customer context in recent orders"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "65dde8f78a2b69ca9c34-5a8d199db03999b4118f",
+            "line": 119,
+            "titlePath": [
+              "ui-customers-layout.spec.ts",
+              "Customer create and service-case dialogs stay in the viewport without submitting"
+            ],
+            "result": "passed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui-team-mobile-dialog.spec.ts",
+      "title": "^(?:mobile team details exposes revoke confirmation for another member)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "71288d44daf8be4fa925-8a2aed0582db9823629f",
+            "line": 6,
+            "titlePath": [
+              "ui-team-mobile-dialog.spec.ts",
+              "mobile team details exposes revoke confirmation for another member"
+            ],
+            "result": "passed"
+          }
+        ],
+        "firefox": [
+          {
+            "id": "71288d44daf8be4fa925-101a1f5cad5c4a91357b",
+            "line": 6,
+            "titlePath": [
+              "ui-team-mobile-dialog.spec.ts",
+              "mobile team details exposes revoke confirmation for another member"
+            ],
+            "result": "passed"
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe009-fe020.json",
+      "sha256": "4b86344cc433fcc1cc5171b616abd8409e6d00ff11cfd4d4aac747e5a7277d02",
+      "originalSha256": "4b86344cc433fcc1cc5171b616abd8409e6d00ff11cfd4d4aac747e5a7277d02"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe009-fe020-crosswalk.json",
+      "sha256": "e60c09333e334405fd4f693c7216d26617c47be0a02038ba4475e97a027c3669",
+      "originalSha256": "e60c09333e334405fd4f693c7216d26617c47be0a02038ba4475e97a027c3669"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe009-fe020-crosswalk.json.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": [
+    "Workspace setup, selected-customer links, actual shop membership and mutation responses observed in mocked browser flows.",
+    "FE009.G01/G05 titles and assertions changed since the capture-20261007 helper. G05 now verifies challenge persistence without granting actual consent.",
+    "R08 per-customer shipments and service cases are selected from bounded available collections; older S01 artifact documented missing filter parameters. Current source crosswalk records generated route additions including canonical address actions."
+  ]
+}

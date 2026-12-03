@@ -1,0 +1,76 @@
+{
+  "taskId": "FE025",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Không bịa RPS/SLO/hardware; tiêu chí performance frontend được xác định trước khi kết luận. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual browser identity, expected widths and synthetic performance dataset and budgets. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 7,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/browser-runtime-identity.spec.ts",
+      "sha256": "cd6e58440c917a42aa5bd8639a38a9e68daebc3ee4e5021f1591b2d65af2e9af"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE025/S01-pr54-revalidation-20261203.log",
+  "logSha256": "d137f94ae86e52ca87efe1f61828b2e3048b5aa5dad71d8d284f920fbca0cc13",
+  "sourceSnapshotSha256": "464a933b22d71d675655a9610b7461859575788a75387463506cf838c8fe0ffe"
+}

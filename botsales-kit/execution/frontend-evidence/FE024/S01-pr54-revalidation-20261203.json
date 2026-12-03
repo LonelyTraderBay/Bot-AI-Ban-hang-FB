@@ -1,0 +1,60 @@
+{
+  "taskId": "FE024",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Scope XSS/secret/tenant cache/client actions rõ; server enforcement ngoài phạm vi. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "UI/client trust boundaries covering upload, secret, permissions and cross-shop scope. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 15,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.ts",
+      "sha256": "7b354da2d3c1434410a25a89f1e1fae695acb3342f1ba89a03c3cadca5cc9384"
+    },
+    {
+      "path": "tests/security.spec.ts",
+      "sha256": "66d1df5344305cd7ff5210a92bbea38f2ea1655f50bf47488ba90920ad319dda"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "1acb908d39457a4b28aca7e75c8cabfc252b71d8b60ec60ac1b68f79bf9b999c"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE024/S01-pr54-revalidation-20261203.log",
+  "logSha256": "27b45c0af6f5e5d21a7d2b97e761167863d2d8bf9656c541b45617bc02d497d9",
+  "sourceSnapshotSha256": "1ca64b035d488bc1754a75faf31ca4b5e4ff6ef21eeddc29dfb99cfcf0a7e253"
+}

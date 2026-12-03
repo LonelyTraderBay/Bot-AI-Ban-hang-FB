@@ -1,0 +1,36 @@
+{
+  "taskId": "FE004",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Vi phạm bị phát hiện; checker không bỏ qua nguồn không parse hoặc cycle. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current boundary checker and the 10 direct allow/reject fixtures. Required terminal evidence observed. ",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 2,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "64e2453c1b4186bf86a6c74e3917ecb0d9d5b73e9d77195be3e401e97aec7d0f"
+    },
+    {
+      "path": "tests/architecture/check-boundaries.mjs",
+      "sha256": "c2e90eea61c7a8e6198b89f15236726b527f1a9ad8de80e2935b34a908279849"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE004/S04-pr54-revalidation-20261203.log",
+  "logSha256": "4d03c7a64736a4b0c352e4c1523581d141994be7146c5bcd5789c13b1f9b431a",
+  "sourceSnapshotSha256": "2fef79cc9465806706dc1b3460e92a76bc1e7b0bc485032e893ae667c324a932"
+}

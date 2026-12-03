@@ -1,0 +1,247 @@
+{
+  "taskId": "FE007",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Late response bị loại; route guard/stream cleanup và error boundary hoạt động. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual matching terminal late read/revoke/deep-link/chunk/pane test IDs on both engines. Required terminal evidence observed. Browser cases selected=12.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 13,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/ui009-scope-regression.spec.ts",
+      "sha256": "53f85a4f78d7be05e5194d02b29719fd3cd31275e58ef148e0072a7d4e795024"
+    },
+    {
+      "path": "tests/session/session-revocation.spec.ts",
+      "sha256": "50f8a1bd10f7c037c2f839d4cc6eb829d73b2447c27ed45769b66517e9042805"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "switching shops|deep links survive|mobile navigation|chunk loading errors",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-62db7031b91dbe11ff26",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-54f5cd6099cf4760f4c2",
+            "line": 169,
+            "titlePath": [
+              "deep links survive browser refresh and logout clears the mock session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-b366a314ac797b4926de",
+            "line": 239,
+            "titlePath": [
+              "mobile navigation opens, routes, and closes without viewport overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-ccf10c5f34e03b9ccf97",
+            "line": 253,
+            "titlePath": [
+              "chunk loading errors use the route recovery boundary"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-9b2acab0d4be86979cfa",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-0a049c58f5d9966f22b7",
+            "line": 169,
+            "titlePath": [
+              "deep links survive browser refresh and logout clears the mock session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-57f17cb09c7462347cbb",
+            "line": 239,
+            "titlePath": [
+              "mobile navigation opens, routes, and closes without viewport overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-211b0524b8fee301d64b",
+            "line": 253,
+            "titlePath": [
+              "chunk loading errors use the route recovery boundary"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/session-revocation.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "d52393ea1ee08ed8c82a-4472f13b8dce3117d51a",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "d52393ea1ee08ed8c82a-e52ed2040da1202719c6",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui009-scope-regression.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "cf692f7c4e894d615048-848d6e3da5ae11b365f0",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "cf692f7c4e894d615048-09c35ab6b43d3b77a88f",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

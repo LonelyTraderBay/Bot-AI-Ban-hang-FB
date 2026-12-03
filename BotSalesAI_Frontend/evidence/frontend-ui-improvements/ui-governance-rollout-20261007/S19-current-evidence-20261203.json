@@ -2,127 +2,127 @@
   "schemaVersion": 1,
   "step": "S19",
   "scope": "Current local React build, shared API, route and state checks with synthetic MSW. Separate FE tracker and acceptance gates remain individually reported.",
-  "recordedAt": "2026-12-02T17:52:58.982Z",
+  "recordedAt": "2026-12-03T17:09:44.762Z",
   "status": "COMPLETE",
   "checks": [
     {
       "id": "verify-current",
       "command": "npm.cmd --script-shell=cmd.exe run verify",
-      "expected": "Full npm verify exits 0 with all twelve current Frontend steps passing.",
-      "observed": "Full npm verify exits 0 with all twelve current Frontend steps passing.",
+      "expected": "All twelve Frontend verification steps pass.",
+      "observed": "All twelve Frontend verification steps pass.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-verify-current-20261203.log",
-        "sha256": "32b7b52fcc673245213d1a77212e3f96fc197d853191657489a4c851cc98877e"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/verify-current.json",
+        "sha256": "db03eb8487cd6119d67299d0a4ac10bda743b9e1a1a4cb0ca585c1db425b2de5"
       }
     },
     {
       "id": "browser-current",
-      "command": "run-browser.ps1 partitioned Playwright preview and verify-browser-lanes-with-replays.mjs",
-      "expected": "All 1566 discovered cases have a passing record on the same application build. The FE012 and UI61 state files were re-executed in both engines after test-only wait corrections. Raw prior failures remain archived.",
-      "observed": "All 1566 discovered cases have a passing record on the same application build. The FE012 and UI61 state files were re-executed in both engines after test-only wait corrections. Raw prior failures remain archived.",
+      "command": "Playwright exact full discovery and two shards per engine; exact terminal-set verifier",
+      "expected": "Chromium 783/783 and Firefox 783/783 pass on one immutable application build. The summary records 1 earlier outcomes and their successful same-build replays.",
+      "observed": "Chromium 783/783 and Firefox 783/783 pass on one immutable application build. The summary records 1 earlier outcomes and their successful same-build replays.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-browser-current-20261203.log",
-        "sha256": "c653d6d562450f94bed250bd97dd0754767e2791bcbfb6bdf083909e9e270c43"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/browser-current.json",
+        "sha256": "70aeb6f9e2f4bfd7db562ceab8bd06aa722f27fa269a620201a253989edc5879"
       }
     },
     {
       "id": "source-inventory-current",
       "command": "node current-source-inventory.mjs",
-      "expected": "All 129 app source files classified, 67 route bindings resolved; no unresolved runtime imports.",
-      "observed": "All 129 app source files classified, 67 route bindings resolved; no unresolved runtime imports.",
+      "expected": "129 source files classified, 67 bindings mapped and zero unresolved runtime imports.",
+      "observed": "129 source files classified, 67 bindings mapped and zero unresolved runtime imports.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-source-inventory-current-20261203.log",
-        "sha256": "8b7a3af864aebe2c7a3f503f478ea0fe164f1917a381963cd4f86cad7b3eec56"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/source-inventory-current.json",
+        "sha256": "ce447f411f7e4e81a6754805f0683571b071133145526170636b194e3b5fdd48"
       }
     },
     {
       "id": "geometry-current",
-      "command": "node summarize-current-geometry.mjs",
-      "expected": "268 manifest/browser/viewport observations with zero layout or runtime findings, measuring 2770 button targets.",
-      "observed": "268 manifest/browser/viewport observations with zero layout or runtime findings, measuring 2770 button targets.",
+      "command": "Playwright tests/ui028-w28-routes.spec.ts; exact W28 attachment and manifest reconciliation",
+      "expected": "268 route/browser/viewport observations, 2770 measured targets and zero layout or page errors.",
+      "observed": "268 route/browser/viewport observations, 2770 measured targets and zero layout or page errors.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-geometry-current-20261203.log",
-        "sha256": "8958e370b1c6213254f342cb06e7d0e2402692f3d1a8cb6bf2b16d6fdd4f5244"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/geometry-current.json",
+        "sha256": "d8f7d3f371ce7b80d5124b33c449293d994ff135970c241196755386015d10fe"
       }
     },
     {
       "id": "states-current",
-      "command": "node tests/states/generate-route-state-roles.mjs (current terminal receipts)",
-      "expected": "Current route-state-role generator exits 0 on passed exact terminal receipts for 67 routes.",
-      "observed": "Current route-state-role generator exits 0 on passed exact terminal receipts for 67 routes.",
+      "command": "node tests/states/generate-route-state-roles.mjs",
+      "expected": "67 routes, 534 route-state cells and 1349/1349 applicable route-role-state cells directly tested.",
+      "observed": "67 routes, 534 route-state cells and 1349/1349 applicable route-role-state cells directly tested.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-states-current-20261203.log",
-        "sha256": "87da2c258447737457edc688a6ea732b6ab275d469c536d0bb5d4ed8e31280b9"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/states-current.json",
+        "sha256": "70975f0d943a2980e76495afac557520ecfb1b72ce1b90510d2ce8c34d77af46"
       }
     },
     {
       "id": "built-preview-current",
-      "command": "node scripts/run-ci-built-demo.mjs",
-      "expected": "Six built-demo cases pass; both supported engines served an identical hashed preview artifact.",
-      "observed": "Six built-demo cases pass; both supported engines served an identical hashed preview artifact.",
+      "command": "node scripts/run-ci-built-demo.mjs (two workers, one serial worker per engine)",
+      "expected": "Both engines pass all six built-demo cases on identical demo SHA-256 64e1fdb9fa9d3b6816f73c446c3a83a21406222f50aa700aeebc67d8dd39216c.",
+      "observed": "Both engines pass all six built-demo cases on identical demo SHA-256 64e1fdb9fa9d3b6816f73c446c3a83a21406222f50aa700aeebc67d8dd39216c.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-built-preview-current-20261203.log",
-        "sha256": "9dd21aad3d49b82b4e36d86cf52e7bb1275f897d4535272e0dafa84a6a09f752"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/built-preview-current.json",
+        "sha256": "b22fd8f46dc767d505a5e4d2ae123d292973395e73ff60ec2087cfc9bbf6c85d"
       }
     },
     {
       "id": "native-zoom-current",
-      "command": "node fe006-native-final.mjs",
-      "expected": "Six selected native zoom probes pass on current preview: Chrome page and Firefox text-only, 200%, minimum target 44 CSS px.",
-      "observed": "Six selected native zoom probes pass on current preview: Chrome page and Firefox text-only, 200%, minimum target 44 CSS px.",
+      "command": "node fe006-native-final.mjs --settled",
+      "expected": "Chrome page and Firefox text-only 200% validate R30, R38 and R54 with 44 CSS px minimum targets and visible final fields.",
+      "observed": "Chrome page and Firefox text-only 200% validate R30, R38 and R54 with 44 CSS px minimum targets and visible final fields.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-native-zoom-current-20261203.log",
-        "sha256": "2393b9da426f19151ce283ae3945121ff6dd6ee606a64860a704b5fd0900f37f"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/native-zoom-current.json",
+        "sha256": "d79a67d9261984080973881e062671315e4ea89db621870c04de031155563f4e"
       }
     },
     {
       "id": "shared-contract-current",
-      "command": "npm current Vitest shared render-contract and UI composition gate",
-      "expected": "30 catalog API rows and 59 passing direct tests.",
-      "observed": "30 catalog API rows and 59 passing direct tests.",
+      "command": "Vitest apps/web/tests/shared-ui-render-contract.test.tsx and npm verify UI composition",
+      "expected": "Thirty catalog API rows and 59 passing direct shared render-contract tests.",
+      "observed": "Thirty catalog API rows and 59 passing direct shared render-contract tests.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-shared-contract-current-20261203.log",
-        "sha256": "ed8b962ce1acfd2b0789568bc14011a2cb1920f74c525c269c9d61e876f60992"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/shared-contract-current.json",
+        "sha256": "2ad773bd4b595e9aef5e432501c9a1efb5ed93550cbd375dd1dd9927c4cca8bc"
       }
     },
     {
       "id": "r38-natural-empty-height",
-      "command": "node node_modules/@playwright/test/cli.js test tests/fe020.spec.ts --project=chromium --project=firefox --grep='R38 two empty purchase delegation' --reporter=list,json",
-      "expected": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
-      "observed": "Chromium and Firefox both verify 12 CSS px above and below each R38 empty label and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+      "command": "Playwright both engines, tests/fe020.spec.ts R38 natural empty-height case",
+      "expected": "Both engines verify two natural empty labels with 12 CSS px above and below and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
+      "observed": "Both engines verify two natural empty labels with 12 CSS px above and below and a minimum 44 by 44 CSS px create target at 320, 390, 768 and 1440 CSS px.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r38-geometry-20261203.json",
-        "sha256": "3274ced783751211429e1120c1301de8a286463718d85a7cc3507ba1a59be42f"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/r38-natural-empty-height.json",
+        "sha256": "d48e938d3533ce5a6830babe5eedd202d9a74acecab4fdb508f4a05ed7b228fe"
       }
     },
     {
       "id": "r19-customer-link-hit-target",
-      "command": "node node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --project=chromium --project=firefox --grep 'R19' --reporter=line,json",
-      "expected": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
-      "observed": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+      "command": "Playwright tests/ui-order-parity.spec.ts R19 and node r19-measurement.mjs",
+      "expected": "Ten R19 cases pass. At five widths the 44 CSS px customer-link minimum passes in both engines. Undersized width, height and CSS-minimum controls fail as expected.",
+      "observed": "Ten R19 cases pass. At five widths the 44 CSS px customer-link minimum passes in both engines. Undersized width, height and CSS-minimum controls fail as expected.",
       "result": "PASS",
       "exitCode": 0,
       "log": {
-        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r19-hit-target-20261203.json",
-        "sha256": "fcf6436aaa114fe3dc16972325bc669fac544935ca90c5b1d1a081583a8ec54b"
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/r19-customer-link-hit-target.json",
+        "sha256": "ebc63391fc626d5b4d97c742c1e5aa93a623dc4d5c8b931a23fba68a6cafc570"
       }
     }
   ],
@@ -376,8 +376,8 @@
     "BotSalesAI_Frontend/apps/web/tsconfig.json": "da77a7cc404d19e9128ab6ce1428d1cc4872b97d3316fe08cb192e6b1b7574b1",
     "BotSalesAI_Frontend/apps/web/vite.config.ts": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c",
     "BotSalesAI_Frontend/eslint.config.mjs": "4c8329d64fd7e8ec9cc65d9bbea66585fdfa3775104f7087345ebdc5a870ab25",
-    "BotSalesAI_Frontend/package-lock.json": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e",
-    "BotSalesAI_Frontend/package.json": "8ef33141174b4bdab719627723b5242bd842b15999fbfc81fde27c9aedfb9299",
+    "BotSalesAI_Frontend/package-lock.json": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64",
+    "BotSalesAI_Frontend/package.json": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c",
     "BotSalesAI_Frontend/packages/contracts/src/finance-golden.json": "9aa02b481a76bc49c923fcbed5d4b1e14ee135d06058c8487fc8ceb7106f681d",
     "BotSalesAI_Frontend/packages/contracts/src/generated.ts": "0969ae3fcaa0de367c2b9ff6ec7a2ab919be82b44186e6eb7351dc2b41669024",
     "BotSalesAI_Frontend/packages/contracts/src/index.ts": "bcc7e843b4ad0f8e5609e262fb9d0d1e9f1845bd88b6153e3a9ef63cf7fde2c7",
@@ -461,7 +461,7 @@
     "BotSalesAI_Frontend/tests/fe018.spec.ts": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c",
     "BotSalesAI_Frontend/tests/fe019.spec.ts": "1acb908d39457a4b28aca7e75c8cabfc252b71d8b60ec60ac1b68f79bf9b999c",
     "BotSalesAI_Frontend/tests/fe020-source-map.test.mjs": "8d0c9f477965008839c44484a628ff6cf904113af172f95f4314fd3000af3fff",
-    "BotSalesAI_Frontend/tests/fe020.spec.ts": "4edc8c50a5684c78847beb0a3823962c40803ad3cabf6677fe97f15609da2b24",
+    "BotSalesAI_Frontend/tests/fe020.spec.ts": "11ae3b9a8b59e1fa0e3724387e0f917f291296a268c7d0c3854ee987cb2ebb98",
     "BotSalesAI_Frontend/tests/fe021.spec.ts": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d",
     "BotSalesAI_Frontend/tests/fixtures/finance-management-network.mjs": "a3b1594efbaa86164b6537a5860af89a07e591b8c959f984fc6fb65485a5463b",
     "BotSalesAI_Frontend/tests/fixtures/master-resource-network.mjs": "912277e26b0f268506b7abc01773d15a354be98659314c1fa3cc3c1ae7e6879c",
@@ -600,16 +600,15 @@
     "botsales-kit/design/decision.json": "216c00eb482684f97a3485c6d1af8945af60c1859996456bd96305306dcc12a0",
     "botsales-kit/design/tokens.css": "39b899fd759243a456fb49b552f0cfc8145474239360d010ee6f0d30a988d6a1",
     "botsales-kit/design/tokens.json": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0",
-    "BotSalesAI_Frontend/docs/route-state-role-matrix.json": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda",
-    "BotSalesAI_Frontend/docs/route-implementation.json": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6",
-    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "6725eda65b9d6112743010bbdd7ea388745886a514c3b0f2f96969456c750153"
+    "BotSalesAI_Frontend/docs/route-state-role-matrix.json": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5",
+    "BotSalesAI_Frontend/docs/route-implementation.json": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a",
+    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "172c5fd060634ba7a33c57617c36d7c9c3381b19aaf800e67c02b3650625cd3c"
   },
   "knownLimits": [
-    "The tests used the local built demo and MSW; source-only cases explicitly exercise the dev runtime. They do not verify the real backend, external providers or production data.",
-    "No hosted GitHub Actions run, screen-reader speech, physical device or owner acceptance is certified by this S19 record.",
-    "A role-state shell fixture is reported separately from an observed API command result.",
-    "The first exploratory run failed and remains in the local artifact archive. Per-case closure uses four full partitions and the FE012 and UI61 state replays on the same hashed build.",
-    "The published 783-case Windows inventories precede the test-only R38 geometry correction. The affected case was rerun on both browsers with identical 51 demo build file fingerprints. Hosted results belong to their own run.",
-    "The R19 replay measures the corrected test on a local development server with synthetic MSW. The archived 783-case inventories precede this test-only change. Hosted CI is tracked separately."
-  ]
+    "Browser probes use local React demo builds and synthetic MSW. Cases that explicitly exercise source use the dev server.",
+    "Hosted GitHub Actions, a real backend or providers, screen-reader speech, physical devices and owner acceptance require separate evidence.",
+    "Injected role-state shell fixtures do not establish an observed API command result.",
+    "The baseline is the preserved pre-edit dialog read-action proof. Current verification cites newly executed commands on the integrated source and locked dependencies."
+  ],
+  "sourceCommit": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa"
 }

@@ -1,0 +1,477 @@
+{
+  "taskId": "FE027",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Mỗi yêu cầu UI có case/test/evidence hoặc gap rõ; không thiếu các luồng nhiều dòng/partial. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "UAT matrix cross-checks every route and feature with current case IDs or stated coverage gaps. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 23,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "795177187783f282dfb9d56e2e28252d898656bbc0a92031578df3161bb0eb0d"
+    },
+    {
+      "path": "tests/pilot-shipping-exceptions.spec.ts",
+      "sha256": "d5363ff496464b748c882270bf3f05a3c537aae34bacd54030607b07507fc701"
+    },
+    {
+      "path": "tests/p1-commerce-inventory.spec.ts",
+      "sha256": "3d8a119b5eaa0d3f1afced8eaa4ae16244b1cb7e07ece61adc76cecc8eb0dafe"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "^all canonical routes render inside the real React demo application$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-e550392690cd96e25fd6",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-e7eeccdd05436a33f182",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "route-role-matrix.spec.ts",
+      "title": "^route read access matches canonical permissions for every demo role$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b898981ec1c3af50c09a-15511650e78817cd42f6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "vertical-slices/fe022-flows.spec.ts",
+      "title": "^FE022\\.S05 route and feature matrix ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "369f58a65ab24fa2be4d-ec39f43731291828146c",
+            "line": 304,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.S05 route and feature matrix covers canonical IDs with executed cases or explicit frontend gaps"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "369f58a65ab24fa2be4d-ae734471fe2a0856b404",
+            "line": 304,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.S05 route and feature matrix covers canonical IDs with executed cases or explicit frontend gaps"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "pilot-shipping-exceptions.spec.ts",
+      "title": "^R6[23] ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b9995ca847c45b6723b2-2fb4799403bf019b5097",
+            "line": 13,
+            "titlePath": [
+              "R62 saves a rate through the demo API and R19 displays it on the order quote"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "b9995ca847c45b6723b2-ffdd22fb88054d1ba245",
+            "line": 51,
+            "titlePath": [
+              "R63 queries server filters and verifies unknown commands without replay at phone width"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b9995ca847c45b6723b2-b72415664cc1eab4df86",
+            "line": 13,
+            "titlePath": [
+              "R62 saves a rate through the demo API and R19 displays it on the order quote"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "b9995ca847c45b6723b2-582558dc6aee8c550a9f",
+            "line": 51,
+            "titlePath": [
+              "R63 queries server filters and verifies unknown commands without replay at phone width"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "p1-commerce-inventory.spec.ts",
+      "title": "^R6[4-7] ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "0eec2ff138f89e78001e-21a85915fd8976c21a72",
+            "line": 33,
+            "titlePath": [
+              "R64 creates and approves a combo that appears in the Inbox and order draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-5cdb07a2b87d06051dab",
+            "line": 94,
+            "titlePath": [
+              "R65 filters refund records and opens their source documents on narrow screens"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-2c90df3356ceac8c3357",
+            "line": 117,
+            "titlePath": [
+              "R65 identifies the collection and refund documents for the same order"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-f3d2959cb1c65900cb0c",
+            "line": 135,
+            "titlePath": [
+              "R66 counts stock, submits, approves, and links the posted movement"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-4a8c7047957e48898519",
+            "line": 161,
+            "titlePath": [
+              "R67 keeps outstanding stock in transit after a partial receipt and records the shortage"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "0eec2ff138f89e78001e-6902fb60703898720857",
+            "line": 33,
+            "titlePath": [
+              "R64 creates and approves a combo that appears in the Inbox and order draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-64fe12cc6948177d7330",
+            "line": 94,
+            "titlePath": [
+              "R65 filters refund records and opens their source documents on narrow screens"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-b799d4d8dff151545f32",
+            "line": 117,
+            "titlePath": [
+              "R65 identifies the collection and refund documents for the same order"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-2691259fe03f1e3b0a1a",
+            "line": 135,
+            "titlePath": [
+              "R66 counts stock, submits, approves, and links the posted movement"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-0280239a5b159c8dc13e",
+            "line": 161,
+            "titlePath": [
+              "R67 keeps outstanding stock in transit after a partial receipt and records the shortage"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 5
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a",
+      "originalSha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/route-state-role-matrix.json",
+      "sha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5",
+      "originalSha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-route-states.log",
+      "sha256": "1b03ae12eab79567963f25129adf490297fd529bb74d9a521a68428db3fd721c",
+      "originalSha256": "1b03ae12eab79567963f25129adf490297fd529bb74d9a521a68428db3fd721c"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-route-states.log.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "originalSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: frontend.spec.ts."
+  ]
+}

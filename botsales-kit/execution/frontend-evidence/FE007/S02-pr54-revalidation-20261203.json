@@ -1,0 +1,40 @@
+{
+  "taskId": "FE007",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Một Router/QueryClient/theme provider; 401/403 không giả empty success. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current root provider/keys, named 401/403/role and unavailable-vs-empty browser checks. Required terminal evidence observed. Browser cases selected=10.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 11,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE007/S02-pr54-revalidation-20261203.log",
+  "logSha256": "ce8870c7891e3cf3a87a739c1d482896f1b7bcbe849ce2169a17d073b18aae2d",
+  "sourceSnapshotSha256": "66b68d51c693d4e2075253e8dd17c5f196b9427e53c7a589cd840448e7ed32f9"
+}

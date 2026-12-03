@@ -1,0 +1,261 @@
+{
+  "taskId": "FE005",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Field errors giữ form; 202 chưa success; unsupported enum không map thành trạng thái tốt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Named actual 202/409/412/422/428/429, malformed DTO, timeout and unresolved state cases from current unit/terminal tests. Required terminal evidence observed. Browser cases selected=12.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 13,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    },
+    {
+      "path": "apps/web/tests/contract-validation.test.ts",
+      "sha256": "bc8ab9ebe319689521eec47f39f346b65fa44705fef964e23091fd315242fea4"
+    },
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe010.spec.ts",
+      "title": "412 conflict|stored SKU conflict",
+      "expected": {
+        "chromium": [
+          {
+            "id": "59431c4a7c0e5fe1b501-1373962c631c7f1d2c02",
+            "line": 177,
+            "titlePath": [
+              "SC-013 stored SKU conflict marks the edit field and accepts a corrected draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "59431c4a7c0e5fe1b501-ab37aec34fa1b2d28a84",
+            "line": 206,
+            "titlePath": [
+              "product update sends If-Match and keeps edits visible after a 412 conflict"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "59431c4a7c0e5fe1b501-5f7e9d01893b5c4f6f3a",
+            "line": 177,
+            "titlePath": [
+              "SC-013 stored SKU conflict marks the edit field and accepts a corrected draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "59431c4a7c0e5fe1b501-ce1c74e35bdd6b84503d",
+            "line": 206,
+            "titlePath": [
+              "product update sends If-Match and keeps edits visible after a 412 conflict"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "422 response",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui007-query-states.spec.ts",
+      "title": "retries only that query|operation-specific recovery",
+      "expected": {
+        "chromium": [
+          {
+            "id": "07dea56f30afaf6913a6-6cebdc2e04cbe41eea3a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-2a1390617286b7566ead",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "07dea56f30afaf6913a6-2173c60c34a1580b2e6a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-8a242f2421ff7da7f8fe",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "fe018.spec.ts",
+      "title": "synthetic budget and tool denials",
+      "expected": {
+        "chromium": [
+          {
+            "id": "338689ad21395ee74d4c-29adafa95fb645f21fac",
+            "line": 335,
+            "titlePath": [
+              "FE018.S03 synthetic budget and tool denials retain the prompt and never show a generated answer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "338689ad21395ee74d4c-f8d0fa8f7852dce6c0b7",
+            "line": 335,
+            "titlePath": [
+              "FE018.S03 synthetic budget and tool denials retain the prompt and never show a generated answer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

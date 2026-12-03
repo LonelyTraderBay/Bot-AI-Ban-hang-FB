@@ -1,0 +1,489 @@
+{
+  "taskId": "FE021",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Luồng âm giữ dữ liệu người dùng và hiện lý do phù hợp; không hành động vượt allowedActions hoặc báo thành công giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Denied/invalid/empty/conflict export, ambiguous results, missing finance permission, no AI write, bounded large fixture. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 21,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "fa0b6547c3b7a07d374ad15e848a199102e79c7eb28187fd8b6db3bc3a2523f7"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 dashboard keeps independent panels usable and hides finance fields without finance\\.read$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-16173f1d66d8a1b66455",
+            "line": 30,
+            "titlePath": [
+              "FE021 dashboard keeps independent panels usable and hides finance fields without finance.read"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-9e9ba8e88a2ce0a24aa2",
+            "line": 30,
+            "titlePath": [
+              "FE021 dashboard keeps independent panels usable and hides finance fields without finance.read"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 invalid marketing deep links mark the responsible field and never send the invalid range$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-96977c31c50870261d32",
+            "line": 261,
+            "titlePath": [
+              "FE021 invalid marketing deep links mark the responsible field and never send the invalid range"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-bd9800e90d9e61d9cc6d",
+            "line": 261,
+            "titlePath": [
+              "FE021 invalid marketing deep links mark the responsible field and never send the invalid range"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 mock rejects an export when reports\\.export lacks the source permission$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-120c02c1bdd66d481a2a",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-1247bd9789eee1bedd43",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 mock rejects an invalid report timezone before creating an export job$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-5cefea980e1fda09e6c5",
+            "line": 352,
+            "titlePath": [
+              "FE021 mock rejects an invalid report timezone before creating an export job"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-9f89a8f84619f88f78db",
+            "line": 352,
+            "titlePath": [
+              "FE021 mock rejects an invalid report timezone before creating an export job"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 ambiguous export result preserves the selected dates and never exposes a download$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-4e296f5170cf41c39793",
+            "line": 372,
+            "titlePath": [
+              "FE021 ambiguous export result preserves the selected dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-1a7ee8d8eb598db88f3e",
+            "line": 372,
+            "titlePath": [
+              "FE021 ambiguous export result preserves the selected dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 empty report and marketing payloads render explicit empty states$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-8a8a1f80029276c120b5",
+            "line": 385,
+            "titlePath": [
+              "FE021 empty report and marketing payloads render explicit empty states"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-13a41823c51097a10c22",
+            "line": 385,
+            "titlePath": [
+              "FE021 empty report and marketing payloads render explicit empty states"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 stale export conflict preserves dates and never exposes a download$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-1db1cedfb5c938bda785",
+            "line": 404,
+            "titlePath": [
+              "FE021 stale export conflict preserves dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-2415cab018017fb58ba8",
+            "line": 404,
+            "titlePath": [
+              "FE021 stale export conflict preserves dates and never exposes a download"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE021\\.E08 report explanation is mock-only,",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-04088656b490b74eaac1",
+            "line": 111,
+            "titlePath": [
+              "FE021.E08 report explanation is mock-only, cites the filtered P&L snapshot, and never writes finance data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-2e91a90cbe6c2b75b724",
+            "line": 111,
+            "titlePath": [
+              "FE021.E08 report explanation is mock-only, cites the filtered P&L snapshot, and never writes finance data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "^(the built demo artifact|a thousand synthetic customers)",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-1b893c04986e2c39f112",
+            "line": 40,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-0d4f5ddb33bc54cc411a",
+            "line": 103,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-a6436451eed731bbb1ac",
+            "line": 40,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-bfbcebd892dd8e2b2d24",
+            "line": 103,
+            "titlePath": [
+              "artifacts\\demo-preview.spec.ts",
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: fe015.spec.ts."
+  ]
+}

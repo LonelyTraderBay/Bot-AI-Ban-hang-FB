@@ -1,0 +1,505 @@
+{
+  "taskId": "FE024",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Payload bị xử lý an toàn; field visibility/permissions/scope cleanup hoạt động trên browser thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Negative browser content, upload, export authorization, permission revocation and synthetic transport. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 23,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/security.spec.ts",
+      "sha256": "66d1df5344305cd7ff5210a92bbea38f2ea1655f50bf47488ba90920ad319dda"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "1acb908d39457a4b28aca7e75c8cabfc252b71d8b60ec60ac1b68f79bf9b999c"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "security.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a7e9410bcc1ef00e9656-3d6906e12c5efe161d6a",
+            "line": 36,
+            "titlePath": [
+              "untrusted product text renders as text without activating markup"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-bd6e45641526dafd2ce6",
+            "line": 54,
+            "titlePath": [
+              "catalog import rejects a non-CSV file before an upload request"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-25ebc063e2d7e0978f7b",
+            "line": 72,
+            "titlePath": [
+              "catalog import rejects files above the demo size limit before upload"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-4acf27063f33859a8145",
+            "line": 90,
+            "titlePath": [
+              "mock uploads require a purpose, enforce its role, and fingerprint file content for retries"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a7e9410bcc1ef00e9656-e1c98e72bca63204d57c",
+            "line": 36,
+            "titlePath": [
+              "untrusted product text renders as text without activating markup"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-b35e0aacfa43b225679b",
+            "line": 54,
+            "titlePath": [
+              "catalog import rejects a non-CSV file before an upload request"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-ad44d9e3b2c30318cb5c",
+            "line": 72,
+            "titlePath": [
+              "catalog import rejects files above the demo size limit before upload"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a7e9410bcc1ef00e9656-d77e4194d83e2287ad3f",
+            "line": 90,
+            "titlePath": [
+              "mock uploads require a purpose, enforce its role, and fingerprint file content for retries"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 4
+    },
+    {
+      "file": "frontend.spec.ts",
+      "title": "^switching shops cancels a delayed request and loads only the new shop scope$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-62db7031b91dbe11ff26",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-9b2acab0d4be86979cfa",
+            "line": 138,
+            "titlePath": [
+              "switching shops cancels a delayed request and loads only the new shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "frontend.spec.ts",
+      "title": "^role changes remove restricted navigation and the route guard explains denied access$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-ee5a5b5b1259c71f080d",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-cb858b6202d00e9b3439",
+            "line": 156,
+            "titlePath": [
+              "role changes remove restricted navigation and the route guard explains denied access"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "frontend.spec.ts",
+      "title": "^logout asks before discarding a draft and retains the session when logout fails$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-1f08a97c647dc78d3fb9",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-1eef52f4550373d5d50b",
+            "line": 182,
+            "titlePath": [
+              "logout asks before discarding a draft and retains the session when logout fails"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe019.spec.ts",
+      "title": "^FE019\\.AC01 (AI secret is write-only|invalid mock credential)",
+      "expected": {
+        "chromium": [
+          {
+            "id": "1a9868eb3bb3be4ca6ae-01b011ad3657209c9277",
+            "line": 70,
+            "titlePath": [
+              "FE019.AC01 AI secret is write-only, cleared after submit, and absent from stored/read data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "1a9868eb3bb3be4ca6ae-b4166448e09057039947",
+            "line": 117,
+            "titlePath": [
+              "FE019.AC01 invalid mock credential is rejected, cleared from the form, and not submitted"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "1a9868eb3bb3be4ca6ae-cbdbcdaca79d39a486b8",
+            "line": 70,
+            "titlePath": [
+              "FE019.AC01 AI secret is write-only, cleared after submit, and absent from stored/read data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "1a9868eb3bb3be4ca6ae-d6a5591a8ff249a38daa",
+            "line": 117,
+            "titlePath": [
+              "FE019.AC01 invalid mock credential is rejected, cleared from the form, and not submitted"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 mock rejects an export when reports\\.export lacks the source permission$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-120c02c1bdd66d481a2a",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-1247bd9789eee1bedd43",
+            "line": 332,
+            "titlePath": [
+              "FE021 mock rejects an export when reports.export lacks the source permission"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe021.spec.ts",
+      "title": "^FE021 export uses inclusive shop-local boundaries, safe CSV, API jobs and cursor pagination$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "68d53999e02757805843-14de80bc774ec6ba0d64",
+            "line": 275,
+            "titlePath": [
+              "FE021 export uses inclusive shop-local boundaries, safe CSV, API jobs and cursor pagination"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "68d53999e02757805843-21ccf6f2042a6edd0cfc",
+            "line": 275,
+            "titlePath": [
+              "FE021 export uses inclusive shop-local boundaries, safe CSV, API jobs and cursor pagination"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: frontend.spec.ts."
+  ]
+}

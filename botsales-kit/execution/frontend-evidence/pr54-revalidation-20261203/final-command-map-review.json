@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "registeredMapSha256": "280c8abf000dc75688c1e893311c8c0f0ffb36e4950a93f6baf79e63a746e2a7",
+  "existingEntriesPreserved": 113,
+  "manifestScripts": {
+    "generate:check": "node scripts/generate.mjs --check",
+    "test:source": "node scripts/check-source.mjs && node --test tests/source-checker.test.mjs tests/session/demo-server-cache-lifecycle.test.mjs tests/session/playwright-run-isolation.test.mjs tests/session/preview-runtime-policy.test.mjs tests/ci-partitions.test.mjs tests/verify-runner.test.mjs",
+    "boundaries": "node scripts/check-boundaries.mjs",
+    "typecheck": "tsc -p apps/web/tsconfig.json --noEmit",
+    "lint": "eslint apps/web/src --max-warnings 0",
+    "test:domain": "node scripts/test-domain.mjs",
+    "test": "vitest run --config apps/web/vitest.config.ts",
+    "build": "npm run generate:check && npm run typecheck && npm run build --workspace @botsales/web",
+    "build:demo": "npm run generate:check && npm run typecheck && npm run build:demo --workspace @botsales/web",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:evidence": "node --test tests/ui-evidence-validator.test.mjs && node scripts/validate-ui-evidence.mjs evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+    "verify": "node scripts/run-verify.mjs",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "testRunCriteriaMatched": 123,
+  "measuredCommand": {
+    "id": "e2e-pr54-preview-chromium-shard1-20261203",
+    "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+    "cwd": "BotSalesAI_Frontend",
+    "status": "VERIFIED_AVAILABLE",
+    "observedOn": "PR #54 local Vite preview, synthetic MSW, Chromium shard 1/2, 395/395 exit 0. Exact argv/source/build/terminal proof in chromium-preview-primary-command.json. Checkpoint proof also cites exact cases across both shards and engines."
+  },
+  "measuredCommandEvidence": {
+    "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+    "project": "chromium",
+    "shard": 1,
+    "exit": 0,
+    "selected": 395,
+    "passed": 395,
+    "failed": [],
+    "sourceCommit": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+    "stats": {
+      "startTime": "2026-12-03T16:36:35.112Z",
+      "duration": 613899.753,
+      "expected": 395,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "files": {
+      "chromium-1.json": "060dfd8b56e33dd2086909001db5b15c99082e8366f0936199b23e90b24d9b7b",
+      "chromium-1.log": "06cf179892e16fe88fb38760fdaaabc10990f1494936bd1e15f8d4a521a08eb3",
+      "chromium-1-inventory.json": "cac0a3139741dd7ff76ade93e9ce1a7f32ec517102705b84a9755caaeec22e94"
+    }
+  },
+  "finalVerify": {
+    "stepsPassed": 12,
+    "exit": 0,
+    "sha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+  },
+  "trackerBeforeRecovery": {
+    "verified": 10,
+    "total": 140,
+    "active": "FE003.S01"
+  }
+}

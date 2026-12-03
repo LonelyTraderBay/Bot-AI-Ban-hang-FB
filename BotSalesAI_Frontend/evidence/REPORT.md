@@ -1,15 +1,28 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## PR #54 · R38, S19 và tracker FE
+
+Trong phép tái hiện kiểm soát trên Firefox, nút tạo ủy quyền dịch 42 CSS px khi phản hồi danh sách phê duyệt đến giữa thao tác nhấn và nhả chuột. Bài kiểm tra R38 chờ đúng phản hồi GET có giới hạn 20 mục và chờ hàng của bảng hiển thị trước khi nhấp. Kiểm tra hộp thoại mở được tách riêng khỏi các kiểm tra nhà cung cấp, báo giá, ngân sách và hình học.
+
+| Hạng mục | Bằng chứng trên bản tích hợp |
+| --- | --- |
+| R38 | 12/12 ca mục tiêu trên Chromium và Firefox. Vùng bấm nút cao 44 CSS px ở chiều rộng 320, 390, 768 và 1440. Hai bảng rỗng có đệm trên và dưới 12 CSS px. Ca popup kiểm khoảng cách hàng 12 CSS px ở cả trạng thái thiếu và đủ dữ liệu. [Số đo R38](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/r38-measurements.json) |
+| E2E | Chromium 783/783, Firefox 783/783 trên đầu vào ed136c5c. Bộ kiểm tra đối chiếu danh sách ca, kết quả từng ca và dấu vân tay bản dựng. Lần đầu Firefox có một ca Chương trình ưu đãi hết thời gian chờ khởi động. Cả 18 ca trong tệp đó đạt khi chạy lại trên cùng bản dựng. Hồ sơ giữ kết quả lần đầu và lần chạy lại. [Kết quả E2E](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/final-browser-summary.json) |
+| S19 | Hồ sơ liên kết nguồn, bản dựng, phân quyền, trạng thái route, hình học 67 màn hình và zoom gốc trên Chromium, Firefox. [Hồ sơ S19](frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-20261203.json) · [Bàn giao](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/HANDOFF.md) |
+| Tracker FE | Các checkpoint và lệnh kiểm được đối chiếu bằng nguồn, log và đúng bản dựng. [Báo cáo từ tracker](../../botsales-kit/execution/FRONTEND_PROGRESS.md) |
+
+Bằng chứng cục bộ dùng API tổng hợp MSW. Kết quả GitHub Actions theo commit của [PR #54](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/pull/54).
+
 ## Tái xác minh UI028.C04, C05 và S19 · 03/12/2026
 
-Trên cây đã tích hợp PR #52, dấu vân tay của hai tệp dependency trong hồ sơ S19 khác với checkout hiện tại. `node botsales-kit/scripts/progress.mjs status` báo 0/140 checkpoint còn hiệu lực và 28 đầu việc `STALE`, bắt đầu từ `FE001/S01` do thay đổi `package-lock.json`. Hồ sơ S19 và các checkpoint cũ được giữ theo mốc kiểm ban đầu.
+Khi mới tích hợp PR #52, dấu vân tay của hai tệp dependency trong hồ sơ S19 khác với mốc kiểm ban đầu. Ở mốc đó, `node botsales-kit/scripts/progress.mjs status` báo 0/140 checkpoint còn hiệu lực và 28 đầu việc `STALE`, bắt đầu từ `FE001/S01` do thay đổi `package-lock.json`. Hồ sơ S19 và các checkpoint cũ được giữ theo mốc kiểm ban đầu.
 
 | Hạng mục | Kết quả cục bộ trước tích hợp PR #52 (fd3c3b40) |
 |---|---|
 | C04 · E2E đầy đủ | **Chromium 783/783, Firefox 783/783**. Mỗi ca trong danh sách của từng trình duyệt có đúng một kết quả được dùng để chốt. Chạy lại đủ 11 ca FE012 và 6 ca UI61 trên từng trình duyệt sau khi chỉnh bước chờ trong hai file test. [Kết quả E2E theo ID ca](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json) |
 | C04 · Built-demo | **6/6**. Hai độ rộng 390 và 1440 CSS px trên cả hai trình duyệt, 268 lượt render của 67 màn hình, 0 phát hiện bố cục và 0 lỗi trang trong bộ đo W28. Bộ đo kiểm 2770 lượt mục tiêu bấm. [Geometry](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-geometry-summary.json) · [Built-demo](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-built-serial.log) |
-| C05 · Hồ sơ S19 | Kế hoạch, số đo, trạng thái và bản dựng được liên kết bằng checksum. 67 màn hình, 64 tính năng theo catalog, 7 vai trò và 534 ô trạng thái cấp màn hình. Ma trận ghi 1349/1349 ô màn hình × vai trò × trạng thái áp dụng có ca kiểm trực tiếp. [Bằng chứng S19](frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-20261203.json) · [Bàn giao và các giới hạn](frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md) |
-| FE · Checkpoint | **140/140 có hiệu lực, 0 STALE và 0 BLOCKED** ở phạm vi Frontend/MSW. Kết quả được ghi theo dependency bằng CLI của dự án trong [Tiến độ FE được sinh từ tracker](../../botsales-kit/execution/FRONTEND_PROGRESS.md). |
+| C05 · Hồ sơ S19 | Kế hoạch, số đo, trạng thái và bản dựng được liên kết bằng checksum. 67 màn hình, 64 tính năng theo catalog, 7 vai trò và 534 ô trạng thái cấp màn hình. Ma trận ghi 1349/1349 ô màn hình × vai trò × trạng thái áp dụng có ca kiểm trực tiếp. [Bằng chứng S19 tại fd3c3b40](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/blob/fd3c3b40c6a824bf36528408e0791d11ae7f2031/BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-20261203.json) · [Bàn giao và các giới hạn](frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md) |
+| FE · Checkpoint | **140/140 có hiệu lực, 0 STALE và 0 BLOCKED** ở phạm vi Frontend/MSW. Kết quả được ghi theo dependency bằng CLI của dự án trong [Tiến độ FE tại fd3c3b40](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/blob/fd3c3b40c6a824bf36528408e0791d11ae7f2031/botsales-kit/execution/FRONTEND_PROGRESS.md). |
 
 Lượt khảo sát trước sửa đạt 771/783 trên Chromium và 782/783 trên Firefox. Lượt chia nhóm sau đó có 2 ca lỗi. Ở Chromium, test FE012 bắt đầu chờ sau khi API mô phỏng trả HTTP 200. Ở Firefox, ca R36 hết mốc chờ tiêu đề trong khi Vite dev còn khởi tạo. Sau khi chỉnh cách chờ, toàn bộ hai nhóm đạt 34 lượt chạy lại trên hai trình duyệt. SHA của cả 90 tệp build và toàn bộ source chạy ứng dụng giữ nguyên giữa lượt chia nhóm và các lượt chạy lại. [Nguồn log và trace](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/README.md)
 
