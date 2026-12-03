@@ -1,0 +1,47 @@
+{
+  "taskId": "FE006",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:40.133Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Một Graphite Gold dark-only từ tokens nguyên bản, không thêm bảng màu/theme. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current canonical token inputs, dark theme bridge, actual browser overlay tests. Required terminal evidence observed. Browser cases selected=4.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 5,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "botsales-kit/design/decision.json",
+      "sha256": "216c00eb482684f97a3485c6d1af8945af60c1859996456bd96305306dcc12a0"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    }
+  ],
+  "sourceSnapshotSha256": "0f498c0566496f06616a6df18a7b69f9a53c727425066e6b489f982a400c8ffe",
+  "logFile": "execution/frontend-evidence/FE006/S01-c04-c05-20261202t175423549z.log",
+  "logSha256": "61b90b82741c151f82042d0bafdb5dcec7f9cd0041fe8969a3846a2f8d9a1684"
+}

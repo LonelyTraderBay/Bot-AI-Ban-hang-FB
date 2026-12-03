@@ -1,0 +1,129 @@
+{
+  "executedAt": "2026-12-02T17:54:45.548Z",
+  "receipt": "FE008.S04",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Các payload đúng schema; mock-invalid/schema-error và wrong-shop được phát hiện trong test. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current network error/version/cross-shop and observable canonical body validation. Required terminal evidence observed. Browser cases selected=4. Simulator and HTTP/SSE named outcome count=123.",
+  "sources": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/tests/contract-validation.test.ts",
+      "sha256": "bc8ab9ebe319689521eec47f39f346b65fa44705fef964e23091fd315242fea4"
+    },
+    {
+      "path": "scripts/test-domain.mjs",
+      "sha256": "52e700ef7dab4a37578c34521ca20f9a49d015f60b84e67d7660637a526e4501"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "fe010.spec.ts",
+      "title": "category lookup pages",
+      "expected": {
+        "chromium": [
+          {
+            "id": "59431c4a7c0e5fe1b501-12f75516feefd9bf10be",
+            "line": 404,
+            "titlePath": [
+              "product category lookup pages the full collection and preserves the selected category while editing"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "59431c4a7c0e5fe1b501-5700f4d133e410d995cf",
+            "line": 404,
+            "titlePath": [
+              "product category lookup pages the full collection and preserves the selected category while editing"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/demo-preview-runtime.spec.ts",
+      "title": "read barriers",
+      "expected": {
+        "chromium": [
+          {
+            "id": "5dc3bf2c8a1dabeb9454-3bf6fe8448850e716ecb",
+            "line": 39,
+            "titlePath": [
+              "read barriers hold matched requests only and preserve success and error responses after release"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "5dc3bf2c8a1dabeb9454-3571e09e55ee47dbf7b1",
+            "line": 39,
+            "titlePath": [
+              "read barriers hold matched requests only and preserve success and error responses after release"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "fe008-domain-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "f9f4580fc7419f9d697f9984de3b02a5e71469c4573331ae45938adc8ff5b27e",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

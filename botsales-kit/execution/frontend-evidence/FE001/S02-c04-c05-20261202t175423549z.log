@@ -1,0 +1,66 @@
+{
+  "executedAt": "2026-12-02T17:54:25.291Z",
+  "receipt": "FE001.S02",
+  "command": "npm.cmd --script-shell=cmd.exe run verify / test:source",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Mỗi route trỏ file/component thực hoặc gap rõ; không dựng lại scaffold. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Source-only route map observed all 67 canonical route ID/path pairs with exact generated registry and declared component in actual source across 16 module owners. 54 was the original plan baseline. Current browser runs are accounted separately.",
+  "sources": [
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6"
+    },
+    {
+      "path": "scripts/check-source.mjs",
+      "sha256": "593b95de828d54edfd04e0dd847007a71d36175b7fe7b9bc1cb83bea88af6fd3"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "^all canonical routes render",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-e550392690cd96e25fd6",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": null
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-e7eeccdd05436a33f182",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": null
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe001-intake-source-review.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "9fa95cdc2beee823efcdf76f6f4d556e1ead0f4ec2612efd058b4f282a169d54",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

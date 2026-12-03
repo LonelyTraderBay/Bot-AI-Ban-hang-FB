@@ -1,0 +1,46 @@
+{
+  "executedAt": "2026-12-02T17:54:30.273Z",
+  "receipt": "FE002.S05",
+  "command": "npm.cmd --script-shell=cmd.exe ci",
+  "cwd": "<local-artifacts>\\fe002-patched-ci\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Cold install tái lập; không đè user changes hoặc nhận React build PASS chỉ vì install. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Fresh second target had no node_modules, real npm ci succeeded, exact lock SHA-256 unchanged at 8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e.",
+  "sources": [
+    {
+      "path": "package.json",
+      "sha256": "8ef33141174b4bdab719627723b5242bd842b15999fbfc81fde27c9aedfb9299"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "cde76ca04e048c3eba070a2c0dfcf5b723cf6014eab177157096b924f24ec4ca"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "fe002-patched-ci.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "8de8c132bfd73d223cea007f6303a12dffb3909446782f2c89ab155e660d83f6",
+      "location": "local-only"
+    },
+    {
+      "name": "fe002-patched-ci-inputs.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "3c120ca258f44cac09a160d3fa8311ed3c9e58936305dc5f89b70a4bd8989dc4",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

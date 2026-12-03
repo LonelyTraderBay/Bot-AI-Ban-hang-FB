@@ -1,0 +1,461 @@
+{
+  "taskId": "FE022",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Các bước/expected state hợp lệ được chứng minh bằng browser và requests thật tới MSW. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Four vertical slices plus permission revoke, partial CSV and version/unknown cases with synthetic HTTP. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 21,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "795177187783f282dfb9d56e2e28252d898656bbc0a92031578df3161bb0eb0d"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/states/route-role-command-unknown-master-actions.spec.ts",
+      "sha256": "2917e736833b3e0493b68978a8f4de4c6cb899c7f352e6adcafae34b9ab6b436"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "vertical-slices/fe022-flows.spec.ts",
+      "title": "^FE022\\.VS0[1-4] ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "369f58a65ab24fa2be4d-4ec2e84c12db3988c192",
+            "line": 36,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS01 catalog → stock → order → prep keeps product, reservation, and order references linked"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-8a2616e93eaa7fe41601",
+            "line": 102,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS02 procurement → approval → receipt → stock and payable preserves the purchase identity"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-b4547e4d33d9e6590333",
+            "line": 194,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS03 finance → reconciliation retains bank transaction and partial debt allocation"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-a8f8747a39af5ef4ef8f",
+            "line": 236,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS04 inbox → knowledge draft → bot evaluation preserves feedback and revision source IDs"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "369f58a65ab24fa2be4d-5261edf0c8196c4cfea8",
+            "line": 36,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS01 catalog → stock → order → prep keeps product, reservation, and order references linked"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-e9364e0516dc8e2aadfb",
+            "line": 102,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS02 procurement → approval → receipt → stock and payable preserves the purchase identity"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-63740b405a18edf64d9a",
+            "line": 194,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS03 finance → reconciliation retains bank transaction and partial debt allocation"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "369f58a65ab24fa2be4d-a6465f25d4b0bcba552b",
+            "line": 236,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.VS04 inbox → knowledge draft → bot evaluation preserves feedback and revision source IDs"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 4
+    },
+    {
+      "file": "fe018.spec.ts",
+      "title": "^FE018\\.AC05 unknown role command ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "338689ad21395ee74d4c-7459961aa1e0c42279c2",
+            "line": 495,
+            "titlePath": [
+              "FE018.AC05 unknown role command stays unresolved and does not claim successful resumption"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "338689ad21395ee74d4c-8bab97e0e7d8643fe55e",
+            "line": 495,
+            "titlePath": [
+              "FE018.AC05 unknown role command stays unresolved and does not claim successful resumption"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE015\\.AC03 unknown journal posting ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-f23ff1ca59e06f57458b",
+            "line": 557,
+            "titlePath": [
+              "FE015.AC03 unknown journal posting is not resent from the same draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-ff39da0a35e82626f3e5",
+            "line": 557,
+            "titlePath": [
+              "FE015.AC03 unknown journal posting is not resent from the same draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "states/route-role-command-unknown-master-actions.spec.ts",
+      "title": "^R49 matchSettlement remains unknown for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "7b431dc716861464b744-f7dcb0f915c9682eb872",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-d0058fdb92343d450973",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "7b431dc716861464b744-1743fd0a2aba9ea3b47a",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-21a69eed3b932f9cac4d",
+            "line": 669,
+            "titlePath": [
+              "states\\route-role-command-unknown-master-actions.spec.ts",
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "fe015.spec.ts",
+      "title": "^FE015\\.(E04 permission changes|AC03 CSV import keeps partial row failures)",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a24ee4ef3c0980e81f94-095f5ff2e52b559fd7f0",
+            "line": 312,
+            "titlePath": [
+              "FE015.E04 permission changes clear a statement preview before writes resume"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a24ee4ef3c0980e81f94-1f75d78b722b0657b1dc",
+            "line": 335,
+            "titlePath": [
+              "FE015.AC03 CSV import keeps partial row failures visible and deduplicates external transactions"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a24ee4ef3c0980e81f94-f45f9dccecca75035822",
+            "line": 312,
+            "titlePath": [
+              "FE015.E04 permission changes clear a statement preview before writes resume"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a24ee4ef3c0980e81f94-f6708e378183283988e7",
+            "line": 335,
+            "titlePath": [
+              "FE015.AC03 CSV import keeps partial row failures visible and deduplicates external transactions"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: fe015.spec.ts."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "executedAt": "2026-12-02T17:54:33.390Z",
+  "receipt": "FE003.S05",
+  "command": "Review final handoff, exact C04 repro commands and current report",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Có handoff tái hiện checks; không ghi CI PASS khi chưa có run. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Final reproducible Windows/CI handoff must link current commands, mode, artifact and test/report evidence; GitHub state and live backend remain separate.",
+  "sources": [
+    {
+      "path": "evidence/REPORT.md",
+      "sha256": "905ce219c503a7c37de7cb42db8e4720210b0fcc833c05f3b496f9910cb6e273"
+    },
+    {
+      "path": "docs/CONTINUE_FRONTEND.md",
+      "sha256": "1174adfa155464dbdd0df885406d9cc3c467ad8463bd51420a424467b867cfd0"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "S19-handoff-20261203.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md",
+      "sha256": "8ec493b43a5941d1f29f3f680e232ffc10522af8374fc81dc2b46eceb024fca2",
+      "originalSha256": "ea5512303a767647405d239b41794cfd928a5b477131308a3db828bb28cc018b",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

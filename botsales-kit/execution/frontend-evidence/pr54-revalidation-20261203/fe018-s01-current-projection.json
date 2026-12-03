@@ -1,0 +1,90 @@
+{
+  "taskId": "FE018",
+  "stepId": "S01",
+  "result": "PASS",
+  "checksTotal": 41,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "packages/contracts/src/generated.ts",
+      "sha256": "0969ae3fcaa0de367c2b9ff6ec7a2ab919be82b44186e6eb7351dc2b41669024"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/src/modules/bot/index.tsx",
+      "sha256": "edf0490d9bf76c80e0ba475a97cb447f739d66fe15d618edfa8c6bb3dc1515e3"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "344afc20533af1041f13cd1ee638a4c8d0b774af56267e37a0e1c5b220c70d7a"
+    }
+  ],
+  "rows": [
+    {
+      "routeId": "R28",
+      "owner": "EvaluationsPage",
+      "projection": {
+        "id": "getBotConfig",
+        "method": "GET",
+        "path": "/shops/{shopId}/bot/config",
+        "permission": "bot.read",
+        "requestSchema": null,
+        "responseSchema": "BotConfigResponse"
+      },
+      "sourceLocation": "apps/web/src/modules/bot/index.tsx:92",
+      "routeMetadata": "MISSING_READ_DECLARATION"
+    },
+    {
+      "routeId": "R51",
+      "owner": "AgentTeamPage",
+      "projection": {
+        "id": "updateBudgetPolicy",
+        "method": "PUT",
+        "path": "/shops/{shopId}/budget-policies/{resourceId}",
+        "permission": "operations.manage",
+        "requestSchema": "BudgetPolicyWrite",
+        "responseSchema": "BudgetPolicyResponse"
+      },
+      "requiredBodyFields": [
+        "expectedVersion",
+        "limitAmount",
+        "period",
+        "approvalId"
+      ],
+      "sourceLocation": "apps/web/src/modules/bot/index.tsx:149",
+      "gateLocation": "apps/web/src/modules/bot/index.tsx:157",
+      "routeMetadata": "MISSING_ACTION_DECLARATION"
+    }
+  ],
+  "scope": "Source-only actual React call and generated/OpenAPI contract projection. Manifest omissions are recorded as mapping gaps."
+}

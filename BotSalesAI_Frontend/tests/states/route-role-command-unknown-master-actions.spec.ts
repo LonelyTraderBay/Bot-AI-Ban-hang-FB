@@ -252,7 +252,7 @@ test.describe('UIC07 real UI command result for additional route-role pairs', ()
             });
             await setDemoControl(page, 'role', role);
             await navigateInApp(page, `/s/shop-demo/customers/${customer.id}`);
-            const row = page.getByRole('table', { name: 'Địa chỉ trong hồ sơ khách' }).getByRole('row').filter({ hasText: label });
+            const row = page.getByRole('region', { name: 'Địa chỉ trong hồ sơ khách' }).getByRole('listitem').filter({ hasText: label });
             await expect(row).toBeVisible();
             await setDemoControl(page, 'fault', 'unknown');
             await row.getByRole('button', { name: new RegExp(`Ngừng dùng ${label}`) }).click();
@@ -451,6 +451,7 @@ test.describe('UIC07 real UI command result for additional route-role pairs', ()
             await row.getByRole('button', { name: 'Kiểm tra mô phỏng', exact: true }).click();
             await expectUnknownCommand(page, role, 'R40', 'testDevice', response);
             await expect(page.getByRole('alert').filter({ hasText: 'thiết bị vẫn chờ xác minh' })).toHaveCount(0);
+            await expect(page.getByRole('alert').filter({ hasText: 'kiểm tra bị từ chối' })).toHaveCount(0);
         });
     }
 

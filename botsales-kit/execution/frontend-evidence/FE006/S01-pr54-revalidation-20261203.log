@@ -1,0 +1,145 @@
+{
+  "taskId": "FE006",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Một Graphite Gold dark-only từ tokens nguyên bản, không thêm bảng màu/theme. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current canonical token inputs, dark theme bridge, actual browser overlay tests. Required terminal evidence observed. Browser cases selected=4.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 5,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "botsales-kit/design/decision.json",
+      "sha256": "216c00eb482684f97a3485c6d1af8945af60c1859996456bd96305306dcc12a0"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "ui-overlay-theme.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c17cfb745113c52cfcf4-e11047bf00a86478c888",
+            "line": 195,
+            "titlePath": [
+              "UI-CONS-01 shared overlay theme",
+              "aligns mobile dialog, confirm, Drawer and Select layers with the canonical token"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c17cfb745113c52cfcf4-8e84210f4caa861b6132",
+            "line": 199,
+            "titlePath": [
+              "UI-CONS-01 shared overlay theme",
+              "aligns desktop dialog and Select layers with the canonical token"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c17cfb745113c52cfcf4-ce6190dbcc41b986c407",
+            "line": 195,
+            "titlePath": [
+              "UI-CONS-01 shared overlay theme",
+              "aligns mobile dialog, confirm, Drawer and Select layers with the canonical token"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c17cfb745113c52cfcf4-088958dc93afa78a1f7d",
+            "line": 199,
+            "titlePath": [
+              "UI-CONS-01 shared overlay theme",
+              "aligns desktop dialog and Select layers with the canonical token"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

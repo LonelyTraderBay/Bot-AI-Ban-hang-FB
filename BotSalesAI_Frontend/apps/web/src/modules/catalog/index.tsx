@@ -1,4 +1,5 @@
 import { listReturnState, useListReturn } from '@/shared/model/list-return';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 import { codePointLength } from '@/shared/model/format';
 import { ActionGroup, FieldGroup, FormFields } from '../../shared/ui/composition';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -58,9 +59,9 @@ export function ProductsPage() {
         next.delete('cursor');
         setParams(next);
     };
-    const statusFilter = <TextField id="products-status" select size="small" label="Trạng thái" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'products-status-label' } }} value={params.get('status') || ''} onChange={event => setFilter('status', event.target.value)} sx={{ minWidth: 150 }}>
-        <MenuItem value="">Tất cả trạng thái</MenuItem><MenuItem value="draft">Bản nháp</MenuItem><MenuItem value="active">Đang bán</MenuItem><MenuItem value="archived">Đã ngừng bán</MenuItem>
-    </TextField>;
+    const statusFilter = <CompactFilterSelect label="Trạng thái" value={params.get('status') ?? ''} fullWidth={!wide}
+        options={[{ value: 'draft', label: 'Bản nháp' }, { value: 'active', label: 'Đang bán' }, { value: 'archived', label: 'Đã ngừng bán' }]}
+        onChange={value => setFilter('status', value)} />;
     return <><PageHeader title="Sản phẩm" subtitle="Một nguồn thông tin cho tư vấn, giá bán và các biến thể." actions={<MutationButton permission="catalog.write" onClick={() => navigate(newProductPath, { state: listReturnState(location.pathname, location.search, newProductPath) })} variant="contained">Thêm sản phẩm</MutationButton>}/><Panel>
         <Toolbar operation="listProducts" placeholder="Tìm tên hoặc SKU…"
             extra={wide ? statusFilter : <Button type="button" aria-controls={filterId} aria-expanded={filtersOpen}
@@ -73,11 +74,10 @@ export function ProductsPage() {
                     <TextField size="small" label="Tìm danh mục" value={categorySearchInput} onChange={event => setCategorySearchInput(event.target.value)} helperText="Tìm danh mục trên toàn cửa hàng."/>
                 </FieldGroup>
                 <FieldGroup geometry={{ flex: 1, minWidth: 0 }}>
-                    <TextField id="products-category" select size="small" label="Danh mục" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'products-category-label' } }} value={params.get('categoryId') || ''} onChange={event => setFilter('categoryId', event.target.value)}>
-                        <MenuItem value="">Tất cả danh mục</MenuItem>
-                        {params.get('categoryId') && !categories.data?.data.some(category => category.id === params.get('categoryId')) && <MenuItem value={params.get('categoryId')!}>{selectedCategory?.name || params.get('categoryId')}</MenuItem>}
-                        {categories.data?.data.map(category => <MenuItem key={category.id} value={category.id}>{category.name}</MenuItem>)}
-                    </TextField>
+                    <CompactFilterSelect label="Danh mục" value={params.get('categoryId') ?? ''} fullWidth
+                        options={categories.data?.data.map(category => ({ value: category.id, label: category.name })) ?? []}
+                        unavailableLabel={selectedCategory?.name || params.get('categoryId') || undefined}
+                        onChange={value => setFilter('categoryId', value)} />
                     <LookupLoadMore label="danh mục" loadedCount={categories.loadedCount} hasMore={categories.hasMore} busy={categories.isLoadingMore} onLoadMore={categories.loadMore}/>
                     {categories.isError && <Button size="small" onClick={() => { void (categories.isFetchNextPageError ? categories.loadMore() : categories.refetch()); }}>Thử lại danh mục</Button>}
                 </FieldGroup>

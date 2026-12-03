@@ -1,12 +1,13 @@
 import { createRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Button, CssBaseline, TextField, ThemeProvider } from '@mui/material';
+import { Button, CssBaseline, MenuItem, TextField, ThemeProvider } from '@mui/material';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { tokens } from '@botsales/tokens';
 import { theme } from '../src/shared/ui/theme';
+import { CompactFilterSelect } from '../src/shared/ui/compact-filter-select';
 import { DraftConflict } from '../src/shared/ui/draft-conflict';
 import { useVersionedDraft } from '../src/shared/model/versioned-draft';
 import { ScopeContext } from '../src/shared/model/scope';
@@ -15,7 +16,7 @@ import { UnknownResultError } from '../src/shared/api/errors';
 import {
     Amount, CapabilityUnavailable, ConfirmDialog, CopyableCode, DataTable, DetailLine,
     EditDialog, Empty, ErrorNotice, LookupLoadMore, MutationButton, PageHeader,
-    Pager, Panel, PartialDataNotice, QueryState, RouteLink, Stat, Stats, Status, Toolbar,
+    Pager, Panel, PartialDataNotice, PopupSelect, QueryState, RouteLink, Stat, Stats, Status, Toolbar,
 } from '../src/shared/ui/components';
 import type { Column } from '../src/shared/ui/components';
 import {
@@ -76,6 +77,21 @@ describe('S10 shared component rendered-slot contract', () => {
         expect(screen.getByText('Mô tả panel')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Chỉnh sửa' })).toBeInTheDocument();
         expect(body!.className).toContain('css-');
+    });
+
+    it('Panel collection actions render only when the controls or notice have content', () => {
+        const view = (controls: ReactNode, notice: ReactNode) => <ThemeProvider theme={theme}>
+            <Panel title="Danh sách" collectionActions={{controls, notice}}><p>Dữ liệu</p></Panel>
+        </ThemeProvider>;
+        const { container, rerender } = render(view(false, false));
+        const slot = () => container.querySelector('[data-ui-collection-actions]');
+        expect(slot()).toBeNull();
+        rerender(view(false, <p>Thông báo</p>));
+        expect(slot()).toHaveAttribute('data-ui-collection-actions', 'default');
+        expect(slot()).toHaveTextContent('Thông báo');
+        rerender(view(<Button>Tạo</Button>, false));
+        expect(slot()).toHaveAttribute('data-ui-collection-actions', 'compact');
+        expect(slot()).toContainElement(screen.getByRole('button', { name: 'Tạo' }));
     });
 
     it('Stat keeps ReactNode values, icon and note in non-heading semantic slots', () => {
@@ -218,6 +234,46 @@ describe('S10 shared component rendered-slot contract', () => {
         expect(screen.getByRole('button', { name: 'Lưu sản phẩm' })).toBeEnabled();
     });
 
+    it('CompactFilterSelect keeps its accessible name and permits clearing a retained choice', async () => {
+        const user = userEvent.setup();
+        function Filter({ options }: { options: readonly { value: string; label: string }[] }) {
+            const [value, setValue] = useState('');
+            return <CompactFilterSelect label="Kênh" value={value} options={options}
+                unavailableLabel="Đã chọn" onChange={setValue} />;
+        }
+        const options = [{ value: 'facebook', label: 'Facebook mẫu' }];
+        const { rerender } = renderWithTheme(<Filter options={options} />);
+        const select = screen.getByRole('combobox', { name: 'Kênh', exact: true });
+        expect(select).toHaveTextContent(/^Kênh$/);
+        await user.click(select);
+        expect(screen.getByRole('listbox', { name: 'Kênh' })).toBeInTheDocument();
+        await user.click(screen.getByRole('option', { name: 'Facebook mẫu' }));
+        expect(select).toHaveTextContent('Kênh · Facebook mẫu');
+        rerender(<ThemeProvider theme={theme}><CssBaseline /><Filter options={[]} /></ThemeProvider>);
+        expect(select).toHaveTextContent('Kênh · Đã chọn');
+        await user.click(select);
+        expect(screen.getByRole('option', { name: 'Đã chọn', selected: true })).toBeInTheDocument();
+        await user.click(screen.getByRole('option', { name: 'Tất cả' }));
+        expect(select).toHaveTextContent(/^Kênh$/);
+    });
+
+    it('PopupSelect replaces empty lookup states and keeps a retained choice', () => {
+        const field = (lookup: { isPending: boolean; isError: boolean }, choice?: string) =>
+            <PopupSelect label="Kho nhận" value={choice ?? ''} lookup={lookup} emptyText="Chưa có kho phù hợp.">
+                <MenuItem value="">Chọn kho</MenuItem>
+                {choice && <MenuItem value={choice} disabled>Kho đã chọn</MenuItem>}
+            </PopupSelect>;
+        const { rerender } = render(field({ isPending: true, isError: false }));
+        expect(screen.getByRole('status')).toHaveTextContent('Kho nhận · Đang tải lựa chọn…');
+        expect(screen.queryByRole('combobox')).toBeNull();
+        rerender(field({ isPending: false, isError: true }));
+        expect(screen.getByRole('status')).toHaveTextContent('Không tải được danh sách.');
+        rerender(field({ isPending: false, isError: false }));
+        expect(screen.getByRole('status')).toHaveTextContent('Chưa có kho phù hợp.');
+        rerender(field({ isPending: true, isError: false }, 'warehouse-1'));
+        expect(screen.getByRole('combobox')).toHaveTextContent('Kho đã chọn');
+    });
+
     it('EditDialog exposes its content and actions while busy blocks closing controls', () => {
         renderWithTheme(<EditDialog open title="Đang lưu" description="Chờ kết quả" onClose={vi.fn()} busy actions={<Button>Lưu</Button>}><TextField label="Tên" /></EditDialog>);
         const dialog = screen.getByRole('dialog', { name: 'Đang lưu' });
@@ -272,6 +328,52 @@ describe('S10 shared component rendered-slot contract', () => {
         await user.click(screen.getByRole('button', { name: 'Hủy', exact: true }));
         expect(close).toHaveBeenCalledOnce();
         expect(screen.queryByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' })).not.toBeInTheDocument();
+    });
+
+    it('EditDialog treats controls loaded by a read action as clean until edited', async () => {
+        const user = userEvent.setup(), close = vi.fn();
+        const load = vi.fn();
+        function Harness({ loaded }: { loaded: boolean }) {
+            return <EditDialog open title="Phiếu chuẩn bị" onClose={close} actions={null}>
+                <input hidden type="file" aria-label="Ảnh chứng cứ" />
+                <Button onClick={load}>Tải lại trạng thái</Button>
+                {loaded && <TextField label="Số lượng đã lấy" defaultValue="2" />}
+            </EditDialog>;
+        }
+        const view = renderWithTheme(<Harness loaded={false} />);
+        await user.click(screen.getByRole('button', { name: 'Tải lại trạng thái' }));
+        expect(load).toHaveBeenCalledOnce();
+        view.rerender(<ThemeProvider theme={theme}><CssBaseline/><Harness loaded /></ThemeProvider>);
+        expect(screen.getByRole('textbox', { name: 'Số lượng đã lấy' })).toHaveValue('2');
+        await user.click(screen.getByRole('button', { name: 'Hủy', exact: true }));
+        expect(close).toHaveBeenCalledOnce();
+        expect(screen.queryByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' })).not.toBeInTheDocument();
+
+        await user.type(screen.getByRole('textbox', { name: 'Số lượng đã lấy' }), '3');
+        await user.click(screen.getByRole('button', { name: 'Hủy', exact: true }));
+        expect(screen.getByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' })).toBeInTheDocument();
+        expect(close).toHaveBeenCalledOnce();
+    });
+
+    it('EditDialog tracks buttons that explicitly add or remove draft fields', async () => {
+        const user = userEvent.setup(), close = vi.fn();
+        function Harness() {
+            const [row, setRow] = useState(false);
+            return <EditDialog open title="Bản nháp" onClose={close} actions={null}>
+                <TextField label="Tên" />
+                <Button data-draft-edit onClick={() => setRow(value => !value)}>Đổi dòng</Button>
+                {row && <TextField label="Số lượng" />}
+            </EditDialog>;
+        }
+        renderWithTheme(<Harness />);
+        await user.click(screen.getByRole('button', { name: 'Đổi dòng' }));
+        await user.keyboard('{Escape}');
+        const confirmation = await screen.findByRole('dialog', { name: 'Rời biểu mẫu chưa lưu?' });
+        await user.click(within(confirmation).getByRole('button', { name: 'Tiếp tục sửa' }));
+        await waitFor(() => expect(confirmation).not.toBeInTheDocument());
+        await user.click(screen.getByRole('button', { name: 'Đổi dòng' }));
+        await user.keyboard('{Escape}');
+        expect(close).toHaveBeenCalledOnce();
     });
 
     it('PartialDataNotice and CapabilityUnavailable render their declared message slots', () => {

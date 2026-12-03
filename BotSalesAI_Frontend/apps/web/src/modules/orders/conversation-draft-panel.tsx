@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Alert, Box, Button, IconButton, MenuItem, TextField, Typography } from '@mui/material';
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded';
 import type { ConversationOrderDraftValues } from '@botsales/contracts';
-import { usePagedApi } from '@/shared/api/hooks';
+import { useApi, usePagedApi } from '@/shared/api/hooks';
 import { registerDraftFlush, useDraftForm } from '@/shared/model/dirty-drafts';
+import { productSkuLabel } from '@/shared/model/format';
 import { useCan, useScope } from '@/shared/model/scope';
 import { ActionGroup, FormFields, SurfaceContent } from '@/shared/ui/composition';
 import { Amount, ConfirmDialog, DetailLine, ErrorNotice, LookupLoadMore, Panel, QueryState } from '@/shared/ui/components';
@@ -31,7 +32,7 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
     const warehouses = usePagedApi('listWarehouses', { query: { status: 'active', limit: 20 } }, canReadInventory);
     const addresses = usePagedApi('listCustomerAddresses', { path: { customerId }, query: { status: 'active', limit: 20 } }, canReadCustomers);
     const options = products.data?.data.filter(product => product.status === 'active').flatMap(product =>
-        product.variants.filter(variant => variant.active).map(variant => ({ id: variant.id, label: `${product.name} · ${variant.sku}` }))) ?? [];
+        product.variants.filter(variant => variant.active).map(variant => ({ id: variant.id, label: productSkuLabel(product.name, variant.sku) }))) ?? [];
     const lines = values.lines?.length ? values.lines : emptyRows;
     const lineKey = useId();
     const change = (index: number, patch: Partial<(typeof lines)[number]>, lastField: Field) => {
@@ -66,6 +67,7 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
         </Box>}
         {lines.map((line, i) => <FormFields key={`${lineKey}-${i}`} direction="row" alignItems="start" density="compact">
             <TextField size="small" select fullWidth label={`Sản phẩm ${i + 1}`} value={line.variantId || ''} disabled={!canReadCatalog || disabled}
+                slotProps={{ select: { displayEmpty: true } }}
                 onChange={event => change(i, { variantId: event.target.value || undefined, quantity: line.quantity ?? 1 }, 'product')} sx={{ minWidth: 0 }}>
                 <MenuItem value="">Chọn sản phẩm</MenuItem>
                 {line.variantId && !options.some(option => option.id === line.variantId) && <MenuItem value={line.variantId}>{selectedVariants?.find(item => item.id === line.variantId)?.label ?? 'Mặt hàng đã chọn'}</MenuItem>}
@@ -88,6 +90,7 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
         </TextField></Box>
         <FormFields direction="row" density="compact" alignItems="start">
             <Box data-draft-field="shippingAddress" sx={{ flex: 1, minWidth: 0 }}><TextField size="small" select fullWidth label="Địa chỉ giao hàng" disabled={disabled || !canReadCustomers}
+                slotProps={{ select: { displayEmpty: true } }}
                 value={values.shippingAddressId || ''} onChange={event => onChange({ shippingAddressId: event.target.value || null, lastField: 'shippingAddress' })}>
                 <MenuItem value="">Chưa chọn</MenuItem>
                 {values.shippingAddressId && !addresses.data?.data.some(item => item.id === values.shippingAddressId) && <MenuItem value={values.shippingAddressId}>{values.shippingAddressId}</MenuItem>}
@@ -108,6 +111,9 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
     openRequest?: { action: DraftAccess }; onPreviewAccess?: (action: DraftAccess) => void; fromPreview?: boolean;
 }) {
     const { shop } = useScope();
+    const canReadCatalog = useCan('catalog.read');
+    const canReadInventory = useCan('inventory.read');
+    const canReadCustomers = useCan('customers.read');
     const navigate = useNavigate();
     const draft = useConversationDraft(conversationId, onPreviewAccess ? 'preview' : fromPreview ? 'intent' : 'normal');
     const [confirm, setConfirm] = useState<'convert' | 'discard' | null>(null);
@@ -124,10 +130,16 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
     const canOpen = draft.view.data?.data.canOpen;
     const canAsk = Boolean(onPreviewAccess || receiptReady) && canOpen && draft.online && !draft.pending && !draft.conversionUnconfirmed;
     const shown = draft.draft || draft.unacknowledged;
+    const readOnly = Boolean(shown && !draft.editing);
     const showFooter = draft.editing || draft.conversionUnconfirmed || draft.pending === 'convert';
-    const fillPane = Boolean(shown || showFooter);
     const editorReady = Boolean(viewData) && draft.editing;
     const accessPending = pending === 'access' || Boolean(openRequest && openRequest !== previousOpen.current && !draft.editing);
+    const { warehouseId, shippingAddressId, paymentMethod, notes, lines = [] } = draft.values;
+    const warehouse = useApi('getWarehouse', { path: { warehouseId: warehouseId ?? '' } }, readOnly && canReadInventory && !!warehouseId);
+    const address = useApi('getCustomerAddress', { path: { customerId, addressId: shippingAddressId ?? '' } }, readOnly && canReadCustomers && !!shippingAddressId);
+    const summaryLines = lines.filter(line => line.variantId || line.quantity);
+    const needsProducts = !lines.length || lines.some(line => !line.variantId || !line.quantity);
+    const estimateHint = needsProducts ? 'Chọn sản phẩm và số lượng để tính' : readOnly ? 'Chưa có dự toán' : undefined;
 
     useEffect(() => {
         if (!openRequest || openRequest === previousOpen.current || draft.view.isFetching || pending || !receiptReady || (!viewData && !draft.view.isError)) return;
@@ -171,16 +183,16 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
     };
 
     return <Panel title="Đơn đang nhập" subtitle={customerName} bodyMode="flush"
-        geometry={{ display: 'flex', flexDirection: 'column', height: fillPane ? '100%' : undefined }}>
+        geometry={{ display: 'flex', flexDirection: 'column' }}>
         <QueryState query={draft.view}>
             <Box component="form" ref={element => { form.current = element as HTMLFormElement | null; bindDraft(form.current); }} onSubmit={event => event.preventDefault()}
-                sx={{ display: 'flex', flexDirection: 'column', flex: fillPane ? '1 1 0' : undefined, minHeight: 0 }}>
-                <Box sx={[layoutSx.inbox.paneInset, { flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }]}>
+                sx={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+                <Box sx={[showFooter ? layoutSx.inbox.draftEditorInset : layoutSx.inbox.paneInset, { flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }]}>
                     <SurfaceContent>
                         {accessPending && <Typography role="status" variant="body2">Đang mở bản đang nhập…</Typography>}
                         {accessMessage && <Alert severity="warning">{accessMessage}</Alert>}
                         {draft.conversionUnconfirmed && <Alert severity="warning">Chưa xác minh kết quả tạo đơn. Kiểm tra lại để tiếp tục với cùng yêu cầu.</Alert>}
-                        {!draft.editing && shown && <ActionGroup alignItems="center" justifyContent="space-between">
+                        {readOnly && <ActionGroup alignItems="center" justifyContent="space-between" flexWrap="wrap">
                             <Typography variant="caption">Chỉ xem</Typography>
                             {canOpen && <Button size="small" variant="outlined" disabled={!canAsk}
                                 onClick={() => requestAccess('resume')}>Tiếp tục chỉnh sửa</Button>}
@@ -193,21 +205,49 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
                                 onClick={() => requestAccess('open')}>Tạo đơn</Button>}
                         </ActionGroup>}
                         {shown && <>
-                            <ConversationDraftFields customerId={customerId} values={draft.values} selectedVariants={viewData?.data.selectedVariants}
-                                disabled={!draft.editing || draft.pending === 'convert' || draft.pending === 'discard' || draft.conversionUnconfirmed}
+                            {draft.editing && <ConversationDraftFields customerId={customerId} values={draft.values} selectedVariants={viewData?.data.selectedVariants}
+                                disabled={draft.pending === 'convert' || draft.pending === 'discard' || draft.conversionUnconfirmed}
                                 onSelectVariant={option => setVariantLabels(current => ({ ...current, [option.id]: option.label }))}
-                                onChange={patch => draft.setValues(values => ({ ...values, ...patch }))} />
+                                onChange={patch => draft.setValues(values => ({ ...values, ...patch }))} />}
                             <SurfaceContent rhythm="dividedRows">
+                                {readOnly && <>
+                                    <DetailLine label="Sản phẩm">{summaryLines.length ? <SurfaceContent role="list" rhythm="dividedRows">
+                                        {summaryLines.map((line, index) => {
+                                            const variantId = line.variantId;
+                                            const label = canReadCatalog && variantId
+                                                ? viewData?.data.selectedVariants?.find(option => option.id === variantId)?.label || variantLabels[variantId]
+                                                : undefined;
+                                            return <Typography key={index} role="listitem" variant="body2">
+                                                {label || (variantId ? 'Mặt hàng đã chọn' : 'Chưa chọn')} · {line.quantity ?? 'Chưa có số lượng'}
+                                            </Typography>;
+                                        })}
+                                    </SurfaceContent> : 'Chưa chọn'}</DetailLine>
+                                    <DetailLine label="Kho xuất">
+                                        {warehouseId ? (canReadInventory && warehouse.data?.data.name) || 'Đã chọn' : 'Chưa chọn'}
+                                    </DetailLine>
+                                    <DetailLine label="Địa chỉ giao hàng">
+                                        {shippingAddressId ? (canReadCustomers && address.data?.data.label) || 'Đã chọn' : 'Chưa chọn'}
+                                    </DetailLine>
+                                    <DetailLine label="Thanh toán">
+                                        {paymentMethod === 'cod' ? 'COD' : paymentMethod === 'prepay' ? 'Trả trước' : 'Chưa chọn'}
+                                    </DetailLine>
+                                    {!!notes?.trim() && <DetailLine label="Ghi chú giao hàng"><Box component="span" sx={{ whiteSpace: 'pre-wrap' }}>{notes}</Box></DetailLine>}
+                                </>}
                                 {draft.estimate?.shipping && <>
                                     <DetailLine label="Tiền hàng"><Amount value={draft.estimate.items} wrap /></DetailLine>
                                     <DetailLine label="Phí giao dự kiến"><Amount value={draft.estimate.shipping} wrap /></DetailLine>
                                 </>}
-                                <DetailLine label={draft.estimate?.shipping ? 'Tạm tính' : 'Tạm tính tiền hàng'}><Amount value={draft.estimate?.total} wrap /></DetailLine>
+                                <DetailLine label={draft.estimate?.shipping ? 'Tạm tính' : 'Tạm tính tiền hàng'}>
+                                    {!draft.estimate && estimateHint
+                                        ? estimateHint
+                                        : <Amount value={draft.estimate?.total} wrap />}
+                                </DetailLine>
                             </SurfaceContent>
                         </>}
                     </SurfaceContent>
                 </Box>
-                {showFooter && <ActionGroup bodyMode="header" alignItems="center" justifyContent="space-between" flexWrap="wrap" geometry={{ flex: '0 0 auto' }}>
+                {showFooter && <ActionGroup role="group" aria-label="Thao tác bản đang nhập" bodyMode="footer"
+                    alignItems="center" justifyContent="space-between" flexWrap="wrap" geometry={{ flex: '0 0 auto' }}>
                     <Typography role="status" variant="caption">{draft.pending === 'save' ? 'Đang lưu…'
                         : draft.dirty || !draft.online ? 'Chưa đồng bộ' : draft.draft?.savedAt ? 'Đã lưu' : 'Đang chỉnh sửa'}</Typography>
                     {draft.error && draft.dirty && <Button size="small" onClick={() => void draft.save()}>Lưu lại</Button>}

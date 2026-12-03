@@ -1,0 +1,74 @@
+{
+  "taskId": "FE003",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Test runner và config được nạp; testfail ghi CHƯA ĐẠT, không nhận gate PASS. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Reviewed actual Vitest, MSW and supported browser configs. Verbose Vitest recorded 300 tests and exact terminal Playwright inventory totals were {\"chromium\":783,\"firefox\":783}. Initial lane failure and same-build affected-spec replay are recorded separately.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify + current preview full runs",
+  "commandId": null,
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 5,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/vitest.config.ts",
+      "sha256": "55e2e7a9ecec1fd1319eed6c44556ad98362e4849524dafbb434114c2d8f9286"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe001-intake-source-review.json",
+      "sha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d",
+      "originalSha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    }
+  ],
+  "scopeLimits": []
+}

@@ -9,7 +9,7 @@ import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength } from '@/shared/model/format';
-import { PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, Amount, MutationButton, EditDialog, ErrorNotice, RouteLink, LookupLoadMore } from '@/shared/ui/components';
+import { PopupSelect, PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, Amount, MutationButton, EditDialog, ErrorNotice, RouteLink, LookupLoadMore } from '@/shared/ui/components';
 import { layoutSx } from '@/shared/ui/layout';
 
 export function ReturnsPage() {
@@ -80,10 +80,10 @@ export function ReturnsPage() {
                 {!canReadOrders && <Alert severity="warning">Không có quyền đọc danh sách đơn.</Alert>}
 
                 <TextField label="Tìm đơn hàng" value={orderSearchInput} onChange={event => setOrderSearchInput(event.target.value)} disabled={!canReadOrders} helperText="Tìm theo mã đơn hoặc khách hàng; truy vấn tìm kiếm do API hỗ trợ." />
-                <TextField label="Đơn đủ điều kiện trả" select value={orderId} onChange={event => { setOrder(event.target.value); setQuantities({}); }} disabled={!canReadOrders || (orders.isPending && !orders.data)} helperText="Chọn đơn đã giao hoặc đã có bằng chứng vận đơn hoàn về. API kiểm tra số lượng còn được trả.">
+                <PopupSelect label="Đơn đủ điều kiện trả" lookup={canReadOrders ? orders : undefined} emptyText={canReadOrders ? "Chưa có đơn đủ điều kiện trả." : "Vai trò này không có quyền xem đơn."} value={orderId} onChange={event => { setOrder(event.target.value); setQuantities({}); }} disabled={!canReadOrders || (orders.isPending && !orders.data)} helperText="Chọn đơn đã giao hoặc đã có bằng chứng vận đơn hoàn về. API kiểm tra số lượng còn được trả.">
                     {orderId && !orders.data?.data.some(order => order.id === orderId) && <MenuItem value={orderId}>{selectedOrder?.id || (selectedOrderDetail.isPending ? 'Đang tải đơn đã chọn…' : orderId)}</MenuItem>}
                     {orders.data?.data.filter(returnable).map(order => <MenuItem key={order.id} value={order.id}>{order.id}</MenuItem>)}
-                </TextField>
+                </PopupSelect>
                 <LookupLoadMore label="đơn hàng" loadedCount={orders.loadedCount} hasMore={orders.hasMore} busy={orders.isLoadingMore} onLoadMore={orders.loadMore}/>
                 {orders.isError && <FieldGroup ><ErrorNotice error={orders.error}/><Button size="small" onClick={() => { void (orders.isFetchNextPageError ? orders.loadMore() : orders.refetch()); }}>Thử lại danh sách đơn</Button></FieldGroup>}
                 {selectedOrderDetail.isError && <ErrorNotice error={selectedOrderDetail.error}/>}

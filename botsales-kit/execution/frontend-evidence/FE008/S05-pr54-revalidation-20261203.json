@@ -1,0 +1,40 @@
+{
+  "taskId": "FE008",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Hai test/shops không rò trạng thái; production không kích hoạt mock; không nhận simulator là backend. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual domain reset and terminal browser isolation/mock exclusion. Required terminal evidence observed. Browser cases selected=10. Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 11,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "tests/session/demo-worker-startup.spec.ts",
+      "sha256": "df0a4f668acfcb683b80750435a8a1feaa6cd50a96cdb79bf31371be84be1b15"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE008/S05-pr54-revalidation-20261203.log",
+  "logSha256": "257d21db1c7520463909663875db4323d75fbd47940c9fe1dfda134b0196d329",
+  "sourceSnapshotSha256": "1e3babb0725f7ba5acd4cb6251f7b855da117c77c06dc3974d10dd86472c58c5"
+}

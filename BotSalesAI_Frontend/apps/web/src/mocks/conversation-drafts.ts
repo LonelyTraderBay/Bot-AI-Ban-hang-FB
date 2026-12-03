@@ -1,4 +1,4 @@
-import { all, checkVersion, ensure, find, insert, money, now, num, record, str, sum, touch, type Input, type Row } from './database';
+import { all, checkVersion, ensure, find, insert, money, now, num, record, rows, str, sum, touch, type Input, type Row } from './database';
 import { orders, pricedOrder } from './orders';
 
 const collection = 'conversationOrderDrafts';
@@ -24,7 +24,15 @@ export async function conversationDraftOperations(op: string, input: Input) {
     const assigned = conversation.mode === 'human' && conversation.assignedUserId === userId;
     const canOpen = canWrite && shop.status !== 'closed' && conversation.status === 'open'
         && (assigned || (conversation.assignedUserId === null && permissions.includes('conversations.assign')));
-    if (op === 'getConversationOrderDraft') return { draft: row ? view(row, permissions.includes('orders.write')) : null, canOpen };
+    if (op === 'getConversationOrderDraft') {
+        const selected = new Set(rows(record(row?.values).lines).map(line => line.variantId));
+        const selectedVariants = selected.size && permissions.includes('catalog.read')
+            ? all('products', shopId).filter(product => product.status === 'active').flatMap(product =>
+                rows(product.variants).filter(variant => variant.active && selected.has(variant.id))
+                    .map(variant => ({ id: variant.id, label: `${product.name} · ${variant.sku}` })))
+            : [];
+        return { draft: row ? view(row, permissions.includes('orders.write')) : null, canOpen, selectedVariants };
+    }
     if (op === 'estimateConversationOrderDraft') {
         ensure(row && row.id === path.draftId, 'Không có bản đang nhập.', 404);
         const { lines } = pricedOrder(shopId, record(row.values));

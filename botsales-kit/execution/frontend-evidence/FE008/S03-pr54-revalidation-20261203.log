@@ -1,0 +1,1500 @@
+{
+  "taskId": "FE008",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Có ca happy/unhappy định danh; không toast thành công trong failure; không gọi dịch vụ thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current named large/empty/transient/abort/SSE and browser role-state outcomes. Required terminal evidence observed. Browser cases selected=100. Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 101,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "scripts/test-domain.mjs",
+      "sha256": "52e700ef7dab4a37578c34521ca20f9a49d015f60b84e67d7660637a526e4501"
+    },
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "thousand synthetic customers",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-0d4f5ddb33bc54cc411a",
+            "line": 103,
+            "titlePath": [
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-bfbcebd892dd8e2b2d24",
+            "line": 103,
+            "titlePath": [
+              "a thousand synthetic customers remain API-paginated in the built demo artifact"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui009-scope-regression.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "cf692f7c4e894d615048-848d6e3da5ae11b365f0",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "cf692f7c4e894d615048-09c35ab6b43d3b77a88f",
+            "line": 23,
+            "titlePath": [
+              "UI009 delayed customer orders from the previous shop cannot leak into the new shop profile"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui007-query-states.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "07dea56f30afaf6913a6-378b582260a91f2dc5df",
+            "line": 30,
+            "titlePath": [
+              "UI007 secondary order query loads independently while the customer profile remains available"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-6cebdc2e04cbe41eea3a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-fcaeb3300112fd18c212",
+            "line": 98,
+            "titlePath": [
+              "UI007 forbidden order query is an access state and a successful empty query is distinct"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-2a1390617286b7566ead",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-4f9238cf09f8dffd7029",
+            "line": 154,
+            "titlePath": [
+              "UI007 auto-send budget query is lazy, permission-aware, and blocks an unverified budget"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "07dea56f30afaf6913a6-b4a1fda9053c3cc9b0d2",
+            "line": 30,
+            "titlePath": [
+              "UI007 secondary order query loads independently while the customer profile remains available"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-2173c60c34a1580b2e6a",
+            "line": 64,
+            "titlePath": [
+              "UI007 order query 503 is isolated from the primary customer query and retries only that query"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-e5fac711e0ffb73904e7",
+            "line": 98,
+            "titlePath": [
+              "UI007 forbidden order query is an access state and a successful empty query is distinct"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-8a242f2421ff7da7f8fe",
+            "line": 118,
+            "titlePath": [
+              "UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "07dea56f30afaf6913a6-6f4d54c4e8b90a15db94",
+            "line": 154,
+            "titlePath": [
+              "UI007 auto-send budget query is lazy, permission-aware, and blocks an unverified budget"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "states/route-role-command-unknown-master-actions.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "7b431dc716861464b744-2aa24465b49b513a2f02",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-8daef6509e383362d564",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-033826a0c2248e429703",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-24c5541b5988a1a7b396",
+            "line": 269,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R11 archiveProduct remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-fea2e17a2dd2635f11e5",
+            "line": 293,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R12 archiveCategory remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-3d4d94fef87c1e51adf7",
+            "line": 269,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R11 archiveProduct remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-0f7a57c46dd2e568ae1f",
+            "line": 293,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R12 archiveCategory remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-d0301948f5cb581f12e8",
+            "line": 315,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R15 createInventoryAdjustment remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-00bb1e5fec40102326cd",
+            "line": 315,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R15 createInventoryAdjustment remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-5e0fa22e5a26598b508d",
+            "line": 337,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R06 sendMessage remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-1006f23f46f219b1352f",
+            "line": 337,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R06 sendMessage remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-9caee5b144473675223b",
+            "line": 354,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 confirmOrder remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-ba1b3ee16e1878061098",
+            "line": 354,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 confirmOrder remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-9a926a42692bdac07b47",
+            "line": 378,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R04 pauseBot remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-bc6b8c861f866c8883ff",
+            "line": 418,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R52 controlAutomation remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-127619241be4485d6eb5",
+            "line": 435,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R40 testDevice remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-2fba687e8f3027165fcc",
+            "line": 435,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R40 testDevice remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-c26c655757538ee5fd16",
+            "line": 458,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 payOrder remains unknown for accountant after a real order confirmation flow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-667aad2a3daf61cebbe6",
+            "line": 475,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 handoverShipment remains unknown for warehouse from the order fulfillment journey"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-81ff24ce580d90e5fdbe",
+            "line": 492,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R42 handoverShipment remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-ee3686f7a4fe10063727",
+            "line": 492,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R42 handoverShipment remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-b52b05b7bac0a4b3d902",
+            "line": 510,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R26 pauseBot remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-5880ae4195d292dbeb10",
+            "line": 510,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R26 pauseBot remains unknown for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-8b57767df2e7ae7fda9e",
+            "line": 528,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R21 postFinanceEntry remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-9ebd174a7386fb759699",
+            "line": 528,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R21 postFinanceEntry remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-7b4672f6311976c0585b",
+            "line": 555,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R24 retireKnowledge remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-a85115c3f7c06ace9f3f",
+            "line": 555,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R24 retireKnowledge remains unknown for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-8ddfb225bd646ede7511",
+            "line": 581,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R29 disconnectChannel remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-654afe129d6eb23b7197",
+            "line": 598,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R35 hides approval in the demo without a live step-up capability"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-886551c5fb7890a2768d",
+            "line": 610,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R45 evaluateReorder remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-edacead5e5b932f04ca8",
+            "line": 610,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R45 evaluateReorder remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-704060327fe8ce32ec4e",
+            "line": 626,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R47 postGoodsReceipt remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-35cf9ce06def3b2c1f29",
+            "line": 626,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R47 postGoodsReceipt remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-e1df938e43231dbc386b",
+            "line": 647,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R48 postJournal remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-f7dcb0f915c9682eb872",
+            "line": 669,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-d0058fdb92343d450973",
+            "line": 669,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-b1e62f29dd9c4a9381f3",
+            "line": 694,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R50 closeAccountingPeriod remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-497ae8193f7d52efdf4b",
+            "line": 694,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R50 closeAccountingPeriod remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-110cd9a870a2edb36c9b",
+            "line": 728,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R56 archiveAccount remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-e0b95fa048243697fa3f",
+            "line": 728,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R56 archiveAccount remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-12b82ea1e7c230239bb8",
+            "line": 759,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R57 postOpeningBalance remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-948b2c5172cf58932df5",
+            "line": 759,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R57 postOpeningBalance remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "7b431dc716861464b744-45cd7de62baa95da7f7b",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-564ccbe076f162f499fc",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-ed0973f575c5d9f2d280",
+            "line": 242,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R08 archiveCustomerAddress remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-163575f97579ef6737e7",
+            "line": 269,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R11 archiveProduct remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-fdca68261e0a1df99e4e",
+            "line": 293,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R12 archiveCategory remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-7fe4ce2806ea4ab02c1a",
+            "line": 269,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R11 archiveProduct remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-b9198493ece1a1b0e2df",
+            "line": 293,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R12 archiveCategory remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-2ffb96ea2ca3e820feff",
+            "line": 315,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R15 createInventoryAdjustment remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-be3c4cbc3c28b853cd6e",
+            "line": 315,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R15 createInventoryAdjustment remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-817926ea97fb73f0e411",
+            "line": 337,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R06 sendMessage remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-eff3bea4925a3b7b7f93",
+            "line": 337,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R06 sendMessage remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-a7ae886069883a910510",
+            "line": 354,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 confirmOrder remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-85158779a4d85b18a8fb",
+            "line": 354,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 confirmOrder remains unknown for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-dfce8475566afc1da219",
+            "line": 378,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R04 pauseBot remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-cc3b222dbef4ee87d653",
+            "line": 418,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R52 controlAutomation remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-ca383102f250b4ee7a99",
+            "line": 435,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R40 testDevice remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-f4d8f7e5af1e59217279",
+            "line": 435,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R40 testDevice remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-561a3548d428853ce354",
+            "line": 458,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 payOrder remains unknown for accountant after a real order confirmation flow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-a76d60d635c82f4a3982",
+            "line": 475,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R19 handoverShipment remains unknown for warehouse from the order fulfillment journey"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-6bbe8bbe53521c4945e0",
+            "line": 492,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R42 handoverShipment remains unknown for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-3f7cd599bfc0e8e44bb0",
+            "line": 492,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R42 handoverShipment remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-2b20228b49494e2dd0b2",
+            "line": 510,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R26 pauseBot remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-9ae295bfca45d875350a",
+            "line": 510,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R26 pauseBot remains unknown for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-c5676db1f688678c03bc",
+            "line": 528,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R21 postFinanceEntry remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-1ab0f51288f8978014eb",
+            "line": 528,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R21 postFinanceEntry remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-6d105a614a984fdaad12",
+            "line": 555,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R24 retireKnowledge remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-608b20acfeaebfe39540",
+            "line": 555,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R24 retireKnowledge remains unknown for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-52934834701c3a4b8006",
+            "line": 581,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R29 disconnectChannel remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-e5df21487661805bb584",
+            "line": 598,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R35 hides approval in the demo without a live step-up capability"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-c1f21cdfbd977496bfab",
+            "line": 610,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R45 evaluateReorder remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-11ae64f37135de217c45",
+            "line": 610,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R45 evaluateReorder remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-f932d87b22c294571e15",
+            "line": 626,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R47 postGoodsReceipt remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-e1dc105c0e4e0a75c5ab",
+            "line": 626,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R47 postGoodsReceipt remains unknown for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-3383d16ac5a9821e0173",
+            "line": 647,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R48 postJournal remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-1743fd0a2aba9ea3b47a",
+            "line": 669,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-21a69eed3b932f9cac4d",
+            "line": 669,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R49 matchSettlement remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-aa454f3d7db1683b251c",
+            "line": 694,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R50 closeAccountingPeriod remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-e303a11515f9597a0155",
+            "line": 694,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R50 closeAccountingPeriod remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-5e3b523c36866a03fa4f",
+            "line": 728,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R56 archiveAccount remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-44471c311149f16fc663",
+            "line": 728,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R56 archiveAccount remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-41b2c37a883391378ea1",
+            "line": 759,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R57 postOpeningBalance remains unknown for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "7b431dc716861464b744-34e7757d4273c132e7fb",
+            "line": 759,
+            "titlePath": [
+              "UIC07 real UI command result for additional route-role pairs",
+              "R57 postOpeningBalance remains unknown for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/session-revocation.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "d52393ea1ee08ed8c82a-4472f13b8dce3117d51a",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "d52393ea1ee08ed8c82a-e52ed2040da1202719c6",
+            "line": 20,
+            "titlePath": [
+              "session.revoked SSE closes the stream and clears the active shop session"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe008-domain-final.json",
+      "sha256": "deb637e5bebcdd5ba7eacd73f4c0e336d3b7e7e1051e8d012d9563570faf2fdd",
+      "originalSha256": "deb637e5bebcdd5ba7eacd73f4c0e336d3b7e7e1051e8d012d9563570faf2fdd"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

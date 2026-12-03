@@ -1,0 +1,377 @@
+{
+  "taskId": "FE023",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Giữ input, focus error và lựa chọn xử lý; không chỉ lookup 100 dòng cho mọi dữ liệu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Version and focus errors, paged lookup, navigation/dirty dialog preservation and explicit discard. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 17,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "88f7353f3db709149b10fd4ec9e2bc62278ed98aacd419152b924766a7d83ab0"
+    },
+    {
+      "path": "tests/ui010-dialog-draft.spec.ts",
+      "sha256": "2d95b16b68d76baca05cd521868f0f8cec578f289b90666edb2d038084defbc0"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "states/fe023.spec.ts",
+      "title": "^FE023(?:\\.| )",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+            "line": 19,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 a dirty dialog keeps the form value until the user confirms discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+            "line": 37,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S03 a customer lookup loads the next cursor page without dropping earlier choices"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+            "line": 78,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 delayed requests show loading and failed refresh keeps a retry path"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+            "line": 111,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 unsaved shop settings are preserved when navigation switches shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+            "line": 129,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 a saved shop form resets its dirty baseline and reports success"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+            "line": 19,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 a dirty dialog keeps the form value until the user confirms discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+            "line": 37,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S03 a customer lookup loads the next cursor page without dropping earlier choices"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+            "line": 78,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 delayed requests show loading and failed refresh keeps a retry path"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+            "line": 111,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 unsaved shop settings are preserved when navigation switches shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-87b365119146817ad4ca",
+            "line": 129,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 a saved shop form resets its dirty baseline and reports success"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 5
+    },
+    {
+      "file": "ui010-dialog-draft.spec.ts",
+      "title": "^R54 (only blocks|preserves the create draft)",
+      "expected": {
+        "chromium": [
+          {
+            "id": "e8992c0f7d2295b1941a-b84e27a1ecea677fb214",
+            "line": 15,
+            "titlePath": [
+              "R54 only blocks navigation and close while the selected request kind differs from its opening value"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-a9b0fac998c890d60b56",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "e8992c0f7d2295b1941a-2fbbd9ef66e3d8077531",
+            "line": 15,
+            "titlePath": [
+              "R54 only blocks navigation and close while the selected request kind differs from its opening value"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-c3c5a0233fd6ceff3c74",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "^UI012 keyboard validation focuses",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: ui012-keyboard.spec.ts."
+  ]
+}

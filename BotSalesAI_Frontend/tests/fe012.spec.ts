@@ -140,9 +140,9 @@ test('FE012.AC01 editing lines invalidates quote and customer consent; a new quo
     await page.getByRole('button', { name: 'Lấy báo giá hiện tại' }).click();
     const firstQuoteEnvelope = await (await firstQuoteResponse).json();
     const firstQuoteId = firstQuoteEnvelope.data.id as string;
+    const firstConfirmation = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/customer-confirmations'));
     await page.getByRole('button', { name: 'Mô phỏng khách đồng ý báo giá' }).click();
-    const firstConfirmation = await page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/customer-confirmations'));
-    expect((await firstConfirmation.json()).data.quoteId).toBe(firstQuoteId);
+    expect((await (await firstConfirmation).json()).data.quoteId).toBe(firstQuoteId);
     await expect(page.getByText(/Đã ghi nhận bằng chứng/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Sửa đơn nháp' }).click();
@@ -160,9 +160,9 @@ test('FE012.AC01 editing lines invalidates quote and customer consent; a new quo
     expect(secondQuote.id).not.toBe(firstQuoteId);
     expect(secondQuote.orderVersion).toBeGreaterThan(firstQuoteEnvelope.data.orderVersion);
 
+    const confirmationResponse = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/customer-confirmations'));
     await page.getByRole('button', { name: 'Mô phỏng khách đồng ý báo giá' }).click();
-    const confirmationResponse = await page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/customer-confirmations'));
-    const confirmation = (await confirmationResponse.json()).data;
+    const confirmation = (await (await confirmationResponse).json()).data;
     expect(confirmation.quoteId).toBe(secondQuote.id);
 
     await setDemoControl(page, 'fault', 'slow');

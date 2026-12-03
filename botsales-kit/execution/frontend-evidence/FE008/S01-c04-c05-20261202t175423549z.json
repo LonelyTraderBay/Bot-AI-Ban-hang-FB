@@ -1,0 +1,43 @@
+{
+  "taskId": "FE008",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:43.398Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Quan hệ ID/tiền/trạng thái hợp lệ, dữ liệu tổng hợp và seed/clock/reset tái lập. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current schema-conforming seed catalogs, both shops/roles and deterministic reset. Required terminal evidence observed.  Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 2,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "scripts/test-domain.mjs",
+      "sha256": "52e700ef7dab4a37578c34521ca20f9a49d015f60b84e67d7660637a526e4501"
+    },
+    {
+      "path": "apps/web/src/mocks/database.ts",
+      "sha256": "879d29e4aa18b835c768f741d4c238f953154dec306d32081487eab265fb8b4d"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    }
+  ],
+  "sourceSnapshotSha256": "f763b9829d51ed743ce0bd68f49b283d2e88bdc28eecdee76b937f9f109af674",
+  "logFile": "execution/frontend-evidence/FE008/S01-c04-c05-20261202t175423549z.log",
+  "logSha256": "a641fcbf5d8110221d68fa8c8d6c491ce1a01c622331269ef2c82a41b79cceba"
+}

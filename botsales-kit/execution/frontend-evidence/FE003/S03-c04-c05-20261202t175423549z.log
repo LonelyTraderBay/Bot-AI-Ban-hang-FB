@@ -1,0 +1,178 @@
+{
+  "executedAt": "2026-12-02T17:54:32.203Z",
+  "receipt": "FE003.S03",
+  "command": "npm.cmd --script-shell=cmd.exe run verify + current preview full runs",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Test runner và config được nạp; testfail ghi CHƯA ĐẠT, không nhận gate PASS. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current Vitest/RTL/MSW/Playwright/a11y configs reviewed. Full per-engine JSON retains exact observed terminal results: [{\"expected\":783,\"skipped\":0,\"unexpected\":0,\"flaky\":0,\"duration\":2167888.759,\"completed\":783,\"errors\":0},{\"expected\":783,\"skipped\":0,\"unexpected\":0,\"flaky\":0,\"duration\":2915644.517,\"completed\":783,\"errors\":0}]. First failures remain auditable and do not get relabeled PASS.",
+  "sources": [
+    {
+      "path": "apps/web/vitest.config.ts",
+      "sha256": "55e2e7a9ecec1fd1319eed6c44556ad98362e4849524dafbb434114c2d8f9286"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "browser-runtime-identity.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "0bcc47a342e589447a03-b5fa5885897156c386d6",
+            "line": 3,
+            "titlePath": [
+              "browser context reports the major version of its actual supported browser binary"
+            ],
+            "result": null
+          }
+        ],
+        "firefox": [
+          {
+            "id": "0bcc47a342e589447a03-f02e5baf1f6ec0021547",
+            "line": 3,
+            "titlePath": [
+              "browser context reports the major version of its actual supported browser binary"
+            ],
+            "result": null
+          }
+        ]
+      }
+    },
+    {
+      "file": "accessibility/routes.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a07cfa0167fb674485e9-54d98ed7bb97b4e2086f",
+            "line": 106,
+            "titlePath": [
+              "contained action buttons do not animate between contrasting enabled and disabled color pairs"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-c03bfd37b56cd61f063d",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R01–R17"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-a74f4b3658f650731ecf",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R18–R34"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-7d33b07af131185ac9be",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R35–R51"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-64950754a8a0e0192845",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R52–R67"
+            ],
+            "result": null
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a07cfa0167fb674485e9-7d7c95850b10371bc267",
+            "line": 106,
+            "titlePath": [
+              "contained action buttons do not animate between contrasting enabled and disabled color pairs"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-dc568726a1816118b722",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R01–R17"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-5bf9e5fb384e21f01446",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R18–R34"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-2a9fa516324a8dd443e0",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R35–R51"
+            ],
+            "result": null
+          },
+          {
+            "id": "a07cfa0167fb674485e9-11e02b344d1c3c76849a",
+            "line": 41,
+            "titlePath": [
+              "all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo",
+              "R52–R67"
+            ],
+            "result": null
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

@@ -279,7 +279,7 @@ test('every shared React export has a resolved production consumer or an explici
             assert.ok(!zeroUseOwners.has(name), `${name} gained a production consumer; refresh its S14 lifecycle evidence and catalog`);
         }
     }
-    assert.equal(owners.size, 28, 'public consumer inventory must include all 28 component/composition exports');
+    assert.equal(owners.size, 30, 'public consumer inventory must include all 30 component/composition exports');
 });
 
 test('required UI evidence and regression gates remain wired to root verify and the active parent workflow', () => {

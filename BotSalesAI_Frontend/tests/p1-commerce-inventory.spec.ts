@@ -88,7 +88,7 @@ test('R19 loads combo options only when editing a draft', async ({ page }) => {
     expect(response.status()).toBe(200);
     expect(new URL(response.url()).searchParams.get('effective')).toBe('yes');
     expect((await response.json()).data).toEqual([]);
-    await expect(page.getByRole('dialog', { name: 'Sửa đơn nháp' }).getByRole('combobox', { name: 'Ưu đãi combo' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Sửa đơn nháp' }).getByRole('combobox', { name: 'Ưu đãi combo' })).toHaveText('Không áp dụng');
 });
 
 test('R65 filters refund records and opens their source documents on narrow screens', async ({ page }) => {
@@ -107,11 +107,29 @@ test('R65 filters refund records and opens their source documents on narrow scre
     expect(new URL(reply.url()).searchParams.get('kind')).toBe('refund');
     const row = content.getByRole('region', { name: 'Hàng đợi thu và hoàn tiền' }).getByRole('listitem').filter({ hasText: 'DH-DEMO-PAID-01' });
     await row.getByRole('button', { name: 'Xem chứng từ' }).click();
-    const detail = page.getByRole('dialog', { name: 'Chứng từ đơn DH-DEMO-PAID-01' });
+    const detail = page.getByRole('dialog', { name: 'Chứng từ đơn DH-DEMO-PAID-01 · Hoàn tiền', exact: true });
     await expect(detail.getByRole('link', { name: 'Mở đơn hàng' })).toHaveAttribute('href', shop + '/orders/DH-DEMO-PAID-01');
     await expect(detail.getByText('seed-returncase-10035')).toBeVisible();
     await expect(detail.getByText('seed-financeentry-10041')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('R65 identifies the collection and refund documents for the same order', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url + shop + '/finance/payment-reviews?q=DH-DEMO-PAID-01&stage=all');
+    const table = page.getByRole('table', { name: 'Hàng đợi thu và hoàn tiền' });
+    const rows = table.getByRole('row').filter({ hasText: 'DH-DEMO-PAID-01' });
+    await expect(rows).toHaveCount(2);
+
+    for (const review of [{ kind: 'Thu tiền', amountLabel: 'Phải thu' }, { kind: 'Hoàn tiền', amountLabel: 'Phải hoàn' }]) {
+        const row = rows.filter({ has: page.getByText(review.kind, { exact: true }) });
+        await row.getByRole('button', { name: 'Xem chứng từ', exact: true }).click();
+        const detail = page.getByRole('dialog');
+        await expect(detail).toHaveAccessibleName(`Chứng từ đơn DH-DEMO-PAID-01 · ${review.kind}`);
+        await expect(detail.getByText(review.amountLabel, { exact: true })).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(detail).toHaveCount(0);
+    }
 });
 
 test('R66 counts stock, submits, approves, and links the posted movement', async ({ page }) => {
@@ -135,6 +153,7 @@ test('R66 counts stock, submits, approves, and links the posted movement', async
     await expect(content.getByRole('cell', { name: /Đã ghi tồn/ })).toBeVisible();
     await content.getByRole('button', { name: 'Chi tiết phiên' }).click();
     const detail = page.getByRole('dialog', { name: /^Phiên stocktake-/ });
+    await expect(detail.getByText('Kho chính · dữ liệu tổng hợp · MAIN', { exact: true })).toBeVisible();
     await expect(detail.getByRole('row', { name: /DEMO-001.*8.*7.*-1/ })).toBeVisible();
     await expect(detail.getByRole('link', { name: 'Mở lịch sử theo phiên' })).toHaveAttribute('href', /\/inventory\/movements\?q=stocktake-/);
 });
@@ -174,6 +193,8 @@ test('R67 keeps outstanding stock in transit after a partial receipt and records
     await expect(content.getByRole('cell', { name: /Đã đóng thiếu/ })).toBeVisible();
     await content.getByRole('button', { name: 'Chi tiết phiếu' }).click();
     const detail = page.getByRole('dialog', { name: /^Phiếu stocktransfer-/ });
+    await expect(detail.getByText('Kho chính · dữ liệu tổng hợp · MAIN', { exact: true })).toBeVisible();
+    await expect(detail.getByText('Kho nhận P1 · P1-SECOND', { exact: true })).toBeVisible();
     await expect(detail.getByRole('row', { name: /DEMO-001.*3.*1.*0.*2/ })).toBeVisible();
     await expect(detail.getByRole('link', { name: 'Mở lịch sử theo phiếu' })).toBeVisible();
 });

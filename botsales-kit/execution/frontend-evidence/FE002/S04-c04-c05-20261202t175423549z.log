@@ -1,0 +1,53 @@
+{
+  "executedAt": "2026-12-02T17:54:29.667Z",
+  "receipt": "FE002.S04",
+  "command": "npm.cmd --script-shell=powershell.exe run setup",
+  "cwd": "<local-artifacts>\\fe002-patched-install\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Node/dependencies/lock/worker được kiểm trên máy thực; setup không ghi đè env đã có. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual setup generates 15 outputs and installed MSW worker hash matches the dependency; existing synthetic env unchanged. Separate canonical doctor command reports all 9 checks PASS.",
+  "sources": [
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "scripts/generate.mjs",
+      "sha256": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c"
+    },
+    {
+      "path": "apps/web/public/mockServiceWorker.js",
+      "sha256": "3e3b8fd4d49f22241f1782e15474251074ab5e9ad129fdffc8a3192630941ccc"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "fe002-patched-setup.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "5ac9fcb47869748be01457b2ea5a4a8ba1b0d55d775f3e6a3ed5ad9df37543a8",
+      "location": "local-only"
+    },
+    {
+      "name": "fe002-patched-doctor.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "8e2e804e6641f88f2fcec346c601a3696f5c611d0a237a3f4de6282b8c84f27c",
+      "location": "local-only"
+    },
+    {
+      "name": "fe002-patched-inputs.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "0fa1618494203a297b6446c2a5691d538b0f17563ab5261ee2990a2ae2f4a3bd",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

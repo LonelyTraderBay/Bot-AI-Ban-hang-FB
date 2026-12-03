@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Alert, Button, TextField } from '@mui/material';
+import { Alert, Button, TextField, Typography } from '@mui/material';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,13 +10,14 @@ import { useVersionedDraft, draftEqual } from '@/shared/model/versioned-draft';
 import { useDraftForm, markDraftClean } from '@/shared/model/dirty-drafts';
 import { codePointLength } from '@/shared/model/format';
 import { DraftConflict } from '@/shared/ui/draft-conflict';
-import { FormFields, ActionGroup } from '@/shared/ui/composition';
-import { Panel, QueryState, DataTable, Status, MutationButton, EditDialog, ConfirmDialog, ErrorNotice, LookupLoadMore } from '@/shared/ui/components';
+import { FormFields, ActionGroup, SectionGrid, SurfaceContent } from '@/shared/ui/composition';
+import { Panel, QueryState, Status, MutationButton, EditDialog, ConfirmDialog, ErrorNotice, LookupLoadMore } from '@/shared/ui/components';
 import { usePagedApi } from '@/shared/api/hooks';
 
 const limits={label:120,recipient:160,phone:40,line1:500,ward:120,district:120,province:120,postalCode:20,countryCode:2} as const;
 const labels={label:'Tên địa chỉ',recipient:'Người nhận',phone:'Điện thoại giao hàng',line1:'Địa chỉ chi tiết',ward:'Phường / xã',district:'Quận / huyện',province:'Tỉnh / thành phố',postalCode:'Mã bưu chính',countryCode:'Mã quốc gia'} as const;
 type Fields=Record<keyof typeof limits,string>;
+const fullRowFields: ReadonlySet<keyof Fields> = new Set(['label', 'line1', 'province']);
 const empty:Fields={label:'',recipient:'',phone:'',line1:'',ward:'',district:'',province:'',postalCode:'',countryCode:'VN'};
 function addressName(address:CustomerAddress) {return address.label || `Địa chỉ ${address.id}`;}
 function snapshot(address:CustomerAddress) {
@@ -37,7 +38,7 @@ function schemaFor(hidden:readonly string[]) {
 }
 
 export function AddressesPanel({customer}:{customer:Customer}) {
-    const {shop}=useScope(),canEdit=useCanWrite('customers.write');
+    const {shop,online}=useScope(),canEdit=useCanWrite('customers.write');
     const list=usePagedApi('listCustomerAddresses',{path:{customerId:customer.id},query:{limit:20}});
     const [open,setOpen]=useState(false),[selected,setSelected]=useState<CustomerAddress|null>(null),[archive,setArchive]=useState<CustomerAddress|null>(null),[success,setSuccess]=useState('');
     const detail=useApi('getCustomerAddress',{path:{customerId:customer.id,addressId:selected?.id||''}},open&&Boolean(selected));
@@ -67,18 +68,47 @@ export function AddressesPanel({customer}:{customer:Customer}) {
     return <Panel title="Địa chỉ khách hàng" bodyMode="inset" subtitle="Địa chỉ sửa sau không làm đổi snapshot của đơn đã xác nhận." action={<MutationButton permission="customers.write" disabled={!canCreate} onClick={()=>{setSelected(null);form.reset(empty);setOpen(true);}}>Thêm địa chỉ</MutationButton>}>
         {!canCreate&&<Alert severity="info">Quyền hiện tại che thông tin bắt buộc của địa chỉ; cần người có quyền phù hợp để tạo địa chỉ mới.</Alert>}
         {success&&<Alert severity="success" role="status">{success}</Alert>}
-        <QueryState query={list} pendingProfile="section">{list.data&&<>
-            <DataTable mobile={{ layout: 'cards', titleKey: 'name', summaryKeys: ['recipient', 'line', 'status'], actionKey: 'edit' }} label="Địa chỉ trong hồ sơ khách" rows={list.data.data} rowKey={address=>address.id} columns={[
-                {key:'name',label:'Địa chỉ',render:a=>addressName(a)},{key:'recipient',label:'Người nhận',render:a=>a.recipient||'Đã che theo quyền'},{key:'line',label:'Địa điểm',render:a=>a.line1||'Đã che theo quyền'},{key:'status',label:'Trạng thái',render:a=><Status value={a.status}/>},
-                {key:'edit',label:'Thao tác',render:a=>a.status==='active'?<ActionGroup><MutationButton permission="customers.write" onClick={()=>{setSelected(a);form.reset(snapshot(a).values);setOpen(true);}}>Sửa địa chỉ {addressName(a)}</MutationButton><MutationButton permission="customers.write" onClick={()=>setArchive(a)}>Ngừng dùng {addressName(a)}</MutationButton></ActionGroup>:'Lịch sử được giữ'},
-            ]}/><LookupLoadMore label="địa chỉ khách hàng" loadedCount={list.loadedCount} hasMore={list.hasMore} busy={list.isLoadingMore} onLoadMore={list.loadMore}/>
-        </>}</QueryState>
-        <EditDialog open={open} title={selected?`Sửa địa chỉ ${addressName(selected)}`:'Thêm địa chỉ'} busy={busy} onClose={()=>setOpen(false)} actions={<Button type="submit" form="address-editor" variant="contained" disabled={busy||blocked||!canEdit||(!selected&&!canCreate)||(Boolean(selected)&&!editor.dirty)}>Lưu địa chỉ</Button>}>
-            <ErrorNotice error={create.error||update.error||detail.error}/><DraftConflict editor={editor} labels={labels} busy={busy}/>
-            {hidden.length>0&&<Alert severity="info">Một số trường địa chỉ đang bị che và không được ghi lại. Địa chỉ mới thiếu thông tin giao hàng sẽ chưa dùng để xác nhận đơn.</Alert>}
-            <FormFields component="form" id="address-editor" noValidate ref={node=>{formRef.current=node;bindDraft(node);}} onSubmit={submit} data-draft-clean={!dirty?'true':undefined}>
-                {(Object.keys(limits) as (keyof Fields)[]).map(key=><TextField key={key} label={labels[key]} {...form.register(key)} disabled={busy||!canEdit||hidden.includes(key)} error={Boolean(form.formState.errors[key])} helperText={form.formState.errors[key]?.message}/>)}
-            </FormFields>
+        <QueryState query={list}>{list.data && <SurfaceContent role="region" aria-label="Địa chỉ trong hồ sơ khách">
+            {list.data.data.length ? <SurfaceContent role="list">
+                {list.data.data.map(address => <SurfaceContent key={address.id} role="listitem" bodyMode="compactControlOutlined">
+                    <ActionGroup justifyContent="space-between" alignItems="center">
+                        <Typography component="h3" variant="subtitle2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>{addressName(address)}</Typography>
+                        <Status value={address.status}/>
+                    </ActionGroup>
+                    <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
+                        {address.recipient || 'Đã che theo quyền'} · {address.line1 || 'Đã che theo quyền'}
+                    </Typography>
+                    {canEdit && address.status === 'active' && <ActionGroup>
+                        <Button size="small" aria-label={`Sửa địa chỉ ${addressName(address)}`} disabled={!online} onClick={() => {
+                            setSelected(address);
+                            form.reset(snapshot(address).values);
+                            setOpen(true);
+                        }}>Sửa địa chỉ</Button>
+                        <Button size="small" aria-label={`Ngừng dùng ${addressName(address)}`} disabled={!online} onClick={() => setArchive(address)}>
+                            Ngừng dùng
+                        </Button>
+                    </ActionGroup>}
+                </SurfaceContent>)}
+            </SurfaceContent> : <Typography role="status" color="text.secondary">Chưa có địa chỉ khách hàng.</Typography>}
+            <LookupLoadMore label="địa chỉ khách hàng" loadedCount={list.loadedCount} hasMore={list.hasMore} busy={list.isLoadingMore} onLoadMore={list.loadMore}/>
+        </SurfaceContent>}</QueryState>
+        <EditDialog open={open} title={selected ? 'Sửa địa chỉ' : 'Thêm địa chỉ'} busy={busy} onClose={() => setOpen(false)}
+            actions={<Button type="submit" form="address-editor" variant="contained"
+                disabled={busy || blocked || !canEdit || (!selected && !canCreate) || (Boolean(selected) && !editor.dirty)}>Lưu địa chỉ</Button>}>
+            <SurfaceContent>
+                <ErrorNotice error={create.error || update.error || detail.error}/>
+                <DraftConflict editor={editor} labels={labels} busy={busy}/>
+                {hidden.length > 0 && <Alert severity="info">Một số trường địa chỉ đang bị che và không được ghi lại. Địa chỉ mới thiếu thông tin giao hàng sẽ chưa dùng để xác nhận đơn.</Alert>}
+                <FormFields component="form" id="address-editor" noValidate ref={node => { formRef.current = node; bindDraft(node); }}
+                    onSubmit={submit} data-draft-clean={!dirty ? 'true' : undefined}>
+                    <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                        {(Object.keys(limits) as (keyof Fields)[]).map(key => <TextField key={key} size="small" fullWidth
+                            label={labels[key]} {...form.register(key)} disabled={busy || !canEdit || hidden.includes(key)}
+                            error={Boolean(form.formState.errors[key])} helperText={form.formState.errors[key]?.message}
+                            sx={[fullRowFields.has(key) && { gridColumn: '1 / -1' }]}/>)}
+                    </SectionGrid>
+                </FormFields>
+            </SurfaceContent>
         </EditDialog>
         <ConfirmDialog open={Boolean(archive)} title="Ngừng dùng địa chỉ" confirmLabel="Ngừng dùng địa chỉ" description={`Địa chỉ ${archive?addressName(archive):''} của ${customer.displayName} không còn dùng cho đơn mới. Snapshot trong đơn đã xác nhận và lịch sử vẫn được giữ.`} requireReason busy={remove.pending} error={remove.error} onClose={()=>setArchive(null)} onConfirm={async reason=>{if(!archive)return;await remove.execute({path:{customerId:customer.id,addressId:archive.id},body:{expectedVersion:archive.version,reason}});setSuccess(`Đã ngừng dùng địa chỉ ${addressName(archive)}.`);}}/>
     </Panel>;

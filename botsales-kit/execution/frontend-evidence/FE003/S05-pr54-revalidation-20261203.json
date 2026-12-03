@@ -1,0 +1,40 @@
+{
+  "taskId": "FE003",
+  "stepId": "S05",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "expected": "Có handoff tái hiện checks; không ghi CI PASS khi chưa có run. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Reviewed current local handoff for immutable artifact, exact scope and both supported browsers. Final acceptance remains separately recorded by the owner.",
+  "command": "Review final handoff, exact C04 repro commands and current report",
+  "commandId": null,
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 3,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "evidence/REPORT.md",
+      "sha256": "02f1002a657fcd0cdc7d0d594524eb052c4b14407de52c61ab1a3c1fb47034e8"
+    },
+    {
+      "path": "docs/CONTINUE_FRONTEND.md",
+      "sha256": "1174adfa155464dbdd0df885406d9cc3c467ad8463bd51420a424467b867cfd0"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE003/S05-pr54-revalidation-20261203.log",
+  "logSha256": "4f1e56403c47e03d124136f2909e97de69453889eaf983033f0c4127116bac34",
+  "sourceSnapshotSha256": "8f12c3e7ac88368f29c90dea60b95a350f529e312c5755c12d6aef094e6710a6"
+}

@@ -1,0 +1,181 @@
+{
+  "executedAt": "2026-12-02T17:54:44.236Z",
+  "receipt": "FE008.S02",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "UI dùng cùng transport; không fixture trong JSX hoặc mock fallback live. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current canonical HTTP registry, schema-valid paging, stale/unknown outcomes and production exclusion. Required terminal evidence observed. Browser cases selected=8. Simulator and HTTP/SSE named outcome count=123.",
+  "sources": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "229b5dcabda8a75df09d69f7453bbc3c6f4c4238561586cc36ee66a3f5a0585c"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "344afc20533af1041f13cd1ee638a4c8d0b774af56267e37a0e1c5b220c70d7a"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "catalog create uses|live mode reports",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-87e78f5622725fb63e4e",
+            "line": 36,
+            "titlePath": [
+              "catalog create uses the HTTP mock and successful save clears the draft guard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-b739fea83e961312bbbf",
+            "line": 292,
+            "titlePath": [
+              "live mode reports an unavailable session API without enabling mock data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-46206a447e8ee3a88c4f",
+            "line": 36,
+            "titlePath": [
+              "catalog create uses the HTTP mock and successful save clears the draft guard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "60aee255112e33b2be9f-4232c65a38d58529d73e",
+            "line": 292,
+            "titlePath": [
+              "live mode reports an unavailable session API without enabling mock data"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "synthetic API|production artifact",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-1b893c04986e2c39f112",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-d42c2adf9d7b4d9b4159",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-a6436451eed731bbb1ac",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-09fb4cdb66f546158a09",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "fe008-domain-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "f9f4580fc7419f9d697f9984de3b02a5e71469c4573331ae45938adc8ff5b27e",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

@@ -1,0 +1,226 @@
+{
+  "taskId": "FE008",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Hai test/shops không rò trạng thái; production không kích hoạt mock; không nhận simulator là backend. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual domain reset and terminal browser isolation/mock exclusion. Required terminal evidence observed. Browser cases selected=10. Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 11,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "tests/session/demo-worker-startup.spec.ts",
+      "sha256": "df0a4f668acfcb683b80750435a8a1feaa6cd50a96cdb79bf31371be84be1b15"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "session/demo-worker-startup.spec.ts",
+      "title": "isolated across concurrent contexts|startup explains",
+      "expected": {
+        "chromium": [
+          {
+            "id": "45100dbb874e938c8229-db8a1026f7a792ac56ea",
+            "line": 173,
+            "titlePath": [
+              "demo worker remains isolated across concurrent contexts and reloads"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "45100dbb874e938c8229-5906b1d0d75bc1bf8506",
+            "line": 206,
+            "titlePath": [
+              "demo startup explains the required setup when the browser blocks Service Workers"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "45100dbb874e938c8229-f94fcbd1a37e2b5ed235",
+            "line": 173,
+            "titlePath": [
+              "demo worker remains isolated across concurrent contexts and reloads"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "45100dbb874e938c8229-fa5bfdbc231504fe98ba",
+            "line": 206,
+            "titlePath": [
+              "demo startup explains the required setup when the browser blocks Service Workers"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "session/demo-preview-runtime.spec.ts",
+      "title": "isolate role state",
+      "expected": {
+        "chromium": [
+          {
+            "id": "5dc3bf2c8a1dabeb9454-6c85dbddc350c0490569",
+            "line": 15,
+            "titlePath": [
+              "built demo borrowers retain their owner and isolate role state between pages"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "5dc3bf2c8a1dabeb9454-6079eb1bffeb106077b9",
+            "line": 15,
+            "titlePath": [
+              "built demo borrowers retain their owner and isolate role state between pages"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "artifacts/demo-preview.spec.ts",
+      "title": "production artifact|synthetic API",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-1b893c04986e2c39f112",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-d42c2adf9d7b4d9b4159",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8f7f55c27814e4fdaf0f-a6436451eed731bbb1ac",
+            "line": 40,
+            "titlePath": [
+              "the built demo artifact serves the React UI and synthetic API through preview"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8f7f55c27814e4fdaf0f-09fb4cdb66f546158a09",
+            "line": 139,
+            "titlePath": [
+              "the production artifact contains neither the mock worker asset nor MSW fixtures/runtime"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log",
+      "sha256": "8e9422378e2be652544aa20e1bcc1a86d26598d7e2c0362279523d5a626d689f",
+      "originalSha256": "462cecd66c966bd230b6b759c00f14f465da25d4ad390223167ce7bb1b32d50f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe008-domain-final.json",
+      "sha256": "deb637e5bebcdd5ba7eacd73f4c0e336d3b7e7e1051e8d012d9563570faf2fdd",
+      "originalSha256": "deb637e5bebcdd5ba7eacd73f4c0e336d3b7e7e1051e8d012d9563570faf2fdd"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

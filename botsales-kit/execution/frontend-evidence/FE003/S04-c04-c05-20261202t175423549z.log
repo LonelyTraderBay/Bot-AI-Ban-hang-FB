@@ -1,0 +1,53 @@
+{
+  "executedAt": "2026-12-02T17:54:32.788Z",
+  "receipt": "FE003.S04",
+  "command": "npm.cmd --script-shell=cmd.exe run verify / test:evidence + progress validate/status/next",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Evidence sai scope/thiếu log/hash bị từ chối; cấu trúc đúng không thay review coverage. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Canonical CLI validate/status/next reproduced baseline data and 11/11 validator fixtures explicitly reject stale/source-path/log/nonzero/fake-baseline provenance. Checked exact command strings registered for scoped install/CI/verify/unit. Local proof kept distinct from hosted.",
+  "sources": [
+    {
+      "path": "scripts/validate-ui-evidence.mjs",
+      "sha256": "48f9bc2187d4ec07eb651bf622621e476f3afddb5c26cd4c4f65f2b01a505d91"
+    },
+    {
+      "path": "tests/ui-evidence-validator.test.mjs",
+      "sha256": "af7ffc03ec97691f04a634f4b53a815d12509f272389252e9152ba4ded4530df"
+    },
+    {
+      "path": "botsales-kit/scripts/progress.mjs",
+      "sha256": "e8ec5daefa29d9770cf18caf592043fe74f98dc2d5e000ee7f0c5f8267a6f228"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-evidence/README.md",
+      "sha256": "e49e39b5c988291470f65054de96d9150437fe496076d8d1929187dbea749cad"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "name": "fe001-tracker-intake.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "64489e80c6ff5045b029fbc321388cfb658eb746a30412646d07e33fef423c2a",
+      "location": "local-only"
+    },
+    {
+      "name": "fe003-validator-fixtures.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a86b901afa4ad097ebdc580fda9713ec6beefa218e48365663a7cd094d02a0f6",
+      "location": "local-only"
+    },
+    {
+      "name": "fe001-intake-source-review.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "9fa95cdc2beee823efcdf76f6f4d556e1ead0f4ec2612efd058b4f282a169d54",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

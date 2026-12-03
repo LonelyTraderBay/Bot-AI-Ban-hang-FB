@@ -1,0 +1,64 @@
+{
+  "taskId": "FE002",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Không đổi major/stack ngoài lỗi tương thích được chứng minh; không ghi latest. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Actual isolated lock and dependency tree reviewed with Node v24.22.3 and npm 11.17.0; lock SHA-256 0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64.",
+  "command": "node --version; npm.cmd --version; inspect installed tree in isolated lockfile copy",
+  "commandId": null,
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 3,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "cde76ca04e048c3eba070a2c0dfcf5b723cf6014eab177157096b924f24ec4ca"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe001-intake-source-review.json",
+      "sha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d",
+      "originalSha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-install-inputs.json",
+      "sha256": "b94f4463198e379acfb55a061d36f647256f5a4b1475a3d87d0cbc9325ed806e",
+      "originalSha256": "663e107c77be7011a6acf459be9d280e72a9a7dd58cdc6923391c18bb4489b4f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-dependency-tree.json",
+      "sha256": "81b0c4c5eb0d02ee398ee02d5cf7f67a92c59506cf2366108e35f8bfa7836ddc",
+      "originalSha256": "81b0c4c5eb0d02ee398ee02d5cf7f67a92c59506cf2366108e35f8bfa7836ddc"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-dependency-tree.json.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

@@ -1,0 +1,39 @@
+{
+  "taskId": "FE006",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:41.549Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Keyboard/zoom hỗ trợ thật; trạng thái không chỉ phân biệt bằng màu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Native Chrome page zoom + Firefox text-only at 200% and actual keyboard/reflow/focus/forced-color/reduced-motion. Required terminal evidence observed. Browser cases selected=44.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 45,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "2c1564843e3bb088090fa20a3fd6e4f8ead2fca23cbef067172cd8cace6f5ace"
+    },
+    {
+      "path": "tests/design/browser-audit.mjs",
+      "sha256": "7f33eeaa63508c91e49a80d5bb52a605f659184aa6409339d467369bc351f21b"
+    }
+  ],
+  "sourceSnapshotSha256": "e2336cca131a42773a042754b361710117ba73146fed2c1d702903e8c174a9fe",
+  "logFile": "execution/frontend-evidence/FE006/S03-c04-c05-20261202t175423549z.log",
+  "logSha256": "56202c64a255b1405beeb035ca1e11cdac339dbd13c53dab7f9cbf4eaac87ea4"
+}

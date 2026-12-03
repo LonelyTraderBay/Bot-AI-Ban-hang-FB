@@ -1,0 +1,91 @@
+{
+  "taskId": "FE027",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:56:33.927Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Mỗi yêu cầu UI có case/test/evidence hoặc gap rõ; không thiếu các luồng nhiều dòng/partial. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "UAT matrix cross-checks every route and feature with current case IDs or stated coverage gaps. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "commandId": "e2e-c04-preview-20261203",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 23,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "795177187783f282dfb9d56e2e28252d898656bbc0a92031578df3161bb0eb0d"
+    },
+    {
+      "path": "tests/pilot-shipping-exceptions.spec.ts",
+      "sha256": "d5363ff496464b748c882270bf3f05a3c537aae34bacd54030607b07507fc701"
+    },
+    {
+      "path": "tests/p1-commerce-inventory.spec.ts",
+      "sha256": "3d8a119b5eaa0d3f1afced8eaa4ae16244b1cb7e07ece61adc76cecc8eb0dafe"
+    }
+  ],
+  "sourceSnapshotSha256": "c34759cd507c939009ec67fc0c8e3600dc3ee1b8f440227ec62c1f47ecc1c362",
+  "logFile": "execution/frontend-evidence/FE027/S01-c04-c05-20261202t175423549z.log",
+  "logSha256": "c784f8709893afce912d6f6297f898383d65cbd2459544eeca8cc1c4b3c35066"
+}

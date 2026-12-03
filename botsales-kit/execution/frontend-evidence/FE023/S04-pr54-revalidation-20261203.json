@@ -1,0 +1,66 @@
+{
+  "taskId": "FE023",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Route/shop/dialog transitions không mất input âm thầm; text/labels nhất quán tiếng Việt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Targeted fixture transitions and exact Vietnamese keys and visible accessible labels. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 35,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "88f7353f3db709149b10fd4ec9e2bc62278ed98aacd419152b924766a7d83ab0"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: ui012-keyboard.spec.ts."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE023/S04-pr54-revalidation-20261203.log",
+  "logSha256": "8c2f45a4fe6e11d70b18ad28de95da3c6534345f28c8aa7552eaa2c100bd2530",
+  "sourceSnapshotSha256": "bac3359e46e10fd2d4f372c45e2d6405c37139277f1c8b14d230a356fc45170a"
+}

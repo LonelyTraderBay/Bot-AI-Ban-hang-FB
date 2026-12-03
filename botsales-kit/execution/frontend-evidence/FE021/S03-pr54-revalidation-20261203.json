@@ -1,0 +1,70 @@
+{
+  "taskId": "FE021",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Luồng âm giữ dữ liệu người dùng và hiện lý do phù hợp; không hành động vượt allowedActions hoặc báo thành công giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Denied/invalid/empty/conflict export, ambiguous results, missing finance permission, no AI write, bounded large fixture. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 21,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "fa0b6547c3b7a07d374ad15e848a199102e79c7eb28187fd8b6db3bc3a2523f7"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "scopeLimits": [
+    "These scoped cases include explicit source/dev fixtures in the preview suite: fe015.spec.ts."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE021/S03-pr54-revalidation-20261203.log",
+  "logSha256": "2edeabf978ec521db8b56b0b9e02ff3bae2407d629fd3c1a02f68c2f109d6eca",
+  "sourceSnapshotSha256": "de080c8152a9b54da25fe7c6da9aeb91d4fee99bc8ad0016cad326020f2a772a"
+}

@@ -35,6 +35,7 @@ export const theme = createTheme({
                 root: { minHeight: tokens.layout.touchTarget, borderRadius: tokens.radius.control, '&.Mui-focusVisible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset }, '&.MuiButton-contained': { transition: 'none' }, '&.MuiButton-contained.Mui-disabled': { color: colors.textPrimary, backgroundColor: colors.raised, opacity: 1, boxShadow: 'none' } }, sizeSmall: { fontSize: tokens.fontSizes.buttonCompact }, containedPrimary: { '&:hover': { backgroundColor: colors.accentHover }, '&:active': { backgroundColor: colors.accentPressed } }, outlined: { borderColor: colors.borderControl }
             } },
         MuiIconButton: { styleOverrides: { root: { minWidth: tokens.layout.touchTarget, minHeight: tokens.layout.touchTarget, '&.Mui-focusVisible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } } } },
+        MuiCheckbox: { styleOverrides: { root: { minWidth: tokens.layout.touchTarget, minHeight: tokens.layout.touchTarget } } },
         MuiListItemButton: { styleOverrides: { root: { '&.Mui-focusVisible': { outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: tokens.focusRing.controlOffset } } } },
         MuiPaper: { defaultProps: { elevation: tokens.elevation.flat }, styleOverrides: { root: { backgroundImage: 'none' }, outlined: { borderColor: colors.borderDecorative } } },
         MuiAvatar: { styleOverrides: { root: { minWidth: `calc(${tokens.lineHeights.body}em + ${tokens.space.xs}px)`, minHeight: `calc(${tokens.lineHeights.body}em + ${tokens.space.xs}px)` } } },
@@ -55,7 +56,12 @@ export const theme = createTheme({
         MuiDialog: { styleOverrides: { paper: { border: `1px solid ${colors.borderDecorative}`, borderRadius: tokens.radius.dialog } } },
         MuiBackdrop: { styleOverrides: { root: { backgroundColor: colors.overlay }, invisible: { backgroundColor: 'transparent' } } },
         MuiTooltip: { styleOverrides: { tooltip: { fontSize: tokens.fontSizes.meta, backgroundColor: colors.elevated } } },
-        MuiMenuItem: { styleOverrides: { root: { minHeight: tokens.layout.touchTarget, whiteSpace: 'normal', overflowWrap: 'anywhere', '&.Mui-selected': { backgroundColor: colors.selected }, '&.Mui-selected:hover': { backgroundColor: colors.hover } } } },
+        MuiMenuItem: { styleOverrides: { root: {
+            // Keep the shared target above MUI's responsive and dense size rules.
+            '&.MuiMenuItem-root': { minWidth: tokens.layout.touchTarget, minHeight: tokens.layout.touchTarget },
+            whiteSpace: 'normal', overflowWrap: 'anywhere',
+            '&.Mui-selected': { backgroundColor: colors.selected }, '&.Mui-selected:hover': { backgroundColor: colors.hover },
+        } } },
         MuiTab: { styleOverrides: { root: { textTransform: 'none', minHeight: tokens.space.xxxl } } },
     },
 });

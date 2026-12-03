@@ -1,0 +1,102 @@
+{
+  "taskId": "FE012",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Both engines exercise named order and return cases plus mobile and axe. Address CRUD now belongs to the customer route; order draft chooses returned canonical IDs. Terminal cases passed 44/44.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 44,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/orders/index.tsx",
+      "sha256": "700e93a6ad78421a3ada8fd854ca15d580ba8adc5786668a1c0e5ada1444b91a"
+    },
+    {
+      "path": "apps/web/src/modules/orders/draft-form.tsx",
+      "sha256": "3ad86ba58680bc09b2ff1815ea2d82a1867e43ae149e92e8eb1f06d69d7d1804"
+    },
+    {
+      "path": "apps/web/src/modules/orders/returns.tsx",
+      "sha256": "dbb432fea00ac23552af851bb31651b278d5b3a381f4d5836796a38dc54a32be"
+    },
+    {
+      "path": "apps/web/src/mocks/orders.ts",
+      "sha256": "12816479df04a02354ea99a971e3fde00c05c503a73bcd9bfb0bace79a926803"
+    },
+    {
+      "path": "apps/web/src/mocks/fulfillment.ts",
+      "sha256": "95e3bc0fb55193ef48f86f4386a15686ecc1372ad2969053411f09f711ddc5eb"
+    },
+    {
+      "path": "apps/web/src/mocks/shipping-policy.ts",
+      "sha256": "382c33e879c7179dc717c42b71b4ed0f476f1ca261fda1d850d57eac61de62d3"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "b9611c7110aaf1b4ec2a5ea050a0162da356a393d98c5d3914cd9b4298c6e2a3"
+    },
+    {
+      "path": "tests/fe012.spec.ts",
+      "sha256": "c7ff3011012bb160dbaf78ac16a477b352c640d57fa5f70a27e491b9a678532a"
+    },
+    {
+      "path": "tests/ui-order-parity.spec.ts",
+      "sha256": "747da2e2cfc66692e3c7f3ff114bba9a8c35f5cdaea899054a53bd8ed482f5ab"
+    }
+  ],
+  "scopeLimits": [
+    "Quote/approval version, amount and resubmit behaviors are tested via synthetic HTTP. R18 now reads promotions. The draft form uses canonical existing address choices. This mapping does not prove a custom HTTP 428 UI fixture unless separately bound to an exact passing case."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE012/S05-pr54-revalidation-20261203.log",
+  "logSha256": "e13492a3dca81342f53edd3396e19d8531ab0ae62cc8fd8e7dee2d635a9144f8",
+  "sourceSnapshotSha256": "a14cdb6d5a4142ece407d3209ccaaf1b7996dac5666cf4a07a4ff1ae3be79f31"
+}

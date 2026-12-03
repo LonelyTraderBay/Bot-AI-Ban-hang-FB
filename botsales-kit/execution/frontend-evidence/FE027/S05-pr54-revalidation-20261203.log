@@ -1,0 +1,192 @@
+{
+  "taskId": "FE027",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Báo cáo UAT phân biệt executed tests với owner acceptance pending; frontend mock đủ là phạm vi đã duyệt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Technical UAT handoff, scope and explicit outstanding owner approval. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 6,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "README.md",
+      "sha256": "08673b312bb0c6ae8c21a60485fa12080219d3e98c776b0c7b65cb9b514c7415"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "0bc5836243b40ce12997d4808b04c1f6715d2232f95e9097d7b4a5f507201020"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "87da490b588469feac7d76fb16c451ff2e2af0eed370edca38c681dae91813e6"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "31de67e1064a96c24bdb4d3d306e9a66697c2ca36e83807d1fef180334ebd4e8"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/browser-runtime-identity.spec.ts",
+      "sha256": "cd6e58440c917a42aa5bd8639a38a9e68daebc3ee4e5021f1591b2d65af2e9af"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "^all canonical routes render inside the real React demo application$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-e550392690cd96e25fd6",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-e7eeccdd05436a33f182",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "browser-runtime-identity.spec.ts",
+      "title": "^browser context reports the major version of its actual supported browser binary$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "0bcc47a342e589447a03-b5fa5885897156c386d6",
+            "line": 3,
+            "titlePath": [
+              "browser context reports the major version of its actual supported browser binary"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "0bcc47a342e589447a03-f02e5baf1f6ec0021547",
+            "line": 3,
+            "titlePath": [
+              "browser context reports the major version of its actual supported browser binary"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe021-fe028.md",
+      "sha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d",
+      "originalSha256": "67a13a5fa2f2dc0f5fedf6512ea0b61a333525ae3bfe37bc53c5f28e54a4284d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/HANDOFF.md",
+      "sha256": "49ebea6f6418aa147ea682cb095861857c41c548dea418319447f003275d983f",
+      "originalSha256": "49ebea6f6418aa147ea682cb095861857c41c548dea418319447f003275d983f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-before.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-inputs-after.json",
+      "sha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13",
+      "originalSha256": "5064eaad99ef11aa77bff203345ba55fdbc7a915c714232096c58cc0c1702b13"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-browser-summary.json",
+      "sha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911",
+      "originalSha256": "60724e0cb91f98bda4f076cb4922dbb2857caa870e0966913ff9cdbccd066911"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-0-inventory.json",
+      "sha256": "aebda3f3fe6c61459c108868ffec8314d5f9dddc2635d1c2e6c3f8b34b4b544d",
+      "originalSha256": "1668adb2058307644515fa79d739999f20ded0d7acce6b92be752ae7490cffa5"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/firefox-0-inventory.json",
+      "sha256": "be2b5d6869d34d766ee2f865410edb3007de7044a7e3f320dcdab1d9c39f8d30",
+      "originalSha256": "e3657c4b9b751796ec47296aea94cf89f5dd9a0f58d0e872c72cafb47ec08773"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/chromium-preview-primary-command.json",
+      "sha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7",
+      "originalSha256": "172cca4fd5b4a9be6c6258dc5ac602cdc2defa3f39383d01ef4d6e84144272c7"
+    }
+  ],
+  "scopeLimits": [
+    "Owner approval pending unless separately recorded by the owner.",
+    "These scoped cases include explicit source/dev fixtures in the preview suite: frontend.spec.ts."
+  ]
+}

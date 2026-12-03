@@ -2,16 +2,17 @@ import { useListReturn } from '@/shared/model/list-return';
 import { ActionGroup, FormFields, PageSections, SectionGrid } from '../../shared/ui/composition';
 import { useEffect, useState } from 'react';
 import { visualSx } from '@/shared/ui/visual';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Stack, Tab, Tabs, TextField, Typography } from '@mui/material';
 import type { OrderQuote, CustomerConfirmationRequest, CustomerConfirmation } from '@botsales/contracts';
 import { schemaCatalog } from '@botsales/contracts';
 import { ApiError } from '@/shared/api/errors';
 import { useApi, useCommand } from '@/shared/api/hooks';
+import { referenceLabel } from '@/shared/api/reference-label';
 import { useScope, useCan } from '@/shared/model/scope';
-import { useListQuery } from '@/shared/model/filters';
+import { currentSearchParams, useListQuery } from '@/shared/model/filters';
 import { labels } from '@/shared/model/labels';
-import { codePointLength, dateTime } from '@/shared/model/format';
+import { codePointLength, dateTime, productNameWithoutSku } from '@/shared/model/format';
 import { PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, Amount, MutationButton, EditDialog, ErrorNotice, ConfirmDialog, RouteLink, DetailLine, CopyableCode } from '@/shared/ui/components';
 import { layoutSx } from '@/shared/ui/layout';
 import { DraftForm } from './draft-form';
@@ -30,20 +31,35 @@ function OrderCustomerName({ customerId }: { customerId: string }) {
     const customer = useApi('getCustomer', { path: { customerId } });
     return <>{customer.data?.data.displayName || `Mã khách hàng: ${customerId}`}</>;
 }
+
+function OrderWarehouseName({ warehouseId }: { warehouseId: string }) {
+    const warehouse = useApi('getWarehouse', { path: { warehouseId } });
+    const record = warehouse.data?.data;
+    return referenceLabel('kho', warehouse, record && (record.name + ' · ' + record.code));
+}
+
 export function OrdersPage() {
     const { shop } = useScope();
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const canReadCustomers = useCan('customers.read');
     const canReadDrafts = useCan('conversations.read');
     const [params, setParams] = useSearchParams();
     const active = canReadDrafts && params.get('tab') === 'drafts';
+    const customerScoped = !active && Boolean(params.get('customerId'));
     const list = useApi('listOrders', { query: useListQuery('listOrders') }, !active);
     const drafts = useApi('listConversationOrderDrafts', { query: useListQuery('listConversationOrderDrafts', 'draftCursor') }, active);
     return <>
-        <PageHeader title="Đơn hàng"
-            primaryAction={<MutationButton permission="orders.write" variant="contained" appearance="compactFace" onClick={() => navigate(`/s/${shop.id}/orders/new`)}>Tạo đơn hàng</MutationButton>} />
+        <PageHeader title="Đơn hàng" subtitle={customerScoped ? 'Đang lọc theo khách hàng.' : undefined}
+            primaryAction={<MutationButton permission="orders.write" variant="contained" appearance="compactFace" onClick={() => navigate(`/s/${shop.id}/orders/new`)}>Tạo đơn hàng</MutationButton>}
+            actions={customerScoped ? <Button size="small" onClick={() => setParams(current => {
+                const next = new URLSearchParams(current);
+                next.delete('customerId');
+                next.delete('cursor');
+                return next;
+            })}>Bỏ lọc khách</Button> : undefined} />
         {canReadDrafts && <Tabs aria-label="Nhóm đơn hàng" value={active ? 'drafts' : 'orders'} onChange={(_, value: string) => {
-            const next = new URLSearchParams(params);
+            const next = currentSearchParams(params, pathname);
             if (value === 'drafts') next.set('tab', value);
             else next.delete('tab');
             setParams(next);
@@ -59,7 +75,7 @@ export function OrdersPage() {
                         { key: 'updated', label: 'Lần lưu gần nhất', render: row => dateTime(row.savedAt, shop.timezone) },
                         { key: 'action', label: 'Hội thoại', render: row => <RouteLink to={`/s/${shop.id}/inbox/${encodeURIComponent(row.conversationId)}?view=order-draft`}>Mở hội thoại</RouteLink> },
                     ]} />
-                <Pager page={drafts.data.page} cursorParam="draftCursor" />
+                <Pager page={drafts.data.page} cursorParam="draftCursor" siblingCursorParams={['cursor']} />
             </>}</QueryState>
         </Panel> : <Panel>
             <Toolbar operation="listOrders" placeholder="Tìm mã đơn hoặc khách hàng…" filterGroup={{ label: 'Bộ lọc đơn hàng', presentation: 'dialog', filters: [
@@ -87,7 +103,7 @@ export function OrdersPage() {
                         { key: 'total', label: 'Tổng tiền', align: 'right', render: order => <Amount value={order.total}/> },
                         { key: 'action', label: 'Thao tác', render: order => <RouteLink to={`/s/${shop.id}/orders/${encodeURIComponent(order.id)}`}>Xem đơn</RouteLink> },
                     ]} />
-                <Pager page={list.data.page}/>
+                <Pager page={list.data.page} siblingCursorParams={['draftCursor']} />
             </>}</QueryState>
         </Panel>}
     </>;
@@ -111,6 +127,8 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
     const order = get.data?.data;
     const canReadConversations = useCan('conversations.read');
     const canReadCustomers = useCan('customers.read');
+    const canReadInventory = useCan('inventory.read');
+    const canReadFulfillment = useCan('fulfillment.read');
     const [revealedOrderId, setRevealedOrderId] = useState<string | null>(null);
     const fullOrderId = order?.id ?? orderId;
     const revealOrderId = fullOrderId.length > 24;
@@ -127,8 +145,11 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
     const [serverOffsetMs, setServerOffsetMs] = useState(0);
     const synchronizeApiTime = (asOf: string) => {
         const apiTime = Date.parse(asOf);
-        if (Number.isFinite(apiTime))
-            setServerOffsetMs(apiTime - nowMs);
+        if (Number.isFinite(apiTime)) {
+            const receivedAt = Date.now();
+            setNowMs(receivedAt);
+            setServerOffsetMs(apiTime - receivedAt);
+        }
     };
     useEffect(() => {
         if (!quote)
@@ -199,18 +220,28 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
             </Box>)}
         </SectionGrid>
     </Panel>
-    <SectionGrid columns={{ xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' }}>
-        <Panel title="Khách và giao hàng" bodyMode="inset">
-            <DetailLine label="Khách">{canReadCustomers
-                ? <RouteLink to={`/s/${shop.id}/customers/${encodeURIComponent(order.customerId)}`}><OrderCustomerName customerId={order.customerId}/></RouteLink>
-                : `Mã khách hàng: ${order.customerId}`}</DetailLine>
+    <SectionGrid alignItems="start" columns={{ xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' }}>
+        <Panel title="Khách và giao hàng" bodyMode="inset" action={canReadCustomers &&
+            <ActionGroup justifyContent={{ xs: 'flex-start', sm: 'flex-end' }}>
+                <RouteLink to={`/s/${shop.id}/customers/${encodeURIComponent(order.customerId)}`}>
+                    <Box component="span" sx={{ minWidth: 0, overflowWrap: 'anywhere', textAlign: 'start' }}>
+                        <OrderCustomerName customerId={order.customerId}/>
+                    </Box>
+                </RouteLink>
+            </ActionGroup>}>
+            {!canReadCustomers && <DetailLine label="Khách">{`Mã khách hàng: ${order.customerId}`}</DetailLine>}
             <DetailLine label="Địa chỉ">{order.shippingAddressSnapshot
                 ? [order.shippingAddressSnapshot.label, order.shippingAddressSnapshot.recipient, order.shippingAddressSnapshot.line1, order.shippingAddressSnapshot.province].filter(Boolean).join(' · ')
                 : (order.shippingAddressId ? `Mã địa chỉ: ${order.shippingAddressId}` : 'Chưa có địa chỉ được xác minh')}</DetailLine>
-            <DetailLine label="Kho xuất">{order.warehouseId}</DetailLine>
+            <DetailLine label="Kho xuất">{canReadInventory
+                ? <OrderWarehouseName warehouseId={order.warehouseId}/>
+                : 'Không có quyền xem kho'}</DetailLine>
             <DetailLine label="Phương thức thanh toán">{order.paymentMethod === 'cod' ? 'COD' : 'Trả trước'}</DetailLine>
-            <Typography variant="caption">Phiên bản {order.version}</Typography>
-            {order.prepTaskId && <RouteLink to={`/s/${shop.id}/fulfillment`}>Chuẩn bị đơn</RouteLink>}
+            <ActionGroup alignItems="center" beforeGap="detail" flexWrap="wrap">
+                <Typography variant="caption">Phiên bản {order.version}</Typography>
+                {canReadFulfillment && order.orderState !== 'cancelled' && order.prepTaskId &&
+                    <RouteLink to={`/s/${shop.id}/fulfillment`}>Chuẩn bị đơn</RouteLink>}
+            </ActionGroup>
         </Panel>
         <Panel title="Giá trị đơn hàng" bodyMode="inset">
             <DetailLine label="Tổng tiền"><Typography component="div" variant="h4"><Amount wrap value={order.total}/></Typography></DetailLine>
@@ -220,7 +251,14 @@ export function OrderDetailPage({ simulateCustomerConfirmation }: {
     </SectionGrid>
     <Panel title="Sản phẩm trong đơn">
         <DataTable mobile={{ layout: 'cards', titleKey: 'name', summaryKeys: ['qty', 'price', 'total'] }} label="Sản phẩm trong đơn" rows={order.lines} rowKey={line => line.id} columns={[
-            { key: 'name', label: 'Sản phẩm / SKU', render: line => <Stack><Typography fontWeight={visualSx.typography.fontWeight.strong}>{line.name}</Typography><Typography variant="caption">{line.sku}</Typography></Stack> },
+            { key: 'name', label: 'Sản phẩm / SKU', render: line => {
+                const sku = line.sku.trim();
+                const name = productNameWithoutSku(line.name, sku);
+                return <Stack>
+                    <Typography fontWeight={visualSx.typography.fontWeight.strong}>{name || sku}</Typography>
+                    {name && sku && <Typography variant="caption">{sku}</Typography>}
+                </Stack>;
+            } },
             { key: 'qty', label: 'Số lượng', align: 'right', render: line => line.quantity },
             { key: 'price', label: 'Đơn giá', align: 'right', render: line => <Amount value={line.unitPrice}/> },
             { key: 'total', label: 'Thành tiền', align: 'right', render: line => <Amount value={line.lineTotal}/> },

@@ -3,6 +3,8 @@ import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
+import { setDemoControl } from './session/demo-controls';
+import { expectCompactTableEmpty } from './session/assert-empty-table';
 
 // Each case owns its page/MSW state; dedicated dev caches include a unique run ID.
 test.describe.configure({ mode: 'parallel' });
@@ -59,6 +61,57 @@ test('UI61 A01 empty table content and actions fit the visible surface at 320/39
     await info.attach('empty-geometry.json', { body: JSON.stringify(observations), contentType: 'application/json' });
 });
 
+test('UI61 R49 keeps the bank empty action usable with compact spacing', async ({ page }, info) => {
+    await ready(page, 'R04');
+    await setDemoControl(page, 'fault', 'empty_persistent');
+    const bankRead = page.waitForResponse(response => response.request().method() === 'GET'
+        && new URL(response.url()).pathname.endsWith('/bank-transactions'));
+    await page.evaluate(nextPath => {
+        window.history.pushState({}, '', nextPath);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, routePath('R49'));
+    await page.getByRole('tab', { name: 'Ngân hàng', exact: true }).click();
+    const response = await bankRead;
+    expect(response.status()).toBe(200);
+    expect((await response.json()).data).toEqual([]);
+    const empty = page.getByRole('status').filter({ hasText: 'Chưa có giao dịch sao kê trong phạm vi đang xem.' });
+    const action = empty.getByRole('button', { name: 'Nhập bảng sao kê', exact: true });
+    const measurements = [];
+    for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectCompactTableEmpty(empty, `R49 ${width}px`);
+        await expect(action).toBeVisible();
+        const target = (await action.boundingBox())!;
+        const text = (await empty.locator('p').boundingBox())!;
+        expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+        expect(target.y - text.y - text.height).toBeCloseTo(8, 3);
+        measurements.push({ width, targetWidth: target.width, targetHeight: target.height, gap: target.y - text.y - text.height });
+    }
+    await info.attach('bank-empty-action-geometry', { body: JSON.stringify(measurements), contentType: 'application/json' });
+    await action.click();
+    await expect(page.getByRole('dialog', { name: /Nhập bảng đối soát/ })).toBeVisible();
+});
+
+test('UI61 R49 hides both statement import actions for a manager without reconcile permission', async ({ page }) => {
+    await ready(page, 'R04');
+    await setDemoControl(page, 'role', 'manager');
+    await setDemoControl(page, 'fault', 'empty_persistent');
+    await page.evaluate(nextPath => {
+        window.history.pushState({}, '', nextPath);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, routePath('R49'));
+    const empty = page.getByRole('status').filter({ hasText: 'Chưa có giao dịch sao kê trong phạm vi đang xem.' });
+    await expect(empty).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Nhập bảng đối soát', exact: true })).toHaveCount(0);
+    await expect(empty.getByRole('button', { name: 'Nhập bảng sao kê', exact: true })).toHaveCount(0);
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectCompactTableEmpty(empty, `R49 read-only ${width}px`);
+        const bottomInset = await empty.locator('p').evaluate(text => text.parentElement!.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom);
+        expect(bottomInset).toBeCloseTo(12, 3);
+    }
+});
+
 test('UI61 A02 status chips retain intrinsic width in headers and privacy fields', async ({ page }, info) => {
     const observations = [];
     for (const width of [320, 390, 1440]) {
@@ -79,21 +132,88 @@ test('UI61 A02 status chips retain intrinsic width in headers and privacy fields
     await info.attach('status-geometry.json', { body: JSON.stringify(observations), contentType: 'application/json' });
 });
 
-test('UI61 A03 delegation notice and actions share one header boundary and mobile/desktop inset', async ({ page }) => {
-    for (const width of [320,390,1440]) {
+test('UI61 A03 R38 delegation create button stays left with 8 px above and below', async ({ page }, info) => {
+    const observations = [];
+    for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 }); await ready(page, 'R38');
-        const panel = page.getByRole('heading', { name: 'Ủy quyền gửi đơn mua', exact: true }).locator('xpath=ancestor::*[contains(@class,"MuiPaper-root")][1]');
-        const geometry = await panel.evaluate(node => {
-            const header = node.firstElementChild!, notice = node.querySelector('.MuiAlert-root')!, action = [...node.querySelectorAll('button')].find(button => button.textContent === 'Tạo ủy quyền có giới hạn')!;
-            const p = node.getBoundingClientRect(), n = notice.getBoundingClientRect();
-            const bottom = Math.max(...[...header.children].map(child => child.getBoundingClientRect().bottom));
-            return { left: n.left - p.left - 1, right: p.right - n.right - 1, headerGap: n.top - bottom, actionLeft: action.getBoundingClientRect().left - n.left };
+        const panel = page.locator('[data-ui-density]').filter({ has: page.getByRole('heading', { name: 'Ủy quyền gửi đơn mua', exact: true }) });
+        const create = panel.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true });
+        await expect(create).toBeEnabled();
+        await expect(panel.getByText('Chưa có ủy quyền gửi đơn mua.', { exact: true })).toBeVisible();
+        const geometry = await create.evaluate(action => {
+            const panel = action.closest('[data-ui-density]')!;
+            const notice = panel.querySelector<HTMLElement>('.MuiAlert-root')!;
+            const description = panel.firstElementChild!.querySelector('p')!;
+            const collection = panel.querySelector('[data-ui-table-layout]')!;
+            const border = getComputedStyle(panel);
+            const bounds = panel.getBoundingClientRect();
+            const noticeBounds = notice.getBoundingClientRect();
+            const descriptionBottom = description.getBoundingClientRect().bottom;
+            const measure = (previousBottom: number) => {
+                const target = action.getBoundingClientRect();
+                return { above: target.top - previousBottom, below: collection.getBoundingClientRect().top - target.bottom,
+                    left: target.left - bounds.left - Number.parseFloat(border.borderLeftWidth), width: target.width, height: target.height };
+            };
+            const withNotice = measure(noticeBounds.bottom);
+            const noticeInset = { left: noticeBounds.left - bounds.left - Number.parseFloat(border.borderLeftWidth),
+                right: bounds.right - noticeBounds.right - Number.parseFloat(border.borderRightWidth) };
+            // Model the same layout without the development-only notice.
+            const display = notice.style.display;
+            notice.style.display = 'none';
+            const withoutNotice = measure(description.getBoundingClientRect().bottom);
+            notice.style.display = display;
+            return { headerGap: noticeBounds.top - descriptionBottom, noticeInset, withNotice, withoutNotice };
         });
-        expect(geometry.left).toBe(12); expect(geometry.right).toBe(12);
-        // Firefox DOMRect coordinates can differ by <0.001px after long-page layout.
-        expect(geometry.headerGap).toBeCloseTo(12,3); expect(geometry.actionLeft).toBe(0);
+        expect(geometry.noticeInset).toEqual({ left: 12, right: 12 });
+        expect(geometry.headerGap).toBeCloseTo(8, 3);
+        for (const state of [geometry.withNotice, geometry.withoutNotice]) {
+            expect(state.above).toBeCloseTo(8, 3);
+            expect(state.below).toBeCloseTo(8, 3);
+            expect(state.left).toBe(12);
+            expect(state.height).toBe(44);
+            expect(state.width).toBeGreaterThanOrEqual(44);
+        }
+        observations.push({ width, ...geometry });
     }
+    await info.attach('delegation-action-spacing', { body: JSON.stringify(observations), contentType: 'application/json' });
 });
+
+for (const hasNotice of [false, true]) {
+    test(`R67 search has one 12 px boundary ${hasNotice ? 'with' : 'without'} a warehouse notice`, async ({ page }) => {
+        if (hasNotice) await ready(page, 'R67');
+        else {
+            await ready(page, 'R04');
+            const status = await page.evaluate(async nextPath => {
+                const csrf = await (await fetch('/api/v2/auth/csrf')).json();
+                const created = await fetch('/api/v2/shops/shop-demo/warehouses', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json', 'x-csrf-token': csrf.data.csrfToken, 'idempotency-key': crypto.randomUUID() },
+                    body: JSON.stringify({ code: 'SPACING-02', name: 'Kho kiểm khoảng cách', addressLine: 'Địa chỉ mẫu' }),
+                });
+                window.history.pushState({}, '', nextPath);
+                window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+                return created.status;
+            }, routePath('R67'));
+            expect(status).toBe(201);
+        }
+        const panel = page.locator('[data-ui-density]').filter({ has: page.getByRole('heading', { name: 'Điều chuyển giữa kho', exact: true }) });
+        const notice = panel.getByRole('alert').filter({ hasText: 'Cần ít nhất hai kho' });
+        if (hasNotice) await expect(notice).toBeVisible();
+        else await expect(page.getByRole('button', { name: 'Tạo phiếu chuyển', exact: true })).toBeEnabled();
+        await expect(notice).toHaveCount(hasNotice ? 1 : 0);
+        for (const width of [390, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const gap = await panel.locator('[data-ui-toolbar]').evaluate(toolbar => {
+                const panel = toolbar.closest('[data-ui-density]')!;
+                const previous = panel.querySelector('[role="alert"]');
+                const previousEnd = previous?.getBoundingClientRect().bottom
+                    ?? Math.max(...Array.from(panel.firstElementChild!.children, node => node.getBoundingClientRect().bottom));
+                return toolbar.firstElementChild!.getBoundingClientRect().top - previousEnd;
+            });
+            expect(gap, `R67 at ${width}px`).toBeCloseTo(12, 2);
+        }
+    });
+}
 
 test('UI61 A04 operational cards and outlined form lines use card radius while dialogs keep dialog radius', async ({ page }) => {
     for (const width of [390,1440]) {

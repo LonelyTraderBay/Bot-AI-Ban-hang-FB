@@ -1,9 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Children, isValidElement, lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { visualSx } from './visual';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Alert, AlertTitle, Box, Button, Chip, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, IconButton, InputAdornment, LinearProgress, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography, useMediaQuery } from '@mui/material';
+import type { TextFieldProps } from '@mui/material';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
@@ -15,6 +16,7 @@ import { currentSearchParams } from '../model/filters';
 import type { ToolbarFilterGroup } from './internal/compact-toolbar';
 import { colors, tokens } from '@botsales/tokens';
 import { layoutSx } from './layout';
+import { ActionGroup, FormFieldsDensityContext } from './composition';
 import { ApiError, UnknownResultError, errorMessage } from '../api/errors';
 import { codePointLength, formatMoney } from '../model/format';
 import { label, type LabelDomain } from '../model/labels';
@@ -51,13 +53,14 @@ type PanelGeometry = {
     overflowY?: 'auto';
     gridColumn?: ResponsiveGeometry<CSSProperties['gridColumn']>;
 };
-export function Panel({ title, subtitle, children, action, bodyMode = 'flush', density = 'compact', beforeGap, afterGap, geometry }: {
+export function Panel({ title, subtitle, children, action, collectionActions, bodyMode = 'flush', density = 'compact', beforeGap, afterGap, geometry }: {
     title?: string;
     subtitle?: string;
     children: ReactNode;
     action?: ReactNode;
     bodyMode?: 'inset' | 'flush';
     density?: 'compact' | 'comfortable';
+    collectionActions?: { controls?: ReactNode; notice?: ReactNode };
     beforeGap?: 'section' | 'surface';
     afterGap?: 'section';
     geometry?: PanelGeometry;
@@ -65,6 +68,14 @@ export function Panel({ title, subtitle, children, action, bodyMode = 'flush', d
     const body = bodyMode === 'inset'
         ? <Box sx={title ? (density === 'comfortable' ? layoutSx.surface.comfortableBodyInsetAfterHeader : layoutSx.surface.bodyInsetAfterHeader) : (density === 'comfortable' ? layoutSx.surface.comfortableInset : layoutSx.surface.compactInset)}>{children}</Box>
         : children;
+    const controls = collectionActions?.controls;
+    const notice = collectionActions?.notice;
+    const comfortable = density === 'comfortable';
+    const compactActions = Boolean(controls) && !comfortable;
+    const headerInset = comfortable ? layoutSx.surface.comfortableHeaderInset
+        : compactActions ? layoutSx.surface.actionHeaderInset : layoutSx.surface.headerInset;
+    const collectionInset = comfortable ? layoutSx.surface.comfortableBodyInsetAfterHeader
+        : compactActions ? layoutSx.surface.actionBodyInsetAfterHeader : layoutSx.surface.bodyInsetAfterHeader;
     return <Paper variant="outlined" data-ui-density={density} sx={[
         { borderRadius: `${tokens.radius.card}px`, overflow: 'hidden' },
         beforeGap === 'section' && layoutSx.page.sectionBefore,
@@ -78,7 +89,9 @@ export function Panel({ title, subtitle, children, action, bodyMode = 'flush', d
             gridColumn: geometry?.gridColumn,
         },
     ]}>
-        {title && <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} sx={[density === 'comfortable' ? layoutSx.surface.comfortableHeaderInset : layoutSx.surface.headerInset, layoutSx.surface.headerFlowGap]}><Box sx={{ minWidth: 0 }}><Typography component="h2" variant="h6" sx={{ fontSize: visualSx.typography.panelTitle }}>{title}</Typography>{subtitle && <Typography variant="body2" color="text.secondary" sx={layoutSx.surface.titleDescriptionGap}>{subtitle}</Typography>}</Box>{action}</Stack>}
+        {title && <Stack data-ui-panel-header direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} sx={[headerInset, layoutSx.surface.headerFlowGap]}><Box sx={{ minWidth: 0 }}><Typography component="h2" variant="h6" sx={{ fontSize: visualSx.typography.panelTitle }}>{title}</Typography>{subtitle && <Typography variant="body2" color="text.secondary" sx={layoutSx.surface.titleDescriptionGap}>{subtitle}</Typography>}</Box>{action}</Stack>}
+        {Boolean(controls || notice) && <Stack data-ui-collection-actions={compactActions ? 'compact' : 'default'}
+            sx={[collectionInset, layoutSx.surface.compactContentGap]}>{notice}{Boolean(controls) && <ActionGroup>{controls}</ActionGroup>}</Stack>}
         {body}
     </Paper>;
 }
@@ -204,6 +217,9 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
     const cards = narrow && mobile.layout === 'cards';
     const grid = mobile.layout === 'comparison' && mobile.appearance === 'grid';
     const compactRows = (density ?? (mobile.layout === 'cards' ? 'compact' : 'standard')) === 'compact';
+    const emptyState = rows.length === 0 ? <EmptyState text={empty} action={emptyAction} withinTable/> : null;
+    const regionOutlineOffset = 0 - tokens.focusRing.width - tokens.focusRing.globalOffset;
+    const regionFocus = { '&:focus-visible': { outlineOffset: regionOutlineOffset } };
     const region = useRef<HTMLDivElement>(null);
     const [overflows, setOverflows] = useState(false);
     useLayoutEffect(() => {
@@ -218,11 +234,11 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
         return () => observer.disconnect();
     }, [grid, cards, columns.length, rows.length]);
     if (cards && mobile.layout === 'cards') {
-        return <Box component="section" id={regionId} aria-label={tableLabel} tabIndex={0} data-ui-table-layout="cards">
+        return <Box component="section" id={regionId} aria-label={tableLabel} tabIndex={0} data-ui-table-layout="cards" sx={regionFocus}>
             {rows.length > 0 ? <Suspense fallback={<Typography role="status" color="text.secondary" sx={layoutSx.surface.inset}>Đang tải dữ liệu</Typography>}>
                 <TableCards rows={rows} columns={columns} rowKey={rowKey} mobile={mobile} />
             </Suspense>
-                : <Empty text={empty} action={emptyAction}/>}
+                : emptyState}
         </Box>;
     }
     const pinnedAction = { position: { xs: 'sticky', md: 'static' }, right: 0, backgroundColor: 'background.paper' } as const;
@@ -235,10 +251,19 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
     const gridCell = { borderInlineEnd: 1, borderColor: 'divider', overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums',
         '&:last-child': { borderInlineEnd: 0 } } as const;
     const pinnedStart = { position: 'sticky', insetInlineStart: 0, zIndex: tokens.zIndex.sticky, backgroundColor: 'background.paper' } as const;
-    return <>
-        {(!grid || (overflows && rows.length > 0)) && <Typography variant="caption" color="text.secondary"
-            sx={[layoutSx.table.mobileHintInset, { display: grid ? 'block' : { xs: 'block', md: 'none' } }]}>Cuộn ngang để xem đủ cột.</Typography>}
-        <TableContainer id={regionId} ref={region} sx={{ maxWidth: '100%', isolation: grid ? 'isolate' : undefined }} tabIndex={0} role="region" aria-label={tableLabel} data-ui-table-layout="table" onKeyDown={event => {
+    // Paint the inset ring above pinned columns without changing the scroll or focus owner.
+    const tableFocusFrame = {
+        position: 'relative', isolation: 'isolate', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'auto',
+        '&:has(> .MuiTableContainer-root:focus-visible)': {
+            '& > .MuiTableContainer-root:focus-visible': { outlineWidth: '0' },
+            '&::after': {
+                content: '""', position: 'absolute', gridArea: '1 / 1 / 2 / 2', inset: 0, pointerEvents: 'none', zIndex: tokens.zIndex.sticky,
+                outline: `${tokens.focusRing.width}px solid ${colors.accent}`, outlineOffset: regionOutlineOffset,
+                '@media (forced-colors: active)': { outlineColor: 'CanvasText' },
+            },
+        },
+    } as const;
+    const scrollTable = <TableContainer id={regionId} ref={region} sx={[regionFocus, { maxWidth: '100%', isolation: grid ? 'isolate' : undefined }]} tabIndex={0} role="region" aria-label={tableLabel} data-ui-table-layout="table" onKeyDown={event => {
             if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && event.target === event.currentTarget
                 && event.currentTarget.scrollWidth > event.currentTarget.clientWidth) {
                 event.preventDefault();
@@ -260,14 +285,36 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
                     </TableRow>)}
                 </TableBody>
             </Table>
-        </TableContainer>
-        {rows.length === 0 && <Empty text={empty} action={emptyAction}/>}
+        </TableContainer>;
+    const tableWithEmptyState = <>{scrollTable}{emptyState}</>;
+    return <>
+        {(!grid || (overflows && rows.length > 0)) && <Typography variant="caption" color="text.secondary"
+            sx={[layoutSx.table.mobileHintInset, { display: grid ? 'block' : { xs: 'block', md: 'none' } }]}>Cuộn ngang để xem đủ cột.</Typography>}
+        {pinned !== undefined || stickyColumn !== undefined ? <Box sx={tableFocusFrame}>{tableWithEmptyState}</Box> : tableWithEmptyState}
     </>;
 }
-export function Empty({ text, action }: {
+type EmptyContent = {
     text: string;
     action?: ReactNode;
-}) { return <Stack role="status" aria-live="polite" alignItems="center" sx={[layoutSx.empty.contentGap, layoutSx.empty.insetBlock, layoutSx.empty.insetInline, { minWidth: 0 }]}><Box aria-hidden="true" sx={{ width: tokens.layout.touchTarget, height: tokens.layout.touchTarget, borderRadius: `${tokens.radius.control}px`, bgcolor: colors.raised, display: 'grid', placeItems: 'center', color: 'text.secondary' }}>—</Box><Typography color="text.secondary" textAlign="center" sx={{ maxWidth: '100%', overflowWrap: 'anywhere' }}>{text}</Typography>{action}</Stack>; }
+};
+
+function EmptyState({ text, action, withinTable = false }: EmptyContent & { withinTable?: boolean }) {
+    return <Stack role="status" aria-live="polite" alignItems="center" sx={[
+        withinTable ? layoutSx.empty.tableActionGap : layoutSx.empty.contentGap,
+        withinTable ? layoutSx.empty.tableInsetBlock : layoutSx.empty.insetBlock,
+        layoutSx.empty.insetInline,
+        { minWidth: 0 },
+    ]}>
+        {!withinTable && <Box aria-hidden="true" sx={{ width: tokens.layout.touchTarget, height: tokens.layout.touchTarget,
+            borderRadius: `${tokens.radius.control}px`, bgcolor: colors.raised, display: 'grid', placeItems: 'center', color: 'text.secondary' }}>—</Box>}
+        <Typography color="text.secondary" textAlign="center" sx={{ maxWidth: '100%', overflowWrap: 'anywhere' }}>{text}</Typography>
+        {action}
+    </Stack>;
+}
+
+export function Empty({ text, action }: EmptyContent) {
+    return <EmptyState text={text} action={action}/>;
+}
 export function QueryState({ query, children, pendingProfile = 'inline', showBackgroundProgress = true }: {
     query: {
         isPending: boolean;
@@ -396,11 +443,12 @@ const cursorHistoryByList = new Map<string, Array<string | null>>();
 const MAX_CURSOR_HISTORY_LISTS = 100;
 const MAX_CURSORS_PER_LIST = 100;
 
-function cursorHistoryKey(pathname: string, params: URLSearchParams, cursorParam: string) {
+function cursorHistoryKey(pathname: string, params: URLSearchParams, cursorParam: string, siblingCursorParams: readonly string[]) {
     const filters = new URLSearchParams(params);
     filters.delete(cursorParam);
+    for (const name of siblingCursorParams) filters.delete(name);
     filters.sort();
-    return `${pathname}?${filters.toString()}`;
+    return JSON.stringify([pathname, cursorParam, filters.toString()]);
 }
 
 function rememberCursorHistory(key: string, cursors: Array<string | null>) {
@@ -413,38 +461,51 @@ function rememberCursorHistory(key: string, cursors: Array<string | null>) {
     }
 }
 
-export function Pager({ page, cursorParam = 'cursor' }: {
+export function Pager({ page, cursorParam = 'cursor', siblingCursorParams = [] }: {
     page?: Page;
     cursorParam?: string;
+    siblingCursorParams?: readonly string[];
 }) {
     const [params, setParams] = useSearchParams();
     const location = useLocation();
     if (!page)
         return null;
-    const key = cursorHistoryKey(location.pathname, params, cursorParam);
+    const key = cursorHistoryKey(location.pathname, params, cursorParam, siblingCursorParams);
     const currentCursor = params.get(cursorParam);
     const history = cursorHistoryByList.get(key) || [];
     const currentIndex = history.lastIndexOf(currentCursor);
     const previousCursor = currentIndex > 0 ? history[currentIndex - 1] : null;
+    const currentPagingParams = () => {
+        const next = currentSearchParams(params, location.pathname);
+        if (next.get(cursorParam) !== currentCursor || cursorHistoryKey(location.pathname, next, cursorParam, siblingCursorParams) !== key)
+            return null;
+        return next;
+    };
     return <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} sx={[layoutSx.pager.inset, layoutSx.pager.actionsGap]}>
         <Typography variant="caption" color="text.secondary">{typeof page.total === 'number' ? `${page.total} kết quả` : `Tối đa ${page.limit} dòng / trang`}</Typography>
         <Stack direction="row" sx={[layoutSx.pager.actionsGap, { '& > .MuiButton-root': { flex: { xs: '1 1 0', sm: '0 1 auto' }, minWidth: 0 } }]}>
-            <Button size="small" disabled={!currentCursor} onClick={() => { rememberCursorHistory(key, [null]); const next = new URLSearchParams(params); next.delete(cursorParam); setParams(next); }}>Đầu danh sách</Button>
+            <Button size="small" disabled={!currentCursor} onClick={() => {
+                const next = currentPagingParams();
+                if (!next) return;
+                rememberCursorHistory(key, [null]);
+                next.delete(cursorParam);
+                setParams(next);
+            }}>Đầu danh sách</Button>
             <Button size="small" disabled={currentIndex <= 0} title={currentIndex < 0 && currentCursor ? 'Liên kết trực tiếp chưa có lịch sử; dùng Đầu danh sách để quay về đầu.' : undefined} onClick={() => {
-                if (currentIndex <= 0) return;
+                const next = currentPagingParams();
+                if (currentIndex <= 0 || !next) return;
                 rememberCursorHistory(key, history.slice(0, currentIndex));
-                const next = new URLSearchParams(params);
                 if (previousCursor) next.set(cursorParam, previousCursor); else next.delete(cursorParam);
                 setParams(next);
             }}>Trang trước</Button>
             <Button size="small" disabled={!page.hasMore || !page.nextCursor} onClick={() => {
-                if (!page.nextCursor) return;
+                const next = currentPagingParams();
+                if (!page.nextCursor || !next) return;
                 const visited = cursorHistoryByList.get(key) || (currentCursor ? [currentCursor] : [null]);
                 const index = visited.lastIndexOf(currentCursor);
                 const base = index >= 0 ? visited.slice(0, index + 1) : [...visited, currentCursor];
                 if (base.at(-1) !== page.nextCursor) base.push(page.nextCursor);
                 rememberCursorHistory(key, base);
-                const next = new URLSearchParams(params);
                 next.set(cursorParam, page.nextCursor);
                 setParams(next);
             }}>Trang tiếp</Button>
@@ -520,12 +581,17 @@ export function EditDialog({ open, title, description, onClose, children, action
     const titleId = `edit-dialog-title-${useId()}`;
     const descriptionId = description ? `${titleId}-description` : undefined;
     const contentRef = useRef<HTMLDivElement>(null);
+    // The dialog portal can mount its content after the open effect has run.
+    const [contentRoot, setContentRoot] = useState<HTMLDivElement | null>(null);
+    const attachContent = useCallback((root: HTMLDivElement | null) => {
+        contentRef.current = root;
+        setContentRoot(root);
+    }, []);
     const baselineRef = useRef<Map<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, string>>(new Map());
     const baselineReadyRef = useRef(false);
     const interactionRef = useRef(false);
     const [discardOpen, setDiscardOpen] = useState(false);
     const discardConfirmedRef = useRef(false);
-    const [dialogDirty, setDialogDirty] = useState(false);
     const tableOpenerRef = useRef<{ opener: Element; regionId: string } | null>(null);
     const restoreTableFocus = useCallback(() => {
         const previous = tableOpenerRef.current;
@@ -552,21 +618,27 @@ export function EditDialog({ open, title, description, onClose, children, action
         baselineRef.current = new Map(controls.map(control => [control, draftControlValue(control)]));
         baselineReadyRef.current = true;
     }, []);
+    const hasChangedControls = useCallback(() => {
+        const root = contentRef.current;
+        if (!root)
+            return false;
+        if (root.querySelector('form[data-draft-dirty="true"]'))
+            return true;
+        if (!interactionRef.current || !baselineReadyRef.current)
+            return false;
+        const currentControls = Array.from(root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'));
+        return currentControls.length !== baselineRef.current.size || currentControls.some(control => draftControlValue(control) !== baselineRef.current.get(control));
+    }, []);
     const updateDirtyState = useCallback(() => {
         establishBaseline();
-        if (!contentRef.current)
-            return;
-        const currentControls = Array.from(contentRef.current.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'));
-        const dirty = baselineReadyRef.current && (currentControls.length !== baselineRef.current.size || currentControls.some(control => !baselineRef.current.has(control) || draftControlValue(control) !== baselineRef.current.get(control)));
-        setDialogDirty(dirty);
-        const dialog = contentRef.current.closest<HTMLElement>('[role="dialog"]');
+        const dialog = contentRef.current?.closest<HTMLElement>('[role="dialog"]');
         if (dialog) {
-            if (dirty)
+            if (dirtyGuard && hasChangedControls())
                 dialog.dataset.draftDirty = 'true';
             else
                 delete dialog.dataset.draftDirty;
         }
-    }, [establishBaseline]);
+    }, [dirtyGuard, establishBaseline, hasChangedControls]);
     const updateAfterInteraction = useCallback(() => {
         interactionRef.current = true;
         updateDirtyState();
@@ -595,26 +667,33 @@ export function EditDialog({ open, title, description, onClose, children, action
         updateDirtyState();
     }, [updateDirtyState]);
     useEffect(() => {
-        if (!open || !contentRef.current)
+        if (!open || !contentRoot)
             return;
-        const root = contentRef.current;
-        setDialogDirty(false);
+        const root = contentRoot;
         baselineRef.current.clear();
         baselineReadyRef.current = false;
         interactionRef.current = false;
         const dialog = root.closest<HTMLElement>('[role="dialog"]');
         establishBaseline();
-        const observer = new MutationObserver(establishBaseline);
+        const observer = new MutationObserver(() => {
+            // Data loading can replace controls before the first edit.
+            if (!interactionRef.current) {
+                refreshBaseline();
+                return;
+            }
+            // MUI Select and buttons that edit draft rows do not emit native change events.
+            updateDirtyState();
+        });
         const handleFieldFocus = (event: FocusEvent) => {
             establishBaseline();
-            if (event.target instanceof Element && event.target.matches('input, select, textarea, [role="combobox"]'))
+            if (event.target instanceof Element && event.target.matches('[role="combobox"]'))
                 interactionRef.current = true;
         };
         const baselineFrame = window.requestAnimationFrame(() => {
             if (!interactionRef.current)
                 refreshBaseline();
         });
-        observer.observe(root, { childList: true, subtree: true });
+        observer.observe(root, { childList: true, subtree: true, attributeFilter: ['value', 'data-draft-dirty'] });
         root.addEventListener('focusin', handleFieldFocus, true);
         root.addEventListener('beforeinput', establishBaseline, true);
         root.addEventListener('input', updateAfterInteraction, true);
@@ -630,7 +709,7 @@ export function EditDialog({ open, title, description, onClose, children, action
             if (dialog)
                 delete dialog.dataset.draftDirty;
         };
-    }, [open, establishBaseline, refreshBaseline, updateAfterInteraction]);
+    }, [open, contentRoot, establishBaseline, refreshBaseline, updateAfterInteraction, updateDirtyState]);
     useEffect(() => {
         if (draftCommit)
             refreshBaseline(draftCommit.scope ?? undefined);
@@ -642,9 +721,7 @@ export function EditDialog({ open, title, description, onClose, children, action
     const requestClose = () => {
         if (busy)
             return;
-        const currentControls = contentRef.current ? Array.from(contentRef.current.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')) : [];
-        const changedSinceOpen = baselineReadyRef.current && (currentControls.length !== baselineRef.current.size || currentControls.some(control => !baselineRef.current.has(control) || draftControlValue(control) !== baselineRef.current.get(control)));
-        if (dirtyGuard && (dialogDirty || changedSinceOpen)) {
+        if (dirtyGuard && hasChangedControls()) {
             setDiscardOpen(true);
             return;
         }
@@ -674,14 +751,17 @@ export function EditDialog({ open, title, description, onClose, children, action
                 <IconButton aria-label={t('app.close')} disabled={busy} onClick={requestClose} sx={{ flexShrink: 0 }}><CloseRounded /></IconButton>
             </DialogTitle>
             {busy && <LinearProgress aria-label="Đang lưu" />}
-            <DialogContent ref={contentRef} tabIndex={0} role="region" aria-labelledby={titleId} inert={busy && !allowEditsWhileBusy} dividers sx={contentInset}
+            <DialogContent ref={attachContent} tabIndex={0} role="region" aria-labelledby={titleId} inert={busy && !allowEditsWhileBusy} dividers sx={contentInset}
                 onFocusCapture={event => {
                     establishBaseline();
-                    if (event.target instanceof Element && event.target.matches('input, select, textarea, [role="combobox"]')) interactionRef.current = true;
+                    if (event.target instanceof Element && event.target.matches('[role="combobox"]')) interactionRef.current = true;
                 }}
-                onBeforeInputCapture={establishBaseline} onChangeCapture={updateAfterInteraction} onClickCapture={updateAfterInteraction}>
+                onBeforeInputCapture={establishBaseline} onChangeCapture={updateAfterInteraction}
+                onClickCapture={event => {
+                    if (event.target instanceof Element && event.target.closest('[data-draft-edit]')) updateAfterInteraction();
+                }}>
                 {description && <Typography id={descriptionId} color="text.secondary" sx={layoutSx.dialog.descriptionAfterGap}>{description}</Typography>}
-                {children}
+                <FormFieldsDensityContext.Provider value={density}>{children}</FormFieldsDensityContext.Provider>
             </DialogContent>
             <DialogActions disableSpacing sx={[layoutSx.dialog.formActionsInset, layoutSx.dialog.actionsGap]}>
                 <Button size="small" onClick={requestClose} disabled={busy}>{cancelLabel ?? t('app.cancel')}</Button>
@@ -699,6 +779,27 @@ export function EditDialog({ open, title, description, onClose, children, action
             <DialogActions disableSpacing sx={[layoutSx.dialog.formActionsInset, layoutSx.dialog.actionsGap]}><Button size="small" onClick={() => setDiscardOpen(false)}>{t('draft.continueEditing')}</Button><Button size="small" color="warning" variant="contained" sx={layoutSx.actions.compactFace} onClick={discardChanges}>{t('draft.discard')}</Button></DialogActions>
         </Dialog>
     </>;
+}
+
+/** A required lookup shows its state in place of a select with no usable choice. */
+export function PopupSelect({ children, emptyText, lookup, label, value, id, name, ref, onChange, onBlur, disabled, fullWidth, error, helperText, SelectProps }: Pick<TextFieldProps,
+    'id' | 'name' | 'ref' | 'onChange' | 'onBlur' | 'disabled' | 'fullWidth' | 'error' | 'helperText' | 'SelectProps'> & {
+    children: ReactNode;
+    label: ReactNode;
+    value: string;
+    emptyText: string;
+    lookup?: { isPending: boolean; isError: boolean };
+}) {
+    const options = Children.toArray(children);
+    const hasChoice = options.some(option => isValidElement<{ value?: string; disabled?: boolean }>(option)
+        && option.props.value && (!option.props.disabled || option.props.value === value));
+    if (!hasChoice) {
+        const message = lookup?.isError ? 'Không tải được danh sách.' : lookup?.isPending ? 'Đang tải lựa chọn…' : emptyText;
+        return <Typography variant="body2" color="text.secondary" role="status"><strong>{label}</strong> · {message}</Typography>;
+    }
+    return <TextField select size="small" label={label} value={value} id={id} name={name} ref={ref}
+        onChange={onChange} onBlur={onBlur} disabled={disabled} fullWidth={fullWidth} error={error}
+        helperText={helperText} SelectProps={SelectProps}>{options}</TextField>;
 }
 
 export function PartialDataNotice({ children = 'Một số phần của màn hình chưa có dữ liệu đầy đủ.' }: { children?: ReactNode }) {

@@ -1,0 +1,44 @@
+{
+  "taskId": "FE007",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Router ghép public module entries; không route trống hoặc cache tenant-free. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current source/route data, shell and actual current authentication/403 cases. Required terminal evidence observed. Browser cases selected=8.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 9,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/tests/scope-events.test.tsx",
+      "sha256": "dfbde54a6080a4b484a5a87fc17f317981baed8a97c9d0894fc5ae26a5531498"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE007/S01-pr54-revalidation-20261203.log",
+  "logSha256": "c46ec1bc59d03238ae5879a73100e8c8b1e4f33fb9250bb0a66de880805965d7",
+  "sourceSnapshotSha256": "e05d2b29e6fd11709c57bbc25776ecf5bf5671becc89c9c9f02cbc23635d993e"
+}

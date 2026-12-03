@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { Locator, Page, TestInfo } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -12,7 +13,59 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-test('Inventory R15/R16 preserve shared gutter and contain table overflow at 320-1440px', async ({ page }) => {
+async function expectVisibleTableFocus(page: Page, region: Locator, info: TestInfo, name: string) {
+    const path = info.outputPath(`${name}.png`);
+    const screenshot = await page.screenshot({ scale: 'css', path });
+    await info.attach(name, { path, contentType: 'image/png' });
+    const edges = await region.evaluate(async (element, png) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d', { willReadFrequently: true })!;
+        const frame = getComputedStyle(element.parentElement!, '::after');
+        context.fillStyle = frame.content === 'none' ? getComputedStyle(element).outlineColor : frame.outlineColor;
+        context.fillRect(0, 0, 1, 1);
+        const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+        context.drawImage(image, 0, 0);
+        const bounds = element.getBoundingClientRect();
+        const middle = Math.floor(bounds.top + bounds.height / 2);
+        const hasOutline = (edge: number) => {
+            const pixels = context.getImageData(edge, middle, 8, 1).data;
+            return pixels.some((value, index) => index % 4 === 0 && value === red && pixels[index + 1] === green && pixels[index + 2] === blue);
+        };
+        return { left: hasOutline(Math.ceil(bounds.left)), right: hasOutline(Math.floor(bounds.right) - 8) };
+    }, screenshot.toString('base64'));
+    expect(edges).toEqual({ left: true, right: true });
+}
+
+test('R15 keeps a one-character SKU detail button at least 44 by 44 CSS pixels', async ({ page }) => {
+    await page.addInitScript(() => {
+        const fetchResponse = window.fetch.bind(window);
+        window.fetch = async (input, init) => {
+            const response = await fetchResponse(input, init);
+            const url = new URL(input instanceof Request ? input.url : String(input), location.origin);
+            if (!response.ok || url.pathname !== '/api/v2/shops/shop-demo/inventory') return response;
+            const listing = await response.json();
+            if (listing.data.length) listing.data[0].sku = 'X';
+            return Response.json(listing);
+        };
+    });
+    await page.goto(new URL('/s/shop-demo/inventory', demoUrl).toString());
+    const sku = page.getByRole('button', { name: 'Xem chi tiết SKU X', exact: true });
+    for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(sku).toBeVisible();
+        const target = (await sku.boundingBox())!;
+        expect(Math.min(target.width, target.height), `${width}px viewport`).toBeGreaterThanOrEqual(44);
+    }
+    await sku.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'Chi tiết tồn kho', exact: true })).toBeVisible();
+});
+
+test('Inventory R15/R16 preserve shared gutter and contain table overflow at 320-1440px', async ({ page }, info) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     const routes = [
@@ -44,7 +97,38 @@ test('Inventory R15/R16 preserve shared gutter and contain table overflow at 320
             }));
             expect(tableGeometry.clientWidth, `${route.id} table region width at ${width}px`).toBeLessThanOrEqual(width);
             if (width < 768 && route.id === 'R16') expect(tableGeometry.scrollWidth, `${route.id} cards fit at ${width}px`).toBeLessThanOrEqual(tableGeometry.clientWidth + 1);
-            if (width < 768 && route.id === 'R15') expect(tableGeometry.scrollWidth).toBeGreaterThan(tableGeometry.clientWidth);
+            if (route.id === 'R15') {
+                await page.keyboard.press('Tab');
+                await tableRegion.focus();
+                await expect(tableRegion).toBeFocused();
+                const focus = await tableRegion.evaluate(element => {
+                    const panel = element.closest('[data-ui-density]')!;
+                    const bounds = element.getBoundingClientRect();
+                    const clip = panel.getBoundingClientRect();
+                    const panelStyle = getComputedStyle(panel);
+                    const frame = getComputedStyle(element.parentElement!, '::after');
+                    const style = frame.content === 'none' ? getComputedStyle(element) : frame;
+                    const ringWidth = parseFloat(style.outlineWidth);
+                    const outset = Math.max(0, ringWidth + parseFloat(style.outlineOffset));
+                    return {
+                        visible: element.matches(':focus-visible'),
+                        ringWidth,
+                        leftClearance: bounds.left - outset - clip.left - parseFloat(panelStyle.borderLeftWidth),
+                        rightClearance: clip.right - parseFloat(panelStyle.borderRightWidth) - bounds.right - outset,
+                    };
+                });
+                expect(focus.visible).toBe(true);
+                expect(focus.ringWidth).toBe(2);
+                expect(Math.min(focus.leftClearance, focus.rightClearance), `${width}px focus ring clearance`).toBeGreaterThanOrEqual(0);
+                if (width < 768) {
+                    expect(tableGeometry.scrollWidth).toBeGreaterThan(tableGeometry.clientWidth);
+                    if (width === 390) await expectVisibleTableFocus(page, tableRegion, info, 'r15-focus-start');
+                    const before = await tableRegion.evaluate(element => element.scrollLeft);
+                    await page.keyboard.press('ArrowRight');
+                    await expect.poll(() => tableRegion.evaluate(element => element.scrollLeft)).toBeGreaterThan(before);
+                    if (width === 390) await expectVisibleTableFocus(page, tableRegion, info, 'r15-focus-scrolled');
+                }
+            }
             observations.push({ route: route.id, width, ...geometry, tableRegion: tableGeometry });
         }
     }

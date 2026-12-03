@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import type { CSSProperties, FormEventHandler, Ref } from 'react';
 import { Box, Stack } from '@mui/material';
 import type { BoxProps, StackProps } from '@mui/material';
@@ -27,8 +28,12 @@ type FormFieldsProps = FlowProps & {
     afterGap?: 'section';
 } & ({ component: 'form'; noValidate?: boolean; onSubmit?: FormEventHandler<HTMLFormElement>; ref?: Ref<HTMLFormElement> } | { component?: 'div'; noValidate?: never; onSubmit?: never; ref?: Ref<HTMLDivElement> });
 
+export const FormFieldsDensityContext = createContext<'compact' | 'comfortable'>('comfortable');
+
 /** Form-level rhythm. Native form submission, refs and draft attributes are retained. */
-export function FormFields({ bodyMode = 'flush', density = 'comfortable', beforeGap, afterGap, geometry, ...props }: FormFieldsProps) {
+export function FormFields({ bodyMode = 'flush', density: specifiedDensity, beforeGap, afterGap, geometry, ...props }: FormFieldsProps) {
+    const inheritedDensity = useContext(FormFieldsDensityContext);
+    const density = specifiedDensity ?? inheritedDensity;
     const sx = [density === 'compact' ? layoutSx.form.compactFieldGap : layoutSx.form.fieldGap, layoutSx.composition.childBoundaries, bodyMode !== 'flush' && layoutSx.surface.inset, bodyMode === 'outlined' && { border: 1, borderColor: 'divider', borderRadius: visualSx.radius.card }, beforeGap === 'surface' && layoutSx.surface.sectionBefore, afterGap === 'section' && layoutSx.page.sectionAfter, { width: geometry?.width, minWidth: geometry?.minWidth, maxWidth: geometry?.maxWidth, height: geometry?.height, minHeight: geometry?.minHeight, flex: geometry?.flex, gridColumn: geometry?.gridColumn }];
     if (props.component === 'form') return <Stack component="form" noValidate={props.noValidate} onSubmit={props.onSubmit} ref={props.ref} children={props.children} direction={props.direction} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="form-fields" data-ui-rhythm={density} sx={sx}/>;
     return <Stack ref={props.ref} children={props.children} direction={props.direction} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="form-fields" data-ui-rhythm={density} sx={sx}/>;
@@ -58,13 +63,24 @@ export function SurfaceContent({ bodyMode = 'flush', rhythm = 'content', beforeG
 
 /** Related actions use a finite density; placement is semantic, never pixels. */
 export function ActionGroup({ direction = 'row', bodyMode = 'flush', density = 'compact', beforeGap, afterGap, geometry, ...props }: FlowProps & {
-    bodyMode?: 'flush' | 'header';
+    bodyMode?: 'flush' | 'header' | 'footer';
     density?: 'compact' | 'comfortable';
     beforeGap?: 'form' | 'surface' | 'detail';
     afterGap?: 'section' | 'notice';
 }) {
     const spacing = density === 'comfortable' ? layoutSx.actions.relatedLinksGap : layoutSx.actions.inlineGap;
-    return <Stack children={props.children} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="action-group" data-ui-rhythm={density} direction={direction} sx={[spacing, layoutSx.composition.childBoundaries, bodyMode === 'header' && layoutSx.surface.headerInset, bodyMode === 'header' && { borderBottom: 1, borderColor: 'divider' }, beforeGap === 'form' && layoutSx.actions.beforeGap, beforeGap === 'surface' && layoutSx.surface.sectionBefore, beforeGap === 'detail' && layoutSx.detail.relatedContentGap, afterGap === 'section' && layoutSx.page.sectionAfter, afterGap === 'notice' && layoutSx.notice.afterGap, { width: geometry?.width, minWidth: geometry?.minWidth, maxWidth: geometry?.maxWidth, height: geometry?.height, minHeight: geometry?.minHeight, flex: geometry?.flex, gridColumn: geometry?.gridColumn }]}/>;
+    return <Stack children={props.children} alignItems={props.alignItems} justifyContent={props.justifyContent} flexWrap={props.flexWrap} id={props.id} role={props.role} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} data-testid={props['data-testid']} data-draft-clean={props['data-draft-clean']} data-ui-composition="action-group" data-ui-rhythm={density} direction={direction} sx={[
+        spacing, layoutSx.composition.childBoundaries,
+        bodyMode === 'header' && layoutSx.surface.headerInset,
+        bodyMode === 'header' && { borderBottom: 1, borderColor: 'divider' },
+        bodyMode === 'footer' && layoutSx.actions.footerInset,
+        beforeGap === 'form' && layoutSx.actions.beforeGap,
+        beforeGap === 'surface' && layoutSx.surface.sectionBefore,
+        beforeGap === 'detail' && layoutSx.detail.relatedContentGap,
+        afterGap === 'section' && layoutSx.page.sectionAfter,
+        afterGap === 'notice' && layoutSx.notice.afterGap,
+        { width: geometry?.width, minWidth: geometry?.minWidth, maxWidth: geometry?.maxWidth, height: geometry?.height, minHeight: geometry?.minHeight, flex: geometry?.flex, gridColumn: geometry?.gridColumn },
+    ]}/>;
 }
 
 /** A page's sibling sections. Panel inset and internal field gaps retain their own owners. */

@@ -4,10 +4,11 @@ import {capabilityName} from '@/shared/model/labels';
 import { layoutSx } from '../../shared/ui/layout';
 import { Alert, Box, Button, Chip, MenuItem, TextField } from '@mui/material';
 import type { AIConnection, Channel } from '@botsales/contracts';
+import { ApiError } from '../../shared/api/errors';
 import { useApi, useCommand } from '../../shared/api/hooks';
 import { useScope } from '../../shared/model/scope';
 import { limitCodePoints, dateTime } from '@/shared/model/format';
-import { ConfirmDialog, DetailLine, EditDialog, Empty, ErrorNotice, MutationButton, PageHeader, Panel, QueryState, RouteLink, Status } from '../../shared/ui/components';
+import { PopupSelect, ConfirmDialog, DetailLine, EditDialog, Empty, ErrorNotice, MutationButton, PageHeader, Panel, QueryState, RouteLink, Status } from '../../shared/ui/components';
 /** The backend supplies the provider URL; the browser still refuses unsafe schemes. */
 function authorize(url: string) { const target = new URL(url, location.origin); if (target.protocol !== 'https:' && !(__MOCK__ && target.origin === location.origin))
     throw new Error('Đường dẫn xác thực không dùng HTTPS.'); location.assign(target.href); }
@@ -49,6 +50,7 @@ export function AIProvidersPage() {
     const create = useCommand('createAIConnection', ['listAIConnections']), update = useCommand('updateAIConnection', ['listAIConnections', 'getAIConnection']), remove = useCommand('deleteAIConnection', ['listAIConnections', 'getAIConnection']), test = useCommand('testAIConnection', ['listAIConnections', 'getAIConnection']);
     const [open, setOpen] = useState(false), [editing, setEditing] = useState<AIConnection | null>(null), [name, setName] = useState(''), [provider, setProvider] = useState(''), [model, setModel] = useState(''), [endpoint, setEndpoint] = useState(''), [key, setKey] = useState(''), [formError, setFormError] = useState<Error | null>(null), [deleting, setDeleting] = useState<AIConnection | null>(null), [jobId, setJob] = useState('');
     const descriptor = catalog.data?.data.find(p => p.providerId === provider);
+    const canRetryCatalog = catalog.isError && !(catalog.error instanceof ApiError && [403, 404].includes(catalog.error.status));
     const isEmpty = !list.isError && list.data?.data.length === 0;
     const addConnectionButton = <MutationButton permission="integrations.manage" variant="contained" onClick={() => start(null)}>Thêm kết nối AI</MutationButton>;
     const start = (connection: AIConnection | null) => { setEditing(connection); setName(connection?.name || ''); setProvider(connection?.providerId || catalog.data?.data[0]?.providerId || ''); setModel(connection?.modelId || ''); setEndpoint(connection?.endpointUrl || ''); setKey(''); setFormError(null); setOpen(true); };
@@ -84,7 +86,20 @@ export function AIProvidersPage() {
         finally {
             setKey('');
         }
-    }}>Lưu cấu hình</Button>}><ErrorNotice error={formError || create.error || update.error}/><FormFields >{__MOCK__ && <Alert severity="warning">Không nhập khóa thật. Dùng demo-key; request mô phỏng chỉ kiểm tra giao diện, không giữ khóa và không kết nối AI thật.</Alert>}<TextField label="Tên kết nối" value={name} onChange={e => setName(e.target.value)}/><TextField select label="Provider đã có adapter" value={provider} disabled={!!editing} onChange={e => { setProvider(e.target.value); setModel(''); }}>{catalog.data?.data.map(p => <MenuItem value={p.providerId} key={p.providerId}>{p.label}</MenuItem>)}</TextField><TextField label="Model ID được adapter hỗ trợ" value={model} onChange={e => setModel(e.target.value)} helperText={descriptor?.models.map(m => m.modelId).join(', ') || 'Xem catalog từ backend'}/>{!editing && descriptor?.endpointEditable && <TextField label="Endpoint HTTPS được backend cho phép" value={endpoint} onChange={e => setEndpoint(e.target.value)}/>}<TextField label={editing ? 'Khóa mới (để trống để giữ nguyên)' : 'Khóa API'} type="password" autoComplete="new-password" value={key} onChange={e => setKey(limitCodePoints(e.target.value, 16384))} /><Alert severity="info">Secret chỉ được gửi theo trường writeOnly của contract. Response và danh sách không trả secret gốc.</Alert></FormFields></EditDialog>
+    }}>Lưu cấu hình</Button>}><ErrorNotice error={formError || create.error || update.error}/><FormFields>
+                {__MOCK__ && <Alert severity="warning">Không nhập khóa thật. Dùng demo-key; request mô phỏng chỉ kiểm tra giao diện, không giữ khóa và không kết nối AI thật.</Alert>}
+                <PopupSelect lookup={catalog} emptyText="Chưa có provider được hỗ trợ." label="Provider đã có adapter" value={provider} disabled={!!editing} onChange={e => { setProvider(e.target.value); setModel(''); }}>{catalog.data?.data.map(p => <MenuItem value={p.providerId} key={p.providerId}>{p.label}</MenuItem>)}</PopupSelect>
+                {!editing && canRetryCatalog && <ActionGroup><Button size="small" disabled={catalog.isFetching} onClick={() => { void catalog.refetch(); }}>
+                    Thử lại danh mục provider
+                </Button></ActionGroup>}
+                <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                    <TextField size="small" label="Tên kết nối" value={name} onChange={e => setName(e.target.value)}/>
+                    <TextField size="small" label="Model ID được adapter hỗ trợ" value={model} onChange={e => setModel(e.target.value)} helperText={descriptor?.models.map(m => m.modelId).join(', ') || 'Xem catalog từ backend'}/>
+                </SectionGrid>
+                {!editing && descriptor?.endpointEditable && <TextField size="small" label="Endpoint HTTPS được backend cho phép" value={endpoint} onChange={e => setEndpoint(e.target.value)}/>}
+                <TextField size="small" label={editing ? 'Khóa mới (để trống để giữ nguyên)' : 'Khóa API'} type="password" autoComplete="new-password" value={key} onChange={e => setKey(limitCodePoints(e.target.value, 16384))} />
+                <Alert severity="info">Secret chỉ được gửi theo trường writeOnly của contract. Response và danh sách không trả secret gốc.</Alert>
+            </FormFields></EditDialog>
  <ConfirmDialog open={!!deleting} title="Xóa kết nối AI" confirmLabel="Xóa kết nối AI" description={`Kết nối AI ${deleting?.name || ""} (${deleting?.id || ""}), model ${deleting?.modelId || ""}: chỉ xóa khi không còn cấu hình đang sử dụng. Không tự chuyển dữ liệu sang nhà cung cấp khác.`} requireReason onClose={() => setDeleting(null)} error={remove.error} busy={remove.pending} onConfirm={async () => {
         if (!deleting) return;
         await remove.execute({ path: { connectionId: deleting.id }, version: deleting.version });

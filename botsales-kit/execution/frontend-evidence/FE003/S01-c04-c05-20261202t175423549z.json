@@ -1,0 +1,42 @@
+{
+  "taskId": "FE003",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-02T17:54:30.865Z",
+  "sourceRevision": "1307e15d8c9d918e28522c599df0a135a42f148e plus reviewed working tree",
+  "expected": "Tên/cwd/script khớp package.json; lệnh dự kiến vẫn DECLARED_NOT_RUN. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Mapped 14 actual manifest commands and verified current npm/tool paths. E2E ordinary suite and built-demo suite have separate entrypoints. Commands with absent terminal receipts stay not run for this revision.",
+  "command": "Review workspace scripts, frontend-command-map and actual validate/build/browser commands",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "reviewer": "Codex in-session criterion and evidence review",
+  "environment": {
+    "name": "Windows, Node.js 24.22.0",
+    "details": "Current local toolchain with exact command, logs, per-case browser receipts where applicable, and source fingerprints.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 14,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "8ef33141174b4bdab719627723b5242bd842b15999fbfc81fde27c9aedfb9299"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-command-map.json",
+      "sha256": "8231f3b39b0c5d8dcf177bc6c12b7559b52fc7ce70de38fe512550b6bbd2c519"
+    }
+  ],
+  "sourceSnapshotSha256": "4cf1deeb180f9d0b2cbac6f7c13c1a31092df021d3ffa973c0a813fedf446861",
+  "logFile": "execution/frontend-evidence/FE003/S01-c04-c05-20261202t175423549z.log",
+  "logSha256": "b2631fb24d107a8aa779118104f43ba89d08fe2e87d1efa29ebb205fa8d415b4"
+}

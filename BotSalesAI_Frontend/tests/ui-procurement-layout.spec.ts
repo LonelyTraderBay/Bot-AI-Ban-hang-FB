@@ -74,6 +74,77 @@ for (const route of layoutRoutes) {
     });
 }
 
+async function mockTwoPageLists(page: import('@playwright/test').Page, endpoints: string[]) {
+    await page.addInitScript(listEndpoints => {
+        const originalFetch = window.fetch;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+            const endpoint = url.pathname.split('/').at(-1);
+            if (method !== 'GET' || url.origin !== location.origin || !endpoint || !listEndpoints.includes(endpoint)) return originalFetch(input, init);
+            const cursor = url.searchParams.get('cursor');
+            url.searchParams.delete('cursor');
+            const response = await originalFetch(url, init);
+            if (!response.ok) return response;
+            const body = await response.json();
+            return Response.json({ ...body, page: { ...body.page, hasMore: !cursor, nextCursor: cursor ? null : endpoint } });
+        };
+    }, endpoints);
+}
+
+test('R44 remembers the previous page of each supplier list while paging the other list', async ({ page }) => {
+    await mockTwoPageLists(page, ['suppliers', 'supplier-offers']);
+    await gotoDemo(page, '/s/shop-demo/suppliers');
+    const previous = page.getByRole('button', { name: 'Trang trước', exact: true });
+    const next = page.getByRole('button', { name: 'Trang tiếp', exact: true });
+    await expect(previous).toHaveCount(2);
+    await expect(previous.first()).toBeDisabled();
+    await expect(previous.last()).toBeDisabled();
+    await next.first().click();
+    await expect(page).toHaveURL(/\?supplierCursor=suppliers$/);
+    await expect(previous).toHaveCount(2);
+    await expect(previous.first()).toBeEnabled();
+    await next.last().click();
+    await expect(page).toHaveURL(/\?supplierCursor=suppliers&offerCursor=supplier-offers$/);
+    await expect(previous).toHaveCount(2);
+    await expect(previous.first()).toBeEnabled();
+    await expect(previous.last()).toBeEnabled();
+
+    await previous.first().click();
+    await expect(page).toHaveURL(/\?offerCursor=supplier-offers$/);
+    await expect(previous).toHaveCount(2);
+    await expect(previous.first()).toBeDisabled();
+    await expect(previous.last()).toBeEnabled();
+    await previous.last().click();
+    await expect(page).toHaveURL(/\/suppliers$/);
+    await expect(previous).toHaveCount(2);
+    await expect(previous.first()).toBeDisabled();
+    await expect(previous.last()).toBeDisabled();
+});
+
+test('R45 keeps the previous page available when switching between replenishment lists', async ({ page }) => {
+    await mockTwoPageLists(page, ['purchase-suggestions', 'reorder-rules']);
+    await gotoDemo(page, '/s/shop-demo/replenishment');
+    const previous = page.getByRole('button', { name: 'Trang trước', exact: true });
+    const next = page.getByRole('button', { name: 'Trang tiếp', exact: true });
+    const suggestions = page.getByRole('tab', { name: 'Đề nghị nhập', exact: true });
+    const rules = page.getByRole('tab', { name: 'Quy tắc theo SKU', exact: true });
+    await next.click();
+    await expect(page).toHaveURL(/\?suggestionCursor=purchase-suggestions$/);
+    await expect(previous).toBeEnabled();
+    await rules.click();
+    await expect(previous).toBeDisabled();
+    await next.click();
+    await expect(page).toHaveURL(/\?suggestionCursor=purchase-suggestions&ruleCursor=reorder-rules$/);
+    await expect(previous).toBeEnabled();
+    await suggestions.click();
+    await expect(previous).toBeEnabled();
+    await previous.click();
+    await expect(page).toHaveURL(/\?ruleCursor=reorder-rules$/);
+    await rules.click();
+    await expect(previous).toBeEnabled();
+});
+
 test('Procurement supplier, offer, rule, purchase and receipt dialogs fit narrow and desktop viewports without writes', async ({ page }) => {
     const pageErrors: string[] = [];
     const writes: string[] = [];
@@ -106,6 +177,15 @@ test('Procurement supplier, offer, rule, purchase and receipt dialogs fit narrow
         await page.keyboard.press('Escape');
 
         await gotoDemo(page, '/s/shop-demo/purchases');
+        const purchaseRow = page.getByRole('region', { name: 'Đơn mua hàng', exact: true })
+            .getByRole(width < 768 ? 'listitem' : 'row').filter({ hasText: 'seed-purchaseorder-10046' });
+        await purchaseRow.getByRole('button', { name: 'Xem chi tiết', exact: true }).click({ timeout: 10_000 });
+        const purchaseDetail = page.getByRole('dialog', { name: 'Đơn mua seed-purchaseorder-10046', exact: true });
+        await expect(purchaseDetail.getByText('Xưởng hàng mẫu', { exact: true })).toBeVisible();
+        await expectDialogWithinViewport(page, purchaseDetail, width);
+        await page.keyboard.press('Escape');
+        await expect(purchaseDetail).toBeHidden();
+
         await page.getByRole('button', { name: 'Tạo đơn mua', exact: true }).click();
         const purchase = page.getByRole('dialog', { name: 'Đơn mua mới' });
         await expectDialogWithinViewport(page, purchase, width);

@@ -1,5 +1,376 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## PR #54 · R38, S19 và tracker FE
+
+Trong phép tái hiện kiểm soát trên Firefox, nút tạo ủy quyền dịch 42 CSS px khi phản hồi danh sách phê duyệt đến giữa thao tác nhấn và nhả chuột. Bài kiểm tra R38 chờ đúng phản hồi GET có giới hạn 20 mục và chờ hàng của bảng hiển thị trước khi nhấp. Kiểm tra hộp thoại mở được tách riêng khỏi các kiểm tra nhà cung cấp, báo giá, ngân sách và hình học.
+
+| Hạng mục | Bằng chứng trên bản tích hợp |
+| --- | --- |
+| R38 | 12/12 ca mục tiêu trên Chromium và Firefox. Vùng bấm nút cao 44 CSS px ở chiều rộng 320, 390, 768 và 1440. Hai bảng rỗng có đệm trên và dưới 12 CSS px. Ca popup kiểm khoảng cách hàng 12 CSS px ở cả trạng thái thiếu và đủ dữ liệu. [Số đo R38](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/r38-measurements.json) |
+| E2E | Chromium 783/783, Firefox 783/783 trên đầu vào ed136c5c. Bộ kiểm tra đối chiếu danh sách ca, kết quả từng ca và dấu vân tay bản dựng. Lần đầu Firefox có một ca Chương trình ưu đãi hết thời gian chờ khởi động. Cả 18 ca trong tệp đó đạt khi chạy lại trên cùng bản dựng. Hồ sơ giữ kết quả lần đầu và lần chạy lại. [Kết quả E2E](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/final-browser-summary.json) |
+| S19 | Hồ sơ liên kết nguồn, bản dựng, phân quyền, trạng thái route, hình học 67 màn hình và zoom gốc trên Chromium, Firefox. [Hồ sơ S19](frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-20261203.json) · [Bàn giao](frontend-ui-improvements/ui-governance-rollout-20261007/pr54-integration-20261203/HANDOFF.md) |
+| Tracker FE | Các checkpoint và lệnh kiểm được đối chiếu bằng nguồn, log và đúng bản dựng. [Báo cáo từ tracker](../../botsales-kit/execution/FRONTEND_PROGRESS.md) |
+
+Bằng chứng cục bộ dùng API tổng hợp MSW. Kết quả GitHub Actions theo commit của [PR #54](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/pull/54).
+
+## Tái xác minh UI028.C04, C05 và S19 · 03/12/2026
+
+Khi mới tích hợp PR #52, dấu vân tay của hai tệp dependency trong hồ sơ S19 khác với mốc kiểm ban đầu. Ở mốc đó, `node botsales-kit/scripts/progress.mjs status` báo 0/140 checkpoint còn hiệu lực và 28 đầu việc `STALE`, bắt đầu từ `FE001/S01` do thay đổi `package-lock.json`. Hồ sơ S19 và các checkpoint cũ được giữ theo mốc kiểm ban đầu.
+
+| Hạng mục | Kết quả cục bộ trước tích hợp PR #52 (fd3c3b40) |
+|---|---|
+| C04 · E2E đầy đủ | **Chromium 783/783, Firefox 783/783**. Mỗi ca trong danh sách của từng trình duyệt có đúng một kết quả được dùng để chốt. Chạy lại đủ 11 ca FE012 và 6 ca UI61 trên từng trình duyệt sau khi chỉnh bước chờ trong hai file test. [Kết quả E2E theo ID ca](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json) |
+| C04 · Built-demo | **6/6**. Hai độ rộng 390 và 1440 CSS px trên cả hai trình duyệt, 268 lượt render của 67 màn hình, 0 phát hiện bố cục và 0 lỗi trang trong bộ đo W28. Bộ đo kiểm 2770 lượt mục tiêu bấm. [Geometry](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-geometry-summary.json) · [Built-demo](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-built-serial.log) |
+| C05 · Hồ sơ S19 | Kế hoạch, số đo, trạng thái và bản dựng được liên kết bằng checksum. 67 màn hình, 64 tính năng theo catalog, 7 vai trò và 534 ô trạng thái cấp màn hình. Ma trận ghi 1349/1349 ô màn hình × vai trò × trạng thái áp dụng có ca kiểm trực tiếp. [Bằng chứng S19 tại fd3c3b40](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/blob/fd3c3b40c6a824bf36528408e0791d11ae7f2031/BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-20261203.json) · [Bàn giao và các giới hạn](frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md) |
+| FE · Checkpoint | **140/140 có hiệu lực, 0 STALE và 0 BLOCKED** ở phạm vi Frontend/MSW. Kết quả được ghi theo dependency bằng CLI của dự án trong [Tiến độ FE tại fd3c3b40](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/blob/fd3c3b40c6a824bf36528408e0791d11ae7f2031/botsales-kit/execution/FRONTEND_PROGRESS.md). |
+
+Lượt khảo sát trước sửa đạt 771/783 trên Chromium và 782/783 trên Firefox. Lượt chia nhóm sau đó có 2 ca lỗi. Ở Chromium, test FE012 bắt đầu chờ sau khi API mô phỏng trả HTTP 200. Ở Firefox, ca R36 hết mốc chờ tiêu đề trong khi Vite dev còn khởi tạo. Sau khi chỉnh cách chờ, toàn bộ hai nhóm đạt 34 lượt chạy lại trên hai trình duyệt. SHA của cả 90 tệp build và toàn bộ source chạy ứng dụng giữ nguyên giữa lượt chia nhóm và các lượt chạy lại. [Nguồn log và trace](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/README.md)
+
+Cổng `npm run verify` đạt 12/12 bước, gồm 300/300 unit test và 123/123 ca domain. Audit dependency trên checkout trả 0 phát hiện. Cài sạch được xác minh trong bản sao cô lập cùng lockfile vì FE hiện hành giữ tệp esbuild ở cổng 5173. [Verify](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log) · [Audit](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-audit.json) · [Clean install](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-ci.log)
+
+E2E dùng Vite preview với API tổng hợp MSW. Một số ca kiểm mã nguồn, cache hoặc điều khiển fixture dùng dev theo cấu hình riêng của test. Phép kiểm zoom 200% bao phủ R30, R38 và R54. GitHub Actions, API thật, Narrator, thiết bị vật lý và nghiệm thu người dùng chưa được xác minh trong lượt này. [Bàn giao và các giới hạn](frontend-ui-improvements/ui-governance-rollout-20261007/S19-handoff-20261203.md)
+
+## Sửa lỗi phát hiện khi kiểm UI theo component · 02/12/2026
+
+Phạm vi lấy từ báo cáo 30 component và 67 màn hình. Graphify CLI xác định owner và đường ảnh hưởng. Vị trí và quan hệ được đối chiếu trên mã hiện hành vì chỉ mục chưa phản ánh toàn bộ thay đổi local. Kế hoạch lưu mốc trước sửa, từng nhóm file và ca hồi quy. [Báo cáo trước sửa](<D:/BotSalesAI/artifacts/ui-inspection-20261202/REPORT.md>) · [Kế hoạch và mốc đối chiếu](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/PLAN.md>)
+
+| Phạm vi | Bản sửa và ca kiểm |
+| --- | --- |
+| R19, R37 | Mốc đồng hồ của báo giá cập nhật khi nhận thời gian từ API. R37 chỉ kết luận không có ngoại lệ khi danh sách hiện tại tải thành công. Liên kết chuẩn bị hàng xuất hiện theo quyền đọc R41. Các lỗi chính đã tái hiện trước sửa, ca mục tiêu đạt trên Chromium và Firefox. [Hồi quy Đơn hàng và Công việc](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/orders-operations/playwright-green.log>) |
+| R54, EditDialog | Đồng bộ trạng thái nháp với giá trị đã render của MUI Select. Hoàn tác lựa chọn về giá trị ban đầu bỏ dấu nháp. Khi xác nhận bỏ thay đổi, biểu mẫu tạo yêu cầu trở về giá trị ban đầu. Luồng lọc tạm với dirtyGuard=false giữ hành vi điều hướng riêng. [Ca nháp và điều hướng](../tests/ui010-dialog-draft.spec.ts) |
+| R49, R44 | Nút nhập sao kê theo cùng điều kiện quyền ở đầu trang và trạng thái rỗng. Pager giữ lịch sử riêng theo danh sách, bảo toàn bộ lọc và cursor bên cạnh. Wiring cũng áp dụng ở R06, R17, R37, R45 và các tab đối soát. [Ca phân trang Nhà cung cấp](../tests/ui-procurement-layout.spec.ts) · [Ca quyền trong trạng thái rỗng](../tests/ui61-consistency.spec.ts) |
+| R15, R38 | Nút SKU một ký tự và checkbox phê duyệt đạt mục tiêu 44 × 44 CSS px. Vòng focus vùng cuộn của bảng được vẽ trong khung, trên cột ghim và còn thấy sau khi cuộn ngang. [Hồi quy Tồn kho](../tests/ui-inventory-layout.spec.ts) · [Hồi quy Phê duyệt](../tests/fe020.spec.ts) |
+| R05/R06, R17 | Danh mục lọc Inbox có trạng thái tải, lỗi và thử lại. Lựa chọn đã áp dụng vẫn gỡ được khi metadata lỗi. Sau khi drawer đóng, focus chuyển tới tab bản nháp ở cửa sổ hẹp hoặc vùng Đơn đang nhập ở bố cục hai cột. Thu hẹp toolbar khi menu ghim đang mở trả focus về Bộ lọc. [Luồng tra cứu và focus](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/lookup-navigation-final.log>) · [Ca focus Inbox](../tests/ui-inbox-parity.spec.ts) |
+| R26, R30, R38 | R26 hiển thị kết nối đang giữ và tải thêm kết nối. R30 thử lại danh mục provider ngay trong hộp thoại. R38 tiếp tục tra cứu có giới hạn, gồm báo giá và phê duyệt ngân sách ở trang sau. Response chi tiết thiếu asOf vẫn bị validator hợp đồng từ chối như lượt kiểm trước. [Hồi quy popup](../tests/ui-popup-spacing.spec.ts) · [Hồi quy tải thêm báo giá](../tests/fe020.spec.ts) |
+| R40, R65 | Kết quả lệnh thiết bị chưa xác minh dùng cảnh báo khôi phục. Chỉ thông báo từ chối khi thất bại được xác nhận. Hộp chứng từ phân biệt khoản thu với khoản hoàn cho cùng một đơn. [Ca kết quả lệnh chưa rõ](../tests/states/route-role-command-unknown-master-actions.spec.ts) · [Ca hộp chứng từ](../tests/p1-commerce-inventory.spec.ts) |
+| R06 và R08 | Ca đo bản nháp đợi hai mốc đo thấy đầy đủ trước khi kiểm 12, 12 và 8 px. Hồ sơ rỗng chờ đúng tiêu đề và kiểm thông báo của hai mục thay vì tìm bảng. Ba ca đã đỏ ở lượt rà trước đạt khi chạy lại trên hai engine. [Lượt kiểm mục tiêu](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/component-fixes-green-initial.log>) |
+
+Kết quả hợp nhất đạt **320/320 ca** trên Chromium và Firefox. Lượt tích hợp đạt 317/320. Ba phép thử Inbox ở Firefox cần chờ đúng dữ liệu, thời điểm thao tác và bố cục ổn định. Lượt chạy lại ba bộ kiểm đạt 53/54. Ca đo bản nháp còn lại đạt 8/8 khi kiểm lại sau khi thông báo cập nhật dữ liệu kết thúc. Hash xác nhận mã ứng dụng giữ nguyên suốt các lượt. [Lượt tích hợp](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/verified-checkout.json>) · [Lượt chạy lại](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/settled-inbox-checks.json>) · [Ca đo bản nháp](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/inbox-settlement-final.json>)
+
+Ma trận hình học hoàn tất **268/268 tổ hợp** của 67 màn hình ở 390 và 1.440 CSS px. Bộ đo không ghi nhận tràn ngang ngoài vùng cuộn hay lỗi runtime. [Log ma trận và hồi quy](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/verified-checkout.log>)
+
+R17 từng mất cursor khi trình duyệt đã cập nhật URL nhưng Router chưa render. Đọc URL tại thời điểm thao tác khắc phục lỗi ở Pager và chuyển tab R17/R49. Ca tái hiện R17 đạt 12/12 trên hai trình duyệt trước lượt tích hợp cuối. [Ca tái hiện và sửa](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/orders-operations/playwright-r17-stale-green.log>)
+
+Ba popup R30/R38/R54 đạt 6/6 lượt phóng. Chromium phóng trang 200%, Firefox phóng chữ 200%. Các lượt đều giữ nhịp 12 CSS px, vùng bấm ít nhất 44 × 44 và footer trong tầm nhìn. [Số đo phóng](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/final-native-zoom.json>)
+
+npm run verify đạt, gồm 298/298 ca Vitest, build và kiểm hồ sơ S17. Kiểm chức năng dùng API demo MSW cô lập. API thật sau đăng nhập và GitHub Actions chưa được chạy trong lượt sửa này. [Log verify](<D:/BotSalesAI/artifacts/ui-inspection-fixes-20261202/verify-final.log>)
+
+<a id="design-rule-review"></a>
+
+## Rà lại các bản sửa để cập nhật chuẩn thiết kế · 02/12/2026
+
+Đối chiếu các nhóm sửa đã ghi trong cuộc trao đổi với chuẩn hiện hành, component chịu trách nhiệm và bài kiểm trong checkout. Các quyết định đã có về đệm, khoảng cách, vùng bấm và mật độ dùng lại role hiện hành. Bổ sung quy tắc kiểm đổi chiều rộng trong cùng phiên, chế độ xem và sửa của bản nháp, hồ sơ mở để tra cứu, bộ lọc mặc định và trạng thái rỗng theo lựa chọn, cùng điều kiện hiển thị thao tác theo quyền và vòng đời. Bảng tham chiếu nối từng mẫu với điều khoản, màn hình và bài hồi quy. [Chuẩn thiết kế và bảng tham chiếu](../docs/FRONTEND_SPACING_STANDARD.md#verified-ui-patterns)
+
+| Nhóm đã đối chiếu | Bằng chứng đã ghi nhận |
+| --- | --- |
+| Kiểm kê spacing theo 67 màn hình, sửa R37 và Footer, R38 dải thao tác, bảng rỗng và Pager | Trong 12 role đo bổ sung, 10 role có số đo trên route và hai role đo bằng fixture. R04 Đơn chờ và R39 thông báo rỗng có lượt bổ sung trên API BotSales với cơ sở dữ liệu cô lập. [Bảng đo 67 màn hình và 12 role](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-publication-review-20261201.json) · [API thật trên 11 màn hình](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-20261201.json) · [Hai trạng thái rỗng](frontend-ui-improvements/ui-governance-rollout-20261007/S17-spacing-real-api-empty-states-20261201.json) |
+| Popup, ô chọn và mật độ biểu mẫu | Đã rà theo manifest R01–R67. Sau bản sửa mục menu R45, đợt đo NestJS và PostgreSQL kiểm thử đạt 188/188 lượt trên 25 biến thể, gồm trạng thái có hoặc thiếu lựa chọn. Lượt pilot R38 thiếu dữ liệu và hồi quy demo R38 đủ dữ liệu có phạm vi riêng. [Hồi quy R38](../tests/fe020.spec.ts) · [Hồi quy bố cục popup và mục chọn R45](../tests/ui-popup-spacing.spec.ts) |
+| Bộ lọc, Inbox và Đơn đang nhập | R65 giữ mặc định Cần xử lý và có số đo API pilot. Inbox có hồi quy khi khung thu hẹp trong cùng phiên, và bằng chứng hình học bản nháp dùng dữ liệu đọc từ API thật với quyền sửa mô phỏng. [Bộ lọc](../tests/ui-compact-filters.spec.ts) · [Hồi quy khi thu hẹp](../tests/ui028-w24-inbox-layout.spec.ts) · [Bản nháp](../tests/ui-inbox-parity.spec.ts) |
+| Hồ sơ khách, Chi tiết đơn hàng và các màn có cấu trúc tương đương | R08 kiểm hồ sơ và popup địa chỉ. Đợt R19 rà 67 route, ghi nhận 14 màn dùng trực tiếp thành phần hoặc logic liên quan. Ma trận 268 tổ hợp về bố cục của đợt này chạy với API demo trên Chromium và Firefox. [Hồ sơ khách](../tests/ui-customers-layout.spec.ts) · [Chi tiết đơn hàng](../tests/ui-order-parity.spec.ts) · [Ma trận bố cục](../tests/ui61-consistency.spec.ts) |
+
+Lượt cập nhật này thay đổi tài liệu. Kết quả Chromium, Firefox, GitHub Actions và API trong các mục dưới gắn với từng bản build và trạng thái đã ghi.
+
+## Rà lỗi tương đương R19 theo R01–R67 · 02/12/2026
+
+Đối chiếu manifest 67 route, chủ sở hữu SectionGrid/Panel, cách đọc tham chiếu, nhãn SKU và điều kiện hiển thị hành động. R40 có hai cột độc lập với căn mặc định. R15, R66 và R67 có chi tiết in ID kho hoặc dựa vào trang danh mục đang thấy. R46 in mã nhà cung cấp ở chi tiết dù API có tên. R42 có mã vận chuyển từ hợp đồng. Nhãn sản phẩm được ghép ở R05/R06/R18/R19 và một số danh sách nghiệp vụ. Thành phần bố cục và quyền đọc của module hiện hữu giữ thẩm quyền. Lưới độc lập căn trên với 16 CSS px và vùng bấm 44 CSS px. Chi tiết tra theo ID dưới quyền hiện có, còn các bảng dùng danh mục sẵn có và nhãn dự phòng chỉ rõ là mã để giữ phân trang. Điều kiện ghi nghiệp vụ và các mã dùng để tra soát đã đối chiếu riêng. [Hash nguồn trước sửa](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/source-before.json>)
+
+Rà bằng Graphify CLI và mã hiện hành. Kiểm kê 76 tệp thuộc app, module và shared UI, đối chiếu 67 route. Xác định 14 màn hình dùng trực tiếp các phần được sửa hoặc tái sử dụng. Các danh sách giữ giới hạn truy vấn hiện có. R15, R66 và R67 đọc tên kho chính xác khi mở chi tiết. R46 đọc tên nhà cung cấp qua quyền procurement.read. R42 ghi rõ mã đơn vị vận chuyển. R05/R06/R16/R18/R19/R44/R57/R64 dùng cùng logic bỏ SKU lặp trong tên hoặc nhãn. [Bảng 67 màn hình](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/kiem-ke-67-man-hinh.csv>)
+
+Cột thiết bị R40 giảm từ khoảng 1.361 xuống 589 CSS px tại 1.280 và 1.440 px trên Chromium và Firefox. Khe lưới giữ 16 px, cột chính sách giữ chiều cao theo nội dung. 390 và 1.279 px vẫn là một cột. Bốn chiều rộng trên hai trình duyệt không tràn ngang. [Số đo trước](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/r40-before.json>) · [Số đo sau](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/r40-after.json>) · [Ảnh sau sửa](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/r40-after-chromium.png>)
+
+Checker composition chặn lưới có các cột Panel nhận diện được khi thiếu lựa chọn căn chiều cao. SPC-013 mô tả bố cục độc lập dùng start và bố cục đồng chiều cao có mục đích dùng stretch. Ca hồi quy mã xác nhận cả hai lựa chọn và chặn hai biến thể thiếu khai báo. Chromium tái hiện ba lỗi trước sửa tại R40, R66 và R67. Áp dụng API demo cho kiểm chứng. [Log trước sửa](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/before.log>) · [Log hồi quy nguồn trước sửa](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/before-source-gate.log>)
+
+Đo đủ 268/268 tổ hợp gồm 67 màn hình, hai chiều rộng 390 và 1.440 CSS px, Chromium và Firefox. Không phát hiện lỗi trong bộ kiểm tra bố cục màn hình. R40 đạt phóng trang 200% trên Chrome và phóng chữ 200% trên Firefox. R15 và R42 đạt thêm bốn lần mở chi tiết ở 390 px. 12/12 lượt hồi quy mục tiêu và npm run verify đạt. Ca R46 ban đầu chờ sai thứ tự khi hộp Đơn mua mới đang giữ dữ liệu chưa lưu. Ca cuối mở chi tiết trước rồi thực hiện luồng tạo. API thật và GitHub Actions chưa xác minh. [Tổng hợp 268 tổ hợp](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/geometry-67.json>) · [Log hồi quy cuối](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/recheck.log>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/r19-equivalents-20261202/verify-final.log>)
+
+## R19 · Đồng bộ Chi tiết đơn hàng · 02/12/2026
+
+Baseline R19 có SHA-256 d055d782c321da293dfff340373f4743ebc761b13085ce67396dd3c30472c0da. Báo cáo ảnh ghi 181 pixel trống dưới Tổng tiền. Trên mẫu đơn đã hủy, lưới kéo hai thẻ lên 299,6 CSS px. Khi thử căn trên trong trình duyệt, thẻ Tổng tiền cao 110,2 CSS px. SectionGrid sở hữu khe 16 px, còn màn R19 quyết định cách căn hai thẻ. Panel sở hữu tiêu đề, thao tác và đệm. Chuyển link khách vào hàng tiêu đề theo mẫu hồ sơ, giữ quyền và vùng bấm 44 × 44 px. ActionGroup giữ khe giữa phiên bản và điều hướng chuẩn bị. Đơn đã hủy ẩn điều hướng thao tác. Thông tin kho đọc qua getWarehouse dưới quyền inventory.read. Tên dòng hàng giữ nội dung nghiệp vụ và hiển thị mã riêng một lần khi trùng thành phần tên. [Rà soát trước sửa](<D:/BotSalesAI/artifacts/frontend/r19-detail-audit-20261202/REPORT.md>)
+
+Mẫu demo đơn đã hủy đo ở 320, 390, 767, 768, 1.440 và 1.682 CSS px trên Chromium và Firefox. Tại 1.440 px, thẻ Giá trị giảm từ 299,6 xuống 110,2 px, thẻ Khách và giao hàng giảm từ 299,6 xuống 243 px, bảng sản phẩm lên khoảng 56,6 px. Khoảng dưới Tổng tiền còn 13 CSS px gồm đệm và viền đáy. Khe giữa các khối là 16 px, vùng bấm tên khách 44 px. 12/12 tổ hợp đo đều vừa chiều ngang và không phát sinh yêu cầu ghi. [Số đo trước–sau](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/before-after.json>) · [Ảnh desktop](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/chromium-1682.png>) · [Ảnh mobile](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/chromium-390.png>)
+
+Chrome phóng trang 200% và Firefox phóng chữ 200% trên mẫu đơn hoàn tất giữ vùng bấm 44 px, khe lưới 16 px và không tràn ngang. Ba ca hồi quy mới đều lỗi trước sửa. Các ca kiểm đơn hủy, SKU và căn thẻ, kho sẵn có, kho không tìm thấy, quyền đọc kho và điều hướng chuẩn bị. Đợt sửa có bằng chứng trên demo, API thật và GitHub Actions chưa chạy. [Số đo phóng to](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/zoom.json>) · [Log trước sửa](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/negative.log>) · [Log hồi quy](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/browser-final.log>)
+
+Bộ hồi quy nhóm Orders, Fulfillment và phí giao đạt 34/34 lượt trên Chromium và Firefox. Workflow Frontend lấy các ca mới qua ui-order-parity.spec.ts. [Log hồi quy cuối](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/browser-final.log>) · [Log npm run verify](<D:/BotSalesAI/artifacts/frontend/r19-detail-fix-20261202/verify-final.log>)
+
+## Hồi quy popup xếp một cột R21/R30/R42/R44/R48/R57 · 02/12/2026
+
+Bằng chứng trước sửa lấy từ báo cáo rà 67 màn hình. Mỗi module sở hữu nhóm trường của biểu mẫu. SectionGrid hiện có sở hữu bố cục hai cột và khoảng 12 px giữa các hàng. EditDialog tiếp tục sở hữu khung, cuộn và vùng bấm. Giữ các trường dài, thông báo và nhóm trạng thái đúng phạm vi. Trường một dòng của sáu form dùng mức nhỏ. Mẫu kiểm chứng là 320 và 767 CSS px một cột, từ 768 CSS px hai cột cho các cặp đã xác định, vùng bấm tối thiểu 44 × 44 CSS px, không tràn thân popup và thao tác footer trong tầm nhìn. Bao gồm thêm dòng bút toán, thông tin số dư và tồn đầu kỳ, tạo/sửa các form dùng chung và nhánh sự kiện vận đơn. Hợp đồng xử lý dữ liệu, quyền và trạng thái tra cứu thuộc người gọi hiện có. [Bản đo trước](<D:/BotSalesAI/artifacts/frontend/popup-r08-pattern-audit-20261202/REPORT.md>) · [Hash trước sửa](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/source-before.json>)
+
+Đo bản demo đã đóng gói, trước và sau cùng viewport 1.440 × 900 CSS px. Số hàng tính theo vị trí trường, không gồm thông báo và nút. Phần cuộn thêm tính từ chiều cao nội dung trừ vùng thân đang thấy.
+
+| Popup | Trước | Sau |
+| --- | --- | --- |
+| R48 · Bút toán nháp, hai dòng | 12 hàng, cuộn thêm 655 px | 9 hàng, cuộn thêm 332 px |
+| R48 · Bút toán nháp, ba dòng | 16 hàng, cuộn thêm 1.074 px | 12 hàng, cuộn thêm 646 px |
+| R57 · Nháp mở sổ, thêm số dư | 7 hàng, cuộn thêm 307 px | 5 hàng, cuộn thêm 107 px |
+| R57 · Nháp mở sổ, thêm tồn đầu kỳ | 7 hàng, cuộn thêm 298 px | 4 hàng, cuộn thêm 30 px |
+| R21 · Phiếu thu chi mới | 5 hàng, popup cao khoảng 712 px | 3 hàng, cao khoảng 522 px |
+| R30 · Kết nối AI mới và sửa | 4 hàng, popup cao khoảng 657 px | 3 hàng, cao khoảng 554 px |
+| R42 · Cập nhật hành trình | 4 hàng, cuộn thêm 120–121 px | 2 hàng, toàn bộ thân vừa chiều cao desktop |
+| R44 · Nhà cung cấp mới | 5 hàng, popup cao khoảng 629 px | 3 hàng, cao khoảng 438 px |
+
+Đo được 44/44 tổ hợp của 11 trạng thái trên Chromium và Firefox tại 390 × 844 và 1.440 × 900. Cạnh ngắn nhất trong các mục tiêu đo là 44 px. Lưới dùng nhịp 12 px và không tràn ngang. R30 giữ Provider một hàng để tên nhà cung cấp dài có đủ chỗ, ghép Tên kết nối với Model ID. R48 và R57 đều cuộn tới trường cuối, giữ footer trong viewport và không tràn ngang khi Chrome phóng trang 200% và Firefox phóng riêng chữ 200%. [Số đo sau sửa](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/browser-cases-after.json>) · [Số đo phóng to](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/zoom.json>) · [Ảnh R48](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/journal-chromium-desktop.png>)
+
+Tám ca mới của nhóm bố cục đã tái hiện lỗi trước sửa trên Chromium. Test hồi quy kiểm đúng cặp trường ở 320, 767, 768 và 1.440 CSS px, mức nhỏ, nhịp 12 px, vùng bấm, tràn ngang và footer. Ca tra cứu R30 kiểm cả thông báo khi thiếu dữ liệu. Workflow Frontend lấy các ca này qua danh sách Playwright trên hai trình duyệt. SPC-020 quy định thêm hoặc sửa ca tương ứng khi thay đổi nhóm trường compact. Lượt này xác minh với API demo, API thật và GitHub Actions chưa chạy. [Log tái hiện](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/negative-chromium.log>) · [Log trình duyệt](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/browser-final.log>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/verify-final.log>)
+
+Kết quả local đạt 76/76 lượt hồi quy liên quan trên Chromium và Firefox, 36/36 lượt của bộ test popup trên bản demo đóng gói theo cấu hình CI và npm run verify. Bộ chia ca CI kiểm đủ 18 ca popup trên mỗi trình duyệt. [Log bản đóng gói](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/ci-preview-popup-final.log>) · [Kết quả đối chiếu số ca CI](<D:/BotSalesAI/artifacts/frontend/popup-compact-regression-20261202/ci-selection.json>)
+
+## Popup địa chỉ R08 theo mẫu biểu mẫu · 02/12/2026
+
+Baseline SHA-256 của `customers/addresses.tsx` là `44d7efbe41ee852fc53a2161ad591917cffdc5cc15be9423b4bca2f6255f6532`. Popup Sửa địa chỉ trong ảnh dùng `EditDialog` và nhịp compact, nhưng chín ô nhập mức mặc định xếp một cột và tiêu đề ghép lặp tên địa chỉ. Nhánh Thêm địa chỉ chung biểu mẫu. Nhánh Chỉnh sửa hồ sơ đã dùng cấu hình compact và ô nhỏ.
+
+Tiêu chí SPC-020 cho Thêm/Sửa địa chỉ là khoảng giữa các hàng 12 CSS px, ô nhập và nút tối thiểu 44 × 44 CSS px, các cặp trường đứng cạnh nhau ở màn đủ rộng và về một cột trên điện thoại. Tiêu đề ngắn, vùng thân cuộn khi cần và chân popup giữ thao tác trong khung. `AddressesPanel` sở hữu nhóm trường, kiểm tra dữ liệu, phân quyền và thao tác lưu hiện có.
+
+Trên cùng bản demo có cảnh báo che thông tin tại 1.440 × 916 CSS px, cả hai popup giảm từ 9 xuống 6 hàng. Ô nhập giảm từ khoảng 53,13 xuống 44 CSS px. Chiều cao popup giảm từ 852 xuống 681,5 CSS px. Nhịp hàng giữ 12 CSS px. Các cặp ghép gồm người nhận và điện thoại, phường/xã và quận/huyện, mã bưu chính và mã quốc gia. Ở 320 và 390 CSS px, biểu mẫu xếp một cột. [Số đo trước và sau](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/geometry.json>)
+
+Popup Sửa địa chỉ của khách mẫu LAK đọc API thật trả HTTP 200 ở cả bốn tổ hợp Chromium và Firefox tại 390 và 1.440 CSS px. Khung cao 599,5 CSS px ở desktop và 831,25 CSS px tại 390 × 916. Khoảng hàng 12 CSS px và vùng bấm tối thiểu 44 × 44 CSS px ở cả bốn phép đo. Phiên dùng API thật chỉ đọc dữ liệu nghiệp vụ. Chromium phóng trang 200% và Firefox phóng chữ 200% cuộn tới Mã quốc gia, giữ vị trí hàng nút và vừa chiều ngang. [Số đo API thật](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/api-readonly.json>) · [Ảnh desktop](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/address-api-chromium-1440.png>) · [Ảnh điện thoại](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/address-api-firefox-390.png>) · [Số đo phóng to](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/zoom.json>)
+
+26 lượt hồi quy đạt ở lần chạy chung, gồm các ca bố cục Thêm/Sửa, tạo/cập nhật/ngừng dùng và không gửi lại trường bị che. Hai lượt C05 axe báo tương phản trong lúc popup đang hiện dần. Sau khi khôi phục bước chờ popup hiện hoàn toàn, cả hai lượt đều đạt trên Chromium và Firefox tại năm chiều rộng. `npm run verify` và cổng bằng chứng S17 đạt. Graphify CLI dùng để tra mã trong phiên này. [Hồi quy](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/regression-final.json>) · [Chạy lại C05 axe](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/axe-final.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/r08-address-dialog-20261202/verify-final.log>)
+
+## Hồ sơ khách R08 · chế độ xem và lịch sử gần đây · 02/12/2026
+
+Baseline SHA-256 của module `customers/index.tsx` là `db54b2bb48e551632743e5de42689d6896f67d25392e839009ef233421df7681`. Ảnh 1.677 × 639 có khung chỉnh sửa rộng 896 px, cao 505 px. Bản demo ở 1.280 × 720 đặt tiêu đề địa chỉ ở y734 và đơn gần đây ở y995. `CustomerPage` sở hữu thứ tự thông tin, quyền sửa và liên kết lịch sử. Phạm vi là R08 và liên kết sang danh sách đơn R17 theo tham số `customerId` có sẵn.
+
+Chế độ xem hiển thị thông tin đã lưu, phân biệt trường thiếu và trường bị che. Mục liên hệ và đơn gần đây nằm ngang trên desktop, nội dung theo thứ tự đọc trên điện thoại. Nút chỉnh sửa mở biểu mẫu dùng chung với cảnh báo bỏ bản nháp. Hồi quy cần kiểm tra quyền, PATCH có phiên bản, lọc đơn theo khách, reflow và vùng bấm tối thiểu 44 CSS px.
+
+R08 hiển thị danh sách địa chỉ và đơn gần đây vừa chiều rộng từng cột ở 1.280 và 1.440 CSS px. Cột Đơn hàng gần đây hiển thị mỗi mã một lần, kèm ngày tạo và trạng thái. Liên kết giữ `customerId` khi sang R17. R17 báo đang lọc và có thể bỏ bộ lọc khách. API vận đơn và hỗ trợ giữ giới hạn dữ liệu đã tải theo thông báo trên hồ sơ.
+
+Hồi quy API mô phỏng đạt 42/42 lượt Chromium và Firefox. Phạm vi gồm bố cục, bàn phím, xác nhận bỏ bản nháp, thao tác địa chỉ, PATCH có phiên bản, xung đột, lỗi 422, quyền che liên hệ và đổi cửa hàng trong khi đơn đang tải. Chromium phóng trang 200% và Firefox phóng chữ 200% giữ hộp chỉnh sửa trong viewport, nội dung vừa chiều ngang, ô và nút đạt vùng bấm tối thiểu 44 × 44 CSS px. [Hồi quy](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/accepted.json>) · [Số đo phóng to](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/zoom.json>)
+
+Ca R08 trên bản demo đã build đạt 2/2. Hồ sơ mẫu LAK trả HTTP 200 qua API thật trên Chromium và Firefox ở 390 và 1.677 CSS px, với địa chỉ và đơn gần đây đã tải. Ở 1.677 CSS px, thẻ thông tin cao 196 CSS px, hai cột bắt đầu cùng độ cao. Nút Chỉnh sửa hồ sơ cao 44 CSS px ở cả bốn tổ hợp. Phiên kiểm tra API thật chỉ đọc dữ liệu nghiệp vụ. [Bản demo đã build](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/preview-final.json>) · [Kết quả API thật](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/api-ready.json>) · [Ảnh hồ sơ mẫu LAK](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/r08-real-chromium-1677.png>)
+
+`npm run verify` đạt trên workspace Frontend. Tra mã bằng Graphify CLI trong phiên này. [Log verify](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/verify-closure.log>) · [Ảnh hộp chỉnh sửa ở 390 CSS px](<D:/BotSalesAI/artifacts/frontend/customer-profile-r08-20261202/r08-editor-stable-firefox.png>)
+
+## Thu gọn khoảng đầu và cuối Đơn đang nhập · 02/12/2026
+
+R05 và R06 dùng chung `ConversationDraftPanel`. Baseline SHA-256 của component là `3c7a0950786dbb39d4ee57d643896d4c7e730f5e5940927d8aab40af11799b1e`. Ở chế độ chỉnh sửa, Chromium và Firefox đo 24 CSS px từ đáy nội dung tiêu đề tới hàng Sản phẩm vì `Panel` và thân cuộn mỗi bên tạo 12 px. Hàng nút dùng cấu hình tiêu đề, có đệm đáy 12 px và một viền trong cao 1 px ngay trên viền khung.
+
+Tiêu chí hồi quy tại 390 và 1.440 CSS px gồm 12 px từ nội dung tiêu đề đến hàng đầu, 12 px từ dòng Tạm tính đến vùng bấm, 8 px từ đáy vùng bấm đến mép trong khung và vùng bấm tối thiểu 44 × 44 CSS px. Biểu mẫu dài cuộn trong khung và hàng nút giữ vị trí. `Panel` sở hữu khoảng phía trên biểu mẫu. `ActionGroup` sở hữu đệm hàng nút.
+
+Trên bản demo đã build, cả Chromium và Firefox đo khoảng đầu từ 24 xuống 12 CSS px và khoảng tới mép trong đáy từ 13 xuống 8 CSS px ở 390 và 1.440 CSS px. Khoảng thứ hai giảm 4 px đệm và 1 px viền trong. Khoảng dưới Tạm tính là 12 CSS px tới vùng bấm. Khung thấp hơn 17 CSS px trên cùng dữ liệu. Ca dài bảy dòng ở 390 × 720 tiếp tục cuộn tới Tạm tính với hàng nút giữ vị trí. Hồi quy đạt 32/32 ở hai trình duyệt. Chromium phóng trang 200% và Firefox phóng chữ 200% cũng giữ vùng bấm tối thiểu 44 × 44 CSS px, hàng nút giữ vị trí khi cuộn và trang vừa chiều rộng cửa sổ. [Số đo trước và sau](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/geometry.json>) · [Hồi quy](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/regression.json>) · [Phóng to 200%](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/zoom.json>)
+
+Bản đang nhập mẫu LAK đọc từ API thật trả HTTP 200 ở cả bốn tổ hợp hai trình duyệt và hai chiều rộng. Khoảng đầu, dưới Tạm tính và đáy lần lượt là 12, 12 và 8 CSS px. Nền nút Tạo đơn cách mép ngoài khung 15 CSS px và vùng bấm tối thiểu 44 × 44 CSS px. Ca Firefox 390 CSS px hết thời gian chờ ở lượt đầu và đạt ở lượt chạy lại. Quyền sửa mô phỏng trong trình duyệt, dữ liệu nghiệp vụ chỉ được đọc. [Số đo API](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/pilot-measurements.json>) · [Ảnh Chromium](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/Chromium-1440.png>) · [Ảnh Firefox](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/Firefox-390.png>)
+
+`npm run verify` đạt trên workspace Frontend. [Log verify](<D:/BotSalesAI/artifacts/frontend/inbox-draft-insets-20261202/verify-final.log>)
+
+## Thu gọn biểu mẫu Đơn đang nhập khi chỉnh sửa · 02/12/2026
+
+R05 và R06 dùng chung `ConversationDraftPanel`. Baseline SHA-256 của component là `f81a5d1f056ffbbb56551f7565c7f4335caf33416abfb903ba96d1647d975b28`. Ảnh báo lỗi đo 129 px ảnh từ viền dưới dòng Tạm tính đến mặt nút Tạo đơn. Mã đặt khung cao 100% khi có hàng thao tác và kiểm đáy khung ngang với cột hội thoại.
+
+Khung chỉnh sửa co theo nội dung ngắn. Hàng thao tác sở hữu 12 CSS px tới dòng tạm tính, vùng biểu mẫu cuộn khi vượt chiều cao khả dụng và hàng thao tác giữ ngoài vùng cuộn. Các ô và nút giữ vùng bấm từ 44 × 44 CSS px. Mức tạm tính chưa có giá hướng dẫn bổ sung sản phẩm và số lượng nếu còn thiếu. Luồng xin quyền sửa, tự lưu, xác nhận tạo đơn và trạng thái Chỉ xem tiếp tục do owner hiện tại quản lý.
+
+Trên cùng dữ liệu demo ở 1.440 × 900, Chromium đo khoảng từ đáy dòng Tạm tính tới đỉnh vùng bấm giảm từ 75,77 xuống 12 CSS px. Khung giảm từ 743,61 xuống 679,84 CSS px. Firefox đo 12 CSS px và khung cao 679,85 CSS px. Ở 390 × 900, hai trình duyệt đạt cùng khoảng 12 CSS px. Với bảy dòng sản phẩm ở 390 × 720, thân biểu mẫu có vùng cuộn cao 384 CSS px, cuộn được tới dòng Tạm tính và hàng nút giữ nguyên vị trí. Các ca hồi quy Hộp thư và bản đang nhập đạt 20/20. Ca đo trên bản demo đã build đạt 2/2. [Số đo chi tiết](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/geometry.json>) · [Hồi quy](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/regression.json>)
+
+Đọc bản đang nhập mẫu LAK qua API thật trả HTTP 200 ở cả bốn tổ hợp Chromium và Firefox, rộng 390 và 1.440 CSS px. Cả bốn đo khoảng 12 CSS px, vùng bấm hàng nút tối thiểu 44 × 44 CSS px và thân biểu mẫu vừa khung. Quyền chỉnh sửa được mô phỏng trong trình duyệt, phiên đo chỉ đọc dữ liệu nghiệp vụ. [Kết quả API](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/pilot-final.json>) · [Ảnh Chromium 390 px](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/Chromium-390.png>) · [Ảnh Firefox 390 px](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/Firefox-390.png>)
+
+Chromium phóng trang 200% và Firefox phóng chữ 200% giữ vùng bấm tối thiểu 44 × 44 CSS px và trang không tràn ngang. Sau khi đưa hàng nút vào vùng nhìn thấy, cuộn trong biểu mẫu giữ nguyên vị trí hàng nút. [Số đo ở mức phóng to 200%](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/zoom.json>)
+
+`npm run verify` đạt trên workspace Frontend. [Log verify](<D:/BotSalesAI/artifacts/frontend/inbox-compact-editor-20261202/verify-final.log>)
+
+## Tóm tắt bản đang nhập ở chế độ Chỉ xem · 02/12/2026
+
+Phạm vi R05 và R06 dùng chung `ConversationDraftPanel`. Baseline SHA-256 của component là `1936ac41cae1e52f4454d548ee8284bb4e352e51e94aff190eaaccb4a4907261`. Ảnh gốc có dải trống 124 px ảnh dưới dòng Tạm tính. Bản đang nhập khiến panel giữ chiều cao 100% và dựng các ô chỉnh sửa bị khóa.
+
+Chế độ Chỉ xem hiện các dòng sản phẩm, kho, địa chỉ, thanh toán, tạm tính và ghi chú đã có. Nội dung chưa nhập được ghi rõ. Khi thiếu sản phẩm hoặc số lượng, dòng tạm tính giải thích điều kiện còn thiếu. Pane co theo nội dung ngắn và cuộn khi bản tóm tắt dài. Nút Tiếp tục chỉnh sửa giữ vùng bấm tối thiểu 44 × 44 px và lấy quyền sửa theo luồng hiện hành. Biểu mẫu chỉnh sửa tiếp tục quản lý tự lưu, phiên sửa, cấp quyền và tạo đơn. Dữ liệu đọc chi tiết chỉ được truy vấn với quyền tương ứng. Dữ liệu demo trả nhãn sản phẩm đã chọn theo cùng giao diện API với backend. Phiên này dùng Graphify CLI vì MCP Graphify không khả dụng.
+
+Đo trên cùng fixture Chromium 1.440 px, khung Chỉ xem giảm từ 743,61 xuống 342,59 CSS px. Phần từ đáy dòng Tạm tính đến viền khung giảm từ 77,77 xuống 13 CSS px. Firefox đo 342,60 CSS px, cùng đệm đáy 13 CSS px. Trên API thật của shop mẫu LAK, cả bốn tổ hợp Chromium và Firefox ở 390 và 1.440 CSS px trả 200, hiện Kho mặc định P0, đo đệm đáy 13 CSS px và nút Tiếp tục chỉnh sửa cao 44 CSS px. Lượt API thật chỉ đọc bản đang nhập hiện có. [Số đo cùng fixture](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/geometry.json>) · [Kết quả API thật](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/pilot-final.json>) · [Ảnh Chromium 390 px](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/Chromium-390.png>) · [Ảnh Firefox 390 px](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/Firefox-390.png>)
+
+Playwright đạt 20/20 lượt hồi quy Hộp thư và bản đang nhập. Bốn lượt bổ sung trên bản demo đã build đối chiếu địa chỉ rỗng, nhãn địa chỉ đã lưu, ghi chú dài cuộn trên điện thoại và thao tác xin lại quyền sửa bằng Enter. Phóng trang Chromium 200% và phóng chữ gốc Firefox 200% giữ nút trong khung, vùng bấm đạt ít nhất 44 × 44 CSS px và trang vừa chiều rộng cửa sổ. `npm run verify` đạt. [Ca hồi quy](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/regression.json>) · [Ca bản build](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/regression-final.json>) · [Đo phóng to](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/zoom.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/inbox-read-only-draft-20261202/verify.log>)
+
+## Trạng thái rỗng theo bộ lọc R65 · 02/12/2026
+
+R65 giữ **Cần xử lý** làm mặc định để ưu tiên hàng đợi. Nội dung trạng thái rỗng do PaymentReviewsPage chọn theo trạng thái đang lọc và DataTable hiển thị. Baseline SHA-256 của `payment-reviews.tsx` là `9dab52b7ee14a9a89550aed8fe83d5dc08c72b895dcb2bece4e9c3cfeb183257`. Baseline dùng một câu chung cho cả ba lựa chọn. Ca kiểm tìm một mã không khớp để tạo kết quả rỗng trong cả ba chế độ, rồi đối chiếu nội dung thông báo, query API và chiều rộng trang.
+
+Khi không có dòng khớp, Cần xử lý hiển thị “Không có khoản cần xử lý theo bộ lọc hiện tại.” Đã xử lý hiển thị “Không có khoản đã xử lý theo bộ lọc hiện tại.” Tất cả hiển thị “Không có khoản tiền theo bộ lọc hiện tại.” Mở trang chưa có tham số trạng thái vẫn gửi `stage=open`, chọn Tất cả bỏ tham số trạng thái khỏi request.
+
+Chromium và Firefox đạt 12/12 lượt với API thật của shop mẫu ở 390 và 1.440 CSS px. Mỗi request trả 200 và danh sách 0 dòng. Thông báo đúng theo lựa chọn, trang giữ trong chiều rộng cửa sổ và không có request ghi nghiệp vụ. Hồi quy trên bản demo đã build đạt 6/6 lượt, gồm ca dữ liệu rỗng, vùng bấm tối thiểu 44 px và ca lọc khoản hoàn đã xử lý rồi mở chứng từ. `npm run verify` đạt. [API thật](<D:/BotSalesAI/artifacts/frontend/r65-filter-empty-20261202/pilot-final.json>) · [Hồi quy](<D:/BotSalesAI/artifacts/frontend/r65-filter-empty-20261202/regression-final.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/r65-filter-empty-20261202/verify.log>)
+
+## Đồng bộ bộ lọc gọn trên tám màn hình · 02/12/2026
+
+Baseline working tree `1307e15d` được lưu cùng số đo trước sửa. Phiên này dùng Graphify CLI vì MCP Graphify không khả dụng. Đối chiếu mã nguồn xác định CompactFilterSelect là nơi hiển thị giá trị và Toolbar quản lý trạng thái mở và bản nháp của bộ lọc dùng chung. R09, R15–R17, R41, R58, R63 và R65 dùng cùng mẫu Inbox. Nhãn nằm trong ô, hai chiều của ô và mục menu tối thiểu 44 CSS px. Giá trị chọn hiển thị kèm tên bộ lọc và xuống dòng khi cần. [Ma trận trước sửa](<D:/BotSalesAI/artifacts/frontend/compact-filter-audit-20261202/bao-cao-bo-loc-67-man-hinh.html>) · [Hash trước sửa](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/source-before.json>)
+
+R09, R16 và R58 giữ nguồn lựa chọn và các thao tác tải thêm; R16 giữ nút Áp dụng và Xóa, R15 và R17 giữ bản nháp trong popup. R41 và R65 dùng lưới hai ô cho nhóm lọc, R65 giữ Cần xử lý khi URL thiếu trạng thái và bỏ điều kiện trạng thái khi chọn Tất cả. R63 giữ nút mở nhóm, các mục ghim, thứ tự bàn phím và reset mặc định của từng tab. R05, R06 là đối chiếu. Các bộ lọc văn bản, ngày giờ và tham số báo cáo tiếp tục do màn hình sở hữu.
+
+| Ô hoặc cụm lọc tại 390 CSS px, mặc định | Trước | Sau |
+| --- | ---: | ---: |
+| R09 · mỗi ô Trạng thái hoặc Danh mục | 65,25 px | 44 px |
+| R15 và R16 · ô Kho | 65,25 px | 44 px |
+| R17 · bốn ô trong popup | 285 px | 200 px |
+| R41 · Giai đoạn chuẩn bị và Người nhận việc | 156,75 px | 44 px |
+| R58 · ô Tài khoản sổ cái | 74,38 px | 44 px |
+| R63 · nhóm Công việc đã mở | 138,5 px | 96 px |
+| R65 · Loại khoản tiền và Tình trạng xử lý | 156,75 px | 57,25 px |
+
+Số liệu trong bảng lấy từ Chromium với API thật. Ở 390 px, ô Tình trạng xử lý ở R65 tự tăng chiều cao để hiện đủ tên lọc và giá trị mặc định. Tab Thao tác của R63 cũng tăng chiều cao khi nhãn có giá trị dài. Phép đo vùng bấm cho kết quả cạnh ngắn nhất 44 CSS px ở cả ô chọn và mục menu. [Số đo đã đối chiếu](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/summary.json>)
+
+Bộ đo API thật hoàn tất 40/40 tổ hợp sau khi chạy lại các lượt chờ tải Firefox và lượt R16 desktop có HTTP 500. Hai tab R63 chạy lại trên Firefox với frontend đã build và API pilot thật. Ở lượt được dùng cho số đo cuối, API chính trả 200 ở cả 40 tổ hợp, không ghi nhận HTTP 4xx/5xx của các request shop được theo dõi và không phát sinh thao tác ghi nghiệp vụ. [R16 chạy lại](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/pilot-built-Chromium-1440.json>) · [R63 chạy lại](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/pilot-built-Firefox-390.json>) · [Ảnh R41](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/R41-Chromium-390.png>) · [Ảnh R65](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/R65-Chromium-390.png>)
+
+Bản demo đã build mở đủ 268 lượt màn hình cùng 8 lượt tab bổ sung của R63 trên Chromium và Firefox ở 390 và 1.440 px. Lượt Firefox desktop ở R41 cần đo lại sau khi trang chưa tải hết trong thời gian chờ. Playwright xác nhận 20/20 ca mới ở 320, 390 và 1.440 px. Thêm 32/32 lượt hành vi hiện có đạt ở Inbox, Sản phẩm, Tồn kho, Đơn hàng, Chuẩn bị hàng, Sổ cái, R63 và R65. Phép phóng trang Chromium 200% và phóng chữ gốc Firefox 200% đạt 8/8 lượt đại diện R09, R17, R63 và R65. `npm run verify` đạt. [Ca mới trên bản build](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/preview.json>) · [Ca hành vi](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/regression.json>) · [Phóng 200%](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/zoom.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/compact-filter-rollout-20261202/verify.log>)
+
+Trong lượt hồi quy đầu, phép đo hình chữ nhật qua Playwright ở Firefox ghi 43,99997 px trong bốn ca mới. Bài kiểm lấy lại kích thước từ DOM sau khi giao diện ổn định. Ngưỡng 44 px giữ nguyên và cả 20 ca đo trên bản build đạt. GitHub Actions chưa chạy trong lượt này.
+
+## Thu gọn bộ lọc Hộp thư R05 và R06 · 02/12/2026
+
+Baseline `1307e15d` và working tree hiện hành. SHA-256 trước sửa của `modules/inbox/index.tsx` là `e865b69ab03e8f56999799e1897082d1f17ae44037d4021c93da017e223c767f`, của `shared/ui/internal/compact-toolbar.tsx` là `c9bfba7bcfac498b31ff2de6efef3bf1ce14a9d76bf142b3232e6af755d167ea`. Phiên này dùng Graphify CLI vì MCP Graphify không khả dụng. Graphify xác định Inbox và mẫu nhãn trong ô của Toolbar. Trước sửa, nhãn nằm trên hai hàng, mỗi nhãn có khoảng cách 4 px tới ô. R05 và R06 dùng cùng InboxPage. R63 dùng bộ lọc trên hàng tìm kiếm và là màn đối chiếu cho mẫu dùng chung.
+
+Inbox giữ bố cục hai cột, điều kiện mở bộ lọc theo màn hình, cùng các thao tác chuột và bàn phím. Mỗi ô có tên truy cập riêng, hiển thị tên bộ lọc khi ở giá trị mặc định và thêm tên lựa chọn khi lọc. `Tất cả` xóa giá trị lọc và cursor danh sách, giữ q, các bộ lọc khác và cursor tin nhắn. `listConversations` sở hữu bốn tham số `status`, `mode`, `channelId`, `assignedUserId`. `getInboxMetadata` cung cấp tên kênh và nhân viên. Mục tiêu đo là nhóm mặc định cao 100 CSS px, khoảng giữa hai hàng 12 px và vùng bấm của ô chọn và mục menu tối thiểu 44 × 44 CSS px. Nhãn lựa chọn dài được xuống dòng.
+
+Trên API thật của shop pilot VND, Chromium và Firefox cho cùng số đo tại 320, 390 và 1.440 CSS px. Khung danh sách trên desktop được đặt rộng 400 CSS px như ảnh tham chiếu.
+
+| Số đo tại trạng thái mặc định | Trước | Sau |
+| --- | ---: | ---: |
+| Chiều cao cụm bốn bộ lọc | 142,5 px | 100 px |
+| Khoảng từ mép dưới ô hàng đầu đến mép trên ô hàng sau | 33,25 px | 12 px |
+| Cạnh ngắn nhất của ô chọn | 44 px | 44 px |
+| Cạnh ngắn nhất của các mục trong cả bốn menu | 44 px | 44 px |
+
+API trả HTTP 200 cho danh sách, metadata và bộ lọc Trạng thái áp dụng bằng bàn phím ở cả sáu lượt sau sửa. Shop có một kênh và hai nhân viên. Không phát sinh thao tác ghi dữ liệu shop và trang không tràn ngang. [Trước sửa](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/pilot-before.json>) · [Phép đo lại Firefox 320 px](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/pilot-before-retry.json>) · [Sau sửa](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/pilot-after-final.json>) · [Ảnh sau sửa](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/after-chromium-1440.png>)
+
+Phóng trang Chromium 200% ở khung tương đương 390 CSS px và phóng chữ gốc Firefox 200% ở 320 CSS px đều giữ đủ bốn nhãn đã chọn, không cắt chữ, không tràn ngang và giữ vùng bấm tối thiểu 44 × 44 CSS px. Phép kiểm phóng chữ dùng dữ liệu demo có tên kênh và tên nhân viên dài. [Số đo phóng to](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/zoom.json>)
+
+Playwright local đạt 26/26 lượt trên Chromium và Firefox, gồm sáu ca hình học bộ lọc mới. Các ca còn lại kiểm việc giữ query khi chuyển hội thoại, metadata đang tải, lỗi và rỗng, bản nháp, bố cục khi đổi độ rộng và bộ lọc dùng chung ở R63. Bộ lọc dạng dialog của Đơn hàng và Tồn kho đạt thêm 4/4 lượt. Sáu ca mới cũng đạt 6/6 trên bản demo đã build ở chế độ preview của CI. [Bài hồi quy](../tests/ui028-w24-inbox-layout.spec.ts) · [Kết quả Playwright](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/verified.json>) · [Đơn hàng và Tồn kho](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/toolbar-consumers.json>) · [Kết quả preview](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/preview.json>)
+
+`npm run verify` đạt, gồm hợp đồng chia sẻ, kiểm layout, build và validator S17. Bài kiểm component trực tiếp xác nhận danh sách lựa chọn rỗng vẫn hiện trạng thái bộ lọc đang áp dụng và cho đặt về `Tất cả`. GitHub Actions chưa chạy cho thay đổi này. [Log verify](<D:/BotSalesAI/artifacts/frontend/inbox-compact-filters-20261202/verify-checked.log>)
+
+## Rà bố cục popup R01–R67 · 02/12/2026
+
+Graphify truy vết owner dùng chung. TypeScript router khớp 67/67 màn hình với manifest. Có 140 vị trí modal, gồm 103 EditDialog, 35 ConfirmDialog trên 52 màn hình và hai hộp bảo vệ bản nháp dùng chung. Kiểm kê gồm các vị trí mở theo dữ liệu, quyền và màn hình hẹp. Test trước sửa đo trực tiếp form R07 có nhịp 16 px. Kiểm mã cho thấy mô tả vẫn giữ lề dưới 16 px khi đứng cuối và lookup phụ thuộc API có thể dựng ô chọn thiếu lựa chọn. [Danh mục theo 67 màn hình](<D:/BotSalesAI/artifacts/frontend/popup-spacing-sweep-20261202/modal-inventory.json>)
+
+Đợt sửa giao nhịp form cho profile dialog, xử lý thông báo tại vị trí lookup và đo vùng bấm từ khung tương tác thực. Mục tiêu là nhịp compact 12 px, phần mô tả cuối không mở thêm lề và các control hoạt động có vùng bấm tối thiểu 44 × 44 CSS px. Kiểm cả dữ liệu có và thiếu lựa chọn trên Chromium và Firefox.
+
+| Tình huống | Thay đổi |
+| --- | --- |
+| Form trong popup | FormFields kế thừa profile từ EditDialog. Compact dùng nhịp 12 px, comfortable dùng 16 px. |
+| Popup xác nhận chỉ có mô tả | Lề dưới mô tả giảm từ 16 xuống 0 px, đệm đáy nội dung giữ 16 px. |
+| Lookup thiếu dữ liệu | PopupSelect dùng chung tại 30 vị trí. Trạng thái đang tải, lỗi tải và thiếu lựa chọn hiển thị ngay tại field. Các thao tác tải thêm, thử lại và giá trị đang giữ tiếp tục dùng dữ liệu do module sở hữu. |
+| Trường phụ thuộc | R46 chỉ đưa trường số lượng vào dòng sau khi có báo giá của dòng. R54 dùng chỉ dẫn tại ô đơn liên quan trước khi chọn khách. R66 và R67 thay nhóm SKU bằng chỉ dẫn khi chưa chọn kho. R19 hiện nội dung lựa chọn mặc định “Không áp dụng”. |
+| Vùng bấm | Nút, ô nhập và ô chọn theo kích thước theme. Checkbox trong popup dùng token 44 px. Hồi quy đo vùng bấm của checkbox và mục trong menu sau khi mở. |
+
+Playwright phát hiện 7 bài hồi quy mới cho mỗi engine trong ma trận CI hiện hành. Cả 14 lượt chạy local đạt, gồm R07, R45, R46, R47, R48, R64 và R67. R07 kiểm ở 320, 390 và 1.440 CSS px. Ca R57 kiểm mô tả đứng cuối popup ghi mở sổ trên cả hai engine. `npm run verify` đạt, gồm lint, typecheck, build, kiểm layout/composition và validator S17. [Bài hồi quy](../tests/ui-popup-spacing.spec.ts) · [Kết quả 14 lượt](<D:/BotSalesAI/artifacts/frontend/popup-spacing-sweep-20261202/popup-regression.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/popup-spacing-sweep-20261202/verify-checked.log>)
+
+| Ma trận màn hình | 390 CSS px | 1.440 CSS px |
+| --- | ---: | ---: |
+| Chromium | 67/67, 0 lỗi | 67/67, 0 lỗi |
+| Firefox | 67/67, 0 lỗi | 67/67, 0 lỗi |
+
+268 lượt kiểm bố cục trang dùng API mô phỏng MSW. Các trạng thái modal được mở và kiểm riêng bằng những ca hồi quy liên quan. Phạm vi đo popup trực tiếp giới hạn ở các ca đó. [Số liệu ma trận màn hình](<D:/BotSalesAI/artifacts/frontend/popup-spacing-sweep-20261202/route-matrix.json>)
+
+### Đo lại popup với API thật · 02/12/2026
+
+Chromium 158 và Firefox 155 chạy trên checkout đang làm việc, ở 390 × 844 và 1.440 × 900 CSS px. Hoàn thành 56 lượt đo qua API pilot VND và 188 lượt qua NestJS với PostgreSQL kiểm thử riêng. Bộ kiểm thử riêng phủ 25 biến thể popup trên 21 màn hình, ghi nhận 240 lần chụp số đo. Có thêm 4 lượt R19 trước khi nạp combo, 4 lượt R45 khi thiếu ngân sách và 8 lượt ở hai phía breakpoint. Các lượt đo UI có phản hồi GET thành công và ghi nhận 0 yêu cầu ghi nghiệp vụ. Dữ liệu cho trạng thái thiếu hoặc đủ điều kiện được tạo trong PostgreSQL kiểm thử riêng. [Tổng hợp và dữ liệu thô](<D:/BotSalesAI/artifacts/frontend/popup-spacing-live-20261202/summary.json>)
+
+| Trình duyệt | Viewport | Khoảng cách thực giữa các hàng compact | Cạnh ngắn nhất của nút, ô nhập, ô chọn và checkbox | Cạnh ngắn nhất của mục trong menu xổ xuống |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium | 390 px | 12 px | 44 px | 44 px |
+| Firefox | 390 px | 12 px | 44 px | 44 px |
+| Chromium | 1.440 px | 12 px | 44 px | **33 px · thiếu 11 px** |
+| Firefox | 1.440 px | 12 px | 44 px | **33 px · thiếu 11 px** |
+
+R45 tái hiện ngưỡng ở cả hai engine. Hai mục trong menu “Mức tự động” đo 44 px tại 767 px và 33 px tại 768 px, sau khi hiệu ứng mở menu đã kết thúc. Giá trị `min-height` thực đổi từ `44px` sang `0px`. Breakpoint `sm` của dự án là 768 px. Quy tắc responsive mặc định của MUI MenuItem đặt `min-height: auto` ở breakpoint này, lấn khai báo 44 px trong theme. Bài hồi quy trước đợt đo chỉ kiểm chiều cao mục menu ở 390 px. Đây là số đo trước bản sửa tại mục kế tiếp. [Số đo tại breakpoint](<D:/BotSalesAI/artifacts/frontend/popup-spacing-live-20261202/fixture-breakpoint.json>) · [Theme](../apps/web/src/shared/ui/theme.ts#L59)
+
+| Popup | Trạng thái đã đối chiếu qua API thật |
+| --- | --- |
+| R19, R24 | R19 hiển thị “Không áp dụng” khi chưa có combo rồi hiện combo có hiệu lực. R24 kiểm nguồn sản phẩm và ảnh khi có hoặc thiếu lựa chọn. |
+| R26, R30, R35, R37 | Kiểm danh sách kết nối AI, adapter, khách hàng và người phụ trách. R30 có adapter ở pilot, danh mục rỗng ở backend kiểm thử. R37 kiểm cả tìm thấy và tìm không thấy thành viên. |
+| R38 | Kiểm vai trò, nhà cung cấp, báo giá và ngân sách khi thiếu dữ liệu. Chọn nhà cung cấp và ngân sách hợp lệ để mở các trường phụ thuộc. |
+| R42, R43, R44 | Kiểm đơn đã đóng gói, đơn đủ điều kiện trả và biến thể cho báo giá khi có hoặc thiếu bản ghi phù hợp. |
+| R45, R46, R47 | Kiểm báo giá, nhà cung cấp và đơn mua đủ điều kiện nhận hàng. R45 kiểm riêng ngân sách và ủy quyền trong nhánh tự gửi. R46 chỉ hiện số lượng sau khi chọn báo giá. |
+| R48, R49 | Kiểm tài khoản kế toán, nguồn nhập CSV, ngân hàng nhận tiền COD và công nợ với danh sách có hoặc thiếu lựa chọn. |
+| R54, R57 | Kiểm khách hàng, đơn liên quan, tài khoản mở sổ và biến thể tồn đầu kỳ. Xác nhận ghi mở sổ R57 giữ lề sau mô tả 0 px và đệm đáy 16 px trên cả hai engine. |
+| R64, R66, R67 | Kiểm SKU có hoặc thiếu. R66 và R67 đo trước khi chọn kho và sau khi chọn kho gửi có hoặc thiếu tồn phù hợp. |
+
+Các kho bắt buộc vẫn có danh sách trong những popup cần kho để mở được. Shop rỗng toàn bộ của R19 chưa có đơn nháp để mở popup, nên trạng thái thiếu combo dùng đơn nháp có sẵn trước khi tạo combo. Kết quả đo áp dụng cho các popup và điều kiện được liệt kê ở trên.
+
+### Đồng nhất vùng bấm của mục menu · 02/12/2026
+
+Baseline API thật R45 ghi nhận 44 px ở viewport 767 px và 33 px ở 768 px trở lên. Theme là nơi sở hữu kích thước `MuiMenuItem` và dùng token `layout.touchTarget` cho toàn bộ mục menu. Phép kiểm hồi quy mở menu thật tại 390, 767, 768 và 1.440 CSS px trên Chromium và Firefox, đo đủ hai chiều của mục đang dùng được, kiểm nút và checkbox trong popup, đồng thời xác nhận nhịp form compact là 12 px. [Baseline API thật](<D:/BotSalesAI/artifacts/frontend/popup-spacing-live-20261202/fixture-breakpoint.json>)
+
+Theme áp mức tối thiểu 44 × 44 CSS px trên root của `MuiMenuItem` với bộ chọn có ưu tiên cao hơn các quy tắc kích thước của MUI. Bài hồi quy mới tái hiện 33 px tại viewport 768 px trước sửa trên cả hai engine. Sau sửa, API pilot VND cho 8/8 lượt đo R45 có cạnh ngắn nhất của mục menu và các điều khiển là 44 px tại 390, 767, 768 và 1.440 px. Nhịp form compact đo được là 12 px. [Bản ghi tái hiện](<D:/BotSalesAI/artifacts/frontend/popup-menu-target-fix-20261202/baseline.json>) · [Hồi quy Playwright](../tests/ui-popup-spacing.spec.ts) · [Theme](../apps/web/src/shared/ui/theme.ts#L59)
+
+Backend NestJS với PostgreSQL kiểm thử đạt 188/188 lượt đo trên 25 biến thể popup, gồm 240 lần đo ở trạng thái có hoặc thiếu lựa chọn. Cạnh ngắn nhất của mục menu đạt 44 px cả ở 390 và 1.440 CSS px. Khoảng cách thực giữa các hàng compact là 12 px. Các phép đo API ghi nhận 0 yêu cầu ghi nghiệp vụ. [Tổng hợp và số đo API thật](<D:/BotSalesAI/artifacts/frontend/popup-menu-target-fix-20261202/summary.json>)
+
+Hồi quy local đạt 18/18, gồm 14 ca popup và 4 ma trận 67 màn hình. Tổng 268 lượt mở màn hình có 0 lỗi hình học và 0 lỗi runtime. R45 kiểm cả vùng bấm của lựa chọn, đóng menu bằng Escape và trả focus về ô chọn. `npm run verify` đạt. [Kết quả Playwright](<D:/BotSalesAI/artifacts/frontend/popup-menu-target-fix-20261202/regression.json>) · [Log verify](<D:/BotSalesAI/artifacts/frontend/popup-menu-target-fix-20261202/verify.log>)
+
+## R38 · Thu gọn popup tạo ủy quyền mua hàng · 02/12/2026
+
+Baseline API thật trên Chromium và Firefox có bảy vùng nhập cao khoảng 53,13 CSS px, nhịp form 16 px, hai thông báo tách hàng và lỗi hạn mức hiển thị ngay khi chưa chọn ngân sách. Ở 651 × 939 CSS px, phần cuộn có chiều cao nội dung 854 px và cần cuộn 63 px. Ở 390 × 844 CSS px, phần này có chiều cao nội dung 917 px và cần cuộn 221 px. Source `approvals.tsx` trước sửa có SHA-256 `f7c85a1ed8869a43bffd494185c95c7effabe35478ddcf772e665992bdbe9151`. [Số đo trước sửa](<D:/BotSalesAI/artifacts/r38-dialog-spacing-audit-20261202/geometry.json>)
+
+Phạm vi chỉ gồm popup tạo ủy quyền R38. Form dùng nhịp 12 px và điều khiển tối thiểu 44 × 44 px. Trạng thái chờ, lỗi tải hoặc thiếu lựa chọn đứng ngay vị trí trường tương ứng. Hạn mức xuất hiện khi có ngân sách hợp lệ được chọn. Kiểm trạng thái thiếu dữ liệu và luồng đầy đủ, bao gồm giá trị gửi lên API và trạng thái tạm dừng.
+
+`FormFields` dùng profile `compact`. Mỗi trường thiếu lựa chọn thay bằng dòng trạng thái có nhãn, với nội dung riêng khi chờ hoặc lỗi tải. Nhà cung cấp và báo giá vẫn liên kết với nhau. Hạn mức xuất hiện sau khi chọn ngân sách hợp lệ và giữ giới hạn trong helper text của trường. Khi dữ liệu lựa chọn thay đổi, nút lưu yêu cầu đủ vai trò, nhà cung cấp, kho và báo giá còn hợp lệ trước khi gửi. [Mã popup](../apps/web/src/modules/operations/approvals.tsx) · [Bài hồi quy](../tests/fe020.spec.ts)
+
+| Viewport (CSS px) | Chiều cao popup trước → sau | Nội dung cần thêm cuộn trước → sau |
+| --- | ---: | ---: |
+| 390 × 844 | 812 → 633,5 px | 221 → 0 px |
+| 651 × 939 | 907 → 528,5 px | 63 → 0 px |
+| 1.440 × 900 | 836 → 528,5 px | 134 → 0 px |
+
+API thật của shop pilot VND đạt 6/6 lượt trên Chromium và Firefox. Các API điều kiện trả 200. Vai trò, nhà cung cấp, báo giá và ngân sách thiếu lựa chọn phù hợp được thể hiện bằng dòng trạng thái. Form còn hai vùng nhập là kho và thời điểm hết hạn. Cả hai trình duyệt đo 12 CSS px giữa các hàng và cạnh ngắn nhất của các vùng điều khiển là 44 CSS px. Mặt nút tạo vẫn có profile gọn và nút bị vô hiệu trong trạng thái thiếu điều kiện. Hai trình duyệt chỉ đọc dữ liệu nghiệp vụ. [Số đo sau sửa](<D:/BotSalesAI/artifacts/r38-dialog-compact-live-20261202/geometry.json>) · [Chromium](<D:/BotSalesAI/artifacts/r38-dialog-compact-live-20261202/chromium-651.png>) · [Firefox](<D:/BotSalesAI/artifacts/r38-dialog-compact-live-20261202/firefox-651.png>)
+
+Playwright đạt 10/10 trên Chromium và Firefox. Ca thiếu dữ liệu kiểm popup ở 320, 390 và 1.440 px. Ca đủ dữ liệu kiểm cả bảy trường và các nút ở 390 và 1.440 px, xác nhận helper hạn mức thuộc đúng trường và API demo lưu bản ủy quyền ở trạng thái tạm dừng. `npm run verify` đạt, gồm kiểm nguồn, build và validator hồ sơ S17. [Kiểm luồng đầy đủ và thiếu dữ liệu](../tests/fe020.spec.ts)
+
+## Rà lại khoảng cách trước bảng R01–R67 · 02/12/2026
+
+Phạm vi là ranh giới từ tiêu đề Panel qua hàng thao tác hoặc Toolbar đến bảng và thẻ mobile. Graphify xác định các component dùng chung. Kiểm kê TypeScript trước sửa ghi nhận 125 `Panel`, 89 `ActionGroup`, 79 `DataTable` và 39 Panel có cả bảng lẫn điều khiển. R38 có hàng tạo ủy quyền theo profile 8/8 px, nhưng việc chọn profile và cấp đệm còn nằm ở hai nơi. R67 giữ Toolbar mặc định sau một cảnh báo có thể vắng mặt và `ErrorNotice` có thể trả `null`, nên tiêu đề và Toolbar cùng cấp đệm trong nhánh không có cảnh báo. R37 dùng hàng giám sát có mô tả, còn hàng duyệt hàng loạt R38 thuộc Panel không tiêu đề. Hai trường hợp này có cấu trúc riêng đã được đo.
+
+Contract đợt này giao cho Panel toàn bộ việc bố trí hàng thao tác ngay trước bảng. Khi thiếu nút, Panel phục hồi nhịp mặc định và chỉ render khối nếu có thông báo. Toolbar đầu tiên trong Panel có tiêu đề dùng profile sau tiêu đề; ở R67 thông báo có mặt sở hữu đúng một khoảng tới Toolbar. Hàng thao tác giữ vùng bấm tối thiểu 44 × 44 px. Kiểm các nhánh có/không cảnh báo và đo ranh giới hiện ra trong ma trận 67 route.
+
+Đo trước sửa trên cả hai trình duyệt tại 390 và 1.440 CSS px đã phủ 268 lượt mở màn hình, gồm 464 khung được khảo sát và 120 khung có tiêu đề và danh sách. Ba hàng thao tác sát bảng quan sát được là hàng giám sát R37, hàng duyệt hàng loạt R38 và hàng tạo ủy quyền R38. Kiểm bổ sung nhánh có từ hai kho ở R67 tái hiện 24 px trước Toolbar trên cả hai trình duyệt khi cảnh báo vắng mặt.
+
+| Màn hình | Sửa tại nơi sở hữu bố cục | Số đo sau sửa |
+| --- | --- | --- |
+| R38 · Tạo ủy quyền | `Panel.collectionActions` bố trí thông báo và hàng nút. Khi cả hai vắng mặt, Panel bỏ cả khối. | 8 px mỗi phía, nút cao 44 px |
+| R67 · Phiếu chuyển kho | Toolbar luôn dùng `afterHeader`. Khối cảnh báo chỉ tạo khoảng 12 px sau nó khi thực sự xuất hiện. | 24 → 12 px khi vắng cảnh báo. Giữ 12 px khi có cảnh báo. |
+
+Checker tĩnh nay xem `ErrorNotice` là nội dung có thể vắng mặt và phát hiện đệm trùng nó từng che khuất. Ma trận W28 kiểm Toolbar đầu tiên trong Panel và hàng thao tác độc lập ngay trước bảng. Các ca riêng kiểm hai trạng thái cảnh báo ở R67 và các trạng thái có/không nội dung của `Panel.collectionActions`. [Ma trận 67 màn hình](../tests/ui028-w28-routes.spec.ts) · [Hồi quy R38 và R67](../tests/ui61-consistency.spec.ts) · [Fixture nguồn](../tests/ui-composition-ancestry.test.mjs)
+
+Phiên bản cuối đạt `npm run verify`, build demo và 20/20 bài Playwright trên Chromium/Firefox. Ma trận W28 của bản preview mở đủ 67 màn hình tại 390 và 1.440 CSS px trên mỗi trình duyệt, tổng 268 lượt. Ma trận đo 20 ranh giới theo quy tắc mới và 2.766 vùng bấm, với 0 vi phạm và 0 lỗi trang. Các bài hồi quy thuộc bộ Playwright mà workflow Frontend tự khám phá. [Workflow Frontend](../../.github/workflows/frontend.yml)
+
+API thật của pilot đạt 40/40 lượt ở hai shop VND/LAK trên Chromium và Firefox, tại 320, 390, 768, 1.440 và 1.706 CSS px. Cả hai màn hình nhận HTTP 200. R38 đạt 20/20 với 8 px mỗi phía và vùng bấm cao 44 px. R67 đạt 20/20 với khoảng 12 px, gồm shop VND vắng cảnh báo và shop LAK có cảnh báo. Các phép đo chỉ đọc dữ liệu nghiệp vụ. [Kết quả API thật](<D:/BotSalesAI/artifacts/r38-r67-live-spacing-20261202/geometry.json>)
+
+## R38 · Khoảng cách quanh nút tạo ủy quyền · 02/12/2026
+
+Baseline trên cây làm việc của `1307e15d` và ảnh người dùng. Nút căn trái, cao 44 CSS px, cách khung dòng mô tả và đầu bảng 12 px mỗi phía khi thông báo demo vắng mặt. `Panel` cấp khoảng trên, và khối thao tác trong `PurchaseDelegationsPanel` cấp khoảng dưới. Hai hash trước sửa là `bc763999a81995c3bcd523799e6b33205ea41510f7ebf8cea9caeb4330aa3534` cho `components.tsx` và `28bb0175b2a6da2f8f244840c992487316bb394c403ed4b036a682ac886c1d23` cho `approvals.tsx`.
+
+Chỉ R38 chọn nhịp gọn cho hàng nút tạo ủy quyền. Contract cần đo 8 px từ nội dung ngay trước đến mép nút, 8 px từ đáy nút đến đầu bảng, giữ cùng hàng và căn trái 12 px so với mép trong Panel. Nút có vùng bấm tối thiểu 44 × 44 CSS px và mở đúng hộp thoại. Kiểm cả bố cục có thông báo MSW và bố cục tương ứng với ảnh người dùng khi thông báo demo vắng mặt.
+
+Ca hồi quy phát hiện khoảng 12 px trước sửa trên cả hai trình duyệt. Sau sửa, Chromium và Firefox đo 8 px phía trên, 8 px phía dưới, đệm trái 12 px và vùng bấm khoảng 181,48 × 44 CSS px ở 320, 390, 768 và 1.440 CSS px. Các giá trị đạt cả khi hiện thông báo MSW lẫn khi ẩn thông báo trong DOM. Với bố cục trong ảnh, khoảng từ đáy dòng mô tả đến đầu bảng giảm từ 68 xuống 60 CSS px. Các ca R38 đạt 8/8, gồm mở hộp thoại và kiểm luồng tạo ủy quyền. Kiểm thêm Panel mặc định trên R04 đạt 2/2, với khoảng tiêu đề đến nội dung 12 CSS px ở năm chiều rộng. Dữ liệu kiểm lần này dùng MSW cục bộ. [Hồi quy khoảng cách R38](../tests/ui61-consistency.spec.ts) · [Luồng tạo ủy quyền](../tests/fe020.spec.ts) · [Kiểm Panel R04](../tests/ui-dashboard-layout.spec.ts)
+
+`npm run verify` đạt, gồm kiểm nguồn, build và validator S17. Checker composition kiểm 129 tệp nguồn với 0 phát hiện. Bản sửa được xác minh cục bộ.
+
+### Đo lại với API thật · 02/12/2026
+
+Đã kiểm bản sửa R38 đang phục vụ từ cây làm việc qua HTTPS trên môi trường pilot, trên hai shop thử VND và LAK ở 320, 390, 768, 1.440 và 1.706 CSS px. Backend báo sẵn sàng, cả hai trình duyệt đăng nhập qua IdP pilot và nhận HTTP 200 từ phiên cùng ba API `approvals`, `purchase-delegations` và `purchase-delegation-reservations`. Cả ba danh sách trả rỗng trong hai shop. Các phản hồi đi trực tiếp qua proxy tới backend và không qua service worker.
+
+| Trình duyệt | Lượt đạt | Trên nút | Dưới nút | Vùng bấm |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium 158.0.8127.37 | 10/10 | 8 px | 8 px | 181,48 × 44 px |
+| Firefox 155.0 | 10/10 | 8 px | 8 px | 181,48 × 44 px |
+
+Tổng 20/20 lượt đạt với sai số so sánh 0,001 CSS px. Nút giữ cùng hàng, cách mép trong Panel 12 px. Phép dò vùng bấm ở mép trên, giữa và mép dưới đều trúng nút. Từ cuối dòng mô tả đến đầu bảng hoặc vùng thẻ mobile là 60 px. Hai phiên đăng xuất trả 204. Trong lúc đo chỉ đọc dữ liệu và không ghi nhận lỗi trang hay yêu cầu ghi nghiệp vụ. [Số đo từng lượt](<D:/BotSalesAI/artifacts/r38-live-action-spacing-20261202/geometry.json>)
+
+## R38 và trạng thái rỗng của bảng · 02/12/2026
+
+Ảnh R38 và DOM Chromium/Firefox trước sửa cho thấy hai bảng rỗng trong Panel ủy quyền chiếm 290 px ở desktop và 258 px ở 390 px. Mỗi bảng nhận nguyên bố cục của `Empty` cấp màn hình, gồm cả biểu tượng trang trí 44 px. Baseline trên cây làm việc của `1307e15d` ghi SHA-256 `ae9666391533ff26b30ed0dbdafd20207e90ccfaa5af4bfb2190085e651d6c35` cho `components.tsx`, `ffa504ffbe3f0d1422a714bdf2efdd1ddeae47826ff09e6b970984e60bbb0983` cho `layout.ts` và `83b3558bc114e08dca3b6871d0ae897851e555e4122c4806cb7ccd43e8b9bfaf` cho `approvals.tsx`.
+
+Contract của đợt này áp dụng cho mọi `DataTable`: trạng thái rỗng có đệm dọc 12 px mỗi phía, chiều cao theo nội dung, thông báo `status` và giữ nút thao tác tối thiểu 44 × 44 px nếu có. `DataTable` sở hữu cách trình bày ở cả bảng và thẻ mobile. `Empty` cấp màn hình tiếp tục dùng cấu hình riêng. R38 cần hai thông báo mô tả hai danh sách khác nhau và giữ quyền tạo. Phạm vi gồm manifest R01–R67, tất cả `DataTable` qua shared owner, hai danh sách R38 và trường hợp trạng thái rỗng có nút tại R49.
+
+Graphify CLI tìm đường tới component dùng chung. Đối chiếu TypeScript trong cây hiện hành ghi nhận 79 điểm dùng `DataTable` trong 33 tệp và 7 điểm dùng `Empty` độc lập trong 5 tệp. Cả bảng và thẻ mobile nhận trạng thái gọn trực tiếp từ `DataTable`. R38 có thông báo riêng cho ủy quyền và lịch sử hạn mức. Quy định được cập nhật tại SPC-024. [Owner DataTable](../apps/web/src/shared/ui/components.tsx#L192) · [Chuẩn spacing](../docs/FRONTEND_SPACING_STANDARD.md)
+
+Ca hồi quy trước sửa thất bại trên cả hai trình duyệt vì đệm mobile là 24 px mỗi phía. Sau sửa, hai thông báo R38 cao 45 px mỗi khối ở 320, 390, 768 và 1.440 CSS px. Tổng chiều cao hai vùng giảm từ 290 xuống 90 px trên desktop, và từ 258 xuống 90 px ở 390 px. Nút tạo ủy quyền đo khoảng 181,48 × 44 CSS px trên cả hai trình duyệt và mở được hộp thoại. R49 giữ 8 px từ chữ đến nút nhập sao kê. Nút đo 134,11 × 44 CSS px trên Chromium và 134,13 × 44 CSS px trên Firefox tại 320, 390 và 1.440 px, và mở được hộp thoại. [Ca R38](../tests/fe020.spec.ts) · [Ca R49](../tests/ui61-consistency.spec.ts)
+
+`npm run verify` và build demo đạt. Hai lượt Playwright trên chế độ dev đạt 66/66 và 24/24. Chế độ preview của bản demo đạt 8/8 bài trên Chromium và Firefox. Trong lượt preview, W28 mở đủ 67 màn hình ở 390 và 1.440 CSS px trên mỗi trình duyệt, tổng 268 lượt. Bộ kiểm tra đo 60 trạng thái `DataTable` rỗng và 2.766 lượt vùng bấm, ghi 0 vi phạm và 0 lỗi trang. Toàn bộ 51 route có phản hồi danh sách rỗng đã được kiểm trên từng trình duyệt. Ma trận phân quyền kiểm thêm 382 tổ hợp route/quyền/trình duyệt ở trạng thái rỗng. Các bài chạy qua bộ Playwright mà workflow Frontend tự khám phá cho cả hai trình duyệt. Kết quả lần này dùng API mô phỏng MSW cục bộ. GitHub Actions và API thật chưa được chạy cho bản sửa này. [Ma trận 67 route](../tests/ui028-w28-routes.spec.ts) · [Bộ kiểm danh sách rỗng](../tests/states/route-empty-composition.spec.ts) · [Ma trận quyền](../tests/states/route-role-empty-list-composition.spec.ts) · [Workflow Frontend](../../.github/workflows/frontend.yml)
+
+## R38 · Khoảng trống ở đầu khung phê duyệt · 02/12/2026
+
+Baseline từ cây mã của `441c2a29` và ảnh người dùng. R38 có `margin-top: 16px` ở khối duyệt hàng loạt trong Panel không tiêu đề. `Toolbar(listApprovals)` trả về `null`, nên phía trên khối này chỉ có viền Panel. Quan sát trực tiếp Chromium và Firefox ở 390, 768, 1.440 và 1.676 CSS px với phản hồi MSW 200 và danh sách rỗng cho cùng kết quả. Tạm tắt margin trong DOM dịch nút và tiêu đề bảng lên 16 px, nút vẫn cao 44 px. Mã R38 trước sửa có SHA-256 `ea0e2ea83c13a8a5317a9ff08214c6560bed03df7b913ffbc133513c56d28081`.
+
+Panel sở hữu đệm mép. Khoảng cách giữa hai khối cần có khối đứng trước tham gia bố cục. Ca R38 phải giữ quyền, trạng thái vô hiệu, lựa chọn và luồng duyệt hàng loạt. Kiểm mã nguồn cần nhận ra Toolbar trả `null`. Ma trận W28 cần đo đầu Panel trên mọi route được render.
+
+R38 dùng `ActionGroup` trực tiếp cho hàng duyệt hàng loạt. Toolbar không render và wrapper cấp margin đã được gỡ tại nơi sử dụng. Khoảng hở từ mép trong viền Panel đến hàng nút là 0 px, nút vẫn ≥44 × 44 px. Checker composition từ chối `beforeGap` khi khối có thể đứng đầu Panel không tiêu đề, kể cả qua Toolbar không có điều khiển, Fragment và QueryState. Ma trận W28 đo margin của khối đầu thực sự tham gia bố cục trong từng Panel hiện ra.
+
+Trước sửa, ca R38 rỗng và ma trận 67 route Chromium tại 1.440 px cùng báo margin 16 px ở R38. Sau sửa, `npm run verify` đạt, gồm 46 fixture composition và 129 tệp nguồn với 0 phát hiện. Hai bộ Playwright W28 và FE020 đạt 32/32 trên Chromium và Firefox. Ma trận chạy 268 lượt mở route ở 390 và 1.440 CSS px, đo 492 đầu Panel, đạt 0 vi phạm và 0 lỗi trang. Các ca R38 kiểm danh sách rỗng và duyệt hai mục được chọn. Kết quả sử dụng MSW local. [Ma trận 67 route](../tests/ui028-w28-routes.spec.ts) · [Ca R38](../tests/fe020.spec.ts) · [Fixture checker](../tests/ui-composition-ancestry.test.mjs)
+
 ## Cập nhật dependency kiểm thử Frontend · 02/12/2026
 
 Trên `441c2a29`, audit phát hiện hai advisory ở `minimatch` 11.0.1, bản ghim dành riêng cho `@typescript-eslint/typescript-estree`. Nâng override lên 11.0.10. Audit sau bước đó còn báo `ws` 8.22.0, dependency gián tiếp của `jsdom`. Lockfile cập nhật `ws` lên 8.23.1 trong phạm vi phiên bản `jsdom` đã khai báo. Audit lockfile tại ngưỡng CI trả về 0 phát hiện sau hai thay đổi. [Advisory minimatch về hiệu năng](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) · [Advisory minimatch về escape](https://github.com/advisories/GHSA-c859-jr93-m5j4) · [Advisory ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)

@@ -14,7 +14,7 @@ import { tokens } from '@botsales/tokens';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { request } from '@/shared/api/client';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
-import { codePointLength } from '@/shared/model/format';
+import { codePointLength, productSkuLabel } from '@/shared/model/format';
 import { Amount, DetailLine, Panel, MutationButton, ErrorNotice, LookupLoadMore } from '@/shared/ui/components';
 import { DraftNotes, DraftQuantity, invalidDraftQuantity } from './draft-inputs';
 
@@ -45,7 +45,7 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
     const warehouses = usePagedApi('listWarehouses', { query: { status: 'active', limit: 20 } }, useCan('inventory.read'));
     const addresses = usePagedApi('listCustomerAddresses', { path: { customerId }, query: { status: 'active', limit: 20 } }, !!customerId && canReadCustomers);
     const conv = usePagedApi('listConversations', { query: { customerId: customerId || undefined, limit: 20 } }, canReadConversations && !!customerId);
-    const [lines, setLines] = useState(initial?.lines.map(l => ({ key: l.id, variantId: l.variantId, variantLabel: `${l.name} · ${l.sku}`, quantity: String(l.quantity) })) || [{ key: crypto.randomUUID(), variantId: '', variantLabel: '', quantity: '1' }]);
+    const [lines, setLines] = useState(initial?.lines.map(l => ({ key: l.id, variantId: l.variantId, variantLabel: productSkuLabel(l.name, l.sku), quantity: String(l.quantity) })) || [{ key: crypto.randomUUID(), variantId: '', variantLabel: '', quantity: '1' }]);
     const variants = products.data?.data.filter(p => p.status === 'active').flatMap(p => p.variants.filter(v => v.active).map(v => ({ ...v, productName: p.name }))) || [];
     const duplicateVariants = new Set(lines.map(l => l.variantId).filter(Boolean)).size !== lines.filter(l => l.variantId).length;
     const valid = !!customerId && !!warehouse.trim() && lines.length > 0 && lines.length <= 100 && lines.every(l => l.variantId && l.quantity && !invalidDraftQuantity(l.quantity)) && !duplicateVariants && codePointLength(notes) <= 2_000 && (initial !== undefined || (canReadCustomers && canReadProducts));
@@ -60,7 +60,7 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
     const showEstimate = !resource && canWriteOrders;
     const chooseVariant = (key: string, variantId: string) => {
         const selected = variants.find(v => v.id === variantId);
-        setLines(current => current.map(line => line.key === key ? { ...line, variantId, variantLabel: selected ? `${selected.productName} · ${selected.name} · ${selected.sku}` : line.variantLabel } : line));
+        setLines(current => current.map(line => line.key === key ? { ...line, variantId, variantLabel: selected ? productSkuLabel(selected.productName + ' · ' + selected.name, selected.sku) : line.variantLabel } : line));
     };
     const fresh = useApi('getOrder', { path: { orderId: resource?.id || '' } }, !!resource);
     const current = fresh.data && (!resource || fresh.data.data.version >= resource.version) ? fresh.data.data : resource;
@@ -131,7 +131,7 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
                     return <FormFields key={line.key} direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'start' }}>
                         <TextField id={`order-product-${line.key}`} name={`lines.${index}.variantId`} label={`Sản phẩm ${index + 1}`} select fullWidth SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': `order-product-${line.key}-label` } }} value={line.variantId} disabled={!canReadProducts && !resource} onChange={event => chooseVariant(line.key, event.target.value)} error={duplicateVariants && !!line.variantId} helperText={duplicateVariants && line.variantId ? 'Không thêm cùng một biến thể hai lần; hãy gộp số lượng vào một dòng.' : undefined}>
                             {line.variantId && !selectedVariant && <MenuItem value={line.variantId}>{line.variantLabel || `Đang giữ biến thể: ${line.variantId}`}</MenuItem>}
-                            {variants.map(variant => <MenuItem key={variant.id} value={variant.id} disabled={lines.some(other => other.key !== line.key && other.variantId === variant.id)}>{variant.productName} · {variant.name} · {variant.sku}</MenuItem>)}
+                            {variants.map(variant => <MenuItem key={variant.id} value={variant.id} disabled={lines.some(other => other.key !== line.key && other.variantId === variant.id)}>{productSkuLabel(variant.productName + ' · ' + variant.name, variant.sku)}</MenuItem>)}
                             <MenuItem disabled value="">{products.isPending ? 'Đang tải sản phẩm…' : canReadProducts && variants.length === 0 ? 'Không tìm thấy sản phẩm/biến thể phù hợp' : 'Chọn sản phẩm'}</MenuItem>
                         </TextField>
                         <DraftQuantity name={`lines.${index}.quantity`} value={line.quantity} onChange={quantity => setLines(current => current.map(item => item.key === line.key ? { ...item, quantity } : item))} />
@@ -141,7 +141,8 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
                 <LookupLoadMore label="sản phẩm" loadedCount={products.loadedCount} hasMore={products.hasMore} busy={products.isLoadingMore} onLoadMore={products.loadMore}/>
                 {canReadProducts && <>
                     {promotions.error && <ErrorNotice error={promotions.error} />}
-                    <TextField select name="promotionId" label="Ưu đãi combo" value={promotionId} onChange={event => setPromotion(event.target.value)}
+                    <TextField id="order-promotion" select name="promotionId" label="Ưu đãi combo" value={promotionId} onChange={event => setPromotion(event.target.value)}
+                        SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'order-promotion-label' } }}
                         helperText="API kiểm đủ SKU, tồn kho, hiệu lực và biên lợi nhuận.">
                         <MenuItem value="">Không áp dụng</MenuItem>
                         {promotionId && !promotions.data?.data.some(item => item.id === promotionId) && <MenuItem value={promotionId}>{`Ưu đãi đã chọn · ${promotionId}`}</MenuItem>}

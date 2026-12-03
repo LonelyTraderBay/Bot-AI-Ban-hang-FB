@@ -1,0 +1,40 @@
+{
+  "taskId": "FE006",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Focus/order/contrast/error label đạt; ảnh React app thật, không ảnh prototype. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current named axe/keyboard cases plus direct manual-style screenshot and measured contrast on R21 samples. Required terminal evidence observed. Browser cases selected=20.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 21,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE006/S04-pr54-revalidation-20261203.log",
+  "logSha256": "49908299f11cbf14988081fb9a50c7f26e9220d31726c9db81d0e7a48ebf72e8",
+  "sourceSnapshotSha256": "c5adc79cebfccbf6a909b8cb1a13e7506803a27464bc30360c0b573fc0bdde6d"
+}

@@ -1,0 +1,67 @@
+{
+  "taskId": "FE025",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Màn 320px/desktop theo docs dùng được; responsive không làm mất action/data bắt buộc. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current touch target/overflow/keyboard/focus/reflow and actual native 200% measurements. Required terminal evidence observed.",
+  "command": "& '<local-artifacts>/pr54-browser/run-engine.ps1' -Engine chromium -Port 5430 -Shard 1 -Workspace '<local-artifacts>/pr54-integration/BotSalesAI_Frontend'",
+  "commandId": "e2e-pr54-preview-chromium-shard1-20261203",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 60,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "tests/ui028-w28-routes.spec.ts",
+      "sha256": "c95dca8de3f3b172fcec92c01045834e240ab501b23089c18d3b3350cf80825b"
+    },
+    {
+      "path": "tests/ui028-w29-reflow.spec.ts",
+      "sha256": "d30929d22f0177ff59c56c62e9eb2584cb8a3528222bcdd4b0cb486de66bc8fd"
+    },
+    {
+      "path": "tests/ui028-w30-stress.spec.ts",
+      "sha256": "25d81fd7359a6ec0d25cf8f1cc7e2b2696d211f5b3033825e3bbd38c87137c20"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "scopeLimits": [
+    "Native zoom and visual measurements cover the named samples. Physical handhelds and human screen-reader speech are separate.",
+    "These scoped cases include explicit source/dev fixtures in the preview suite: ui012-keyboard.spec.ts."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE025/S02-pr54-revalidation-20261203.log",
+  "logSha256": "1de160db4f371b9b23e3dc64f748aba7bd7503b50c20276b52f6336c0d74681f",
+  "sourceSnapshotSha256": "04bfdd7311f6dce32cefc805c4a120fe8db1d90e084e65a5f46d596026ca2f8a"
+}

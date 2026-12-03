@@ -1,4 +1,4 @@
-import { ActionGroup, FieldGroup, FormFields, PageSections } from '../../shared/ui/composition';
+import { ActionGroup, FieldGroup, FormFields, PageSections, SectionGrid } from '../../shared/ui/composition';
 import { useEffect, useRef, useState } from 'react';
 import { visualSx } from '@/shared/ui/visual';
 import { useSearchParams } from 'react-router-dom';
@@ -10,8 +10,9 @@ import { useListQuery } from '@/shared/model/filters';
 import { authorizedDownloadHref } from '@/shared/model/download';
 import { limitCodePoints, codePointLength, dateTime, dateTimeLocalInput, dateTimeLocalToISOString } from '@/shared/model/format';
 import { label as businessLabel } from '@/shared/model/labels';
+import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
 import { layoutSx } from '@/shared/ui/layout';
-import { Amount, PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, ConfirmDialog, RouteLink, DetailLine, LookupLoadMore } from '@/shared/ui/components';
+import { PopupSelect, Amount, PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, ConfirmDialog, RouteLink, DetailLine, LookupLoadMore } from '@/shared/ui/components';
 export { ShippingPolicyPage } from './shipping-policy';
 
 type ShipmentDialogMode = 'view' | 'handover' | 'event';
@@ -41,18 +42,16 @@ export function FulfillmentPage() {
     return <>
         <PageHeader title="Chuẩn bị hàng" subtitle="Nhận việc, lấy đúng SKU, kiểm đủ số lượng rồi đóng gói." actions={<RouteLink to={`/s/${shop.id}/shipments`}>Vận đơn & bàn giao</RouteLink>} />
         <Panel>
-            <Toolbar operation="listPrepJobs" filters={<FieldGroup bodyMode="toolbar" direction={{ xs: 'column', sm: 'row' }}
-                role="group" aria-label="Bộ lọc chuẩn bị hàng">
-                <TextField select label="Giai đoạn chuẩn bị" value={query?.state ?? ''} onChange={event => setFilter('state', event.target.value)}>
-                    <MenuItem value="">Tất cả giai đoạn</MenuItem>
-                    {['queued', 'claimed', 'picking', 'packed', 'handed_over', 'cancelled'].map(state =>
-                        <MenuItem key={state} value={state}>{businessLabel(state)}</MenuItem>)}
-                </TextField>
-                <TextField select label="Người nhận việc" value={query?.assignee ?? ''} onChange={event => setFilter('assignee', event.target.value)}>
-                    <MenuItem value="">Tất cả người nhận</MenuItem>
-                    <MenuItem value="me">Của tôi</MenuItem>
-                    <MenuItem value="unassigned">Chưa nhận</MenuItem>
-                </TextField>
+            <Toolbar operation="listPrepJobs" filters={<FieldGroup bodyMode="toolbar">
+                <SectionGrid role="group" aria-label="Bộ lọc chuẩn bị hàng" rhythm="content" shrinkChildren
+                    columns={{ xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(2, minmax(0, 15em))' }}>
+                    <CompactFilterSelect label="Giai đoạn chuẩn bị" fullWidth value={query?.state}
+                        options={['queued', 'claimed', 'picking', 'packed', 'handed_over', 'cancelled'].map(value => ({ value, label: businessLabel(value) }))}
+                        onChange={value => setFilter('state', value)} />
+                    <CompactFilterSelect label="Người nhận việc" fullWidth value={query?.assignee}
+                        options={[{ value: 'me', label: 'Của tôi' }, { value: 'unassigned', label: 'Chưa nhận' }]}
+                        onChange={value => setFilter('assignee', value)} />
+                </SectionGrid>
             </FieldGroup>} />
             <QueryState query={list} pendingProfile="section">
                 {list.data && <>
@@ -378,10 +377,10 @@ export function ShipmentsPage() {
             <ErrorNotice error={create.error} />
             <FormFields >
                 <TextField label="Tìm đơn hàng" value={orderSearchInput} onChange={event => setOrderSearchInput(event.target.value)} helperText="Tìm theo mã đơn; kết quả tải theo cursor từ API." />
-                <TextField select label="Đơn đã đóng gói" value={orderId} onChange={event => setOrderId(event.target.value)} disabled={orders.isPending && !orders.data}>
+                <PopupSelect lookup={orders} emptyText="Chưa có đơn đã đóng gói phù hợp." label="Đơn đã đóng gói" value={orderId} onChange={event => setOrderId(event.target.value)} disabled={orders.isPending && !orders.data}>
                     {orderId && !orders.data?.data.some(order => order.id === orderId) && <MenuItem value={orderId}>{selectedOrder?.id || (selectedOrderDetail.isPending ? 'Đang tải đơn đã chọn…' : orderId)}</MenuItem>}
                     {orders.data?.data.filter(order => order.fulfillmentState === 'packed').map(order => <MenuItem key={order.id} value={order.id}>{order.id}</MenuItem>)}
-                </TextField>
+                </PopupSelect>
                 <LookupLoadMore label="đơn hàng" loadedCount={orders.loadedCount} hasMore={orders.hasMore} busy={orders.isLoadingMore} onLoadMore={orders.loadMore}/>
                 {orders.isError && <ActionGroup direction="column"><ErrorNotice error={orders.error}/><Button size="small" onClick={() => { void (orders.isFetchNextPageError ? orders.loadMore() : orders.refetch()); }}>Thử lại danh sách đơn</Button></ActionGroup>}
                 {selectedOrderDetail.isError && <ErrorNotice error={selectedOrderDetail.error}/>}
@@ -416,7 +415,7 @@ export function ShipmentsPage() {
                 {shipment && <Stack>
                     <DetailLine label="Mã vận đơn">{shipment.trackingCode || shipment.id}</DetailLine>
                     <DetailLine label="Đơn hàng"><RouteLink to={`/s/${shop.id}/orders/${shipment.orderId}`}>{shipment.orderId}</RouteLink></DetailLine>
-                    <DetailLine label="Đơn vị vận chuyển">{shipment.carrierId || 'Giao thủ công'}</DetailLine>
+                    <DetailLine label={shipment.carrierId ? 'Mã đơn vị vận chuyển' : 'Đơn vị vận chuyển'}>{shipment.carrierId || 'Giao thủ công'}</DetailLine>
                     <DetailLine label="Trạng thái"><Status value={shipment.state} /></DetailLine>
                     <DetailLine label="Phí báo giá">{shipment.shippingFeeQuote ? `${shipment.shippingFeeQuote.amount} ${shipment.shippingFeeQuote.currency}` : 'Chưa có'}</DetailLine>
                     <DetailLine label="Phí thực tế">{shipment.shippingFeeActual ? `${shipment.shippingFeeActual.amount} ${shipment.shippingFeeActual.currency}` : 'Chưa có'}</DetailLine>
@@ -426,12 +425,14 @@ export function ShipmentsPage() {
                     </DetailLine>) : <Typography color="text.secondary">Chưa có sự kiện.</Typography>}
                     {dialogMode === 'handover' && <Alert severity="warning">Hệ thống ghi nhận bàn giao và xuất hàng đang giữ một lần. Trạng thái giao hàng sẽ chỉ đổi khi có sự kiện vận chuyển riêng.</Alert>}
                     {dialogMode === 'event' && <FormFields beforeGap="surface">
-                        <TextField select label="Sự kiện" value={eventType} onChange={change => setEventType(change.target.value as ShipmentEventWrite['eventType'])}>
-                            {shipmentEventOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
-                        </TextField>
-                        <TextField label="Mã sự kiện bên vận chuyển" value={externalEventId} onChange={change => setExternalEventId(limitCodePoints(change.target.value, 160))}  error={codePointLength(externalEventId) > 160 || duplicateEventId} helperText={duplicateEventId ? 'Mã sự kiện này đã được ghi nhận.' : codePointLength(externalEventId) > 160 ? 'Tối đa 160 ký tự.' : undefined} />
-                        <TextField label="Thời gian sự kiện" type="datetime-local" value={occurredAt} onChange={change => setOccurredAt(change.target.value)} error={!!occurredAt && !validOccurrence} helperText={!!occurredAt && !validOccurrence ? 'Nhập giờ tồn tại trong múi giờ cửa hàng.' : `Giờ địa phương theo ${shop.timezone}; sẽ chuyển thành instant ISO khi gửi.`} />
-                        <TextField label="Mã bằng chứng" value={evidenceRef} onChange={change => setEvidenceRef(limitCodePoints(change.target.value, 160))}  />
+                        <SectionGrid rhythm="content" columns={{ xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }}>
+                            <TextField size="small" select label="Sự kiện" value={eventType} onChange={change => setEventType(change.target.value as ShipmentEventWrite['eventType'])}>
+                                {shipmentEventOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
+                            </TextField>
+                            <TextField size="small" label="Mã sự kiện bên vận chuyển" value={externalEventId} onChange={change => setExternalEventId(limitCodePoints(change.target.value, 160))} error={codePointLength(externalEventId) > 160 || duplicateEventId} helperText={duplicateEventId ? 'Mã sự kiện này đã được ghi nhận.' : codePointLength(externalEventId) > 160 ? 'Tối đa 160 ký tự.' : undefined} />
+                            <TextField size="small" label="Thời gian sự kiện" type="datetime-local" value={occurredAt} onChange={change => setOccurredAt(change.target.value)} error={!!occurredAt && !validOccurrence} helperText={!!occurredAt && !validOccurrence ? 'Nhập giờ tồn tại trong múi giờ cửa hàng.' : `Giờ địa phương theo ${shop.timezone}; sẽ chuyển thành instant ISO khi gửi.`} />
+                            <TextField size="small" label="Mã bằng chứng" value={evidenceRef} onChange={change => setEvidenceRef(limitCodePoints(change.target.value, 160))} />
+                        </SectionGrid>
                         <Alert severity="info">Giao thành công, thất bại, hoàn về và thu tiền là các trạng thái riêng. Mỗi sự kiện cần mã chống trùng và bằng chứng do người xác minh cung cấp.</Alert>
                     </FormFields>}
                 </Stack>}

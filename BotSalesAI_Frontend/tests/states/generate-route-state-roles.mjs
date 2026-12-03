@@ -161,10 +161,13 @@ for (const match of commandUnknownNaMatches) {
     const [, browser, role, routeId, operation, reason] = match;
     const route = shopRoutes.find(item => item.id === routeId);
     const action = route?.actions.find(item => item.operationId === operation);
+    const demoApprovalRequiresLiveStepUp = reason === 'demo-without-live-step-up'
+        && routeId === 'R35' && role === 'owner' && operation === 'approvePrivacyRequest'
+        && route?.actions.some(item => item.operationId === 'stepUp');
     if (!requiredBrowserProjects.includes(browser) || !action || !commandUnknownExpectedPairs.includes(`${role}@${routeId}`)
         || (action.permission && !permissionCatalog.rolePresets[role]?.includes(action.permission))
         || operationIndex[operation]?.responseSchema !== 'CommandResponse'
-        || reason !== 'frontend-step-up-not-implemented')
+        || (reason !== 'frontend-step-up-not-implemented' && !demoApprovalRequiresLiveStepUp))
         throw new Error(`Invalid route-role command-unknown N/A evidence ${browser}/${role}@${routeId}/${operation}/${reason}; the route-specific UI/security boundary is not supported by the canonical inventory.`);
 }
 const commandUnknownShellNaMatches = uniqueMatchesAcrossLogs(commandUnknownLogSources,

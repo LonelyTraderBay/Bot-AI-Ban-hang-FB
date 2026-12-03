@@ -1,0 +1,44 @@
+{
+  "taskId": "FE003",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "expected": "Evidence sai scope/thiếu log/hash bị từ chối; cấu trúc đúng không thay review coverage. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current validator fixtures verify incorrect provenance, missing evidence and incorrect input rejection. Canonical tracker commands and the final S17 gate completed.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify / test:evidence + progress validate/status/next",
+  "commandId": null,
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 15,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/validate-ui-evidence.mjs",
+      "sha256": "48f9bc2187d4ec07eb651bf622621e476f3afddb5c26cd4c4f65f2b01a505d91"
+    },
+    {
+      "path": "tests/ui-evidence-validator.test.mjs",
+      "sha256": "af7ffc03ec97691f04a634f4b53a815d12509f272389252e9152ba4ded4530df"
+    },
+    {
+      "path": "botsales-kit/scripts/progress.mjs",
+      "sha256": "e8ec5daefa29d9770cf18caf592043fe74f98dc2d5e000ee7f0c5f8267a6f228"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-evidence/README.md",
+      "sha256": "e49e39b5c988291470f65054de96d9150437fe496076d8d1929187dbea749cad"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE003/S04-pr54-revalidation-20261203.log",
+  "logSha256": "75dd1f8a2ed0ae591857ad965feb1af8e53509736c68fbaa9d27085fcdde7b64",
+  "sourceSnapshotSha256": "e132b2e046e2b625b2858ded435a1397886a7aca22ba2fb32aceb80933125691"
+}

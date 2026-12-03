@@ -7,7 +7,8 @@ let url = '', close: (() => Promise<void>) | undefined;
 test.beforeAll(async () => { const server = await startDemoServer({ runtime: 'dev', cacheIsolationKey: 'ui61-positive-states' }); url = server.url; close = server.close; });
 test.afterAll(async () => close?.());
 async function ready(page: Page, path: string) {
-    await page.goto(url + path); await expect(page.locator('main h1')).toBeVisible();
+    await page.goto(url + path);
+    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('main .MuiCircularProgress-root, main .MuiLinearProgress-root')).toHaveCount(0);
 }
 async function receipt(page: Page, info: TestInfo, name: string) {

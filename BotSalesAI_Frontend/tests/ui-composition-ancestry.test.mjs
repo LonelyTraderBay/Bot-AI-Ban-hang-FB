@@ -16,7 +16,7 @@ function inspect(t, source, extras = {}) {
         }),
         'apps/web/src/shared/ui/layout.ts': `export const layoutSx = { form: { fieldGap: { gap: 2 } }, surface: { inset: { p: 2 }, contentGap: { gap: 1 } } } as const;`,
         'apps/web/src/shared/ui/composition.tsx': `export function FormFields(props: any) { return null; } export function SurfaceContent(props: any) { return null; } export function ActionGroup(props: any) { return null; } export function PageSections(props: any) { return null; } export function SectionGrid(props: any) { return null; }`,
-        'apps/web/src/shared/ui/components.tsx': `export function Panel(props: any) { return null; } export function EditDialog(props: any) { return null; } export function QueryState(props: any) { return props.children; } export function Toolbar(props: any) { return null; } export function Pager(props: any) { return null; }`,
+        'apps/web/src/shared/ui/components.tsx': `export function Panel(props: any) { return null; } export function EditDialog(props: any) { return null; } export function QueryState(props: any) { return props.children; } export function Toolbar(props: any) { return null; } export function Pager(props: any) { return null; } export function ErrorNotice(props: any) { return null; }`,
         'apps/web/src/shared/ui/index.ts': `export { Panel as Surface } from './components'; export { FormFields as Fields } from './composition';`,
         'apps/web/src/modules/probe.tsx': source,
         'node_modules/@mui/material/package.json': JSON.stringify({ name: '@mui/material', types: 'index.d.ts' }),
@@ -37,6 +37,43 @@ function inspect(t, source, extras = {}) {
     const bindings = createUiBindings(root, [sourcePath]);
     return inspectComposition(source, 'apps/web/src/modules/probe.tsx', bindings, sourcePath);
 }
+
+test('rejects a sibling gap on the first rendered block of an untitled Panel', t => {
+    const result = inspect(t, `import { Panel, QueryState, Toolbar as Filters } from '../shared/ui/components';
+        import { FormFields, SurfaceContent as Content, PageSections } from '../shared/ui/composition';
+        declare const query: any; declare const ready: boolean;
+        export function Page() { return <PageSections>
+            <Panel><Content beforeGap="surface"><button>Apply</button></Content></Panel>
+            <Panel><Filters operation="listApprovals"/><QueryState query={query}>
+                {ready && <><Content beforeGap="surface"><button>Apply</button></Content><div/></>}
+            </QueryState></Panel>
+            <Panel>{ready && <p>Notice</p>}<FormFields beforeGap="surface"><input/></FormFields></Panel>
+            <Panel><p>Notice</p><><Content beforeGap="surface"><button>Apply</button></Content></></Panel>
+            <Panel><Filters operation="listConversations"/><FormFields beforeGap="surface"><input/></FormFields></Panel>
+            <Panel><Content><button>Apply</button></Content></Panel>
+        </PageSections>; }`);
+    assert.deepEqual(result.issues.map(issue => [issue.rule, issue.line]), [
+        ['composition.leading-sibling-gap', 5],
+        ['composition.leading-sibling-gap', 7],
+        ['composition.leading-sibling-gap', 9],
+    ]);
+});
+
+test('requires explicit alignment for peer panel columns or panel flows', t => {
+    const result = inspect(t, `import {Panel as Surface} from '../shared/ui/components';
+        import {PageSections, SectionGrid as Columns} from '../shared/ui/composition';
+        const columns = { xs: '1fr', lg: '1fr 1fr' };
+        export const App = () => <>
+            <Columns columns={columns}><Surface/><Surface/></Columns>
+            <Columns columns={columns}><PageSections><Surface/></PageSections><Surface/></Columns>
+            <Columns columns={columns} alignItems="start"><Surface/><Surface/></Columns>
+            <Columns columns={columns} alignItems="stretch"><Surface/><Surface/></Columns>
+            <Columns columns={columns} rhythm="content"><div/><div/></Columns>
+        </>;`);
+    assert.deepEqual(result.issues.map(issue => issue.rule), [
+        'composition.panel-grid-alignment', 'composition.panel-grid-alignment',
+    ]);
+});
 
 test('rejects duplicate spacing after a Toolbar in the same Panel', t => {
     const result = inspect(t, `import {Panel, Toolbar as Search, QueryState} from '../shared/ui/components';
@@ -85,6 +122,18 @@ test('gives a titled header and a Pager sole ownership of their content boundari
         'composition.double-header-inset',
         'composition.double-pager-inset',
     ]);
+});
+
+test('an ErrorNotice that can render null cannot hide a duplicate header inset', t => {
+    const result = inspect(t, `import { Panel, Toolbar, ErrorNotice as Failure } from '../shared/ui/components';
+        import { PageSections, SurfaceContent } from '../shared/ui/composition';
+        declare const error: unknown;
+        export function Page() { return <PageSections>
+            <Panel title="Work"><Failure error={error}/><Toolbar operation="listWorkItems"/></Panel>
+            <Panel title="Work">{error && <SurfaceContent afterGap="notice"><Failure error={error}/></SurfaceContent>}
+                <Toolbar operation="listWorkItems" inset="afterHeader"/></Panel>
+        </PageSections>; }`);
+    assert.deepEqual(result.issues.map(issue => [issue.rule, issue.line]), [['composition.double-header-inset', 5]]);
 });
 
 test('P10/P15 catch alias and neutral-wrapper duplicate insets through fragments and conditionals', t => {
@@ -167,8 +216,8 @@ test('stops inherited gap ownership at Panels and independent bordered surfaces'
     const result = inspect(t, `import {Panel} from '../shared/ui/components';
         import {FormFields, SurfaceContent, PageSections} from '../shared/ui/composition';
         import {Box, Paper} from '@mui/material'; import {layoutSx} from '../shared/ui/layout';
-        export function UI() { return <PageSections><Panel><FormFields beforeGap="surface"/></Panel>
-            <Paper variant="outlined"><SurfaceContent beforeGap="surface"/></Paper>
+        export function UI() { return <PageSections><Panel><p>Summary</p><FormFields beforeGap="surface"/></Panel>
+            <Paper variant="outlined"><p>Summary</p><SurfaceContent beforeGap="surface"/></Paper>
             <Panel bodyMode="inset"><Box sx={[layoutSx.surface.inset, {border: 1}]}><SurfaceContent/></Box></Panel>
         </PageSections>; }`);
     assert.deepEqual(result.issues, [], JSON.stringify(result));

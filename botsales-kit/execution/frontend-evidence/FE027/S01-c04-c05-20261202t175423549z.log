@@ -1,0 +1,475 @@
+{
+  "executedAt": "2026-12-02T17:56:33.927Z",
+  "receipt": "FE027.S01",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Mỗi yêu cầu UI có case/test/evidence hoặc gap rõ; không thiếu các luồng nhiều dòng/partial. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "UAT matrix cross-checks every route and feature with current case IDs or stated coverage gaps. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "795177187783f282dfb9d56e2e28252d898656bbc0a92031578df3161bb0eb0d"
+    },
+    {
+      "path": "tests/pilot-shipping-exceptions.spec.ts",
+      "sha256": "d5363ff496464b748c882270bf3f05a3c537aae34bacd54030607b07507fc701"
+    },
+    {
+      "path": "tests/p1-commerce-inventory.spec.ts",
+      "sha256": "3d8a119b5eaa0d3f1afced8eaa4ae16244b1cb7e07ece61adc76cecc8eb0dafe"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "frontend.spec.ts",
+      "title": "^all canonical routes render inside the real React demo application$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "60aee255112e33b2be9f-e550392690cd96e25fd6",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "60aee255112e33b2be9f-e7eeccdd05436a33f182",
+            "line": 89,
+            "titlePath": [
+              "all canonical routes render inside the real React demo application"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "route-role-matrix.spec.ts",
+      "title": "^route read access matches canonical permissions for every demo role$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b898981ec1c3af50c09a-15511650e78817cd42f6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "vertical-slices/fe022-flows.spec.ts",
+      "title": "^FE022\\.S05 route and feature matrix ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "369f58a65ab24fa2be4d-ec39f43731291828146c",
+            "line": 304,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.S05 route and feature matrix covers canonical IDs with executed cases or explicit frontend gaps"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "369f58a65ab24fa2be4d-ae734471fe2a0856b404",
+            "line": 304,
+            "titlePath": [
+              "vertical-slices\\fe022-flows.spec.ts",
+              "FE022.S05 route and feature matrix covers canonical IDs with executed cases or explicit frontend gaps"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "pilot-shipping-exceptions.spec.ts",
+      "title": "^R6[23] ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b9995ca847c45b6723b2-2fb4799403bf019b5097",
+            "line": 13,
+            "titlePath": [
+              "R62 saves a rate through the demo API and R19 displays it on the order quote"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "b9995ca847c45b6723b2-ffdd22fb88054d1ba245",
+            "line": 51,
+            "titlePath": [
+              "R63 queries server filters and verifies unknown commands without replay at phone width"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b9995ca847c45b6723b2-b72415664cc1eab4df86",
+            "line": 13,
+            "titlePath": [
+              "R62 saves a rate through the demo API and R19 displays it on the order quote"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "b9995ca847c45b6723b2-582558dc6aee8c550a9f",
+            "line": 51,
+            "titlePath": [
+              "R63 queries server filters and verifies unknown commands without replay at phone width"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "p1-commerce-inventory.spec.ts",
+      "title": "^R6[4-7] ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "0eec2ff138f89e78001e-21a85915fd8976c21a72",
+            "line": 33,
+            "titlePath": [
+              "R64 creates and approves a combo that appears in the Inbox and order draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-5cdb07a2b87d06051dab",
+            "line": 94,
+            "titlePath": [
+              "R65 filters refund records and opens their source documents on narrow screens"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-2c90df3356ceac8c3357",
+            "line": 117,
+            "titlePath": [
+              "R65 identifies the collection and refund documents for the same order"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-f3d2959cb1c65900cb0c",
+            "line": 135,
+            "titlePath": [
+              "R66 counts stock, submits, approves, and links the posted movement"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-4a8c7047957e48898519",
+            "line": 161,
+            "titlePath": [
+              "R67 keeps outstanding stock in transit after a partial receipt and records the shortage"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "0eec2ff138f89e78001e-6902fb60703898720857",
+            "line": 33,
+            "titlePath": [
+              "R64 creates and approves a combo that appears in the Inbox and order draft"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-64fe12cc6948177d7330",
+            "line": 94,
+            "titlePath": [
+              "R65 filters refund records and opens their source documents on narrow screens"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-b799d4d8dff151545f32",
+            "line": 117,
+            "titlePath": [
+              "R65 identifies the collection and refund documents for the same order"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-2691259fe03f1e3b0a1a",
+            "line": 135,
+            "titlePath": [
+              "R66 counts stock, submits, approves, and links the posted movement"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "0eec2ff138f89e78001e-0280239a5b159c8dc13e",
+            "line": 161,
+            "titlePath": [
+              "R67 keeps outstanding stock in transit after a partial receipt and records the shortage"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 5
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "final-route-implementation.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "cebb3fdbc0ad2131b6b409c0ac64e1c720635cc4face81b2eb8f2195d581fab6",
+      "location": "local-only"
+    },
+    {
+      "name": "route-state-role-matrix.json",
+      "file": "BotSalesAI_Frontend/docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda",
+      "originalSha256": "123fa45833fe9eb0e0cec74d0f06424f523e60a2d8cdd9f04393160d462f8836",
+      "location": "published"
+    },
+    {
+      "name": "final-route-states.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-route-states.log",
+      "sha256": "1b03ae12eab79567963f25129adf490297fd529bb74d9a521a68428db3fd721c",
+      "originalSha256": "94056db615fceb39b66c407ca817d8af7132ecbe0b52e8a47f54678863cc5e16",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

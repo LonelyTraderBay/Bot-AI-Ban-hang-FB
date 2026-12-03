@@ -53,7 +53,7 @@ test('desktop navigation collapses to named icon controls and preserves the cont
     await expect.poll(width).toBeGreaterThan(230);
 });
 
-test('the inbox draft opener fits its content before expanding into the editor', async ({ page }) => {
+test('the inbox draft opener fits its content before expanding into the editor', async ({ page }, info) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin + '/s/shop-demo/inbox/cv1');
     const draft = page.getByRole('complementary', { name: 'Đơn đang nhập' });
@@ -79,14 +79,94 @@ test('the inbox draft opener fits its content before expanding into the editor',
     await create.press('Enter');
     const notes = draft.getByRole('textbox', { name: 'Ghi chú giao hàng' });
     await expect(notes).toBeEditable();
-    await expect(draft.getByText('Tạm tính tiền hàng', { exact: true })).toBeVisible();
+    const subtotal = draft.locator('[data-ui-detail-line]').filter({ hasText: 'Tạm tính tiền hàng' });
     await expect(page.getByTestId('inbox-thread')).toBeVisible();
-    await expect.poll(() => create.evaluate(element => {
-        const footer = element.closest('[data-ui-density]')?.getBoundingClientRect();
-        const thread = element.ownerDocument.querySelector('[data-testid="inbox-thread"]')?.getBoundingClientRect();
-        if (!footer?.height || !thread?.height) return Number.POSITIVE_INFINITY;
-        return Math.abs(footer.bottom - thread.bottom);
-    })).toBeLessThan(0.5);
+    const editorGeometry = () => create.evaluate(button => {
+        const card = button.closest('[data-ui-density]')!;
+        const headerContent = card.querySelector('[data-ui-panel-header]')!.firstElementChild!;
+        const firstAction = card.querySelector('form [data-ui-composition="form-fields"] button')!;
+        const subtotalRow = [...card.querySelectorAll('[data-ui-detail-line]')].at(-1)!;
+        const actions = button.closest('[data-ui-composition="action-group"]')!;
+        const scrollBody = card.querySelector('form')!.firstElementChild!;
+        const updating = Array.from(card.querySelectorAll('[role="status"]')).some(status =>
+            /Đang (mở bản đang nhập|cập nhật dữ liệu)/.test(status.textContent ?? ''));
+        const cardBounds = card.getBoundingClientRect();
+        const targets = [...actions.querySelectorAll('button')].map(element => element.getBoundingClientRect());
+        return {
+            height: cardBounds.height,
+            contentFits: scrollBody.scrollHeight <= scrollBody.clientHeight + 1,
+            updating,
+            headerGap: firstAction.getBoundingClientRect().top - headerContent.getBoundingClientRect().bottom,
+            gap: Math.min(...targets.map(target => target.top)) - subtotalRow.getBoundingClientRect().bottom,
+            footerBottomGap: cardBounds.bottom - parseFloat(getComputedStyle(card).borderBottomWidth)
+                - Math.max(...targets.map(target => target.bottom)),
+            minimumTarget: Math.min(...targets.map(target => Math.min(target.width, target.height))),
+        };
+    });
+    const measureShortEditor = async () => {
+        // A refetch notice owns its own row between the header and the editor.
+        await expect(subtotal).toBeInViewport({ ratio: 1 });
+        await expect(create).toBeInViewport({ ratio: 1 });
+        let geometry = await editorGeometry();
+        await expect.poll(async () => {
+            geometry = await editorGeometry();
+            return geometry.contentFits && !geometry.updating;
+        }).toBe(true);
+        return geometry;
+    };
+    const editor = await measureShortEditor();
+    await info.attach('short-editor-geometry', { body: JSON.stringify(editor), contentType: 'application/json' });
+    await info.attach('short-editor', { body: await draft.locator('[data-ui-density]').first().screenshot(), contentType: 'image/png' });
+    expect.soft(editor.headerGap).toBeCloseTo(12, 1);
+    expect(editor.gap).toBeCloseTo(12, 1);
+    expect.soft(editor.footerBottomGap).toBeCloseTo(8, 1);
+    expect(editor.minimumTarget).toBeGreaterThanOrEqual(44);
+    await expect(subtotal).toContainText('Chọn sản phẩm và số lượng để tính');
+    const smallestField = await draft.getByRole('textbox').evaluateAll(elements =>
+        Math.min(...elements.map(element => {
+            const target = element.closest('.MuiInputBase-root') ?? element;
+            const { width, height } = target.getBoundingClientRect();
+            return Math.min(width, height);
+        })));
+    expect(smallestField).toBeGreaterThanOrEqual(44);
+    for (const select of await draft.getByRole('combobox').all()) {
+        const bounds = await select.evaluate(element => element.getBoundingClientRect().toJSON());
+        expect(Math.min(bounds.height, bounds.width)).toBeGreaterThanOrEqual(44);
+    }
+
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.getByRole('tab', { name: 'Đơn đang nhập', exact: true }).click();
+    const phoneEditor = await measureShortEditor();
+    expect.soft(phoneEditor.headerGap).toBeCloseTo(12, 1);
+    expect(phoneEditor.gap).toBeCloseTo(12, 1);
+    expect.soft(phoneEditor.footerBottomGap).toBeCloseTo(8, 1);
+    expect(phoneEditor.minimumTarget).toBeGreaterThanOrEqual(44);
+    await info.attach('short-editor-phone-geometry', { body: JSON.stringify(phoneEditor), contentType: 'application/json' });
+
+    await page.setViewportSize({ width: 390, height: 720 });
+    const add = draft.getByRole('button', { name: 'Thêm dòng', exact: true });
+    for (let index = 0; index < 6; index++) await add.click();
+    await expect(draft.getByRole('combobox', { name: /^Sản phẩm 7/ })).toBeVisible();
+    await expect(create).toBeInViewport({ ratio: 1 });
+    const actionTop = await create.evaluate(button => button.getBoundingClientRect().top);
+    await subtotal.scrollIntoViewIfNeeded();
+    await expect(subtotal).toBeInViewport();
+    const longEditor = await subtotal.evaluate(row => {
+        let body = row.parentElement;
+        while (body && getComputedStyle(body).overflowY !== 'auto') body = body.parentElement;
+        const footer = row.closest('[data-ui-density]')!.querySelector('[data-ui-composition="action-group"][aria-label="Thao tác bản đang nhập"]');
+        return {
+            scrollTop: body?.scrollTop ?? 0, viewportHeight: body?.clientHeight, contentHeight: body?.scrollHeight,
+            hasFooter: Boolean(footer), footerInsideBody: body?.contains(footer),
+        };
+    });
+    await info.attach('long-editor-geometry', { body: JSON.stringify(longEditor), contentType: 'application/json' });
+    expect(longEditor.scrollTop).toBeGreaterThan(0);
+    expect(longEditor.hasFooter).toBe(true);
+    expect(longEditor.footerInsideBody).toBe(false);
+    await expect(create).toBeInViewport({ ratio: 1 });
+    expect(await create.evaluate(button => button.getBoundingClientRect().top)).toBeCloseTo(actionTop, 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('the inbox claims once then keeps the saved draft when returning from messages', async ({ page }) => {

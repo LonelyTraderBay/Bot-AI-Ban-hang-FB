@@ -1,0 +1,75 @@
+{
+  "taskId": "FE002",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Install thành công, manifest/lock khớp; không lockfile tự viết hoặc stub thư viện. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Exact npm install completed in a fresh isolated copy. Lock SHA-256 was unchanged; separate audit of identical current inputs returned zero findings.",
+  "command": "npm.cmd --script-shell=powershell.exe install",
+  "commandId": "install",
+  "cwd": "<isolated-revalidation>/install-1796315549790/BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 3,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    }
+  ],
+  "browserEvidence": [],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe001-intake-source-review.json",
+      "sha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d",
+      "originalSha256": "1183b5655be389667a3cee744f1c8440405893b19340e4c2411f3af21bdc1e6d"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-install.log",
+      "sha256": "70f2fee57c85518f6c107b08429da225d18918570ec25a7d8921048fd0deab9b",
+      "originalSha256": "70f2fee57c85518f6c107b08429da225d18918570ec25a7d8921048fd0deab9b"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-install.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fresh-install-inputs.json",
+      "sha256": "b94f4463198e379acfb55a061d36f647256f5a4b1475a3d87d0cbc9325ed806e",
+      "originalSha256": "663e107c77be7011a6acf459be9d280e72a9a7dd58cdc6923391c18bb4489b4f"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-audit.json",
+      "sha256": "9bb7c57802a65905cc6d00d1d4edc4be132b2769dc708ff4a2db57abdcbc6e9a",
+      "originalSha256": "9bb7c57802a65905cc6d00d1d4edc4be132b2769dc708ff4a2db57abdcbc6e9a"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-audit.json.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-ci-inputs.json",
+      "sha256": "940b289ece2beef677d1456feebcef0c225f6aec56ca6d5170185a731bc620f4",
+      "originalSha256": "da5c16b4b62549b66d6ab1c2e9c07a9556071172ad7ac0f249de6ad45508348d"
+    }
+  ],
+  "scopeLimits": []
+}

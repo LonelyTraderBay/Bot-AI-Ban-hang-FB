@@ -1,0 +1,206 @@
+{
+  "scope": "LOCAL_FRONTEND_WITH_SYNTHETIC_MSW",
+  "actualRunStartedAt": "2026-12-03T01:21:33.725Z",
+  "runtime": "dev",
+  "source": {
+    "file": "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts",
+    "previousSha256": "fbe555e5cd88aa71af097388fa8894cc7d3ac0be54b933ee12989f4a421c8bc9",
+    "sha256": "747da2e2cfc66692e3c7f3ff114bba9a8c35f5cdaea899054a53bd8ed482f5ab"
+  },
+  "demoBuildMatchedArchiveFiles": 51,
+  "command": "node node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --project=chromium --project=firefox --grep 'R19' --reporter=line,json",
+  "measurementCommand": "node <artifact>/implementer/r19-measurement.mjs (cwd: BotSalesAI_Frontend)",
+  "negativeCommand": "node <artifact>/implementer/r19-measurement.mjs (cwd: BotSalesAI_Frontend)",
+  "expected": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+  "observed": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+  "exitCode": 0,
+  "playwrightReportSha256": "e8881138fc98e0435cd9f71a4a61c8d536e899d13f9e01781707291f89a15f2e",
+  "geometryReportSha256": "1c33d326d70215a92f257e3b1fa6fa204f0a77eff361b1971ea1dd0f3b0124d3",
+  "negativeReportSha256": "1c33d326d70215a92f257e3b1fa6fa204f0a77eff361b1971ea1dd0f3b0124d3",
+  "cases": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.37",
+      "measurements": [
+        {
+          "viewportWidth": 1440,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 768,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 767,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 390,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 320,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 44
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "155.0",
+      "measurements": [
+        {
+          "viewportWidth": 1440,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 768,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 767,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 390,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44
+        },
+        {
+          "viewportWidth": 320,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "browser": "chromium",
+      "controls": [
+        {
+          "viewportWidth": 320,
+          "width": 139.734375,
+          "height": 43.99560546875,
+          "computedMinHeight": "44px",
+          "domWidth": 139.734375,
+          "domHeight": 43.99560546875,
+          "variant": "undersized-rendered-height",
+          "rejected": true
+        },
+        {
+          "viewportWidth": 320,
+          "width": 43,
+          "height": 326.5,
+          "computedMinHeight": "44px",
+          "domWidth": 43,
+          "domHeight": 326.5,
+          "variant": "undersized-rendered-width",
+          "rejected": true
+        },
+        {
+          "viewportWidth": 320,
+          "width": 139.734375,
+          "height": 44,
+          "computedMinHeight": "43.99px",
+          "domWidth": 139.734375,
+          "domHeight": 44,
+          "variant": "lowered-css-min-height",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "controls": [
+        {
+          "viewportWidth": 320,
+          "width": 139.75,
+          "height": 43.99560546875,
+          "computedMinHeight": "44px",
+          "domWidth": 139.75,
+          "domHeight": 44,
+          "variant": "undersized-rendered-height",
+          "rejected": true
+        },
+        {
+          "viewportWidth": 320,
+          "width": 43,
+          "height": 326.4999694824219,
+          "computedMinHeight": "44px",
+          "domWidth": 43,
+          "domHeight": 326.5,
+          "variant": "undersized-rendered-width",
+          "rejected": true
+        },
+        {
+          "viewportWidth": 320,
+          "width": 139.75,
+          "height": 44,
+          "computedMinHeight": "43.99px",
+          "domWidth": 139.75,
+          "domHeight": 44,
+          "variant": "lowered-css-min-height",
+          "rejected": true
+        }
+      ]
+    }
+  ],
+  "roundingReplay": {
+    "browser": "firefox",
+    "viewportWidth": 320,
+    "width": 139.75,
+    "height": 43.999969482421875,
+    "computedMinHeight": "44px",
+    "domWidth": 139.75,
+    "domHeight": 44,
+    "intervention": "Moved the panel down 84 CSS px without changing the customer link size.",
+    "previousCheck": false,
+    "correctedCheck": true
+  },
+  "hostedBaseline": {
+    "headSha": "b55b4b0ab723493fc27c4ac114810eed2693e3b5",
+    "run": 46947375048,
+    "firefoxJob": 143699302249,
+    "minimum": 44,
+    "received": 43.999969482421875,
+    "url": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46947375048/job/143699302249"
+  }
+}

@@ -1,0 +1,678 @@
+{
+  "taskId": "FE006",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Keyboard/zoom hỗ trợ thật; trạng thái không chỉ phân biệt bằng màu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Native Chrome page zoom + Firefox text-only at 200% and actual keyboard/reflow/focus/forced-color/reduced-motion. Required terminal evidence observed. Browser cases selected=44.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 45,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "2c1564843e3bb088090fa20a3fd6e4f8ead2fca23cbef067172cd8cace6f5ace"
+    },
+    {
+      "path": "tests/design/browser-audit.mjs",
+      "sha256": "7f33eeaa63508c91e49a80d5bb52a605f659184aa6409339d467369bc351f21b"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "keyboard-only finance|422 response|return focus",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-7a747c4db23327609947",
+            "line": 42,
+            "titlePath": [
+              "UI012 keyboard-only finance edit handles select, discard warning and focus return"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-470d3052094e0cd31543",
+            "line": 378,
+            "titlePath": [
+              "UI012 inbox feedback actions identify their message and return focus after Escape"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-b1146b09ff8cbcb79217",
+            "line": 42,
+            "titlePath": [
+              "UI012 keyboard-only finance edit handles select, discard warning and focus return"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-88f0777aec5c2f347f0d",
+            "line": 378,
+            "titlePath": [
+              "UI012 inbox feedback actions identify their message and return focus after Escape"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui010-dialog-draft.spec.ts",
+      "title": "keyboard|discard",
+      "expected": {
+        "chromium": [
+          {
+            "id": "e8992c0f7d2295b1941a-a9b0fac998c890d60b56",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-2923288fcdfe85f1a765",
+            "line": 101,
+            "titlePath": [
+              "UI010 a discarded confirmation reason is cleared before the dialog opens again"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-145a030d803ed9f22f3d",
+            "line": 147,
+            "titlePath": [
+              "the discard confirmation can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-bd441650d06091cb2bea",
+            "line": 164,
+            "titlePath": [
+              "the dirty navigation warning can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "e8992c0f7d2295b1941a-c3c5a0233fd6ceff3c74",
+            "line": 48,
+            "titlePath": [
+              "R54 preserves the create draft when continuing and clears it after confirmed discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-d817e225c4845b1228aa",
+            "line": 101,
+            "titlePath": [
+              "UI010 a discarded confirmation reason is cleared before the dialog opens again"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-618c228e1ca1ee6d4801",
+            "line": 147,
+            "titlePath": [
+              "the discard confirmation can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "e8992c0f7d2295b1941a-f75d70bf4e3bdc0a24c1",
+            "line": 164,
+            "titlePath": [
+              "the dirty navigation warning can be scrolled with the keyboard in a short viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui028-w29-reflow.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "fe834797530fd64ec96f-5ba8ef5a269d022f4406",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 320px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-3b569e66a91127507e9a",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 390px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-506a324201db30e346dd",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 705px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-0bfb85ca1799c34e99f7",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 767px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-348be06968d9ecbee288",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 768px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-988ea34fa44890373462",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1024px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-97e0c1c289abc923084e",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1279px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-140c7dafb399a61119d8",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1280px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-bc146b3291bd7e759ca0",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1440px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-e96ddcc970ba291be7b4",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1920px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "fe834797530fd64ec96f-77cdf2df568ab25788c0",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 320px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-7b42a31ef369f186ee8b",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 390px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-6327b1897296ddeda353",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 705px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-0688a254b56c6b4eba05",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 767px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-1e320178e934d60cb10e",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 768px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-3937cc0c3715988fe168",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1024px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-7a0d80d6c349600d601b",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1279px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-d02b0d15560a2de930a5",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1280px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-d06d548a88fd89b7adef",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1440px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-55554a04ceeb71d44c54",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1920px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui028-w30-stress.spec.ts",
+      "title": ".+",
+      "expected": {
+        "chromium": [
+          {
+            "id": "df5e00d8bbdf11d41a8e-f62a257a84b344df3bc7",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 form-error-short: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-bf1f01d78a6c1f823d89",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-ee64ea3e5f98eb2d8568",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 report-long-id: 200% text and spacing stress at 640x450"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-38874ffa7a0148103497",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-5638a97d460c8b7a8479",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "df5e00d8bbdf11d41a8e-39eaf95acb4abaea6508",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 form-error-short: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-a4f237fb41b943bbc14e",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-04fb59f7cfea6c4224e7",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 report-long-id: 200% text and spacing stress at 640x450"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-cbc874406a785f7caf48",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-5aaa411a536ed8dfa2aa",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log",
+      "sha256": "c0dcaad753b87dafbd5151dc2209b47c3fa379b6fa8a94ed1bf010b3b4dc0fb4",
+      "originalSha256": "fabf5b7eba678f759b0ae6df166d7366723c1ea2fe5d20e20ebbe5ab6eaff202"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/fe006-native-settled.json",
+      "sha256": "8d6f2ca58eefb9a2c1a3dd666791f3383470fdf53d3e1af8c32f8eda8c175cde",
+      "originalSha256": "8b7cac70c361b6ef54cefc4e0640f1cabc75857fc6880e039c82e1ac88ec6da7"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-chromium.json",
+      "sha256": "4d29254db7c092eb02fb000006875128010200cf2e3923ac4154eb6518dfecb3",
+      "originalSha256": "aef1a2204ba73d5752d9cd4d8ad4ea9cf5d12271f6460dcd575eefc1836ba130"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-terminal-firefox.json",
+      "sha256": "5fdf387574b2273a687ecfed2eb4174ebbe5317b2917b2d6de53457a4248328c",
+      "originalSha256": "45c1b01c66c1b5787252ba4beafc4894efa1463ff7e8addff63c3e2255fac043"
+    },
+    {
+      "path": "execution/frontend-evidence/pr54-revalidation-20261203/final-unit-verbose.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ],
+  "scopeLimits": []
+}

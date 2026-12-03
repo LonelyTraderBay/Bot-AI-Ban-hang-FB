@@ -1,0 +1,40 @@
+{
+  "taskId": "FE008",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "UI dùng cùng transport; không fixture trong JSX hoặc mock fallback live. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current canonical HTTP registry, schema-valid paging, stale/unknown outcomes and production exclusion. Required terminal evidence observed. Browser cases selected=8. Simulator and HTTP/SSE named outcome count=123.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-03T17:09:56.952Z",
+  "sourceRevision": "ed136c5c5d000e0a9ae8a9aef678faf07f31a3aa",
+  "reviewer": "Codex scoped current criterion review",
+  "environment": {
+    "name": "Windows / Node v24.22.0 and v24.22.3",
+    "details": "Build and full verify use Node 24.22.0/npm 11.19.1. Isolated dependency and verbose unit commands use Node 24.22.3/npm 11.17.0. Browser evidence uses current local Chromium and Firefox with synthetic MSW.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 9,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "229b5dcabda8a75df09d69f7453bbc3c6f4c4238561586cc36ee66a3f5a0585c"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "344afc20533af1041f13cd1ee638a4c8d0b774af56267e37a0e1c5b220c70d7a"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE008/S02-pr54-revalidation-20261203.log",
+  "logSha256": "5cc4ac6ac94602d066a5d3e44b5b4b32ce4fc696b6568fa2e0e36c3794af37d9",
+  "sourceSnapshotSha256": "f7284683bcefbb347693bce4d84a389ea2e8e0628070a2455959a26abe44713b"
+}

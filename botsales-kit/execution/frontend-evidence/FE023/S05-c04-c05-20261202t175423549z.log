@@ -1,0 +1,1226 @@
+{
+  "executedAt": "2026-12-02T17:56:10.965Z",
+  "receipt": "FE023.S05",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Không text chưa dịch được coi đạt i18n hoàn chỉnh; test chưa chạy vẫn NOT_RUN. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Separate actual route, role and state observations, reasons and recognized translations. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/states/route-role-state-composition.spec.ts",
+      "sha256": "6b8da38d0dd9ac98c3ae56b3e55c156823fbc9ea8d8235611de7865622274966"
+    },
+    {
+      "path": "tests/states/route-role-ready-composition.spec.ts",
+      "sha256": "a87cda8e5912dabe4a30fcffb4f2a46acedc4412a4f8e3f323b36b30ec96e4ef"
+    },
+    {
+      "path": "tests/states/route-role-empty-list-composition.spec.ts",
+      "sha256": "80826c3ae1477c3b93d7ac25ff49a4cea0b08cff071b1253710ce954ae619714"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "88f7353f3db709149b10fd4ec9e2bc62278ed98aacd419152b924766a7d83ab0"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "route-role-matrix.spec.ts",
+      "title": "^route read access matches canonical permissions for every demo role$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "b898981ec1c3af50c09a-15511650e78817cd42f6",
+            "line": 39,
+            "titlePath": [
+              "route read access matches canonical permissions for every demo role"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 1
+    },
+    {
+      "file": "states/route-role-state-composition.spec.ts",
+      "title": "^API error and empty states for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a61d4dc4786e53098726-aba685c46e45ae376c0f",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-352dd918cfb297fb24ee",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-8c06a2cb5b5a04124a34",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-927f28ccc2f05ab1f7b9",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-46f18013b3bac4422d40",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-0e348720dc496f3a363f",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-2ab0540ebb89631f2eef",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a61d4dc4786e53098726-8d08dcfc95133b2a6ddf",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-0f13e95b76744f90115e",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-2c085b906f578f72f4e1",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-599c8ab4eeaa6ad72652",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-265755ea49018e21f7a7",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-62b4a715a276db5b9fbd",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-07dc40aea7a2e50786b4",
+            "line": 78,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route read states render under every role allowed by the canonical route contract",
+              "API error and empty states for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 7
+    },
+    {
+      "file": "states/route-role-state-composition.spec.ts",
+      "title": "^loading state for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "a61d4dc4786e53098726-c5b1cad73bd2a91f5dc6",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-cdbe8999bc35f215bdde",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-56a5e4504d9e47583385",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-a3801552c97088f15a6a",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-968a7e496d90890aa5fa",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-f38e93509dada9095fac",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-fa2829e7e7498159514d",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "a61d4dc4786e53098726-88d14a317e4caa8e9739",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-56e8cb3dabe96841c31a",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-0676814e4ef7785fcf73",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-a304445360fda4453698",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-98e2fc8c9426d5711e07",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-1ed895b59fe67373f511",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "a61d4dc4786e53098726-32cf2579de22a0a64ba0",
+            "line": 172,
+            "titlePath": [
+              "states\\route-role-state-composition.spec.ts",
+              "route loading state appears for every readable route with route-owned data",
+              "loading state for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 7
+    },
+    {
+      "file": "states/route-role-ready-composition.spec.ts",
+      "title": "^ready route content for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "73706a46e91c6ff9c64e-f42026eac5574833c961",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-d0bf2cf6de65ab5112e0",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-059db1f521b472840bb8",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-c2283727b1cdeb5c4f94",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-cb7c61cf03a9c20eb74b",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-d5c743ca2d1877915516",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-88dfb386f8f88783800f",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "73706a46e91c6ff9c64e-1b58eb6cc9f60a91a006",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-7286f77f2374f9887eb4",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-92973fc30bf1e240eb78",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-c98fbbae542a4af70a59",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-1b0cf8c448f1154fd703",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-b2e2a279d28c4bc78a12",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "73706a46e91c6ff9c64e-53f48b1bd98e7e715365",
+            "line": 59,
+            "titlePath": [
+              "states\\route-role-ready-composition.spec.ts",
+              "ready route content renders for every role granted read access by the canonical contract",
+              "ready route content for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 7
+    },
+    {
+      "file": "states/route-role-empty-list-composition.spec.ts",
+      "title": "^empty list state composition for ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "aff227742245a5b6fa09-49c4d1b2dc2b9527d931",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-d2067a163a12c2b736ec",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-9961d78aaa7ad7897b78",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-a33dc9a23219acd44ba7",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-2abe688238db1428afe9",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-90d047c31655e0a23799",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-6c9be742e06da0c8dd8e",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "aff227742245a5b6fa09-bc33e4726f14437606a0",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for owner"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-6fc0d09d37d39b073b61",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for manager"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-b86f1866f0c3be8f227f",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for sales"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-a687248d7f0c1145e5cd",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for warehouse"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-7ec310e8eca22c16cb02",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for accountant"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-1bd3dbbad46c4c4a20c6",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for bot_admin"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "aff227742245a5b6fa09-948a00e9c4dbcb5fdb9f",
+            "line": 64,
+            "titlePath": [
+              "states\\route-role-empty-list-composition.spec.ts",
+              "empty list state composition for viewer"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 7
+    },
+    {
+      "file": "states/fe023.spec.ts",
+      "title": "^FE023(?:\\.| )",
+      "expected": {
+        "chromium": [
+          {
+            "id": "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+            "line": 19,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 a dirty dialog keeps the form value until the user confirms discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+            "line": 37,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S03 a customer lookup loads the next cursor page without dropping earlier choices"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+            "line": 78,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 delayed requests show loading and failed refresh keeps a retry path"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+            "line": 111,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 unsaved shop settings are preserved when navigation switches shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+            "line": 129,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 a saved shop form resets its dirty baseline and reports success"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+            "line": 19,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 a dirty dialog keeps the form value until the user confirms discard"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+            "line": 37,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S03 a customer lookup loads the next cursor page without dropping earlier choices"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+            "line": 78,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023.S04 delayed requests show loading and failed refresh keeps a retry path"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+            "line": 111,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 unsaved shop settings are preserved when navigation switches shop scope"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "8b3e3896f0384805ff9c-87b365119146817ad4ca",
+            "line": 129,
+            "titlePath": [
+              "states\\fe023.spec.ts",
+              "FE023 a saved shop form resets its dirty baseline and reports success"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 5
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "route-state-role-matrix.json",
+      "file": "BotSalesAI_Frontend/docs/route-state-role-matrix.json",
+      "sha256": "cb027c14de8561559ccdb8facf2a3cf2c24e886e8332f8913303fe2c5ece0bda",
+      "originalSha256": "123fa45833fe9eb0e0cec74d0f06424f523e60a2d8cdd9f04393160d462f8836",
+      "location": "published"
+    },
+    {
+      "name": "final-route-states.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-route-states.log",
+      "sha256": "1b03ae12eab79567963f25129adf490297fd529bb74d9a521a68428db3fd721c",
+      "originalSha256": "94056db615fceb39b66c407ca817d8af7132ecbe0b52e8a47f54678863cc5e16",
+      "location": "published"
+    },
+    {
+      "name": "final-unit-verbose.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-unit-verbose.log",
+      "sha256": "8a700915cb5126c33e10440910de93d505442306292dddef98706c1b6f29a8b0",
+      "originalSha256": "4ee47d81bca6c038c0a1cfaa776ec4580ce69aab75e31df51a605af939708d14",
+      "location": "published"
+    },
+    {
+      "name": "final-verify.log",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log",
+      "sha256": "e6f0458ecfbd55ded5c9cdc0d94356fd6fe378c273cc0991787365e63b16c1a8",
+      "originalSha256": "516dcb49be42972854d7b2bf39bc7756a2ac095e8a3043cc6bd38c5dde1cb708",
+      "location": "published"
+    },
+    {
+      "name": "final-verify.log.exit",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-verify.log.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "originalSha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

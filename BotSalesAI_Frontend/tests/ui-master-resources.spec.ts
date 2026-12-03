@@ -2,9 +2,6 @@ import {test,expect} from '@playwright/test';
 import type {Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {startDemoServer} from './session/demo-server.mjs';
-import fs from 'node:fs';
-import path from 'node:path';
-import { evidenceRunId } from './evidence-run-id.mjs';
 
 let url='',close:(()=>Promise<void>)|undefined;
 test.beforeAll(async()=>{const server=await startDemoServer({ runtime: 'dev',cacheIsolationKey:'master-resource-regression'});url=server.url;close=server.close;});
@@ -51,12 +48,12 @@ test('C05 customer address UI never replays a masked phone and orders load per-c
     const addresses=page.waitForResponse(response=>response.request().method()==='GET'&&new URL(response.url()).pathname==='/api/v2/shops/shop-demo/customers/c1/addresses');
     await page.goto(url+'/s/shop-demo/customers/c1');expect((await addresses).status()).toBe(200);
     await page.getByRole('progressbar',{name:'Đang tải màn hình',exact:true}).waitFor({state:'hidden'});
-    const panel=page.getByRole('table',{name:'Địa chỉ trong hồ sơ khách'});await expect(panel).toContainText('Địa chỉ giao hàng mẫu');await page.getByRole('button',{name:'Sửa địa chỉ Địa chỉ giao hàng mẫu',exact:true}).click();const edit=page.getByRole('dialog',{name:'Sửa địa chỉ Địa chỉ giao hàng mẫu',exact:true});await expect(edit.getByLabel('Điện thoại giao hàng',{exact:true})).toBeDisabled();await expect(edit.getByLabel('Điện thoại giao hàng',{exact:true})).toHaveValue('');await edit.getByLabel('Tên địa chỉ',{exact:true}).fill('Địa chỉ qua API');
+    const panel=page.getByRole('region',{name:'Địa chỉ trong hồ sơ khách'});await expect(panel).toContainText('Địa chỉ giao hàng mẫu');await page.getByRole('button',{name:'Sửa địa chỉ Địa chỉ giao hàng mẫu',exact:true}).click();const edit=page.getByRole('dialog',{name:'Sửa địa chỉ',exact:true});await expect(edit.getByLabel('Điện thoại giao hàng',{exact:true})).toBeDisabled();await expect(edit.getByLabel('Điện thoại giao hàng',{exact:true})).toHaveValue('');await edit.getByLabel('Tên địa chỉ',{exact:true}).fill('Địa chỉ qua API');
     const patch=page.waitForRequest(r=>r.method()==='PATCH'&&new URL(r.url()).pathname.endsWith('/addresses/address-synthetic'));await edit.getByRole('button',{name:'Lưu địa chỉ',exact:true}).click();expect((await patch).postDataJSON()).toEqual({label:'Địa chỉ qua API'});await expect(edit).not.toBeVisible();
     await page.getByRole('link',{name:'Đơn hàng',exact:true}).click();await page.getByRole('button',{name:'Tạo đơn hàng',exact:true}).click();await choose(page,'Khách hàng','Linh (khách mẫu)');await page.getByRole('combobox',{name:'Địa chỉ giao hàng',exact:true}).click();await expect(page.getByRole('option',{name:'Địa chỉ qua API · Linh (khách mẫu)',exact:true})).toBeVisible();await page.keyboard.press('Escape');
 });
 
-test('C05 new management routes and address dialog reflow at all required widths with keyboard and axe',async({page,browserName})=>{
+test('C05 new management routes and address dialog reflow at all required widths with keyboard and axe',async({page},info)=>{
     for(const width of [320,390,768,1280,1440]) {
         await page.setViewportSize({width,height:900});
         for(const route of [
@@ -71,11 +68,19 @@ test('C05 new management routes and address dialog reflow at all required widths
             await page.getByRole('progressbar',{name:'Đang tải màn hình',exact:true}).waitFor({state:'hidden',timeout:30_000});
             await expect(page.locator('main h1')).toBeVisible({timeout:30_000});
             await expect(page.locator('main .MuiCircularProgress-root,main .MuiLinearProgress-root')).toHaveCount(0,{timeout:30_000});
-            await page.locator(`main [data-ui-table-layout="${width < 768 ? 'cards' : 'table'}"]`).first().waitFor();
+            if (route.path === 'customers/c1') await expect(page.getByRole('region', { name: 'Địa chỉ trong hồ sơ khách' })).toBeVisible();
+            else await page.locator(`main [data-ui-table-layout="${width < 768 ? 'cards' : 'table'}"]`).first().waitFor();
             expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),`${route}@${width}`).toBeLessThanOrEqual(1);
             expect((await new AxeBuilder({page}).include('main').analyze()).violations).toEqual([]);
         }
-        await page.getByRole('button',{name:'Thêm địa chỉ',exact:true}).focus();await page.keyboard.press('Enter');const dialog=page.getByRole('dialog',{name:'Thêm địa chỉ',exact:true});await expect(dialog).toBeVisible();await expect(dialog.locator('..')).toHaveCSS('opacity','1');await expect(dialog.getByRole('button',{name:'Đóng',exact:true})).toBeVisible();expect((await new AxeBuilder({page}).include('[role="dialog"]').analyze()).violations).toEqual([]);fs.writeFileSync(path.resolve(process.cwd(), `evidence/frontend-ux-completion-20261009/C05-address-${browserName}-${width}-${evidenceRunId}.png`), await page.screenshot(), { flag: 'wx' });await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+        await page.getByRole('button', { name: 'Thêm địa chỉ', exact: true }).press('Enter');
+        const dialog = page.getByRole('dialog', { name: 'Thêm địa chỉ', exact: true });
+        await expect(dialog.getByRole('button', { name: 'Đóng', exact: true })).toBeVisible();
+        await expect(dialog.locator('..')).toHaveCSS('opacity', '1');
+        expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);
+        await info.attach(`C05-address-${width}`, { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+        await page.keyboard.press('Escape');
+        await expect(dialog).not.toBeVisible();
     }
 });
 
@@ -91,7 +96,7 @@ test('C05 complete customer addresses create/archive through HTTP; masked mandat
     await dialog.getByRole('button',{name:'Lưu địa chỉ',exact:true}).click();await expect(dialog.getByLabel('Tên địa chỉ',{exact:true})).toBeFocused();
     for(const [label,value] of [['Tên địa chỉ','Kho khách tổng hợp'],['Người nhận','Người nhận kiểm chứng'],['Điện thoại giao hàng','0000000000'],['Địa chỉ chi tiết','Địa điểm thử nghiệm'],['Tỉnh / thành phố','Địa bàn tổng hợp']])await dialog.getByLabel(label,{exact:true}).fill(value);
     const created=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/addresses'));await dialog.getByRole('button',{name:'Lưu địa chỉ',exact:true}).click();expect((await created).status()).toBe(201);await expect(dialog).not.toBeVisible();
-    await page.getByRole('button',{name:'Ngừng dùng Kho khách tổng hợp',exact:true}).click();const archive=page.getByRole('dialog',{name:'Ngừng dùng địa chỉ',exact:true});await expect(archive).toContainText(customer.displayName);await archive.getByLabel('Lý do').fill('Giữ lịch sử, ngừng dùng cho đơn mới');await archive.getByRole('button',{name:'Ngừng dùng địa chỉ',exact:true}).click();await expect(archive).not.toBeVisible();await expect(page.getByRole('table',{name:'Địa chỉ trong hồ sơ khách'})).toContainText('Đã lưu trữ');
+    await page.getByRole('button',{name:'Ngừng dùng Kho khách tổng hợp',exact:true}).click();const archive=page.getByRole('dialog',{name:'Ngừng dùng địa chỉ',exact:true});await expect(archive).toContainText(customer.displayName);await archive.getByLabel('Lý do').fill('Giữ lịch sử, ngừng dùng cho đơn mới');await archive.getByRole('button',{name:'Ngừng dùng địa chỉ',exact:true}).click();await expect(archive).not.toBeVisible();await expect(page.getByRole('region',{name:'Địa chỉ trong hồ sơ khách'})).toContainText('Đã lưu trữ');
     await page.evaluate(async customerId=>{
         const {find}=await import('/src/mocks/database.ts');find('customers',customerId,'shop-demo').redactedFields=['addresses'];
     },customer.id);

@@ -1,0 +1,921 @@
+{
+  "executedAt": "2026-12-02T17:56:20.804Z",
+  "receipt": "FE025.S02",
+  "command": "& '<local-artifacts>/run-browser.ps1' -Engine chromium -Attempt c04-final-2 -Port 5231 -Workers 2 -TestList '<local-artifacts>/c04-final-2-chromium.txt'",
+  "cwd": "<measured-checkout>\\BotSalesAI_Frontend",
+  "result": "PASS",
+  "expected": "Màn 320px/desktop theo docs dùng được; responsive không làm mất action/data bắt buộc. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Current touch target/overflow/keyboard/focus/reflow and actual native 200% measurements. Required terminal evidence observed.",
+  "sources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8140ec0a1d4fef1f9a5c150bdce04cf035867aa087066f1985609e483008d33e"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "tests/ui028-w28-routes.spec.ts",
+      "sha256": "c95dca8de3f3b172fcec92c01045834e240ab501b23089c18d3b3350cf80825b"
+    },
+    {
+      "path": "tests/ui028-w29-reflow.spec.ts",
+      "sha256": "d30929d22f0177ff59c56c62e9eb2584cb8a3528222bcdd4b0cb486de66bc8fd"
+    },
+    {
+      "path": "tests/ui028-w30-stress.spec.ts",
+      "sha256": "25d81fd7359a6ec0d25cf8f1cc7e2b2696d211f5b3033825e3bbd38c87137c20"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "file": "ui028-w28-routes.spec.ts",
+      "title": "^UI028\\.W28 \\d+ canonical routes render with measured (390|1440)px ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "62dd2b20202886d5aaa4-bf2d3bca0a20c3e62098",
+            "line": 68,
+            "titlePath": [
+              "UI028.W28 67 canonical routes render with measured 390px layout geometry"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "62dd2b20202886d5aaa4-e86254af53095dde6032",
+            "line": 68,
+            "titlePath": [
+              "UI028.W28 67 canonical routes render with measured 1440px layout geometry"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "62dd2b20202886d5aaa4-4092c2310cdf1e923712",
+            "line": 68,
+            "titlePath": [
+              "UI028.W28 67 canonical routes render with measured 390px layout geometry"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "62dd2b20202886d5aaa4-5a72ca71b13f0bad6589",
+            "line": 68,
+            "titlePath": [
+              "UI028.W28 67 canonical routes render with measured 1440px layout geometry"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 2
+    },
+    {
+      "file": "ui028-w29-reflow.spec.ts",
+      "title": "^UI028\\.W29 \\d+px reflow ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "fe834797530fd64ec96f-5ba8ef5a269d022f4406",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 320px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-3b569e66a91127507e9a",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 390px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-506a324201db30e346dd",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 705px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-0bfb85ca1799c34e99f7",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 767px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-348be06968d9ecbee288",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 768px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-988ea34fa44890373462",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1024px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-97e0c1c289abc923084e",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1279px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-140c7dafb399a61119d8",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1280px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-bc146b3291bd7e759ca0",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1440px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-e96ddcc970ba291be7b4",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1920px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "fe834797530fd64ec96f-77cdf2df568ab25788c0",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 320px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-7b42a31ef369f186ee8b",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 390px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-6327b1897296ddeda353",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 705px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-0688a254b56c6b4eba05",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 767px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-1e320178e934d60cb10e",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 768px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-3937cc0c3715988fe168",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1024px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-7a0d80d6c349600d601b",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1279px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-d02b0d15560a2de930a5",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1280px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-d06d548a88fd89b7adef",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1440px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "fe834797530fd64ec96f-55554a04ceeb71d44c54",
+            "line": 30,
+            "titlePath": [
+              "UI028.W29 1920px reflow retains representative actions and contains overflow"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 10
+    },
+    {
+      "file": "ui028-w30-stress.spec.ts",
+      "title": "^UI028\\.W30 ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "df5e00d8bbdf11d41a8e-f62a257a84b344df3bc7",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 form-error-short: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-bf1f01d78a6c1f823d89",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-ee64ea3e5f98eb2d8568",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 report-long-id: 200% text and spacing stress at 640x450"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-38874ffa7a0148103497",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-5638a97d460c8b7a8479",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "df5e00d8bbdf11d41a8e-39eaf95acb4abaea6508",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 form-error-short: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-a4f237fb41b943bbc14e",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-04fb59f7cfea6c4224e7",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 report-long-id: 200% text and spacing stress at 640x450"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-cbc874406a785f7caf48",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "df5e00d8bbdf11d41a8e-5aaa411a536ed8dfa2aa",
+            "line": 75,
+            "titlePath": [
+              "UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 5
+    },
+    {
+      "file": "ui012-keyboard.spec.ts",
+      "title": "^(UI012|UIC08) ",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c6df3b6d506ebc22735f-7a747c4db23327609947",
+            "line": 42,
+            "titlePath": [
+              "UI012 keyboard-only finance edit handles select, discard warning and focus return"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-7fc19f5510bab84f586c",
+            "line": 103,
+            "titlePath": [
+              "UIC08 reconciliation tabs expose their name and keep keyboard focus visible at 320px"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-f3edc03b865fc6bea1fc",
+            "line": 137,
+            "titlePath": [
+              "UIC08 inbox message auto-scroll stays inside the list on a compact viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-a1227af11aa7135fe3c0",
+            "line": 169,
+            "titlePath": [
+              "UIC08 inbox scroll reaches the latest message when messages resolve before conversation"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-eaaf56ad1644a267ffd9",
+            "line": 266,
+            "titlePath": [
+              "UI012 keyboard activates the CSV chooser and discards its selected file without upload"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-c872276545a21ed436cb",
+            "line": 306,
+            "titlePath": [
+              "UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-ca329d2a0e7a34731ff9",
+            "line": 328,
+            "titlePath": [
+              "UI012 marketing chart keeps every category label visible beside its data table"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-470d3052094e0cd31543",
+            "line": 378,
+            "titlePath": [
+              "UI012 inbox feedback actions identify their message and return focus after Escape"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-fce6dde8d5ea5176665e",
+            "line": 411,
+            "titlePath": [
+              "UI012 order draft does not announce an untouched required customer as invalid"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-ecc611a3af537ede6d4d",
+            "line": 424,
+            "titlePath": [
+              "UI012 human-confirmation policy copy wraps inside its alert at a 320 CSS-pixel viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-91ef08cf05b2dcc073fb",
+            "line": 458,
+            "titlePath": [
+              "UI012 dashboard CTA separates hover and pressed feedback while keeping keyboard focus visible"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c6df3b6d506ebc22735f-b1146b09ff8cbcb79217",
+            "line": 42,
+            "titlePath": [
+              "UI012 keyboard-only finance edit handles select, discard warning and focus return"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-20fde07c9885f35b1570",
+            "line": 103,
+            "titlePath": [
+              "UIC08 reconciliation tabs expose their name and keep keyboard focus visible at 320px"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-bec430d7d08abb1e7000",
+            "line": 137,
+            "titlePath": [
+              "UIC08 inbox message auto-scroll stays inside the list on a compact viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-15dd3de52ef0a063ecab",
+            "line": 169,
+            "titlePath": [
+              "UIC08 inbox scroll reaches the latest message when messages resolve before conversation"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+            "line": 209,
+            "titlePath": [
+              "UI012 keyboard validation focuses the field named by a synthetic 422 response"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-61440c68642eee62d695",
+            "line": 266,
+            "titlePath": [
+              "UI012 keyboard activates the CSV chooser and discards its selected file without upload"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-6c34fab8e044186977d8",
+            "line": 306,
+            "titlePath": [
+              "UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-44630cc24c7b30af8507",
+            "line": 328,
+            "titlePath": [
+              "UI012 marketing chart keeps every category label visible beside its data table"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-88f0777aec5c2f347f0d",
+            "line": 378,
+            "titlePath": [
+              "UI012 inbox feedback actions identify their message and return focus after Escape"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-114d8b6c26c11cd02f79",
+            "line": 411,
+            "titlePath": [
+              "UI012 order draft does not announce an untouched required customer as invalid"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-ba3c58498de9f4b23338",
+            "line": 424,
+            "titlePath": [
+              "UI012 human-confirmation policy copy wraps inside its alert at a 320 CSS-pixel viewport"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          },
+          {
+            "id": "c6df3b6d506ebc22735f-8c6ff0f322190cac2a11",
+            "line": 458,
+            "titlePath": [
+              "UI012 dashboard CTA separates hover and pressed feedback while keeping keyboard focus visible"
+            ],
+            "result": {
+              "status": "expected",
+              "runs": [
+                "passed"
+              ]
+            }
+          }
+        ]
+      },
+      "expectedCountPerEngine": 12
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "name": "fe021-fe028.md",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "fdce9cb981f3c340aa2b052b5a2b2e1a2b27f73e3ce680f95c509ad22c036039",
+      "location": "local-only"
+    },
+    {
+      "name": "fe006-native-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "ae93d1c411371478e297577251321396694b57c90aabe4feb09b3f1f6af1ad9e",
+      "location": "local-only"
+    },
+    {
+      "name": "fe006-visual-final.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/fe006-visual-final.json",
+      "sha256": "bd4832f8743b47b52ed36d940ed913e0038439b577cddfebced46adcb9ee8c2a",
+      "originalSha256": "2dec4b0b068b38939b76d5f96432fee9414f140754006eb3d7048428fdb84bab",
+      "location": "published"
+    },
+    {
+      "name": "final-inputs-before.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "94fb5df7d675aa00a9d4f347bdc3d464cc80b6a8bfecfa7c6ec5269214c131a4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-inputs-after.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "a255f021a0f16a58d2f2826a0aaf5e9bb0fbbb6410b12281a80bdb301d049462",
+      "location": "local-only"
+    },
+    {
+      "name": "final-browser-summary.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json",
+      "sha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "originalSha256": "f5e3c5d123f5a5c6483678595548873561fa82090b8ae1f86e3f33606feb6354",
+      "location": "published"
+    },
+    {
+      "name": "final-terminal-chromium.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-chromium.json",
+      "sha256": "f99694796ee2a4a553b4fc4a8ae5df414b90e000af783943946b23c72ae96a76",
+      "originalSha256": "53918310e0984ebb984d162c8893fdbabd92ba7d9705cd498ce40716a696fe54",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-chromium-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "4e6aacbc2b3d9a0ecace7cf85b70c78f35abb8919f9e89c7e4ffe26a62c7fec4",
+      "location": "local-only"
+    },
+    {
+      "name": "final-terminal-firefox.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/case-results-firefox.json",
+      "sha256": "77c83678218466f0f6d5e1b983c1894e67a7e5bbaecd3aa9cdbc45335439fe4c",
+      "originalSha256": "a9ca2408c5e7d07a34222f11eb48ad67acb05dedf9458f4441a9832577d931fe",
+      "location": "published"
+    },
+    {
+      "name": "closed-inventory-firefox-inventory.json",
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/evidence-index.json",
+      "sha256": "9e9a96a24d3aec85242d2fa152c4d77741c547a6bf4509dc02964ce45a22ef94",
+      "originalSha256": "217daa4148914d5004b917ad145b9295f267263e3c82382a63fa54b2375388cf",
+      "location": "local-only"
+    }
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "review": "Criterion and cited command receipts reviewed on the checked-out Frontend; hosted and owner acceptance are separate."
+}

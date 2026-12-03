@@ -25,7 +25,14 @@ function canRead(route: Route, role: string) {
 async function assertEmptyRoute(page: import('@playwright/test').Page, route: Route, role: string) {
     const main = page.locator('main#main-content');
     await expect(main, `${route.id} should render an empty-list result for ${role}`).toBeVisible();
-    if (route.id === 'R29' || route.id === 'R30') {
+    if (route.id === 'R08') {
+        await expect(main.getByRole('heading', { name: 'Linh (khách mẫu)', exact: true })).toBeVisible();
+        const status = main.getByRole('status');
+        const ordersStatus = permissionCatalog.rolePresets[role].includes('orders.read')
+            ? 'Khách hàng này chưa có đơn hàng.' : 'Cần quyền xem đơn hàng.';
+        await expect(status.filter({ hasText: 'Chưa có địa chỉ khách hàng.' })).toBeVisible();
+        await expect(status.filter({ hasText: ordersStatus })).toBeVisible();
+    } else if (route.id === 'R29' || route.id === 'R30') {
         const emptyCopy = route.id === 'R29' ? 'Chưa có Page kết nối.' : 'Chưa có kết nối AI.';
         const actionName = route.id === 'R29' ? 'Kết nối Page' : 'Thêm kết nối AI';
         await expect(main.getByRole('status').filter({ hasText: emptyCopy })).toBeVisible();

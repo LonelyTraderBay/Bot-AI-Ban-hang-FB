@@ -55,7 +55,7 @@ test('UI007 secondary order query loads independently while the customer profile
         });
         releaseOrders();
         expect((await ordersResponse).status()).toBe(200);
-        await expect(ordersPanel.getByRole('link', { name: 'Mở danh sách đơn hàng' })).toBeVisible();
+        await expect(ordersPanel.getByRole('link', { name: 'Xem đơn của khách này' })).toBeVisible();
     } finally {
         releaseOrders();
     }
@@ -78,7 +78,7 @@ test('UI007 order query 503 is isolated from the primary customer query and retr
     await expect(page.getByRole('heading', { name: 'Linh (khách mẫu)', exact: true })).toBeVisible();
     await expect(ordersPanel.getByRole('alert').filter({ hasText: 'UI007_LIST_ORDERS_503' })).toBeVisible();
     await expect(ordersPanel.getByText('Chưa có đơn hoặc chưa đủ quyền.')).toHaveCount(0);
-    await expect(page.getByText('Một số trường bị ẩn theo quyền. Giá trị đã che sẽ không được gửi lại khi lưu.')).toBeVisible();
+    await expect(page.getByText('Ẩn theo quyền', { exact: true })).toBeVisible();
     const shipmentsPanel = panel(page, 'Vận đơn liên quan');
     await expect(shipmentsPanel.getByText(/chưa thể đối chiếu vận đơn/i)).toBeVisible();
     await expect(shipmentsPanel.getByText(/Chưa tìm thấy vận đơn/)).toHaveCount(0);
@@ -111,8 +111,8 @@ test('UI007 forbidden order query is an access state and a successful empty quer
     const emptyOrdersPanel = panel(page, 'Đơn hàng gần đây');
     await expect(page.getByRole('heading', { name: 'Minh (khách mẫu)', exact: true })).toBeVisible();
     await expect(emptyOrdersPanel.getByText('Khách hàng này chưa có đơn hàng.', { exact: true })).toBeVisible();
-    await expect(emptyOrdersPanel.getByRole('link', { name: 'Mở danh sách đơn hàng' })).toBeVisible();
-    await expect(emptyOrdersPanel.getByText(/hiển thị tối đa 10 đơn/)).toBeVisible();
+    await expect(emptyOrdersPanel.getByRole('link', { name: 'Xem đơn của khách này' })).toBeVisible();
+    await expect(emptyOrdersPanel.getByText('Tối đa 10 đơn gần đây.', { exact: true })).toBeVisible();
 });
 
 test('UI007 supplier and offer failures keep purchase suggestions visible and have operation-specific recovery', async ({ page }) => {

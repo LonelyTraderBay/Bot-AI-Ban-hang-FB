@@ -69,7 +69,8 @@ test('FE016 contract bounds list filters, safe message refs and versioned send p
     assert.match(inbox, /status,\s*mode,\s*channelId,\s*assignedUserId,\s*cursor/);
     assert.match(inboxComponents, /sourceEvidence\.map/);
     assert.match(inboxComponents, /useCan\('customers\.read'\)/);
-    assert.match(inboxComponents, /useCan\('orders\.write'\)/);
+    assert.match(inbox, /const canCreateOrder = useCanWrite\('orders\.write'\);/);
+    assert.match(inbox, /canCreateOrder && <RouteLink[^\n]*\/orders\/new\?customerId=/);
     assert.match(inboxComponents, /permission="conversations\.assign"/);
     assert.match(mockService, /'mode', 'channelId', 'assignedUserId'/);
     assert.match(inboxComponents, /expectedConversationVersion:\s*conversation\.version/);
@@ -88,7 +89,7 @@ test('FE016 uses shell-owned resync and command recovery, and mock takeover enfo
     assert.match(scopeEvents, /invalidateQueries\(\{ queryKey: key \}\)/);
     assert.match(scopeEvents, /payload\.sequence <= lastSequence/);
     assert.match(recovery, /request\('getCommand'/);
-    assert.match(recovery, /result\.data\.status === 'succeeded' \|\| result\.data\.status === 'failed'/);
+    assert.match(recovery, /command\?\.status === 'succeeded' \|\| command\?\.status === 'failed'/);
     assert.match(mock, /checkVersion\(c, input\)/);
     assert.match(mock, /c\.generation = num\(c\.generation\) \+ 1/);
 });

@@ -122,6 +122,60 @@ test('R37 keeps one search boundary, usable controls and the shared footer inset
     await testInfo.attach('r37-spacing.json', { body: JSON.stringify(evidence, null, 2), contentType: 'application/json' });
 });
 
+test('R37 reports no exceptions only after the current work list loads', async ({ page }) => {
+    const searchQuery = 'r37-unmatched-work-item';
+    await page.addInitScript(query => {
+        const original = window.fetch;
+        const release = new Promise<void>(resolve =>
+            window.addEventListener('r37-work-items-failed', () => resolve(), { once: true }));
+        let fail = true;
+        window.addEventListener('r37-work-items-restored', () => { fail = false; }, { once: true });
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            if (fail && url.origin === location.origin && url.pathname.endsWith('/work-items') && url.searchParams.get('q') === query) {
+                await release;
+                return Response.json({ error: { code: 'UNAVAILABLE', message: 'Không tải được công việc thử.' } }, { status: 503 });
+            }
+            return original.call(window, input, init);
+        };
+    }, searchQuery);
+    await page.goto(server.url + '/s/shop-demo/operations');
+    const section = page.getByTestId('operation-exceptions');
+    const panel = section.locator('..');
+    await expect(panel.getByRole('region', { name: 'Công việc vận hành', exact: true })).toBeVisible();
+    await section.getByRole('button', { name: /Chỉ xem ngoại lệ/ }).click();
+    const toggle = section.getByRole('button', { name: /Hiện mọi công việc/ });
+    const noExceptions = section.getByText('Không có ngoại lệ trong trang dữ liệu hiện tại.', { exact: true });
+    await panel.getByRole('textbox', { name: 'Tìm kiếm', exact: true }).fill(searchQuery);
+    await panel.getByRole('button', { name: 'Tìm kiếm', exact: true }).click();
+    await expect(panel.getByRole('progressbar', { name: 'Đang tải dữ liệu', exact: true })).toBeVisible();
+    await expect.soft(noExceptions).toHaveCount(0, { timeout: 1_000 });
+    await expect.soft(toggle).toHaveAccessibleName('Hiện mọi công việc', { timeout: 1_000 });
+
+    await page.evaluate(() => window.dispatchEvent(new Event('r37-work-items-failed')));
+    const retry = panel.getByRole('button', { name: 'Thử lại', exact: true });
+    await expect(retry).toBeVisible();
+    await expect.soft(noExceptions).toHaveCount(0, { timeout: 1_000 });
+    await expect.soft(toggle).toHaveAccessibleName('Hiện mọi công việc', { timeout: 1_000 });
+
+    await page.evaluate(() => window.dispatchEvent(new Event('r37-work-items-restored')));
+    await retry.click();
+    await expect(noExceptions).toBeVisible();
+    await expect(toggle).toHaveAccessibleName('Hiện mọi công việc (0)');
+    await expect(retry).toHaveCount(0);
+});
+
+test('R37 offers preparation navigation only with access to R41', async ({ page }) => {
+    await page.goto(server.url + '/s/shop-demo/operations');
+    const work = page.getByRole('region', { name: 'Công việc vận hành', exact: true });
+    const preparation = work.getByRole('link', { name: 'Chuẩn bị hàng', exact: true });
+    await expect(preparation.first()).toHaveAttribute('href', '/s/shop-demo/fulfillment');
+
+    await setDemoControl(page, 'role', 'viewer');
+    await expect(work.getByText('Chuẩn bị đơn hàng', { exact: true }).first()).toBeVisible();
+    await expect(preparation).toHaveCount(0);
+});
+
 test('R09 mobile filter disclosure keeps URL selection when collapsed', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(server.url + '/s/shop-demo/products?status=draft');

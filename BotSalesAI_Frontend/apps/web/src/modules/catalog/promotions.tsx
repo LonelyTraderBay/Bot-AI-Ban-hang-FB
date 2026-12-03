@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Alert, Button, MenuItem, TextField, Typography } from '@mui/material';
+import { Alert, Button, MenuItem, TextField } from '@mui/material';
 import type { Promotion, PromotionDraft } from '@botsales/contracts';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useCan, useCanWrite, useScope } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
-import { codePointLength, dateOnlyInTimezone, formatDateOnly, isValidDateOnly } from '@/shared/model/format';
+import { codePointLength, dateOnlyInTimezone, formatDateOnly, isValidDateOnly, productNameWithoutSku } from '@/shared/model/format';
 import { ActionGroup, FieldGroup, FormFields } from '@/shared/ui/composition';
-import { Amount, ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, LookupLoadMore, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
+import { PopupSelect, Amount, ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, LookupLoadMore, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
 
 const titles = { draft: 'Bản nháp', active: 'Đã duyệt bật', paused: 'Tạm dừng' };
 const updates = ['listPromotions', 'getMarketingSummary'] as const;
@@ -16,6 +16,10 @@ function PromotionStatus({ item, today }: { item: Promotion; today: string }) {
     if (item.status !== 'active') return <Status value={item.status} labelText={titles[item.status]} />;
     if (item.startsOn > today) return <Status value="scheduled" labelText="Chưa đến ngày áp dụng" />;
     return item.endsOn < today ? <Status value="expired" labelText="Hết hiệu lực" /> : <Status value="active" labelText="Đang hiệu lực" />;
+}
+
+function bundleSkuLabel(sku: string, name: string) {
+    return [sku, productNameWithoutSku(name, sku)].filter(Boolean).join(' · ');
 }
 
 export function PromotionsPage() {
@@ -57,7 +61,7 @@ export function PromotionsPage() {
             <DetailLine label="Phiên bản">{selection.item.version}</DetailLine>
             <DetailLine label="Biên tối thiểu">{selection.item.minMarginPercent}%</DetailLine>
             <DataTable mobile={{ layout: 'cards', titleKey: 'product', summaryKeys: ['quantity'] }} label="Thành phần combo" rows={selection.item.lines} rowKey={line => line.variantId} columns={[
-                { key: 'product', label: 'SKU / Sản phẩm', render: line => `${line.sku} · ${line.label}` },
+                { key: 'product', label: 'SKU / Sản phẩm', render: line => bundleSkuLabel(line.sku, line.label) },
                 { key: 'quantity', label: 'Số lượng tối thiểu', align: 'right', render: line => line.quantity },
             ]} />
         </EditDialog>}
@@ -86,15 +90,16 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
     const [margin, setMargin] = useState(String(initial?.minMarginPercent ?? 0));
     const blank = () => ({ key: crypto.randomUUID(), variantId: '', label: '', quantity: '1' });
     const [lines, setLines] = useState<DraftLine[]>(() => initial
-        ? initial.lines.map(line => ({ key: line.variantId, variantId: line.variantId, label: `${line.sku} · ${line.label}`, quantity: String(line.quantity) }))
+        ? initial.lines.map(line => ({ key: line.variantId, variantId: line.variantId, label: bundleSkuLabel(line.sku, line.label), quantity: String(line.quantity) }))
         : [blank(), blank()]);
     const [search, setSearch] = useState('');
     const [submitted, setSubmitted] = useState(false);
     const products = usePagedApi('listProducts', { query: { status: 'active', q: search.trim() || undefined, limit: 20 } }, canRead);
     const options = (products.data?.data ?? []).flatMap(product => product.variants.filter(variant => variant.active)
-        .map(variant => ({ id: variant.id, label: `${variant.sku} · ${product.name} · ${variant.name}` })));
+        .map(variant => ({ id: variant.id, label: bundleSkuLabel(variant.sku, product.name + ' · ' + variant.name) })));
     const updateLine = (key: string, patch: Partial<DraftLine>) => setLines(current => current.map(line => line.key === key ? { ...line, ...patch } : line));
     const busy = create.pending || update.pending;
+    const missingSkuChoices = options.length === 0 && lines.some(line => !line.variantId);
     const valid = name.trim() && codePointLength(name.trim()) <= 120 && isValidDateOnly(startsOn) && isValidDateOnly(endsOn) && startsOn <= endsOn
         && /^(0|[1-9][0-9]{0,11})(\.[0-9]{1,4})?$/.test(discountAmount.trim()) && Number(discountAmount) > 0
         && /^\d{1,2}$/.test(margin) && lines.length >= 2 && new Set(lines.map(line => line.variantId)).size === lines.length
@@ -112,7 +117,7 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
         } catch { /* ErrorNotice preserves the entered draft. */ }
     };
     return <EditDialog width="wide" open title={initial ? 'Sửa ưu đãi' : 'Tạo ưu đãi'} onClose={onClose} busy={busy}
-        actions={<Button type="submit" form="promotion-editor" variant="contained" disabled={busy || !online || !canWrite}>Lưu bản nháp</Button>}>
+        actions={<Button type="submit" form="promotion-editor" variant="contained" disabled={busy || !online || !canWrite || missingSkuChoices}>Lưu bản nháp</Button>}>
         <FormFields component="form" id="promotion-editor" noValidate onSubmit={event => { event.preventDefault(); void submit(); }}>
             <ErrorNotice error={create.error || update.error || products.error} />
             {submitted && !valid && <Alert severity="warning">Kiểm tra tên, ngày, số tiền, biên lợi nhuận và ít nhất hai SKU khác nhau.</Alert>}
@@ -126,20 +131,19 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
                 <TextField label="Biên lợi nhuận tối thiểu (%)" value={margin} onChange={event => setMargin(event.target.value)} inputProps={{ inputMode: 'numeric' }} helperText="Tính trên giá combo sau giảm." />
             </FieldGroup>
             <TextField label="Tìm SKU hoặc sản phẩm" value={search} onChange={event => setSearch(event.target.value)} />
-            {products.isPending && <Typography role="status">Đang tải sản phẩm…</Typography>}
             <LookupLoadMore hasMore={products.hasMore} busy={products.isLoadingMore} loadedCount={products.loadedCount}
                 onLoadMore={() => void products.loadMore()} label="sản phẩm" />
             {lines.map((line, index) => <FieldGroup key={line.key} direction={{ xs: 'column', sm: 'row' }}>
-                <TextField select label={`SKU dòng ${index + 1}`} value={line.variantId} fullWidth
+                <PopupSelect lookup={canRead ? products : undefined} emptyText={canRead ? 'Chưa có SKU để chọn.' : 'Vai trò này không có quyền xem danh sách SKU.'} label={`SKU dòng ${index + 1}`} value={line.variantId} fullWidth
                     onChange={event => updateLine(line.key, { variantId: event.target.value, label: options.find(option => option.id === event.target.value)?.label ?? '' })}>
                     <MenuItem value="">Chọn SKU</MenuItem>
                     {line.variantId && !options.some(option => option.id === line.variantId) && <MenuItem value={line.variantId}>{line.label}</MenuItem>}
                     {options.map(option => <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>)}
-                </TextField>
+                </PopupSelect>
                 <TextField label={`Số lượng dòng ${index + 1}`} value={line.quantity} onChange={event => updateLine(line.key, { quantity: event.target.value })} inputProps={{ inputMode: 'numeric' }} />
-                {lines.length > 2 && <Button type="button" onClick={() => setLines(current => current.filter(item => item.key !== line.key))}>Bỏ dòng {index + 1}</Button>}
+                {lines.length > 2 && <Button data-draft-edit type="button" onClick={() => setLines(current => current.filter(item => item.key !== line.key))}>Bỏ dòng {index + 1}</Button>}
             </FieldGroup>)}
-            <ActionGroup direction="row"><Button type="button" disabled={lines.length >= 30} onClick={() => setLines(current => [...current, blank()])}>Thêm SKU</Button></ActionGroup>
+            <ActionGroup direction="row"><Button data-draft-edit type="button" disabled={lines.length >= 30} onClick={() => setLines(current => [...current, blank()])}>Thêm SKU</Button></ActionGroup>
         </FormFields>
     </EditDialog>;
 }
