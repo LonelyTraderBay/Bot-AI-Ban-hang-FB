@@ -162,7 +162,7 @@ test('R19 links to its conversation and reveals and copies the full server order
     await expect(main.getByRole('link', { name: 'Mở hội thoại' })).toHaveCount(0);
 });
 
-test('R19 cancelled order keeps the total card compact and shows each reference once', async ({ page }) => {
+test('R19 cancelled order keeps the total card compact and shows each reference once', async ({ page, browserName }) => {
     const sku = 'SKU-R19-REFERENCE-01';
     await page.goto(server.url + '/s/shop-demo/overview');
     await expect(page.locator('main h1')).toBeVisible();
@@ -201,7 +201,13 @@ test('R19 cancelled order keeps the total card compact and shows each reference 
         expect.soft(viewport.content).toBeLessThanOrEqual(viewport.viewport);
         const customer = main.getByRole('link', { name: 'Linh (khách mẫu)', exact: true });
         const target = (await customer.boundingBox())!;
-        expect.soft(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+        const cssMinHeight = await customer.evaluate(link => getComputedStyle(link).minHeight);
+        const minHeight = cssMinHeight.endsWith('px') ? Number.parseFloat(cssMinHeight) : Number.NaN;
+        expect.soft(minHeight, `CSS min-height của liên kết khách hàng tại ${width}px`).toBeGreaterThanOrEqual(44);
+        // Firefox's bounding-box height can undershoot an exact 44px minimum by floating-point noise.
+        const heightRoundingTolerance = browserName === 'firefox' && minHeight === 44 ? 0.0001 : 0;
+        expect.soft(target.width, `Chiều rộng vùng bấm khách hàng tại ${width}px`).toBeGreaterThanOrEqual(44);
+        expect.soft(target.height, `Chiều cao vùng bấm khách hàng tại ${width}px`).toBeGreaterThanOrEqual(44 - heightRoundingTolerance);
         const title = (await shipping.getByRole('heading', { name: 'Khách và giao hàng' }).boundingBox())!;
         if (width < 768) expect.soft(target.x).toBeCloseTo(title.x, 1);
         else expect.soft(target.y + target.height / 2).toBeCloseTo(title.y + title.height / 2, 1);

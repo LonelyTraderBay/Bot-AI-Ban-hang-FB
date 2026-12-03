@@ -1,0 +1,26 @@
+{
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "observed": "Archived checkpoint results: Both engines exercise named order and return cases plus mobile and axe. Address CRUD now belongs to the customer route; order draft chooses returned canonical IDs. Terminal cases passed 44/44. Supplemental R19 replay: 10/10 passed. R19 was replayed on Chromium and Firefox at five viewport widths with a 44 CSS px minimum and an undersized-target negative control. The demo build matched all 51 prior file fingerprints.",
+  "result": "PASS",
+  "sourceSnapshotSha256": "a14cdb6d5a4142ece407d3209ccaaf1b7996dac5666cf4a07a4ff1ae3be79f31",
+  "archivedVerification": {
+    "evidencePath": "execution/frontend-evidence/FE012/S05-c04-c05-20261202t175423549z.json",
+    "evidenceSha256": "24eaeae907743361c6ffe641288c9081fedc16524e1c1cdb1ded1e50cb1b7b1b",
+    "executedAt": "2026-12-02T17:55:05.377Z",
+    "command": "npm.cmd --script-shell=cmd.exe run verify",
+    "checksTotal": 44,
+    "logFile": "execution/frontend-evidence/FE012/S05-c04-c05-20261202t175423549z.log",
+    "logSha256": "99dcdde4ba033c6beb4ddfe7158fae3aa8f58e12c432a11b90d81562e2a0280a"
+  },
+  "supplementalVerification": {
+    "executedAt": "2026-12-03T01:21:33.725Z",
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --project=chromium --project=firefox --grep 'R19' --reporter=line,json",
+    "result": "PASS",
+    "checksTotal": 10,
+    "failed": 0,
+    "log": {
+      "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r19-hit-target-20261203.json",
+      "sha256": "fcf6436aaa114fe3dc16972325bc669fac544935ca90c5b1d1a081583a8ec54b"
+    }
+  }
+}

@@ -3268,6 +3268,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-ui-governance-67-20261201.json",
         "sha256": "396e96ecb5f7bf0b1fd6e2ec8e1c48c5147de85dcefca53f22c1e138732ba9c0"
       }
+    },
+    {
+      "id": "r19-customer-link-hit-target",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --project=chromium --project=firefox --grep 'R19' --reporter=line,json",
+      "expected": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+      "observed": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r19-hit-target-20261203.json",
+        "sha256": "fcf6436aaa114fe3dc16972325bc669fac544935ca90c5b1d1a081583a8ec54b"
+      }
     }
   ],
   "coverage": [
@@ -4987,7 +4999,7 @@
     "BotSalesAI_Frontend/tests/ui-compact-filters.spec.ts": "0516f97103d1d46eae1c816c34feead35f7337f158113a3613fde40c4d20224d",
     "BotSalesAI_Frontend/tests/ui-inbox-parity.spec.ts": "a8dfcee1e0831759a520cfb68d2abd58b33a9310bd9587880ef89b7b65722e36",
     "BotSalesAI_Frontend/tests/ui-popup-spacing.spec.ts": "3da22f86d8d44d2b327985d6748955a6e0389db45fcdaf0510ad45433d963eaf",
-    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "fbe555e5cd88aa71af097388fa8894cc7d3ac0be54b933ee12989f4a421c8bc9",
+    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "747da2e2cfc66692e3c7f3ff114bba9a8c35f5cdaea899054a53bd8ed482f5ab",
     "BotSalesAI_Frontend/apps/web/src/shared/api/reference-label.ts": "f35357c233bd86bcd061235fc5c0268563d2fed40a2f19e6bed5bb9f3f3af27d"
   },
   "knownLimits": [

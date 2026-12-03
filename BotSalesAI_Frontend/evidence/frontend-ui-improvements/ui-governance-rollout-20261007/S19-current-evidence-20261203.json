@@ -112,6 +112,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r38-geometry-20261203.json",
         "sha256": "3274ced783751211429e1120c1301de8a286463718d85a7cc3507ba1a59be42f"
       }
+    },
+    {
+      "id": "r19-customer-link-hit-target",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --project=chromium --project=firefox --grep 'R19' --reporter=line,json",
+      "expected": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+      "observed": "All ten R19 regression cases pass on Chromium and Firefox. At 320, 390, 767, 768 and 1440 CSS px, the customer link is at least 44 CSS px wide and has a computed 44 CSS px minimum height. The bounding height is at least 44 CSS px with a measurement tolerance of 0.0001 CSS px only in Firefox when the computed CSS minimum is exactly 44 CSS px. Undersized targets fail on both engines.",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r19-hit-target-20261203.json",
+        "sha256": "fcf6436aaa114fe3dc16972325bc669fac544935ca90c5b1d1a081583a8ec54b"
+      }
     }
   ],
   "coverage": [
@@ -528,7 +540,7 @@
     "BotSalesAI_Frontend/tests/ui-mobile-followup.spec.ts": "d142e229c0500dd8a14e4f40091cb8cd4b2789a4421333a98f0689c7f937e4f1",
     "BotSalesAI_Frontend/tests/ui-notifications-layout.spec.ts": "e27803f0ff589340638e05e253f7b2a7441d1f5d76f99915efc618a78f99c3ed",
     "BotSalesAI_Frontend/tests/ui-operations-layout.spec.ts": "882f8da5ee10e3f7c324b6710264d16c1ce41762e9cee789f37fff36aaeec4e8",
-    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "fbe555e5cd88aa71af097388fa8894cc7d3ac0be54b933ee12989f4a421c8bc9",
+    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "747da2e2cfc66692e3c7f3ff114bba9a8c35f5cdaea899054a53bd8ed482f5ab",
     "BotSalesAI_Frontend/tests/ui-order-permission-followup.spec.ts": "465b231897a4dc710c27bea5dd9506669688de57b0503c331af4dfd185499540",
     "BotSalesAI_Frontend/tests/ui-orders-layout.spec.ts": "40ff8cad62785f4b7a06a0bc106efffd79d41bdbeadef6cc53c997054e096259",
     "BotSalesAI_Frontend/tests/ui-overlay-theme.spec.ts": "260b947f94b3834990a44b33e1bb2c4712c0e55d1e7f319bf5ba92def3660c76",
@@ -597,6 +609,7 @@
     "No hosted GitHub Actions run, screen-reader speech, physical device or owner acceptance is certified by this S19 record.",
     "A role-state shell fixture is reported separately from an observed API command result.",
     "The first exploratory run failed and remains in the local artifact archive. Per-case closure uses four full partitions and the FE012 and UI61 state replays on the same hashed build.",
-    "The published 783-case Windows inventories precede the test-only R38 geometry correction. The affected case was rerun on both browsers with identical 51 demo build file fingerprints. Hosted results belong to their own run."
+    "The published 783-case Windows inventories precede the test-only R38 geometry correction. The affected case was rerun on both browsers with identical 51 demo build file fingerprints. Hosted results belong to their own run.",
+    "The R19 replay measures the corrected test on a local development server with synthetic MSW. The archived 783-case inventories precede this test-only change. Hosted CI is tracked separately."
   ]
 }
