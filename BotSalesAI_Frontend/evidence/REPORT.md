@@ -1,5 +1,9 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Cập nhật dependency kiểm thử Frontend · 02/12/2026
+
+Trên `441c2a29`, audit phát hiện hai advisory ở `minimatch` 11.0.1, bản ghim dành riêng cho `@typescript-eslint/typescript-estree`. Nâng override lên 11.0.10. Audit sau bước đó còn báo `ws` 8.22.0, dependency gián tiếp của `jsdom`. Lockfile cập nhật `ws` lên 8.23.1 trong phạm vi phiên bản `jsdom` đã khai báo. Audit lockfile tại ngưỡng CI trả về 0 phát hiện sau hai thay đổi. [Advisory minimatch về hiệu năng](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) · [Advisory minimatch về escape](https://github.com/advisories/GHSA-c859-jr93-m5j4) · [Advisory ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
+
 ## Hồi quy Inbox khi thu cửa sổ · 02/12/2026
 
 Baseline trên `9f82d112`, R06 chi tiết hội thoại mẫu `cv1`. Trace Chromium ghi nhận `documentElement.scrollWidth = 540` khi viewport đã giảm từ 1.280 xuống 390 CSS px. Ảnh cùng thời điểm vẫn có menu desktop, breadcrumb và ô tìm kiếm, trong khi khung chính đã thu hẹp. Hồi quy W24 chạy lại trên Windows đạt 8/8, nên giữ trace CI làm bằng chứng gốc. [Job và trace Chromium](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/46700277803/job/142839368553)
