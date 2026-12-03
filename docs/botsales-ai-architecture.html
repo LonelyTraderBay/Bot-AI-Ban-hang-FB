@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kiến trúc hệ thống BotSales AI</title>
+  <style>
+    /* Diagram Design, mẫu tối. Màu lấy từ botsales-kit/design/tokens.json. */
+    :root {
+      --paper: #111318;
+      --surface: #1c2028;
+      --raised: #282f3a;
+      --ink: #f5f7fa;
+      --muted: #b9c2d0;
+      --soft: #a6b1c2;
+      --rule: #343d4b;
+      --control: #7b879a;
+      --accent: #f6c85f;
+      --accent-tint: #302b21;
+      --link: #8abcfb;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Cambria, "Times New Roman", serif;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.6 var(--sans); }
+    .frame { width: min(100%, 1344px); margin: auto; padding: 44px 32px; }
+    .intro { padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+    .eyebrow { margin: 0 0 6px; color: var(--accent); font: 600 12px/1.5 var(--mono); letter-spacing: .14em; }
+    h1 { margin: 0; font: 400 clamp(30px, 5vw, 40px)/1.15 var(--serif); }
+    .intro p:last-child { max-width: 70ch; margin: 12px 0 0; color: var(--muted); }
+    figure { margin: 0; }
+    .diagram-container { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; }
+    .diagram-container:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .scroll-hint { display: none; margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+
+    svg { display: block; width: 100%; min-width: 1280px; height: auto; }
+    svg text { font-family: var(--sans); }
+    .lane { fill: var(--ink); font-size: 14px; font-weight: 600; }
+    .zone { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+    .edge { fill: none; stroke: var(--muted); stroke-width: 1.6; marker-end: url(#architecture-arrow); }
+    .edge.http { stroke: var(--link); marker-end: url(#architecture-http); }
+    .edge.async { stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .edge-label { font: 500 12px var(--mono); fill: var(--muted); text-anchor: middle; }
+    .http-label { fill: var(--link); }
+    .node-title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+    .node-detail { fill: var(--muted); font-size: 12px; }
+    .tech { font-family: var(--mono); }
+    .node-tag { fill: var(--soft); font: 600 8px var(--mono); letter-spacing: .09em; }
+    .focal-tag { fill: var(--accent); }
+    .legend { fill: var(--muted); font-size: 12px; }
+    .legend-title { fill: var(--ink); font-weight: 600; }
+
+    figcaption { border-top: 1px solid var(--rule); padding: 21px 0 0; }
+    .notes { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px 48px; }
+    h2 { font-size: 16px; margin: 0 0 6px; }
+    .notes p { margin: 0 0 12px; color: var(--muted); }
+    .notes ul { padding-left: 1.2em; margin: 0; }
+    .notes li + li { margin-top: 4px; }
+    a { color: var(--link); text-underline-offset: 3px; }
+    code { color: var(--ink); font: .9em var(--mono); overflow-wrap: anywhere; }
+
+    @media (max-width: 1343px) { .scroll-hint { display: block; } }
+    @media (max-width: 650px) {
+      .frame { padding: 24px 16px; }
+      .notes { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .frame { padding: 0; }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      .scroll-hint { display: none; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="intro">
+      <p class="eyebrow">BOTSALES AI</p>
+      <h1>Kiến trúc hệ thống</h1>
+      <p>Giao diện cho đội vận hành shop, luồng tin nhắn Messenger và cách backend lưu dữ liệu, phát sự kiện và xử lý công việc nền.</p>
+    </header>
+
+    <figure aria-labelledby="botsales-ai-architecture-title">
+      <p class="scroll-hint">Cuộn ngang để xem toàn bộ sơ đồ.</p>
+      <div class="diagram-container" tabindex="0" role="region" aria-label="Sơ đồ kiến trúc có thể cuộn ngang">
+        <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="botsales-ai-architecture-title botsales-ai-architecture-desc">
+          <title id="botsales-ai-architecture-title">Kiến trúc hệ thống BotSales AI</title>
+          <desc id="botsales-ai-architecture-desc">Web React gọi NestJS qua REST và nhận sự kiện SSE, Meta gửi webhook đến API, API dùng OIDC và PostgreSQL, còn worker lấy outbox và job từ PostgreSQL, chạy bằng BullMQ trên Redis và gọi các dịch vụ bên ngoài.</desc>
+          <defs>
+            <marker id="architecture-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <path d="M0 0 L8 3 L0 6 Z" fill="#b9c2d0"/>
+            </marker>
+            <marker id="architecture-http" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <path d="M0 0 L8 3 L0 6 Z" fill="#8abcfb"/>
+            </marker>
+          </defs>
+
+          <rect width="1280" height="720" fill="#111318"/>
+          <rect class="zone" x="452" y="80" width="280" height="512" rx="8"/>
+          <rect class="zone" x="916" y="200" width="320" height="392" rx="8"/>
+          <text class="lane" x="64" y="58">Giao diện và tích hợp</text>
+          <text class="lane" x="480" y="58">Backend BotSales AI</text>
+          <text class="lane" x="944" y="58">Danh tính và dữ liệu</text>
+          <path d="M64 72 H280 M480 72 H704 M944 72 H1208" stroke="#343d4b" fill="none"/>
+          <text class="node-tag" x="480" y="108">BOTSALESAI_BACKEND</text>
+          <text class="node-tag" x="944" y="226">DỊCH VỤ DỮ LIỆU</text>
+
+          <g aria-label="Kết nối giữa các thành phần">
+            <line class="edge http" x1="280" y1="168" x2="480" y2="168"/>
+            <line class="edge http async" x1="480" y1="204" x2="280" y2="204"/>
+            <path class="edge http" d="M280 332 H372 Q380 332 380 324 V240 Q380 232 388 232 H480"/>
+            <path class="edge http async" d="M480 456 H356 Q348 456 348 448 V392 Q348 384 340 384 H280"/>
+            <path class="edge http" d="M704 168 H804 Q812 168 812 160 V128 Q812 120 820 120 H944"/>
+            <path class="edge" d="M704 232 H840 Q848 232 848 240 V288 Q848 296 856 296 H944"/>
+            <path class="edge async" d="M704 460 H1016 Q1024 460 1024 452 V356"/>
+            <line class="edge async" x1="704" y1="520" x2="944" y2="520"/>
+            <line class="edge http async" x1="480" y1="520" x2="280" y2="520"/>
+          </g>
+
+          <g aria-hidden="true">
+            <rect x="352" y="144" width="56" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="380" y="156">REST</text>
+            <rect x="352" y="180" width="56" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="380" y="192">SSE</text>
+            <rect x="388" y="268" width="72" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="424" y="280">WEBHOOK</text>
+            <rect x="356" y="412" width="88" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="400" y="424">SEND API</text>
+            <rect x="844" y="96" width="64" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="876" y="108">OIDC</text>
+            <rect x="856" y="252" width="72" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label" x="892" y="264">PRISMA</text>
+            <rect x="1032" y="396" width="120" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label" x="1092" y="408">OUTBOX / JOBS</text>
+            <rect x="784" y="496" width="80" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label" x="824" y="508">BULLMQ</text>
+            <rect x="340" y="496" width="80" height="16" rx="2" fill="#111318"/>
+            <text class="edge-label http-label" x="380" y="508">HTTPS</text>
+          </g>
+
+          <g aria-label="Thành phần hệ thống">
+            <g>
+              <rect x="64" y="96" width="216" height="124" rx="6" fill="#1c2028" stroke="#7b879a"/>
+              <text class="node-tag" x="80" y="118">TRÌNH DUYỆT</text>
+              <text class="node-title" x="80" y="146">Giao diện vận hành</text>
+              <text class="node-detail tech" x="80" y="170">React · TypeScript · MUI</text>
+              <text class="node-detail" x="80" y="192">Inbox, đơn hàng, kho, tài chính</text>
+            </g>
+            <g>
+              <rect x="64" y="300" width="216" height="108" rx="6" fill="#171b22" stroke="#7b879a"/>
+              <text class="node-tag" x="80" y="322">KÊNH BÊN NGOÀI</text>
+              <text class="node-title" x="80" y="350">Meta Messenger</text>
+              <text class="node-detail" x="80" y="374">Tin nhắn khách ↔ Trang Facebook</text>
+            </g>
+            <g>
+              <rect x="64" y="472" width="216" height="104" rx="6" fill="#171b22" stroke="#7b879a" stroke-dasharray="4 3"/>
+              <text class="node-tag" x="80" y="494">THEO CẤU HÌNH</text>
+              <text class="node-title" x="80" y="521">AI và thông báo</text>
+              <text class="node-detail tech" x="80" y="547">OpenAI · Web Push · Telegram</text>
+            </g>
+            <g>
+              <rect x="480" y="136" width="224" height="128" rx="6" fill="#302b21" stroke="#f6c85f" stroke-width="1.4"/>
+              <text class="node-tag focal-tag" x="496" y="158">APPS/API</text>
+              <text class="node-title" x="496" y="186">API NestJS</text>
+              <text class="node-detail" x="496" y="210">Phiên, phân quyền theo shop</text>
+              <text class="node-detail" x="496" y="232">Webhook và module nghiệp vụ</text>
+            </g>
+            <g>
+              <rect x="480" y="428" width="224" height="124" rx="6" fill="#1c2028" stroke="#7b879a"/>
+              <text class="node-tag" x="496" y="450">APPS/WORKER</text>
+              <text class="node-title" x="496" y="478">Worker Node.js</text>
+              <text class="node-detail" x="496" y="502">Phát sự kiện, chạy job và lịch</text>
+              <text class="node-detail" x="496" y="524">Xử lý bot, gửi tin và thông báo</text>
+            </g>
+            <g>
+              <rect x="944" y="88" width="264" height="80" rx="6" fill="#171b22" stroke="#7b879a"/>
+              <text class="node-tag" x="960" y="110">ĐĂNG NHẬP</text>
+              <text class="node-title" x="960" y="136">Nhà cung cấp danh tính OIDC</text>
+            </g>
+            <g>
+              <rect x="944" y="244" width="264" height="112" rx="6" fill="#282f3a" stroke="#7b879a"/>
+              <text class="node-tag" x="960" y="266">KHO DỮ LIỆU CHÍNH</text>
+              <text class="node-title" x="960" y="292">PostgreSQL</text>
+              <text class="node-detail" x="960" y="316">Dữ liệu shop, outbox và lịch job</text>
+              <text class="node-detail" x="960" y="336">Hồ sơ pilot dùng Supabase Cloud</text>
+            </g>
+            <g>
+              <rect x="944" y="480" width="264" height="84" rx="6" fill="#282f3a" stroke="#7b879a"/>
+              <text class="node-title" x="960" y="516">Redis</text>
+              <text class="node-detail" x="960" y="540">Hàng đợi BullMQ do worker sử dụng</text>
+            </g>
+          </g>
+
+          <g class="legend" aria-label="Chú giải kết nối">
+            <line x1="64" y1="620" x2="1208" y2="620" stroke="#343d4b"/>
+            <text class="legend-title" x="64" y="661">Cách đọc</text>
+            <line class="edge http" x1="168" y1="657" x2="212" y2="657"/>
+            <text x="224" y="661">Kết nối HTTP</text>
+            <line class="edge" x1="348" y1="657" x2="392" y2="657"/>
+            <text x="404" y="661">Kết nối dữ liệu</text>
+            <line class="edge async" x1="552" y1="657" x2="596" y2="657"/>
+            <text x="608" y="661">Luồng bất đồng bộ hoặc sự kiện</text>
+            <text x="1208" y="661" text-anchor="end">Mã nguồn tại 1307e15d · 02/12/2026</text>
+          </g>
+        </svg>
+      </div>
+
+      <figcaption class="notes">
+        <section aria-labelledby="runtime-notes">
+          <h2 id="runtime-notes">Chế độ chạy và hợp đồng chung</h2>
+          <p>Chế độ demo dùng Mock Service Worker (MSW) trong trình duyệt. Chế độ live gọi <code>/api/v2</code> và đăng ký luồng SSE để nhận sự kiện theo shop.</p>
+          <p>API ghi dữ liệu nghiệp vụ và bản ghi outbox trong cùng giao dịch ở những luồng phát sự kiện. Worker lấy bản ghi chờ và job đến hạn từ PostgreSQL, rồi đưa vào BullMQ. Các tác vụ xử lý tin nhắn và gửi thông báo chạy qua bộ xử lý nền.</p>
+          <p><code>botsales-kit/</code> sở hữu OpenAPI, hợp đồng sự kiện, route, quyền và token thiết kế. Frontend sinh mã từ nguồn chuẩn, backend dùng hợp đồng để đối chiếu giao tiếp.</p>
+          <p>Backend hỗ trợ kho tệp tương thích S3. API yêu cầu trình quét tệp khi dùng cấu hình OIDC ngoài môi trường kiểm thử cục bộ. Hồ sơ pilot và phạm vi kiểm chứng nằm trong tài liệu backend.</p>
+        </section>
+        <section aria-labelledby="source-notes">
+          <h2 id="source-notes">Đối chiếu trong repository</h2>
+          <ul>
+            <li><a href="../BotSalesAI_Frontend/apps/web/src/main.tsx">Khởi động web và chế độ demo</a> · <a href="../BotSalesAI_Frontend/apps/web/src/app/ScopeEvents.tsx">SSE theo shop</a></li>
+            <li><a href="../BotSalesAI_Backend/apps/api/src/app.ts">Ghép module API</a> · <a href="../BotSalesAI_Backend/apps/api/src/modules/channels/index.ts">Webhook Messenger</a></li>
+            <li><a href="../BotSalesAI_Backend/apps/worker/src/runner.mjs">Outbox và BullMQ</a> · <a href="../BotSalesAI_Backend/apps/worker/src/main.mjs">Tác vụ nền và tích hợp</a></li>
+            <li><a href="../BotSalesAI_Backend/infra/supabase/README.md">Hồ sơ PostgreSQL pilot</a> · <a href="../BotSalesAI_Backend/BACKEND_PLAN.md">Kế hoạch và bằng chứng backend</a></li>
+            <li><a href="../botsales-kit/contracts/openapi.json">OpenAPI chuẩn</a> · <a href="../botsales-kit/design/tokens.json">Token Graphite Gold</a></li>
+          </ul>
+        </section>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>
