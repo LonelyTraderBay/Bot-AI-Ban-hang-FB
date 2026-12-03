@@ -2,7 +2,9 @@
 
 ## Tái xác minh UI028.C04, C05 và S19 · 03/12/2026
 
-| Hạng mục | Kết quả cục bộ trên checkout hiện tại |
+Trên cây đã tích hợp PR #52, dấu vân tay của hai tệp dependency trong hồ sơ S19 khác với checkout hiện tại. `node botsales-kit/scripts/progress.mjs status` báo 0/140 checkpoint còn hiệu lực và 28 đầu việc `STALE`, bắt đầu từ `FE001/S01` do thay đổi `package-lock.json`. Hồ sơ S19 và các checkpoint cũ được giữ theo mốc kiểm ban đầu.
+
+| Hạng mục | Kết quả cục bộ trước tích hợp PR #52 (fd3c3b40) |
 |---|---|
 | C04 · E2E đầy đủ | **Chromium 783/783, Firefox 783/783**. Mỗi ca trong danh sách của từng trình duyệt có đúng một kết quả được dùng để chốt. Chạy lại đủ 11 ca FE012 và 6 ca UI61 trên từng trình duyệt sau khi chỉnh bước chờ trong hai file test. [Kết quả E2E theo ID ca](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-browser-summary.json) |
 | C04 · Built-demo | **6/6**. Hai độ rộng 390 và 1440 CSS px trên cả hai trình duyệt, 268 lượt render của 67 màn hình, 0 phát hiện bố cục và 0 lỗi trang trong bộ đo W28. Bộ đo kiểm 2770 lượt mục tiêu bấm. [Geometry](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-geometry-summary.json) · [Built-demo](frontend-ui-improvements/ui-governance-rollout-20261007/c04-c05-20261203/final-built-serial.log) |
@@ -355,6 +357,10 @@ Panel sở hữu đệm mép. Khoảng cách giữa hai khối cần có khối 
 R38 dùng `ActionGroup` trực tiếp cho hàng duyệt hàng loạt. Toolbar không render và wrapper cấp margin đã được gỡ tại nơi sử dụng. Khoảng hở từ mép trong viền Panel đến hàng nút là 0 px, nút vẫn ≥44 × 44 px. Checker composition từ chối `beforeGap` khi khối có thể đứng đầu Panel không tiêu đề, kể cả qua Toolbar không có điều khiển, Fragment và QueryState. Ma trận W28 đo margin của khối đầu thực sự tham gia bố cục trong từng Panel hiện ra.
 
 Trước sửa, ca R38 rỗng và ma trận 67 route Chromium tại 1.440 px cùng báo margin 16 px ở R38. Sau sửa, `npm run verify` đạt, gồm 46 fixture composition và 129 tệp nguồn với 0 phát hiện. Hai bộ Playwright W28 và FE020 đạt 32/32 trên Chromium và Firefox. Ma trận chạy 268 lượt mở route ở 390 và 1.440 CSS px, đo 492 đầu Panel, đạt 0 vi phạm và 0 lỗi trang. Các ca R38 kiểm danh sách rỗng và duyệt hai mục được chọn. Kết quả sử dụng MSW local. [Ma trận 67 route](../tests/ui028-w28-routes.spec.ts) · [Ca R38](../tests/fe020.spec.ts) · [Fixture checker](../tests/ui-composition-ancestry.test.mjs)
+
+## Cập nhật dependency kiểm thử Frontend · 02/12/2026
+
+Trên `441c2a29`, audit phát hiện hai advisory ở `minimatch` 11.0.1, bản ghim dành riêng cho `@typescript-eslint/typescript-estree`. Nâng override lên 11.0.10. Audit sau bước đó còn báo `ws` 8.22.0, dependency gián tiếp của `jsdom`. Lockfile cập nhật `ws` lên 8.23.1 trong phạm vi phiên bản `jsdom` đã khai báo. Audit lockfile tại ngưỡng CI trả về 0 phát hiện sau hai thay đổi. [Advisory minimatch về hiệu năng](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) · [Advisory minimatch về escape](https://github.com/advisories/GHSA-c859-jr93-m5j4) · [Advisory ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
 
 ## Hồi quy Inbox khi thu cửa sổ · 02/12/2026
 
