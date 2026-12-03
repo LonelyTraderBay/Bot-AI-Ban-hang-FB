@@ -1,5 +1,5 @@
 import { setDemoControl } from './session/demo-controls';
-import { test, expect, type Locator } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { expectCompactTableEmpty } from './session/assert-empty-table';
 
@@ -14,8 +14,38 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
+async function gotoDemo(page: Page, path: string) {
     await page.goto(new URL(path, demoUrl).toString());
+}
+
+async function gotoApprovalsWithList(page: Page, state: 'empty' | 'populated') {
+    if (state === 'empty') {
+        await gotoDemo(page, '/s/shop-demo/overview');
+        await setDemoControl(page, 'fault', 'empty_persistent');
+    }
+    const [response] = await Promise.all([
+        page.waitForResponse(response => {
+            const url = new URL(response.url());
+            return response.request().method() === 'GET' && url.pathname === '/api/v2/shops/shop-demo/approvals'
+                && url.searchParams.get('limit') === '20';
+        }),
+        state === 'empty' ? page.evaluate(() => {
+            window.history.pushState({}, '', '/s/shop-demo/approvals');
+            window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+        }) : gotoDemo(page, '/s/shop-demo/approvals'),
+    ]);
+    expect(response.status()).toBe(200);
+    const { data } = await response.json() as { data: unknown[] };
+    if (state === 'empty') expect(data).toEqual([]);
+    else expect(data.length).toBeGreaterThan(0);
+
+    // The delegation button sits below this list and moves when the list renders.
+    const approvals = page.getByRole('table', { name: 'Yêu cầu phê duyệt', exact: true });
+    await expect(approvals).toBeVisible();
+    await expect(approvals.getByRole('row')).toHaveCount(data.length + 1);
+    if (state === 'empty') {
+        await expect(page.getByRole('status').filter({ hasText: /^Chưa có dữ liệu phù hợp\.$/ })).toBeVisible();
+    }
 }
 
 async function expectApprovalBatchGeometry(button: Locator) {
@@ -59,17 +89,7 @@ test('R38 enabled approval selection meets the 44 px target at both layouts', as
 });
 
 test('R38 empty approval list keeps the batch button at the Panel start and at least 44 px', async ({ page }) => {
-    await gotoDemo(page, '/s/shop-demo/overview');
-    await setDemoControl(page, 'fault', 'empty_persistent');
-    const read = page.waitForResponse(response => response.request().method() === 'GET'
-        && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/approvals');
-    await page.evaluate(() => {
-        window.history.pushState({}, '', '/s/shop-demo/approvals');
-        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
-    });
-    const response = await read;
-    expect(response.status()).toBe(200);
-    expect((await response.json()).data).toEqual([]);
+    await gotoApprovalsWithList(page, 'empty');
     const batch = page.getByRole('button', { name: 'Duyệt mục đã chọn (0)', exact: true });
     await expect(batch).toBeDisabled();
     for (const width of [390, 1440]) {
@@ -82,7 +102,7 @@ test('R38 two empty purchase delegation tables stay compact and the create butto
     const reads = ['purchase-delegations', 'purchase-delegation-reservations'].map(endpoint =>
         page.waitForResponse(response => response.request().method() === 'GET'
             && new URL(response.url()).pathname === `/api/v2/shops/shop-demo/${endpoint}`));
-    await gotoDemo(page, '/s/shop-demo/approvals');
+    await gotoApprovalsWithList(page, 'populated');
     for (const response of await Promise.all(reads)) {
         expect(response.status()).toBe(200);
         expect((await response.json()).data).toEqual([]);
@@ -369,14 +389,10 @@ async function expectCompactDelegationDialog(dialog: Locator, fieldCount: number
 }
 
 test('R38 delegation dialog keeps missing prerequisites compact with no empty select or early amount error', async ({ page }) => {
-    await gotoDemo(page, '/s/shop-demo/overview');
-    await setDemoControl(page, 'fault', 'empty_persistent');
-    await page.evaluate(() => {
-        window.history.pushState({}, '', '/s/shop-demo/approvals');
-        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
-    });
+    await gotoApprovalsWithList(page, 'empty');
     await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
+    await expect(dialog).toBeVisible();
     await expect(dialog.getByText('Chưa có nhà cung cấp đã duyệt.', { exact: false })).toBeVisible();
     await expect(dialog.getByText('Chọn nhà cung cấp để xem báo giá.', { exact: false })).toBeVisible();
     await expect(dialog.getByText('Chưa có ngân sách mua hàng hợp lệ.', { exact: false })).toBeVisible();
@@ -411,7 +427,7 @@ test('R38 delegation can find an offer after the first lookup page', async ({ pa
             });
         };
     });
-    await gotoDemo(page, '/s/shop-demo/approvals');
+    await gotoApprovalsWithList(page, 'populated');
     await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
     await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu');
@@ -429,20 +445,7 @@ test('FE020.F05 purchase delegation is bounded, saved paused, and requires a sep
         if (request.method() !== 'GET' && new URL(request.url()).pathname.endsWith('/purchase-delegations'))
             writes.push(`${request.method()} ${new URL(request.url()).pathname}`);
     });
-    const approvalsResponse = page.waitForResponse(response => {
-        const url = new URL(response.url());
-        return response.request().method() === 'GET' && url.pathname === '/api/v2/shops/shop-demo/approvals'
-            && url.searchParams.get('limit') === '20';
-    });
-    await gotoDemo(page, '/s/shop-demo/approvals');
-    const approvalsResult = await approvalsResponse;
-    expect(approvalsResult.status()).toBe(200);
-    const approvals = await approvalsResult.json() as { data: Array<{ id: string }> };
-    expect(approvals.data.length).toBeGreaterThan(0);
-    // The loaded table changes the position of the create button below it.
-    const approvalsTable = page.getByRole('table', { name: 'Yêu cầu phê duyệt', exact: true });
-    await expect(approvalsTable).toBeVisible();
-    await expect(approvalsTable.getByRole('row')).toHaveCount(approvals.data.length + 1);
+    await gotoApprovalsWithList(page, 'populated');
     const panel = page.getByRole('heading', { name: 'Ủy quyền gửi đơn mua', exact: true });
     await expect(panel).toBeVisible();
     await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
