@@ -111,7 +111,9 @@ test('Fulfillment prep, shipment-create, detail and event dialogs fit mobile and
         await detailDialog.getByRole('button', { name: 'Cập nhật hành trình', exact: true }).click();
         const eventDialog = page.getByRole('dialog', { name: 'Cập nhật hành trình có bằng chứng' });
         await expect(eventDialog.getByRole('textbox', { name: 'Mã sự kiện bên vận chuyển' })).toBeVisible();
-        await expect(eventDialog.getByRole('textbox', { name: 'Thời gian sự kiện' })).toBeVisible();
+        const eventTime = eventDialog.getByRole('group', { name: 'Thời gian sự kiện', exact: true });
+        await expect(eventTime.getByLabel('Ngày', { exact: true })).toBeVisible();
+        await expect(eventTime.getByLabel('Giờ', { exact: true })).toBeVisible();
         await expectDialogWithinViewport(page, eventDialog, width, height);
         await page.keyboard.press('Escape');
     }

@@ -376,12 +376,16 @@ test('FE020.F03 operations exception filter groups overdue, blocked, and unclaim
     expect(writes).toEqual([]);
 });
 
-async function expectCompactDelegationDialog(dialog: Locator, fieldCount: number) {
-    const form = dialog.locator('[data-ui-composition="form-fields"]');
+async function expectCompactDelegationDialog(dialog: Locator, inputCount: number) {
+    const form = dialog.getByRole('region', { name: 'Tạo ủy quyền mua hàng' })
+        .locator(':scope > [data-ui-composition="form-fields"]');
     await expect(form).toHaveCSS('row-gap', '12px');
-    await expect(form.locator('.MuiInputBase-root')).toHaveCount(fieldCount);
+    await expect(form.locator('.MuiInputBase-root')).toHaveCount(inputCount);
+    const expiry = form.getByRole('group', { name: 'Hết hạn vào' });
+    await expect(expiry.getByLabel('Ngày', { exact: true })).toBeVisible();
+    await expect(expiry.getByLabel('Giờ', { exact: true })).toBeVisible();
     const targets = dialog.locator('.MuiInputBase-root, .MuiDialogTitle-root button, .MuiDialogActions-root button');
-    await expect(targets).toHaveCount(fieldCount + 3);
+    await expect(targets).toHaveCount(inputCount + 3);
     await expect.poll(() => targets.evaluateAll(nodes => Math.min(...nodes.map(node => {
         const { width, height } = node.getBoundingClientRect();
         return Math.round(Math.min(width, height) * 1000);
@@ -401,10 +405,44 @@ test('R38 delegation dialog keeps missing prerequisites compact with no empty se
     await expect(dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true })).toBeDisabled();
     for (const width of [320, 390, 1440]) {
         await page.setViewportSize({ width, height: 844 });
-        await expectCompactDelegationDialog(dialog, 1);
+        await expectCompactDelegationDialog(dialog, 2);
     }
     await dialog.getByRole('button', { name: 'Hủy', exact: true }).click();
     await expect(dialog).toHaveCount(0);
+});
+
+test('R38 delegation fields prompt for a choice when lookups finish after opening', async ({ page }) => {
+    await page.addInitScript(() => {
+        const fetcher = window.fetch;
+        const releaseLookups = new Promise<void>(resolve => {
+            window.addEventListener('r38-release-lookups', () => resolve(), { once: true });
+        });
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+            if (url.origin === location.origin && /\/(agent-roles|warehouses|budget-policies)$/.test(url.pathname)) {
+                await releaseLookups;
+            }
+            return fetcher(input, init);
+        };
+    });
+
+    await gotoApprovalsWithList(page, 'populated');
+    await page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
+    await expect(dialog.getByRole('combobox', { name: 'Nhà cung cấp đã duyệt' })).toHaveText('Chọn nhà cung cấp');
+    await expect(dialog.getByRole('status').filter({ hasText: 'Đang tải…' })).toHaveCount(3);
+    await page.evaluate(() => { window.dispatchEvent(new Event('r38-release-lookups')); });
+
+    await expect.soft(dialog.getByRole('combobox', { name: 'Vai trò mua hàng chịu trách nhiệm' })).toHaveText('Chọn vai trò mua hàng');
+    await expect.soft(dialog.getByRole('combobox', { name: 'Kho đang hoạt động' })).toHaveText('Chọn kho');
+    await expect.soft(dialog.getByRole('combobox', { name: 'Ngân sách mua hàng đã bật và được duyệt' })).toHaveText('Chọn ngân sách');
+    await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu');
+    const offers = dialog.getByRole('combobox', { name: 'Báo giá nằm trong phạm vi' });
+    await expect.soft(offers).toHaveText('Chọn báo giá');
+    await chooseOption(page, 'Báo giá nằm trong phạm vi', /offer-p1/);
+    await page.keyboard.press('Escape');
+    await expect(offers).toContainText('offer-p1');
+    await expect(dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true })).toBeDisabled();
 });
 
 test('R38 delegation can find an offer after the first lookup page', async ({ page }) => {
@@ -461,10 +499,20 @@ test('FE020.F05 purchase delegation is bounded, saved paused, and requires a sep
     const amount = dialog.getByRole('spinbutton', { name: 'Hạn mức mỗi đơn' });
     await amount.fill('300000');
     await expect(amount).toHaveAccessibleDescription(/Không vượt/);
+    const expiry = await page.evaluate(() => {
+        const local = new Date();
+        local.setDate(local.getDate() + 2);
+        local.setHours(14, 35, 0, 0);
+        const localDate = new Date(local.getTime() - local.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+        return { localDate, iso: local.toISOString() };
+    });
+    const expiryFields = dialog.getByRole('group', { name: 'Hết hạn vào' });
+    await expiryFields.getByLabel('Ngày', { exact: true }).fill(expiry.localDate);
+    await expiryFields.getByLabel('Giờ', { exact: true }).fill('14:35');
     await expect(dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true })).toBeEnabled();
     for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        await expectCompactDelegationDialog(dialog, 7);
+        await expectCompactDelegationDialog(dialog, 8);
     }
     expect(writes).toEqual([]);
 
@@ -472,6 +520,7 @@ test('FE020.F05 purchase delegation is bounded, saved paused, and requires a sep
     await dialog.getByRole('button', { name: 'Tạo ở trạng thái tạm dừng', exact: true }).click();
     const created = await response;
     expect(created.status(), await created.text()).toBe(201);
+    expect(created.request().postDataJSON()).toMatchObject({ expiresAt: expiry.iso });
     expect((await created.json()).data).toMatchObject({ status: 'paused', toolId: 'purchase.send', agentId: 'agent-2', supplierId: 'supplier-01', warehouseId: 'warehouse-01', budgetPolicyId: 'budget-2', maxPerOrder: { amount: '300000', currency: 'VND' } });
     await expect(page.getByRole('table', { name: 'Ủy quyền gửi đơn mua' }).getByRole('row').filter({ hasText: 'Xưởng hàng mẫu' })).toContainText('Tạm dừng');
     expect(writes).toEqual(['POST /api/v2/shops/shop-demo/purchase-delegations']);

@@ -50,9 +50,11 @@ test('UI011 shipment event input and API instant use the shop timezone, not brow
         await shipment.getByRole('button', { name: 'Cập nhật hành trình', exact: true }).click();
         await page.clock.runFor(500);
         const dialog = page.getByRole('dialog', { name: 'Cập nhật hành trình có bằng chứng' });
-        const occurredAt = dialog.getByRole('textbox', { name: 'Thời gian sự kiện' });
-        await expect(occurredAt).toHaveValue('2026-10-01T00:30');
-        await occurredAt.fill('2026-10-01T12:00');
+        const occurredAt = dialog.getByRole('group', { name: 'Thời gian sự kiện', exact: true });
+        await expect(occurredAt.getByLabel('Ngày', { exact: true })).toHaveValue('2026-10-01');
+        const time = occurredAt.getByLabel('Giờ', { exact: true });
+        await expect(time).toHaveValue('00:30');
+        await time.fill('12:00');
         await dialog.getByRole('textbox', { name: 'Mã sự kiện bên vận chuyển' }).fill('ui011-shop-local-event');
         await dialog.getByRole('textbox', { name: 'Mã bằng chứng' }).fill('ui011-local-proof');
 

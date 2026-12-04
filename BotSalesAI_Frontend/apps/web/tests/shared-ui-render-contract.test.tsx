@@ -8,6 +8,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { tokens } from '@botsales/tokens';
 import { theme } from '../src/shared/ui/theme';
 import { CompactFilterSelect } from '../src/shared/ui/compact-filter-select';
+import { LocalDateTimeField } from '../src/shared/ui/local-date-time-field';
 import { DraftConflict } from '../src/shared/ui/draft-conflict';
 import { useVersionedDraft } from '../src/shared/model/versioned-draft';
 import { ScopeContext } from '../src/shared/model/scope';
@@ -39,6 +40,36 @@ function LocationProbe() {
 }
 
 describe('S10 shared component rendered-slot contract', () => {
+    it('LocalDateTimeField preserves partial edits and names both fields with their shared help', () => {
+        function Harness() {
+            const [value, setValue] = useState('2026-12-11T18:12');
+            return <>
+                <LocalDateTimeField label="Thời hạn thử" value={value} onChange={setValue}
+                    error helperText="Nhập đủ ngày và giờ." />
+                <output aria-label="Giá trị ngày giờ">{value}</output>
+            </>;
+        }
+        renderWithTheme(<Harness />);
+        const group = within(screen.getByRole('group', { name: 'Thời hạn thử' }));
+        const date = group.getByLabelText('Ngày', { exact: true });
+        const time = group.getByLabelText('Giờ', { exact: true });
+        expect(date).toHaveValue('2026-12-11');
+        expect(time).toHaveValue('18:12');
+        expect(date).toHaveAccessibleDescription('Nhập đủ ngày và giờ.');
+        expect(time).toHaveAccessibleDescription('Nhập đủ ngày và giờ.');
+
+        const value = screen.getByLabelText('Giá trị ngày giờ');
+        fireEvent.change(date, { target: { value: '' } });
+        expect(value).toHaveTextContent('T18:12');
+        expect(time).toHaveValue('18:12');
+        fireEvent.change(date, { target: { value: '2026-12-12' } });
+        expect(value).toHaveTextContent('2026-12-12T18:12');
+        fireEvent.change(time, { target: { value: '' } });
+        expect(value).toHaveTextContent('2026-12-12T');
+        expect(date).toHaveValue('2026-12-12');
+        fireEvent.change(date, { target: { value: '' } });
+        expect(value).toBeEmptyDOMElement();
+    });
     it('DraftConflict requires a two-sided choice, excludes hidden data, and applies only to the draft', async () => {
         const user = userEvent.setup();
         function Harness() {
