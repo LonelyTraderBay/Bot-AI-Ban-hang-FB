@@ -1,0 +1,59 @@
+{
+  "taskId": "FE006",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Các trạng thái/layout dùng theme/token; không wrapper từng primitive vô nghĩa hoặc flash nền trắng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Theme, trạng thái và layout của form/lỗi/bảng/popup. Bộ unit xác minh contract khi xóa một phần ngày giờ và liên kết mô tả lỗi với cả hai ô.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-04T15:35:43.837Z",
+  "sourceRevision": "44ddcc7eff7bbfbfe41af99d4041dfbcd79be07c",
+  "reviewer": "Codex scoped source and browser evidence review",
+  "environment": {
+    "name": "Windows 11, Chromium và Firefox",
+    "details": "Hồi quy các file thuộc checkpoint với Playwright và MSW; đo bản dựng cô lập ở 320/390 CSS px. Xem verification.json để đọc nguồn và phạm vi.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 23,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f"
+    },
+    {
+      "path": "apps/web/src/app/bootstrap.css",
+      "sha256": "3379c7160d961586913648b5c8e9583ebf17333cab5efa251b7e8525d91b7082"
+    },
+    {
+      "path": "tests/ui-component-layout.spec.ts",
+      "sha256": "8976283b3dfda818ad1c08f1a5b501cd8dd951014cca82d3d8ffc8c635b2261d"
+    },
+    {
+      "path": "tests/ui-query-state-layout.spec.ts",
+      "sha256": "18c8d5a9cf2efe91f2c21468bdfb762760339c576c628f6743a920ddc165ca83"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "303a805eafd7bdbeb00ba5b6b2fc1d7abb98f7fe91510e4e01bc03dc386cd873"
+    }
+  ],
+  "sourceSnapshotSha256": "c31c91067605dfa6c4dec874132e7a7a55f73c3e75855706ad776813ba54672b",
+  "logFile": "execution/frontend-evidence/r38-r42-20261204/verification.json",
+  "logSha256": "9b50bbf6344e8a7bdb9b58b4beabffc942b97795e999e8cf6b01e6bab0f65b14",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API"
+}
