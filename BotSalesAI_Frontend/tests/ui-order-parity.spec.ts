@@ -272,18 +272,25 @@ test('R19 groups preparation navigation and uses the existing warehouse read per
 });
 
 test('R19 uses a readable warehouse fallback when its saved warehouse is unavailable', async ({ page }) => {
+    const warehouseId = 'warehouse-missing-r19';
     await page.goto(server.url + '/s/shop-demo/overview');
     await expect(page.locator('main h1')).toBeVisible();
-    await page.evaluate(async id => {
-        const database = '/src/mocks/database.ts';
-        const { find, insert } = await import(database);
-        insert('orders', 'Order', 'shop-demo', { ...find('orders', 'DH-1001', 'shop-demo'), id, warehouseId: 'warehouse-missing-r19' });
-        window.history.pushState({}, '', '/s/shop-demo/orders/' + id);
-        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
-    }, orderId);
+    const [response] = await Promise.all([
+        page.waitForResponse(response => response.request().method() === 'GET'
+            && response.url() === `${server.url}/api/v2/shops/shop-demo/warehouses/${warehouseId}`),
+        page.evaluate(async ({ id, warehouseId }) => {
+            const database = '/src/mocks/database.ts';
+            const { find, insert } = await import(database);
+            insert('orders', 'Order', 'shop-demo', { ...find('orders', 'DH-1001', 'shop-demo'), id, warehouseId });
+            window.history.pushState({}, '', '/s/shop-demo/orders/' + id);
+            window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+        }, { id: orderId, warehouseId }),
+    ]);
+    expect(response.status()).toBe(404);
+    expect(await response.finished()).toBeNull();
     const main = page.getByRole('main');
     await expect.soft(main.getByText('Không tìm thấy kho', { exact: true })).toBeVisible({ timeout: 3_000 });
-    await expect.soft(main.getByText('warehouse-missing-r19', { exact: true })).toHaveCount(0, { timeout: 1_000 });
+    await expect.soft(main.getByText(warehouseId, { exact: true })).toHaveCount(0, { timeout: 1_000 });
 });
 
 test('R18 focuses the visible control for a server field error and preserves the draft', async ({ page }) => {
