@@ -1,0 +1,86 @@
+{
+  "scope": "R37 command detail focus restoration and shared collection fallback using synthetic MSW data",
+  "base": "effc2db6defe0fb1be1414f4773b3a0931a4315c",
+  "command": "Playwright tests/frontend-completeness.spec.ts tests/ui-table-mobile-actions.spec.ts --project=chromium --project=firefox --grep \"Completion R37|closing row details after a viewport change\" --reporter=line with BOTSALES_E2E_RUNTIME=preview",
+  "expected": "Four controlled baseline cases failed at focus restoration. All 14 current Chromium and Firefox cases passed, including exact R37 row activation at 390 and 1440 CSS px, loaded and failed detail responses, and the shared collection fallback.",
+  "observed": "Four controlled baseline cases failed at focus restoration. All 14 current Chromium and Firefox cases passed, including exact R37 row activation at 390 and 1440 CSS px, loaded and failed detail responses, and the shared collection fallback.",
+  "result": "PASS",
+  "exitCode": 0,
+  "baseline": {
+    "outcome": "FAIL",
+    "failingCases": 4,
+    "assertion": "opener.toBeFocused()",
+    "rawLogSha256": "19ef22af553c42a10d65d0d3d953075baee55157546e92223a8740369462b171"
+  },
+  "current": {
+    "outcome": "PASS",
+    "passedCases": 14,
+    "cases": [
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:70:5 › Completion R37 Escape returns focus to the activated row at 390px when the table previously had focus"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:70:5 › Completion R37 Escape returns focus to the activated row at 1440px when the table previously had focus"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:94:5 › Completion R37 detail waits for GET data, renders fetched fields, closes and fits both viewports"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 403 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 404 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 503 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "chromium",
+        "case": "tests\\ui-table-mobile-actions.spec.ts:83:1 › closing row details after a viewport change restores focus to the collection"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:70:5 › Completion R37 Escape returns focus to the activated row at 390px when the table previously had focus"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:70:5 › Completion R37 Escape returns focus to the activated row at 1440px when the table previously had focus"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:94:5 › Completion R37 detail waits for GET data, renders fetched fields, closes and fits both viewports"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 403 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 404 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\frontend-completeness.spec.ts:128:9 › Completion R37 detail handles 503 without pretending list data is fetched detail"
+      },
+      {
+        "browser": "firefox",
+        "case": "tests\\ui-table-mobile-actions.spec.ts:83:1 › closing row details after a viewport change restores focus to the collection"
+      }
+    ],
+    "rawLogSha256": "4e68536254b0e30c3813cafd40455d3428f7377a7bd0c3f75a12c5774aa82999"
+  },
+  "sourceFingerprints": {
+    "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx": "75a3db073d0f2850b1a4168cbef5ef9ec3d62d8f952bdab4c372f6399e4f7fce",
+    "BotSalesAI_Frontend/tests/frontend-completeness.spec.ts": "88bd15ee5fe56db1fdae0c45d53ff86d44db6ff7179eaf1018b4163881155455"
+  },
+  "limits": [
+    "The failing CI trace did not record the previous active element when the dialog opened. The regression controls a missing native focus handoff.",
+    "No deployment, real API, or owner acceptance claim."
+  ]
+}

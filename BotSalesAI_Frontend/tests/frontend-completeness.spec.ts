@@ -66,6 +66,30 @@ async function openDetail(page: Page, detail: Detail) {
     return dialog;
 }
 
+for (const width of [390, 1440]) {
+    test(`Completion R37 Escape returns focus to the activated row at ${width}px when the table previously had focus`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(url + '/s/shop-demo/operations', { waitUntil: 'domcontentloaded' });
+        const collection = page.getByRole('region', { name: 'Trạng thái thao tác', exact: true });
+        const opener = collection.getByRole('button', { name: 'Chi tiết thao tác', exact: true }).nth(1);
+        await expect(opener).toBeVisible();
+        await collection.focus();
+        await expect(collection).toBeFocused();
+
+        // DOM activation can open the dialog without first moving focus to the button.
+        await opener.evaluate((button: HTMLButtonElement) => button.click());
+        const dialog = page.getByRole('dialog', { name: 'Chi tiết trạng thái thao tác', exact: true });
+        await expect(dialog.getByText('Mã thao tác', { exact: true })).toBeVisible();
+        const content = dialog.getByRole('region', { name: 'Chi tiết trạng thái thao tác', exact: true });
+        await content.focus();
+        await expect(content).toBeFocused();
+        await page.keyboard.press('Escape');
+
+        await expect(dialog).toHaveCount(0);
+        await expect(opener).toBeFocused();
+    });
+}
+
 for (const detail of details) {
     test(`Completion ${detail.id} detail waits for GET data, renders fetched fields, closes and fits both viewports`, async ({ page }, testInfo) => {
         await interceptDetail(page, detail);

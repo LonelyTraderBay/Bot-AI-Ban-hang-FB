@@ -30,7 +30,11 @@ function CommandsPanel() {
                 { key: 'kind', label: 'Thao tác', render: command => commandNames[command.kind] || 'Thao tác khác' },
                 { key: 'status', label: 'Trạng thái', render: command => <Status value={command.status}/> },
                 { key: 'updated', label: 'Cập nhật', render: command => dateTime(command.updatedAt, shop.timezone) },
-                { key: 'detail', label: 'Thao tác', render: command => <Button onClick={() => setCommandId(command.id)}>Chi tiết thao tác</Button> },
+                { key: 'detail', label: 'Thao tác', render: command => <Button onClick={event => {
+                    // Give the dialog the row action to restore even when activation did not focus it.
+                    event.currentTarget.focus({ preventScroll: true });
+                    setCommandId(command.id);
+                }}>Chi tiết thao tác</Button> },
             ]}/><Pager page={list.data.page} cursorParam="commandCursor" siblingCursorParams={['cursor']} />
         </>}</QueryState>
         {commandId && <CommandDetails commandId={commandId} close={() => setCommandId('')} />}
