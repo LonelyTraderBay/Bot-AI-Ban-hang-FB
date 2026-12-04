@@ -1,0 +1,829 @@
+{
+  "date": "2026-12-04",
+  "baseline": "f9084fd7a612032796a666e866c8ae2ced7c29aa",
+  "environment": "Windows, Vite preview, Playwright Chromium và Firefox, API tổng hợp MSW",
+  "commands": [
+    "VITE_E2E_MOCK_CONTROL=1 npm run build:demo",
+    "node --test tests/fe016-source-map.test.mjs tests/fe012-source-map.test.mjs",
+    "BOTSALES_E2E_RUNTIME=preview BOTSALES_E2E_WORKERS=2 playwright test tests/fe016.spec.ts tests/ui-inbox-parity.spec.ts tests/ui-overlay-theme.spec.ts tests/ui-order-parity.spec.ts tests/data-sync-cross-page.spec.ts"
+  ],
+  "fileSha256": {
+    "BotSalesAI_Frontend/apps/web/src/modules/inbox/index.tsx": "b456d9a4ca838a21745b2e975561fa72c90f5ee1e7649330a9a132b8b16d538f",
+    "BotSalesAI_Frontend/apps/web/src/modules/orders/conversation-draft-panel.tsx": "056105a737f99fc112b4924da4866b3a5b0eef2f30e3d08885568043a10ea832",
+    "BotSalesAI_Frontend/tests/ui-inbox-parity.spec.ts": "ab4fac49b824262aee49785df7112fae7edc7d3abea4e6beb51f908f516cd374",
+    "BotSalesAI_Frontend/tests/ui-overlay-theme.spec.ts": "bec778e94b74f3371ef8595d893360f60bfeb21d6f1fd66b341945717ac262bb"
+  },
+  "sourceMap": {
+    "checks": 4,
+    "sha256": "9480171307492c3b9594ff2bf510609608367ba480f06d7d54be6cf8f7f6b4ac"
+  },
+  "controlled": {
+    "inbox": {
+      "firstHostedJob": 145160255312,
+      "symptom": "PATCH lưu số lượng và ghi chú nhưng thiếu variantId sau khi lần nhấp chọn sản phẩm bị lệch.",
+      "controlled": "Giữ chính xác hai GET làm mới khi PATCH tự lưu. Chọn sản phẩm bằng tọa độ lấy trước đợt làm mới, sau đó kiểm text, HTTP 200, SKU/số lượng thực trả và giá dự kiến.",
+      "result": {
+        "red-selection": {
+          "passed": 0,
+          "failed": 2,
+          "skipped": 0,
+          "flaky": 0,
+          "sha256": "4d3748768f76f36cda8ec1d50deaaf8ebc40836c04e6ee76bf5a8c7e9aaa14c6"
+        },
+        "panel-only": {
+          "passed": 0,
+          "failed": 2,
+          "skipped": 0,
+          "flaky": 0,
+          "sha256": "c3ab808e2a22e4f45f91707c39ea7df6aa593444a962d7d34143afc1cb3d16a7"
+        },
+        "workspace-only": {
+          "passed": 0,
+          "failed": 2,
+          "skipped": 0,
+          "flaky": 0,
+          "sha256": "6a5b62f6cbb4005de7fc3c0207b0f17f0d45ab5bb28f4f1e3b45c7464685e1bd"
+        },
+        "green": {
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "sha256": "9d33641b5613ee189e6b64edcecc388e324b4346560d1e26fba8538d75afa5aa"
+        }
+      }
+    },
+    "cancelOrder": {
+      "firstHostedJob": 145160255135,
+      "hostedArtifact": 15857701009,
+      "hostedArtifactSha256": "40991dc581506b46dd6999e1e9284e109dc61b29b52b980556e4e740958e93fa",
+      "controlledTraceSha256": "acb1d508308cda935482021b95ee984769c78899731264d4252ebb2946a64829",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "before": {
+        "buttonShiftCssPx": 86,
+        "dialog": false,
+        "clickTarget": "MAIN"
+      },
+      "after": {
+        "dialog": true,
+        "clickTarget": "BUTTON"
+      },
+      "hostedArtifactTargetRuns": {
+        "passed": 12,
+        "sha256": "2d86c372fdd74c7c2a00865e05a6ae142630556ac260a85cf89e8a55e81d5291"
+      },
+      "localPreviewTargetRuns": {
+        "passed": 4,
+        "sha256": "f3cd43a4dbb6bb8f47bf49840c4dde7731ad6f0bda58df83e979ca51594156c5"
+      }
+    }
+  },
+  "integrated": {
+    "checks": 122,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "jsonSha256": "558ad9ec8a6b6fcde4bdae621a2c47e7d79630bfc8bc796604f5bef1d3ec15fb",
+    "cases": [
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-46a2ff08e9bb2e2db079",
+        "title": "return inspection refreshes dashboard, order and stock history without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-d262aeec9166f5ee6d47",
+        "title": "approval refreshes the cached purchase detail without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-7392508d0dc84a9d2285",
+        "title": "posted goods receipt refreshes stock history and ledger without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-196037d08221753971fc",
+        "title": "finance entry detail follows posting and reversal without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-b0a1856da08725163853",
+        "title": "resolved conversation updates dashboard count without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-79d01a08cda742ba8b93",
+        "title": "cancelled order updates dashboard count without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-577dba55ae118ea9c1d2",
+        "title": "created order updates dashboard count without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-24211ab6ecb1382390e4",
+        "title": "posted receipt updates dashboard and ledger without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-25b4d9fa530d466fe738",
+        "title": "order payment updates dashboard cash and finance entries without SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-0ce6745ba26e6cca088a",
+        "title": "posted journal refreshes the dashboard across pages without relying on SSE",
+        "browser": "chromium"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-b547496c78ff4fc8e2d8",
+        "title": "return inspection refreshes dashboard, order and stock history without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-4e78c970951c11bd6883",
+        "title": "approval refreshes the cached purchase detail without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-7ac17d8f796b29df77a9",
+        "title": "posted goods receipt refreshes stock history and ledger without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-47d32d41eaa619b9c1de",
+        "title": "finance entry detail follows posting and reversal without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-847b8e322abc7e12d629",
+        "title": "resolved conversation updates dashboard count without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-3e1f1fbf3b571709ea35",
+        "title": "cancelled order updates dashboard count without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-86591bd23e3db33620c2",
+        "title": "created order updates dashboard count without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-5e7eecd90aab84b62972",
+        "title": "posted receipt updates dashboard and ledger without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-7a45aed33ed73e6dccad",
+        "title": "order payment updates dashboard cash and finance entries without SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "data-sync-cross-page.spec.ts",
+        "id": "810200a1568162ff95ca-3807689acad62439bcf7",
+        "title": "posted journal refreshes the dashboard across pages without relying on SSE",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-242085bc03af3755a779",
+        "title": "UI015 inbox stays within narrow viewports without demo controls",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-6dabf314d8c6a4f8710c",
+        "title": "FE016 conversation fills desktop height and keeps its composer usable",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-3357c01049c4406e172b",
+        "title": "FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5a6549d11b7e35e886eb",
+        "title": "FE016 expired reply keeps chat space and records only the authorized internal note",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-2d294f95889209c2b60e",
+        "title": "FE016 drawer keeps the selected assignee and submits the assignment once",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-da89eb1ced104f082c66",
+        "title": "FE016.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-4c5361c6c96fa6ce17cb",
+        "title": "Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-543ddaffda2eeee983ec",
+        "title": "FE016.AC01 list cursor is isolated from message cursor and restored on back navigation",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-8a7052b90e84bda9e254",
+        "title": "UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-b8db5cc4cec1739610ef",
+        "title": "SC-036 prepends older messages without moving the reading position or announcing them as new",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-3fe5348efa8bb1330cfc",
+        "title": "UI002 mobile keeps the list page while messages page and Back restores it",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-93c4bc5099ed07cba9ec",
+        "title": "UI002 Inbox search resets only the list cursor while a message page is open",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-633065df72232e1177b9",
+        "title": "UI002 deep link, refresh and mobile Back preserve their own cursors",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-da378343c9fc0bbe0975",
+        "title": "UI002 list and message panel errors remain isolated",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5d1b21c5b399ece48fd1",
+        "title": "UI002 send, invalidation and resync keep both cursors and send only once",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-437f9c962391a6602898",
+        "title": "FE016.AC01 takeover and reply use current versions and show API send state without claiming delivery",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-4bb41bf93e9053aa85f2",
+        "title": "FE016.AC02 internal notes render HTML-like text inert and feedback creates only a review draft",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-f223d4b103dbdace2ffd",
+        "title": "FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-b3f583461c14571a9a67",
+        "title": "FE016.AC04 role without customer/order permissions cannot open those cross-module references",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-bcf038d969ee001b5c0a",
+        "title": "FE016.S03 stale takeover preserves reason and reports the version conflict",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-4c45a795cee7ea15ddb8",
+        "title": "FE016.B05 cross-sell reads effective promotions without changing the conversation or order",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5781d49e58fafc52e299",
+        "title": "FE016.B08 capability-driven image, voice and document media upload and send by scoped file IDs",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-606716f942ac03d53a44",
+        "title": "FE016.B09 pending media send preserves newer text and blocks blind retry after unknown outcome",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5e53e1fb26e2cc3f625b",
+        "title": "FE016.B10 a channel without an explicit media policy keeps text composer and denies attachments",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-1e1ad7d5b8bc33f31530",
+        "title": "FE027.B01 industry sales script preview asks for missing facts and stays a local draft",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-7f4c9f1f8b6b6ee62f43",
+        "title": "FE027.B02 inbox price and available stock preview uses current canonical mock reads",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-a4829c56285546ce6c37",
+        "title": "FE027.B03 order capture links the active customer and conversation into the manual order form",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-8784e8ea8a8eddd20efa",
+        "title": "FE027.B04 automatic order confirmation stays unavailable until policy and customer evidence exist",
+        "browser": "chromium"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-b5ca737f6691b04d241b",
+        "title": "UI015 inbox stays within narrow viewports without demo controls",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-a538955165e852c8708f",
+        "title": "FE016 conversation fills desktop height and keeps its composer usable",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-b5b6c36c7f4c6419b607",
+        "title": "FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-c696582e34b191c27cfd",
+        "title": "FE016 expired reply keeps chat space and records only the authorized internal note",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-3802951065985a762e03",
+        "title": "FE016 drawer keeps the selected assignee and submits the assignment once",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-8774f03a23a9299a2b9c",
+        "title": "FE016.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-51a16206e458a594274b",
+        "title": "Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-c640571c4d39d6177c96",
+        "title": "FE016.AC01 list cursor is isolated from message cursor and restored on back navigation",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-e0ee8828cf5cb52f6cc8",
+        "title": "UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-29c36a44a9b913602304",
+        "title": "SC-036 prepends older messages without moving the reading position or announcing them as new",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-2e9c690bad44cbc9a5fc",
+        "title": "UI002 mobile keeps the list page while messages page and Back restores it",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5acce80c28ca8e329290",
+        "title": "UI002 Inbox search resets only the list cursor while a message page is open",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-61d5845180c5f038a648",
+        "title": "UI002 deep link, refresh and mobile Back preserve their own cursors",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-1c2a3538cbcb9ab01c35",
+        "title": "UI002 list and message panel errors remain isolated",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-af61b4ddd38b7f43ccb0",
+        "title": "UI002 send, invalidation and resync keep both cursors and send only once",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-c52ded49ae5d755c6b93",
+        "title": "FE016.AC01 takeover and reply use current versions and show API send state without claiming delivery",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-c0709def64af837d1c87",
+        "title": "FE016.AC02 internal notes render HTML-like text inert and feedback creates only a review draft",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-7db711f8a86a7ed3efa6",
+        "title": "FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-84806c24ff3f7226f95f",
+        "title": "FE016.AC04 role without customer/order permissions cannot open those cross-module references",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-218a98a4e3d2e616e82b",
+        "title": "FE016.S03 stale takeover preserves reason and reports the version conflict",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5217ad775ee6ca6f92f1",
+        "title": "FE016.B05 cross-sell reads effective promotions without changing the conversation or order",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-5e7d442e2c41cefff92b",
+        "title": "FE016.B08 capability-driven image, voice and document media upload and send by scoped file IDs",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-d8afa1255b0804a2a4a2",
+        "title": "FE016.B09 pending media send preserves newer text and blocks blind retry after unknown outcome",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-7b07e7df97fa7885bca5",
+        "title": "FE016.B10 a channel without an explicit media policy keeps text composer and denies attachments",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-fbbf2d40e3ae13d76f59",
+        "title": "FE027.B01 industry sales script preview asks for missing facts and stays a local draft",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-467b6888f1fbbefbe4df",
+        "title": "FE027.B02 inbox price and available stock preview uses current canonical mock reads",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-c4014ed30b1ace27457c",
+        "title": "FE027.B03 order capture links the active customer and conversation into the manual order form",
+        "browser": "firefox"
+      },
+      {
+        "file": "fe016.spec.ts",
+        "id": "84a836a5364b05e4ab7c-05575276b9f14b60adde",
+        "title": "FE027.B04 automatic order confirmation stays unavailable until policy and customer evidence exist",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-e69cb977a9dc7722e0ac",
+        "title": "Inbox list can be resized by mouse and keyboard and keeps its width within the tab",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-19c065cc17d9099872b6",
+        "title": "desktop Inbox previews the first filtered result and creates a draft only after a click",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-e75b86a0d2dd0b9fe799",
+        "title": "order draft autosave refresh keeps a visible product selectable",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-3fc0306bff22213a3946",
+        "title": "a read-only order draft shows saved details and resumes on mobile",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-69aa3be37d146e51bbbc",
+        "title": "realtime can reorder the desktop queue without switching the preview",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-6a51b23224dd9c5f58b0",
+        "title": "narrow Inbox starts with the list and keeps the composer and reading area visible",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-69d1a5e3851cf3dd4dbd",
+        "title": "keyboard Tạo đơn focuses its tab and reports a changed permission to edit",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-ca5bd49b963ede6128f2",
+        "title": "keyboard order creation from customer details moves focus into the selected draft",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-411fa03aec2a31c4593b",
+        "title": "draft conversion dialog shows the customer and quantities with estimate available",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-054aed2f2a92fcfeaf40",
+        "title": "draft conversion dialog shows the customer and quantities with estimate unavailable",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-5b3f0750f76f49e1051c",
+        "title": "Inbox list can be resized by mouse and keyboard and keeps its width within the tab",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-beed1484832cbac4d080",
+        "title": "desktop Inbox previews the first filtered result and creates a draft only after a click",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-69a5e0c0980c352162fe",
+        "title": "order draft autosave refresh keeps a visible product selectable",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-e75d477990a97c8fbc6a",
+        "title": "a read-only order draft shows saved details and resumes on mobile",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-1aff13d85d124119dee6",
+        "title": "realtime can reorder the desktop queue without switching the preview",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-6923717ae69711d8b89d",
+        "title": "narrow Inbox starts with the list and keeps the composer and reading area visible",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-b188b1b1abee925ac016",
+        "title": "keyboard Tạo đơn focuses its tab and reports a changed permission to edit",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-25d34a810028adf2c2a7",
+        "title": "keyboard order creation from customer details moves focus into the selected draft",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-2032bc5ed944555de507",
+        "title": "draft conversion dialog shows the customer and quantities with estimate available",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-inbox-parity.spec.ts",
+        "id": "a14ca6b6757d9d455318-ef1532f5bffe08205415",
+        "title": "draft conversion dialog shows the customer and quantities with estimate unavailable",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-bb9b50a7263382d48abc",
+        "title": "R17 keeps dense desktop rows and primary order information on mobile",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-e778869bea8f61f79af7",
+        "title": "R17 retains each tab’s page history while paging the other tab",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-e3906dcd167a602efee9",
+        "title": "R18 shows products and leaves the draft submission within reach on mobile",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-1143294a69d31459a3c3",
+        "title": "R19 links to its conversation and reveals and copies the full server order ID",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-19c3737274cd8c8638de",
+        "title": "R19 cancelled order keeps the total card compact and shows each reference once",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-11514d1f35378cbaaeda",
+        "title": "R19 keeps a fresh quote valid after the order has been open past the quote lifetime",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-f98f895c27db19e08db3",
+        "title": "R19 groups preparation navigation and uses the existing warehouse read permission",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-22efa398eb73e00a854a",
+        "title": "R19 uses a readable warehouse fallback when its saved warehouse is unavailable",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-4257e876307a34c4b5d9",
+        "title": "R18 focuses the visible control for a server field error and preserves the draft",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-a2d98e7053c9db3ca71f",
+        "title": "R17 sends both state filters to the API, restores them from the URL and clears them together",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-a21c59b8c5931f927830",
+        "title": "R18 estimates current inputs through the API and removes an obsolete estimate without saving",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-92ef64815c6388e3ea8f",
+        "title": "R17 keeps dense desktop rows and primary order information on mobile",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-72a4fa53f745b16ef3df",
+        "title": "R17 retains each tab’s page history while paging the other tab",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-ec6a71b5d8f0249240c6",
+        "title": "R18 shows products and leaves the draft submission within reach on mobile",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-51586c8b613a490ed185",
+        "title": "R19 links to its conversation and reveals and copies the full server order ID",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-57425713222401225ec3",
+        "title": "R19 cancelled order keeps the total card compact and shows each reference once",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-aaae62ba804481abc878",
+        "title": "R19 keeps a fresh quote valid after the order has been open past the quote lifetime",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-a418bc6f25536bee31fe",
+        "title": "R19 groups preparation navigation and uses the existing warehouse read permission",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-ccd9803dc82aa211f29c",
+        "title": "R19 uses a readable warehouse fallback when its saved warehouse is unavailable",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-0672e5d57e630e57be65",
+        "title": "R18 focuses the visible control for a server field error and preserves the draft",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-6e3c1e2149b882f8c098",
+        "title": "R17 sends both state filters to the API, restores them from the URL and clears them together",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-order-parity.spec.ts",
+        "id": "c13da555a3830eefc4b9-f83ab6d9fb3162690acb",
+        "title": "R18 estimates current inputs through the API and removes an obsolete estimate without saving",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-overlay-theme.spec.ts",
+        "id": "c17cfb745113c52cfcf4-e11047bf00a86478c888",
+        "title": "aligns mobile dialog, confirm, Drawer and Select layers with the canonical token",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-overlay-theme.spec.ts",
+        "id": "c17cfb745113c52cfcf4-8e84210f4caa861b6132",
+        "title": "aligns desktop dialog and Select layers with the canonical token",
+        "browser": "chromium"
+      },
+      {
+        "file": "ui-overlay-theme.spec.ts",
+        "id": "c17cfb745113c52cfcf4-ce6190dbcc41b986c407",
+        "title": "aligns mobile dialog, confirm, Drawer and Select layers with the canonical token",
+        "browser": "firefox"
+      },
+      {
+        "file": "ui-overlay-theme.spec.ts",
+        "id": "c17cfb745113c52cfcf4-088958dc93afa78a1f7d",
+        "title": "aligns desktop dialog and Select layers with the canonical token",
+        "browser": "firefox"
+      }
+    ]
+  },
+  "limitations": [
+    "Kiểm chứng cục bộ dùng API tổng hợp MSW.",
+    "Kết quả GitHub Actions được xác nhận riêng theo SHA của PR."
+  ]
+}

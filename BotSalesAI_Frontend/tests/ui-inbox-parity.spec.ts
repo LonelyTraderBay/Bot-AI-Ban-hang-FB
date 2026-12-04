@@ -112,6 +112,64 @@ test('desktop Inbox previews the first filtered result and creates a draft only 
     expect(writes).toEqual([...writesBeforePreview, { ...writeAccess, action: 'renew' }]);
 });
 
+type DraftRefreshPage = Window & { draftRefreshReads?: Set<string>; releaseDraftRefresh?: () => void };
+
+test('order draft autosave refresh keeps a visible product selectable', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/s/shop-demo/inbox/cv1');
+    const draft = page.getByRole('complementary', { name: 'Đơn đang nhập' });
+    await draft.getByRole('button', { name: 'Tạo đơn', exact: true }).click();
+    const savedStatus = draft.getByRole('status').filter({ hasText: /^Đã lưu$/ });
+    await expect(savedStatus).toBeVisible();
+    await draft.getByRole('textbox', { name: 'Tìm sản phẩm hoặc SKU' }).fill('AO-002');
+    const product = draft.getByRole('button', { name: 'Áo thun Essential · AO-002', exact: true });
+    await expect(product).toBeInViewport();
+    await expect(page.getByText('Đang cập nhật dữ liệu…', { exact: true })).toHaveCount(0);
+    const point = await product.evaluate(element => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        return { x: left + width / 2, y: top + height / 2 };
+    });
+
+    await page.evaluate(() => {
+        const state = window as DraftRefreshPage;
+        const conversationPath = '/api/v2/shops/shop-demo/conversations/cv1';
+        const reads = new Set<string>();
+        state.draftRefreshReads = reads;
+        const held = new Promise<void>(resolve => { state.releaseDraftRefresh = resolve; });
+        const fetch = window.fetch.bind(window);
+        window.fetch = async (input, init) => {
+            const { pathname } = new URL(input instanceof Request ? input.url : input, location.href);
+            if (init?.method === 'GET' && (pathname === conversationPath || pathname === `${conversationPath}/order-draft`)) {
+                reads.add(pathname);
+                await held;
+            }
+            return fetch(input, init);
+        };
+    });
+    const [saved] = await Promise.all([
+        page.waitForResponse(response => {
+            const request = response.request();
+            return request.method() === 'PATCH' && response.url().includes('/conversations/cv1/order-draft/')
+                && request.postDataJSON()?.values?.lines?.[0]?.variantId === 'v-p2';
+        }),
+        (async () => {
+            try {
+                await draft.getByRole('textbox', { name: 'Số lượng' }).fill('2');
+                await expect.poll(() => page.evaluate(() => (window as DraftRefreshPage).draftRefreshReads?.size)).toBe(2);
+                // The pointer was aimed before autosave started refreshing the draft and its conversation.
+                await page.mouse.click(point.x, point.y);
+            } finally {
+                await page.evaluate(() => (window as DraftRefreshPage).releaseDraftRefresh?.());
+            }
+            await expect(draft.getByRole('combobox', { name: 'Sản phẩm 1' })).toContainText('Áo thun Essential · AO-002');
+        })(),
+    ]);
+    expect(saved.status()).toBe(200);
+    expect((await saved.json()).data.values.lines).toEqual([{ variantId: 'v-p2', quantity: 1 }]);
+    await expect(savedStatus).toBeVisible();
+    await expect(draft.getByText(/249\.000/)).toBeVisible();
+});
+
 test('a read-only order draft shows saved details and resumes on mobile', async ({ page }) => {
     const note = 'Giao sau 17 giờ.\n' + 'Gọi khách trước khi giao.\n'.repeat(36).trimEnd();
     await page.setViewportSize({ width: 1440, height: 900 });

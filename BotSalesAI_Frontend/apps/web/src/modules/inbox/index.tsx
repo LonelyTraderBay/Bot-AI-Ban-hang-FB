@@ -370,7 +370,7 @@ function ConversationPanel({ conversationId, previewHref, OrderDraft }: {
     const canOpenFromChat = hasOrderPane && writeOrders && canReply && conversation?.status === 'open'
         && (conversation.assignedUserId === null ? canAssign : conversation.assignedUserId === session.user.id && conversation.mode === 'human');
     return (
-        <QueryState query={c} pendingProfile="section">
+        <QueryState query={c} pendingProfile="section" showBackgroundProgress={false}>
             {conversation && (
                 <Box ref={workspace} sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
                 {showOrderTabs && <Tabs value={activePane} onChange={(_, pane: string) => setActivePane(pane)} aria-label="Không gian hội thoại"
