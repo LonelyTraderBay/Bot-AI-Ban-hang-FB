@@ -1,0 +1,43 @@
+{
+  "scope": "R19 trên frontend demo với MSW, kiểm thời điểm bắt đầu hai assertion giao diện.",
+  "base": "e3812547a36dc538d56a79b0866fbdc3b252f018",
+  "command": "BOTSALES_E2E_RUNTIME=dev BOTSALES_E2E_WORKERS=2 node.exe node_modules/@playwright/test/cli.js test tests/ui-order-parity.spec.ts --reporter line",
+  "expected": "R19 hiện thông báo không tìm thấy kho sau khi GET của đúng kho trả 404, đồng thời không hiển thị mã nội bộ. Probe trì hoãn phản hồi qua ngưỡng UI tái hiện lỗi trước sửa và đạt sau sửa trên Chromium và Firefox.",
+  "observed": "R19 hiện thông báo không tìm thấy kho sau khi GET của đúng kho trả 404, đồng thời không hiển thị mã nội bộ. Probe trì hoãn phản hồi qua ngưỡng UI tái hiện lỗi trước sửa và đạt sau sửa trên Chromium và Firefox.",
+  "result": "PASS",
+  "exitCode": 0,
+  "hostedBaseline": {
+    "url": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47267263602/attempts/1",
+    "browser": "firefox",
+    "shard": "4-of-9",
+    "orderDetailStateAtTimeout": "loading",
+    "fallbackAssertionTimeoutMs": 3000,
+    "lookupStatus": 404,
+    "lookupObservedAfterAssertionEndMs": 280.017,
+    "traceArtifactSha256": "cba5853078d5f50550b5ea93091b8a9a02823eecff3bc35abea27db3c465c5eb"
+  },
+  "controlledDelayProbe": {
+    "description": "Trong probe tạm, trì hoãn 4500 ms trước fetch của duy nhất GET /api/v2/shops/shop-demo/warehouses/warehouse-missing-r19. Probe nằm ngoài diff cuối.",
+    "before": {
+      "result": "FAIL",
+      "failed": 2,
+      "rawLogSha256": "72de0665c54a431d28587da453742a10f405893b57ae29fd6c3b423b49cac824"
+    },
+    "after": {
+      "result": "PASS",
+      "passed": 2,
+      "rawLogSha256": "76c7d2e4c35c94fb75ab634d004e5fd7ad9137d6c2fcc01606431e14db938357"
+    }
+  },
+  "final": {
+    "passed": 22,
+    "browsers": [
+      "chromium",
+      "firefox"
+    ],
+    "rawLogSha256": "5f94e9006a4aba4b2f0d2e95879a6469da1e74c9c8a9232ecffc21480bfc923d"
+  },
+  "sourceFingerprints": {
+    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "5dad93ea5c2dfcd3f3f90f4f7902bd34dbc2497a56eea8c372c9f62b070225f7"
+  }
+}
