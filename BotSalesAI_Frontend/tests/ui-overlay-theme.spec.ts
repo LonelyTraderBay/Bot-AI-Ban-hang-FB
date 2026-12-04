@@ -94,6 +94,11 @@ async function exerciseOverlayConsumers(page: Page, width: 390 | 1440, baseUrl: 
 
     await page.goto(new URL('/s/shop-demo/orders/DH-1001', baseUrl).toString());
     await expect(page.getByRole('heading', { name: 'Đơn DH-1001', exact: true })).toBeVisible();
+    // The reference labels and lazy mobile product cards can shift the action row as they render.
+    await expect(page.getByRole('link', { name: 'Linh (khách mẫu)', exact: true })).toBeVisible();
+    await expect(page.getByText('Kho chính · dữ liệu tổng hợp · MAIN', { exact: true })).toBeVisible();
+    const products = page.getByRole('region', { name: 'Sản phẩm trong đơn', exact: true });
+    await expect(products.getByText('Áo thun Essential · L · Than', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Hủy đơn', exact: true }).click();
     const confirmDialog = page.getByRole('dialog', { name: 'Hủy đơn hàng', exact: true });
     await expect(confirmDialog).toBeVisible();

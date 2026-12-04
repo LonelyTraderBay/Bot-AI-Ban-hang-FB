@@ -10,6 +10,7 @@ import { useApi, usePagedApi, useCommand } from '@/shared/api/hooks';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { codePointLength, dateTime } from '@/shared/model/format';
+import { LocalDateTimeField } from '@/shared/ui/local-date-time-field';
 import { PageHeader, Panel, DataTable, QueryState, Pager, Status, MutationButton, EditDialog, ErrorNotice, Amount, DetailLine, ConfirmDialog, LookupLoadMore } from '@/shared/ui/components';
 import { roleNames } from './role-labels';
 import { ApprovalBatchDialog } from './approval-batch';
@@ -251,7 +252,9 @@ function PurchaseDelegationsPanel() {
         <EditDialog open={dialogOpen} title="Tạo ủy quyền mua hàng" description="Ủy quyền tạo ở trạng thái tạm dừng. Kích hoạt chỉ khả dụng sau khi vai trò, báo giá và ngân sách được kiểm tra lại." onClose={() => setDialogOpen(false)} busy={create.pending} actions={<Button variant="contained" disabled={!canCreate} onClick={() => void saveGrant()}>Tạo ở trạng thái tạm dừng</Button>}>
             <ErrorNotice error={create.error}/>
             <FormFields density="compact">
-                {readyAgents.length > 0 ? <TextField select size="small" label={delegationLabels.agent} value={selectedAgent?.id ?? ''} onChange={event => setAgentId(event.target.value)}>
+                {readyAgents.length > 0 ? <TextField select size="small" label={delegationLabels.agent} value={selectedAgent?.id ?? ''} slotProps={{ select: { displayEmpty: true } }}
+                    onChange={event => setAgentId(event.target.value)}>
+                    <MenuItem value="" disabled>Chọn vai trò mua hàng</MenuItem>
                     {readyAgents.map(agent => <MenuItem key={agent.id} value={agent.id}>{roleNames[agent.kind]} · {agent.id} · {agent.status === 'paused' ? 'đang tạm dừng' : agent.status}</MenuItem>)}
                 </TextField> : <DelegationFieldStatus label={delegationLabels.agent} pending={agents.isPending} error={agents.error}>
                     {agents.hasMore ? 'Chưa thấy vai trò mua hàng của bạn trong phần đã tải.' : 'Chưa có vai trò mua hàng do bạn phụ trách.'}
@@ -265,13 +268,16 @@ function PurchaseDelegationsPanel() {
                     {suppliers.hasMore ? 'Chưa thấy nhà cung cấp đã duyệt trong phần đã tải.' : 'Chưa có nhà cung cấp đã duyệt.'}
                 </DelegationFieldStatus>}
                 <DelegationLookupActions label="nhà cung cấp" lookup={suppliers} />
-                {activeWarehouses.length > 0 ? <TextField select size="small" label={delegationLabels.warehouse} value={selectedWarehouse?.id ?? ''} onChange={event => setWarehouseId(event.target.value)}>
+                {activeWarehouses.length > 0 ? <TextField select size="small" label={delegationLabels.warehouse} value={selectedWarehouse?.id ?? ''} slotProps={{ select: { displayEmpty: true } }}
+                    onChange={event => setWarehouseId(event.target.value)}>
+                    <MenuItem value="" disabled>Chọn kho</MenuItem>
                     {activeWarehouses.map(warehouse => <MenuItem key={warehouse.id} value={warehouse.id}>{warehouse.code} · {warehouse.name}</MenuItem>)}
                 </TextField> : <DelegationFieldStatus label={delegationLabels.warehouse} pending={warehouses.isPending} error={warehouses.error}>
                     {warehouses.hasMore ? 'Chưa thấy kho đang hoạt động trong phần đã tải.' : 'Chưa có kho đang hoạt động.'}
                 </DelegationFieldStatus>}
                 <DelegationLookupActions label="kho đang hoạt động" lookup={warehouses} />
-                {eligibleOffers.length > 0 ? <TextField select size="small" label={delegationLabels.offers} value={selectedOfferIds} slotProps={{ select: { multiple: true } }}
+                {eligibleOffers.length > 0 ? <TextField select size="small" label={delegationLabels.offers} value={selectedOfferIds}
+                    slotProps={{ select: { multiple: true, displayEmpty: true, renderValue: selectedOfferIds.length === 0 ? () => 'Chọn báo giá' : undefined } }}
                     onChange={event => setOfferIds(typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value)}
                     helperText={selectedOfferIds.length === offerIds.length ? undefined : 'Một số báo giá đã thay đổi. Chọn lại báo giá.'}>
                     {eligibleOffers.map(offer => <MenuItem key={offer.id} value={offer.id}>{offer.id} · Mã biến thể: {offer.variantId} · {offer.unitCost.amount} {offer.unitCost.currency} · MOQ {offer.minimumQuantity}/{offer.packSize}</MenuItem>)}
@@ -280,7 +286,9 @@ function PurchaseDelegationsPanel() {
                         ? 'Chưa thấy báo giá phù hợp trong phần đã tải.' : 'Nhà cung cấp này chưa có báo giá phù hợp.'}
                 </DelegationFieldStatus>}
                 {selectedSupplier && <DelegationLookupActions label="báo giá" lookup={offers} />}
-                {availableBudgets.length > 0 ? <TextField select size="small" label={delegationLabels.budget} value={selectedBudget?.id ?? ''} onChange={event => setBudgetId(event.target.value)}>
+                {availableBudgets.length > 0 ? <TextField select size="small" label={delegationLabels.budget} value={selectedBudget?.id ?? ''} slotProps={{ select: { displayEmpty: true } }}
+                    onChange={event => setBudgetId(event.target.value)}>
+                    <MenuItem value="" disabled>Chọn ngân sách</MenuItem>
                     {availableBudgets.map(budget => <MenuItem key={budget.id} value={budget.id}>{budget.id} · {budget.limitAmount?.amount} {budget.limitAmount?.currency} · {budget.period}</MenuItem>)}
                 </TextField> : <DelegationFieldStatus label={delegationLabels.budget} pending={budgetPending} error={budgetError}>
                     {budgets.hasMore || budgetApprovals.hasMore ? 'Chưa thấy ngân sách hợp lệ trong phần đã tải.' : 'Chưa có ngân sách mua hàng hợp lệ.'}
@@ -289,7 +297,9 @@ function PurchaseDelegationsPanel() {
                 <DelegationLookupActions label="phê duyệt ngân sách" lookup={budgetApprovals} />
                 {selectedBudget && <TextField size="small" label="Hạn mức mỗi đơn" type="number" value={maxPerOrder} onChange={event => setMaxPerOrder(event.target.value)}
                     inputProps={{ min: 1, step: 1 }} error={maxPerOrder !== '' && !validAmount} helperText={`Không vượt ${selectedBudget.limitAmount?.amount} ${shop.currency}.`}/>}
-                <TextField size="small" label="Hết hạn vào" type="datetime-local" value={expiresAt} onChange={event => setExpiresAt(event.target.value)} error={expiresAt !== '' && !expiryValid}/>
+                <LocalDateTimeField label="Hết hạn vào" value={expiresAt} onChange={setExpiresAt}
+                    error={expiresAt !== '' && !expiryValid}
+                    helperText={expiresAt !== '' && !expiryValid ? 'Nhập ngày giờ hết hạn trong tương lai.' : undefined} />
                 <Typography variant="caption">Bản ghi lưu snapshot giá/MOQ/quy cách và phiên bản ngân sách. Mọi thay đổi trong scope sẽ chặn lần gửi tiếp theo.</Typography>
             </FormFields>
         </EditDialog>

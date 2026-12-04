@@ -1,0 +1,55 @@
+{
+  "taskId": "FE006",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Bridge và tokens đồng nhất; public props rõ, không generic form/table engine. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Token, public shared UI, cấu trúc và kiểu dữ liệu đạt verify. Component ngày giờ có hai nơi sử dụng và một ca render contract trực tiếp.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-04T15:35:43.837Z",
+  "sourceRevision": "44ddcc7eff7bbfbfe41af99d4041dfbcd79be07c",
+  "reviewer": "Codex scoped source and browser evidence review",
+  "environment": {
+    "name": "Windows 11, Chromium và Firefox",
+    "details": "Hồi quy các file thuộc checkpoint với Playwright và MSW; đo bản dựng cô lập ở 320/390 CSS px. Xem verification.json để đọc nguồn và phạm vi.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 6,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "tests/visual-token-checker.test.mjs",
+      "sha256": "7f39234f4d7f60750a8645d85389e2cf7285e16e4e5243a84b61982962aef9d2"
+    },
+    {
+      "path": "tests/ui-shared-api-contract.test.mjs",
+      "sha256": "2cd3d9ec66ed865aae3fef689b8300f4168fbe1f26bae3d2f12ee7ee74653f6d"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "303a805eafd7bdbeb00ba5b6b2fc1d7abb98f7fe91510e4e01bc03dc386cd873"
+    }
+  ],
+  "sourceSnapshotSha256": "0fbfb7c28769e75ea299e0fb3ec9662ee12ae4797914c845a17f7dba89420bb7",
+  "logFile": "execution/frontend-evidence/r38-r42-20261204/verification.json",
+  "logSha256": "9b50bbf6344e8a7bdb9b58b4beabffc942b97795e999e8cf6b01e6bab0f65b14",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API"
+}

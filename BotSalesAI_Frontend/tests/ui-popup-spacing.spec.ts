@@ -204,15 +204,50 @@ for (const editor of compactEditors) {
     });
 }
 
+async function expectReadableLocalDateTime(dialog: Locator, label: string) {
+    const dateTime = dialog.getByRole('group', { name: label, exact: true });
+    const date = dateTime.getByLabel('Ngày', { exact: true });
+    const time = dateTime.getByLabel('Giờ', { exact: true });
+    await expect(date).toHaveAttribute('type', 'date');
+    await expect(time).toHaveAttribute('type', 'time');
+    await expect(date).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);
+    await expect(time).toHaveValue(/^\d{2}:\d{2}$/);
+    await expectTouchTargets(dateTime.locator('.MuiInputBase-root'));
+    const content = dialog.locator('.MuiDialogContent-root');
+    expect(await content.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+    return dateTime;
+}
+
+test('R38 expiry keeps date and time separately readable at 320 and 390 CSS px', async ({ page }) => {
+    await page.goto(url + '/s/shop-demo/approvals');
+    const dialog = await openDialog(page, 'Tạo ủy quyền có giới hạn', 'Tạo ủy quyền mua hàng');
+    for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectReadableLocalDateTime(dialog, 'Hết hạn vào');
+    }
+});
+
 test('R42 shipment event keeps related fields together', async ({ page }) => {
     await page.goto(url + '/s/shop-demo/shipments');
     await page.getByRole('region', { name: 'Danh sách vận đơn', exact: true }).getByRole('button', { name: 'Chi tiết' }).first().click();
     const detail = page.getByRole('dialog', { name: 'Chi tiết vận đơn', exact: true });
     await detail.getByRole('button', { name: 'Cập nhật hành trình', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Cập nhật hành trình có bằng chứng', exact: true });
-    await expectGroupedDialog(page, dialog, [
-        ['Sự kiện', 'Mã sự kiện bên vận chuyển'], ['Thời gian sự kiện', 'Mã bằng chứng'],
-    ]);
+    await expectReadableLocalDateTime(dialog, 'Thời gian sự kiện');
+    await expectGroupedDialog(page, dialog, [['Sự kiện', 'Mã sự kiện bên vận chuyển']]);
+    for (const width of [1440, 768, 767, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        const dateTime = await expectReadableLocalDateTime(dialog, 'Thời gian sự kiện');
+        const evidence = dialog.getByLabel('Mã bằng chứng', { exact: true }).locator('xpath=ancestor::*[contains(@class,"MuiFormControl-root")][1]');
+        const [dateBox, evidenceBox] = await Promise.all([dateTime.boundingBox(), evidence.boundingBox()]);
+        if (width >= 768) {
+            expect(evidenceBox!.y).toBeCloseTo(dateBox!.y, 1);
+            expect(evidenceBox!.x).toBeGreaterThan(dateBox!.x);
+        } else {
+            expect(evidenceBox!.x).toBeCloseTo(dateBox!.x, 1);
+            expect(evidenceBox!.y).toBeGreaterThan(dateBox!.y);
+        }
+    }
 });
 
 test('R48 journal groups debit and credit on existing and added rows', async ({ page }) => {

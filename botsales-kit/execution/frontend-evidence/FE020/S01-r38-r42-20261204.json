@@ -1,0 +1,75 @@
+{
+  "taskId": "FE020",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Các operation và capability của R37/R38/R52 so khớp hợp đồng nguồn. Thay đổi UI giữ không gian trạng thái và giới hạn dữ liệu mô phỏng.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-04T15:35:43.837Z",
+  "sourceRevision": "44ddcc7eff7bbfbfe41af99d4041dfbcd79be07c",
+  "reviewer": "Codex scoped source and browser evidence review",
+  "environment": {
+    "name": "Windows 11, Chromium và Firefox",
+    "details": "Hồi quy các file thuộc checkpoint với Playwright và MSW; đo bản dựng cô lập ở 320/390 CSS px. Xem verification.json để đọc nguồn và phạm vi.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 2,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/operations/index.tsx",
+      "sha256": "75a3db073d0f2850b1a4168cbef5ef9ec3d62d8f952bdab4c372f6399e4f7fce"
+    },
+    {
+      "path": "apps/web/src/modules/operations/approvals.tsx",
+      "sha256": "aec2f6426dc7c2c0f52c261b5aef7fc3a7ad456ebb735af51d62e9a5efcc73c6"
+    },
+    {
+      "path": "apps/web/src/modules/operations/approval-batch.tsx",
+      "sha256": "7d2513ae924a468c6c526c633ef35c495b6af8432f0907cfeca1280d35ea216e"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "tests/fe020-source-map.test.mjs",
+      "sha256": "8d0c9f477965008839c44484a628ff6cf904113af172f95f4314fd3000af3fff"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    }
+  ],
+  "sourceSnapshotSha256": "1eab0f371cee6630dc1b32d6280bd389b1582cd6afc5a4670389795232b7730c",
+  "logFile": "execution/frontend-evidence/r38-r42-20261204/verification.json",
+  "logSha256": "9b50bbf6344e8a7bdb9b58b4beabffc942b97795e999e8cf6b01e6bab0f65b14",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API"
+}

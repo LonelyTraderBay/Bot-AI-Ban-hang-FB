@@ -11,6 +11,7 @@ import { authorizedDownloadHref } from '@/shared/model/download';
 import { limitCodePoints, codePointLength, dateTime, dateTimeLocalInput, dateTimeLocalToISOString } from '@/shared/model/format';
 import { label as businessLabel } from '@/shared/model/labels';
 import { CompactFilterSelect } from '@/shared/ui/compact-filter-select';
+import { LocalDateTimeField } from '@/shared/ui/local-date-time-field';
 import { layoutSx } from '@/shared/ui/layout';
 import { PopupSelect, Amount, PageHeader, Panel, DataTable, QueryState, Toolbar, Pager, Status, MutationButton, EditDialog, ErrorNotice, ConfirmDialog, RouteLink, DetailLine, LookupLoadMore } from '@/shared/ui/components';
 export { ShippingPolicyPage } from './shipping-policy';
@@ -430,7 +431,9 @@ export function ShipmentsPage() {
                                 {shipmentEventOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
                             </TextField>
                             <TextField size="small" label="Mã sự kiện bên vận chuyển" value={externalEventId} onChange={change => setExternalEventId(limitCodePoints(change.target.value, 160))} error={codePointLength(externalEventId) > 160 || duplicateEventId} helperText={duplicateEventId ? 'Mã sự kiện này đã được ghi nhận.' : codePointLength(externalEventId) > 160 ? 'Tối đa 160 ký tự.' : undefined} />
-                            <TextField size="small" label="Thời gian sự kiện" type="datetime-local" value={occurredAt} onChange={change => setOccurredAt(change.target.value)} error={!!occurredAt && !validOccurrence} helperText={!!occurredAt && !validOccurrence ? 'Nhập giờ tồn tại trong múi giờ cửa hàng.' : `Giờ địa phương theo ${shop.timezone}; sẽ chuyển thành instant ISO khi gửi.`} />
+                            <LocalDateTimeField label="Thời gian sự kiện" value={occurredAt} onChange={setOccurredAt}
+                                error={!!occurredAt && !validOccurrence}
+                                helperText={!!occurredAt && !validOccurrence ? 'Nhập ngày giờ hợp lệ theo múi giờ cửa hàng.' : `Giờ địa phương theo ${shop.timezone}; sẽ chuyển thành instant ISO khi gửi.`} />
                             <TextField size="small" label="Mã bằng chứng" value={evidenceRef} onChange={change => setEvidenceRef(limitCodePoints(change.target.value, 160))} />
                         </SectionGrid>
                         <Alert severity="info">Giao thành công, thất bại, hoàn về và thu tiền là các trạng thái riêng. Mỗi sự kiện cần mã chống trùng và bằng chứng do người xác minh cung cấp.</Alert>

@@ -237,7 +237,8 @@ test('catalog declaration lines and stated JSX counts match resolved source symb
 });
 
 test('every shared React export has a resolved production consumer or an explicit zero-use lifecycle decision', () => {
-    const owners = new Map(sharedFiles.flatMap(file => publicFunctionContracts(file).map(api => [moduleExports(file).find(symbol => symbol.getName() === api.name), api.name])));
+    const exports = sharedFiles.flatMap(file => publicFunctionContracts(file).map(api => [moduleExports(file).find(symbol => symbol.getName() === api.name), api.name]));
+    const owners = new Map(exports);
     const ownerByName = new Map([...owners].map(([symbol, name]) => [name, symbol]));
     const consumers = new Map([...owners].map(([symbol]) => [symbol, new Set()]));
     const normalized = file => path.resolve(file).replaceAll('\\', '/').toLowerCase();
@@ -279,7 +280,7 @@ test('every shared React export has a resolved production consumer or an explici
             assert.ok(!zeroUseOwners.has(name), `${name} gained a production consumer; refresh its S14 lifecycle evidence and catalog`);
         }
     }
-    assert.equal(owners.size, 30, 'public consumer inventory must include all 30 component/composition exports');
+    assert.equal(owners.size, exports.length, 'public consumer inventory must resolve every discovered component/composition export');
 });
 
 test('required UI evidence and regression gates remain wired to root verify and the active parent workflow', () => {

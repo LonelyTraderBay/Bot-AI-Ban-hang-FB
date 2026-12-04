@@ -184,7 +184,7 @@ export function ConversationDraftPanel({ conversationId, customerId, customerNam
 
     return <Panel title="Đơn đang nhập" subtitle={customerName} bodyMode="flush"
         geometry={{ display: 'flex', flexDirection: 'column' }}>
-        <QueryState query={draft.view}>
+        <QueryState query={draft.view} showBackgroundProgress={false}>
             <Box component="form" ref={element => { form.current = element as HTMLFormElement | null; bindDraft(form.current); }} onSubmit={event => event.preventDefault()}
                 sx={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                 <Box sx={[showFooter ? layoutSx.inbox.draftEditorInset : layoutSx.inbox.paneInset, { flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }]}>

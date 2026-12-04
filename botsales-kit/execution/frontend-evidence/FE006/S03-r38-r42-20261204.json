@@ -1,0 +1,71 @@
+{
+  "taskId": "FE006",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Keyboard/zoom hỗ trợ thật; trạng thái không chỉ phân biệt bằng màu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Giữ bàn phím, focus, trạng thái và reflow khi phóng chữ. R38/R42 có thêm đo Chrome zoom trang gốc 200%, Firefox text-only gốc 200% và Chrome phóng chữ theo tỷ lệ.",
+  "command": "npm.cmd --script-shell=cmd.exe test -- --reporter=verbose",
+  "commandId": "unit-verbose-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-04T15:35:43.837Z",
+  "sourceRevision": "44ddcc7eff7bbfbfe41af99d4041dfbcd79be07c",
+  "reviewer": "Codex scoped source and browser evidence review",
+  "environment": {
+    "name": "Windows 11, Chromium và Firefox",
+    "details": "Hồi quy các file thuộc checkpoint với Playwright và MSW; đo bản dựng cô lập ở 320/390 CSS px. Xem verification.json để đọc nguồn và phạm vi.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 57,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "tests/design/browser-audit.mjs",
+      "sha256": "7f33eeaa63508c91e49a80d5bb52a605f659184aa6409339d467369bc351f21b"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    },
+    {
+      "path": "tests/ui010-dialog-draft.spec.ts",
+      "sha256": "2d95b16b68d76baca05cd521868f0f8cec578f289b90666edb2d038084defbc0"
+    },
+    {
+      "path": "tests/ui028-w29-reflow.spec.ts",
+      "sha256": "d30929d22f0177ff59c56c62e9eb2584cb8a3528222bcdd4b0cb486de66bc8fd"
+    },
+    {
+      "path": "tests/ui028-w30-stress.spec.ts",
+      "sha256": "25d81fd7359a6ec0d25cf8f1cc7e2b2696d211f5b3033825e3bbd38c87137c20"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "303a805eafd7bdbeb00ba5b6b2fc1d7abb98f7fe91510e4e01bc03dc386cd873"
+    },
+    {
+      "path": "apps/web/src/modules/operations/approvals.tsx",
+      "sha256": "aec2f6426dc7c2c0f52c261b5aef7fc3a7ad456ebb735af51d62e9a5efcc73c6"
+    },
+    {
+      "path": "apps/web/src/modules/fulfillment/index.tsx",
+      "sha256": "12f22f1b41e57c561dd8ea8cf0e78e351e3288169d440e3f5b3a313f67ad769b"
+    }
+  ],
+  "sourceSnapshotSha256": "82cc85e3dd678be37ea8a6632a6082a3f4a5bdd41f081ae97f928812b8617975",
+  "logFile": "execution/frontend-evidence/r38-r42-20261204/verification.json",
+  "logSha256": "9b50bbf6344e8a7bdb9b58b4beabffc942b97795e999e8cf6b01e6bab0f65b14",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API"
+}
