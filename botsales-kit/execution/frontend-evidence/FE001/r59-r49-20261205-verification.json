@@ -1,0 +1,793 @@
+{
+  "sourceRevision": "0e7d83e71ec18104b57251220d31acfa6a59af08",
+  "sourceRevisionKind": "HEAD_PLUS_TESTED_FILE_HASHES",
+  "recordedAt": "2026-12-05T16:59:09.754Z",
+  "testedFingerprints": {
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457",
+    "BotSalesAI_Frontend/tests/ui-table-reflow.spec.ts": "f50f658a07ec95260d62969befcfa35085ed806ae050978b6853136a69ad210f",
+    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+  },
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "releaseAuthorized": false,
+  "plan": {
+    "file": "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+    "sha256": "8af063cbf0a540f07c040d28d65c797d91577ac46c2c79622a0472f8fc7baf34",
+    "linkedEvidence": [
+      {
+        "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r59-r49-20261205.json",
+        "sha256": "69a310ddff7f31fa23fd98819958b9edee327094361efabf2f74776fbfe7fbcf"
+      },
+      {
+        "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-r59-r49-20261205.md",
+        "sha256": "db79b84359b5fe76e4e13e4d4bc14ce859154fd4652ee60927bdd0046165159b"
+      }
+    ]
+  },
+  "validators": [
+    {
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "result": "ui-evidence PASS: S17; 278 command/log record(s), 180 coverage row(s), 459 current fingerprint(s); status=IN_PROGRESS"
+    },
+    {
+      "file": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-r59-r49-20261205.json",
+      "result": "ui-evidence PASS: S19; 3 command/log record(s), 7 coverage row(s), 405 current fingerprint(s); status=COMPLETE"
+    }
+  ],
+  "browser": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-table-reflow.spec.ts tests/ui61-consistency.spec.ts tests/ui-comparison-parity.spec.ts tests/ui-inventory-layout.spec.ts --grep 'trial balance keeps keyboard-focused|UI61 R49 keeps|trial balance and balance sheet|inventory has six columns|R15 keeps a one-character SKU' --retries=0 --reporter=line,json",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "reportSha256": "a9d9d8fc76490d8c9d81fec2ff73c01f2eb6015dab3660516730b7991043993d",
+    "selectionSha256": "906f9729ff1b93f9012a19fe71b13cc7ffb180cca5aaade2d7522fcd62ff3395",
+    "counts": {
+      "chromium": 6,
+      "firefox": 6
+    },
+    "projectNames": [
+      "chromium",
+      "firefox"
+    ],
+    "stats": {
+      "startTime": "2026-12-05T16:56:06.193Z",
+      "duration": 37378.979999999996,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "scope": "FRESH_TARGETED",
+    "r49Measurements": {
+      "chromium": [
+        {
+          "width": 320,
+          "layout": "cards",
+          "targetWidth": 134.109375,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        },
+        {
+          "width": 390,
+          "layout": "cards",
+          "targetWidth": 134.109375,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        },
+        {
+          "width": 1440,
+          "layout": "table",
+          "targetWidth": 134.109375,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        }
+      ],
+      "firefox": [
+        {
+          "width": 320,
+          "layout": "cards",
+          "targetWidth": 134.13333129882812,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        },
+        {
+          "width": 390,
+          "layout": "cards",
+          "targetWidth": 134.13333129882812,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        },
+        {
+          "width": 1440,
+          "layout": "table",
+          "targetWidth": 134.13333129882812,
+          "targetHeight": 44,
+          "gap": 8,
+          "focusVisible": true
+        }
+      ]
+    }
+  },
+  "reusedBrowser": {
+    "method": "UNCHANGED_TEST_INPUTS_REVALIDATION",
+    "sourceBase": "026c646b549a571f5588243aee8993488ccf3252",
+    "priorManifestSha256": "cbb60e43c0b55eb296a823d55d2c078d6b0ca327c14eb540d6c7b06581141e58",
+    "priorProofSha256": "c25d0da3d7a180e0ade7d75935814d57ce66659026ff5a75212b6d1a3ccb7124",
+    "verifierSha256": "dbbece6effde29826d22ca6dce346226a59c4c86fdd9375afc12c9a2c10d38ea",
+    "command": "node \"<local-artifacts>/ui-closeout-026c646b-20261205/verify-ui-browser-results.mjs\"",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "originalBrowserExitCode": 1,
+    "originalBrowserReportSha256": "d7fb702fde3362cb374314498e28b133eec576c2bf610caba3a4def8bf379592",
+    "isolatedR49ReplayReportSha256": "433028e9907f8ddf8d75cacb754ad171a3c1b79f17cede3303417f747ccb1e67",
+    "selectionSha256": "906f9729ff1b93f9012a19fe71b13cc7ffb180cca5aaade2d7522fcd62ff3395",
+    "fingerprintCount": 405,
+    "changedTestFilesExcludedFromReuse": [
+      "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts"
+    ],
+    "mappedDistinctPassed": 186,
+    "limits": "Các ca checkpoint dùng lại chỉ thuộc tập 186 ca đã đạt và không chứa tệp test R49 thay đổi. Bộ chạy trước có lỗi đo ở ca R49 ngoài tập này và đã có lượt chạy lại riêng. Lượt R59 và R49 hiện tại nằm trong nguồn kết quả fresh."
+  },
+  "verify": {
+    "command": "npm --script-shell=cmd.exe run verify",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "sha256": "06856f378d9a70956b890eb2140e28ee408d1cde9c298ecdd23d93185230e76f",
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.33454929999999994
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 11.8826891
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 25.742366699999998
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 2.5962402
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 4.306005900000004
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 6.908013800000001
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 25.3304969
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 13.26516350000001
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 13.704436000000001
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 128.01816140000003
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 143.2131158
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.6941919000000053
+      }
+    ]
+  },
+  "source": {
+    "command": "node --test tests/fe018-source-map.test.mjs",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "sha256": "b280c7f09b3dbbaf5bc542104fe8f1cd5ba23f8c4c415ef14a8f0c87b4839691",
+    "checks": [
+      "✔ FE018 R26/R27/R28/R51 actions use canonical routes, operation IDs, and permissions (0.9841ms)",
+      "✔ FE018 capability, tool permissions, human confirmation, and evaluation labels stay within declared schemas (0.5286ms)"
+    ]
+  },
+  "checkpoints": [
+    {
+      "key": "FE001.S04",
+      "observed": "Đã đối chiếu mục 16.6 với đường dẫn S19/S20, kết quả validator S19 và biên nhận bàn giao S20.",
+      "checksTotal": 1,
+      "changedSource": [
+        {
+          "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+          "sha256": "8af063cbf0a540f07c040d28d65c797d91577ac46c2c79622a0472f8fc7baf34"
+        }
+      ],
+      "checkedTestIds": [],
+      "supplemental": [],
+      "browserEvidence": null
+    },
+    {
+      "key": "FE003.S01",
+      "observed": "Danh mục lệnh ghi lệnh đã chạy, thư mục làm việc và phạm vi kiểm; các lệnh lịch sử vẫn truy xuất được.",
+      "checksTotal": 1,
+      "changedSource": [
+        {
+          "path": "botsales-kit/execution/frontend-command-map.json",
+          "sha256": "262e1d207dcc33853b7442651170eaf4fa2d73b6df08f6019266480868f009aa"
+        }
+      ],
+      "checkedTestIds": [],
+      "supplemental": [],
+      "browserEvidence": null
+    },
+    {
+      "key": "FE004.S03",
+      "observed": "Cổng boundaries và UI composition đều đạt trên mã đã kiểm.",
+      "checksTotal": 2,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [],
+      "supplemental": [
+        "boundaries",
+        "test:ui-composition"
+      ],
+      "browserEvidence": null
+    },
+    {
+      "key": "FE006.S02",
+      "observed": "Bộ unit và các ca layout, theme, trạng thái giao diện còn đúng trên hai trình duyệt.",
+      "checksTotal": 23,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "e7fcc6939766ea94eb22-0c8394f9d7183a4911d6",
+        "e7fcc6939766ea94eb22-ebf8455dffc2e1bfda58",
+        "e7fcc6939766ea94eb22-707dee402cdd113fc768",
+        "e7fcc6939766ea94eb22-16a57f045856178ad67f",
+        "e7fcc6939766ea94eb22-f1012e17dc7f6201694a",
+        "e7fcc6939766ea94eb22-44ddf452c507b8c27b9e",
+        "e7fcc6939766ea94eb22-e89e4a3f6e3b4893db3a",
+        "e7fcc6939766ea94eb22-794d5f48fd06bf81ea9e",
+        "e7fcc6939766ea94eb22-466a777d3a35c78d34ca",
+        "e7fcc6939766ea94eb22-0e23680f206f2cc6fdb5",
+        "e7fcc6939766ea94eb22-940cfe2ca79444d841e7",
+        "e7fcc6939766ea94eb22-b58cd9649e343975fca8",
+        "e7fcc6939766ea94eb22-0e743038bbd57e978ced",
+        "e7fcc6939766ea94eb22-bc2c41919e745b2dde8e",
+        "e7fcc6939766ea94eb22-073b7153d3a3675f1b9e",
+        "e7fcc6939766ea94eb22-cb65ddc6e848ce125dc6",
+        "e7fcc6939766ea94eb22-02e97789604ab845e148",
+        "e7fcc6939766ea94eb22-e9471468d61bb025e262",
+        "e2e403a5073601c18f47-db1d5d27d85a8fe56379",
+        "e2e403a5073601c18f47-b7198e07f5c548e975bf",
+        "e2e403a5073601c18f47-67b7033617ba5befc04c",
+        "e2e403a5073601c18f47-9948a51dd46a8e935fc3"
+      ],
+      "supplemental": [
+        "test"
+      ],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE018.S01",
+      "observed": "Đối chiếu route, operation, quyền và schema FE018 khớp mã hiện hành.",
+      "checksTotal": 2,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [],
+      "supplemental": [
+        "✔ FE018 R26/R27/R28/R51 actions use canonical routes, operation IDs, and permissions (0.9841ms)",
+        "✔ FE018 capability, tool permissions, human confirmation, and evaluation labels stay within declared schemas (0.5286ms)"
+      ],
+      "browserEvidence": null
+    },
+    {
+      "key": "FE018.S03",
+      "observed": "Các ca cấu hình, xung đột, quyền lệnh, đánh giá và giới hạn Bot chạy đạt trên hai trình duyệt.",
+      "checksTotal": 18,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "338689ad21395ee74d4c-8ab2b73d9a21715f8f7d",
+        "338689ad21395ee74d4c-8e8b2c4c0c9ba8e4a283",
+        "338689ad21395ee74d4c-e9b80cdc802dd644a05b",
+        "338689ad21395ee74d4c-fc6cf747965a6ba4dfea",
+        "338689ad21395ee74d4c-29adafa95fb645f21fac",
+        "338689ad21395ee74d4c-7282f6653e057a662063",
+        "338689ad21395ee74d4c-b172878282ecc5e27558",
+        "338689ad21395ee74d4c-7459961aa1e0c42279c2",
+        "338689ad21395ee74d4c-88aa0da908f83dd2f4d1",
+        "338689ad21395ee74d4c-866048ea559eaf130d97",
+        "338689ad21395ee74d4c-3bb949d417657c0dc571",
+        "338689ad21395ee74d4c-e39efeaabcb4b0a49340",
+        "338689ad21395ee74d4c-96e9b15f954b1ecb4c37",
+        "338689ad21395ee74d4c-f8d0fa8f7852dce6c0b7",
+        "338689ad21395ee74d4c-13f1bbff0acb87aa8b0b",
+        "338689ad21395ee74d4c-5d880ce5c03fafe73821",
+        "338689ad21395ee74d4c-8bab97e0e7d8643fe55e",
+        "338689ad21395ee74d4c-a5c12de073c9dc7b998d"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE023.S01",
+      "observed": "Các ca route, vai trò và trạng thái loading/empty/ready được ánh xạ theo kết quả đã chạy.",
+      "checksTotal": 60,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "60aee255112e33b2be9f-e550392690cd96e25fd6",
+        "60aee255112e33b2be9f-e7eeccdd05436a33f182",
+        "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+        "b898981ec1c3af50c09a-15511650e78817cd42f6",
+        "a61d4dc4786e53098726-aba685c46e45ae376c0f",
+        "a61d4dc4786e53098726-0e348720dc496f3a363f",
+        "a61d4dc4786e53098726-2ab0540ebb89631f2eef",
+        "a61d4dc4786e53098726-352dd918cfb297fb24ee",
+        "a61d4dc4786e53098726-8c06a2cb5b5a04124a34",
+        "a61d4dc4786e53098726-927f28ccc2f05ab1f7b9",
+        "a61d4dc4786e53098726-46f18013b3bac4422d40",
+        "a61d4dc4786e53098726-8d08dcfc95133b2a6ddf",
+        "a61d4dc4786e53098726-2c085b906f578f72f4e1",
+        "a61d4dc4786e53098726-599c8ab4eeaa6ad72652",
+        "a61d4dc4786e53098726-265755ea49018e21f7a7",
+        "a61d4dc4786e53098726-62b4a715a276db5b9fbd",
+        "a61d4dc4786e53098726-0f13e95b76744f90115e",
+        "a61d4dc4786e53098726-07dc40aea7a2e50786b4",
+        "a61d4dc4786e53098726-c5b1cad73bd2a91f5dc6",
+        "a61d4dc4786e53098726-cdbe8999bc35f215bdde",
+        "a61d4dc4786e53098726-56a5e4504d9e47583385",
+        "a61d4dc4786e53098726-968a7e496d90890aa5fa",
+        "a61d4dc4786e53098726-f38e93509dada9095fac",
+        "a61d4dc4786e53098726-fa2829e7e7498159514d",
+        "a61d4dc4786e53098726-a3801552c97088f15a6a",
+        "a61d4dc4786e53098726-a304445360fda4453698",
+        "a61d4dc4786e53098726-88d14a317e4caa8e9739",
+        "a61d4dc4786e53098726-56e8cb3dabe96841c31a",
+        "a61d4dc4786e53098726-98e2fc8c9426d5711e07",
+        "a61d4dc4786e53098726-0676814e4ef7785fcf73",
+        "a61d4dc4786e53098726-1ed895b59fe67373f511",
+        "a61d4dc4786e53098726-32cf2579de22a0a64ba0",
+        "73706a46e91c6ff9c64e-f42026eac5574833c961",
+        "73706a46e91c6ff9c64e-059db1f521b472840bb8",
+        "73706a46e91c6ff9c64e-c2283727b1cdeb5c4f94",
+        "73706a46e91c6ff9c64e-d0bf2cf6de65ab5112e0",
+        "73706a46e91c6ff9c64e-cb7c61cf03a9c20eb74b",
+        "73706a46e91c6ff9c64e-d5c743ca2d1877915516",
+        "73706a46e91c6ff9c64e-88dfb386f8f88783800f",
+        "73706a46e91c6ff9c64e-92973fc30bf1e240eb78",
+        "73706a46e91c6ff9c64e-c98fbbae542a4af70a59",
+        "73706a46e91c6ff9c64e-1b0cf8c448f1154fd703",
+        "73706a46e91c6ff9c64e-b2e2a279d28c4bc78a12",
+        "73706a46e91c6ff9c64e-53f48b1bd98e7e715365",
+        "73706a46e91c6ff9c64e-1b58eb6cc9f60a91a006",
+        "73706a46e91c6ff9c64e-7286f77f2374f9887eb4",
+        "aff227742245a5b6fa09-49c4d1b2dc2b9527d931",
+        "aff227742245a5b6fa09-d2067a163a12c2b736ec",
+        "aff227742245a5b6fa09-9961d78aaa7ad7897b78",
+        "aff227742245a5b6fa09-a33dc9a23219acd44ba7",
+        "aff227742245a5b6fa09-2abe688238db1428afe9",
+        "aff227742245a5b6fa09-90d047c31655e0a23799",
+        "aff227742245a5b6fa09-6c9be742e06da0c8dd8e",
+        "aff227742245a5b6fa09-bc33e4726f14437606a0",
+        "aff227742245a5b6fa09-6fc0d09d37d39b073b61",
+        "aff227742245a5b6fa09-b86f1866f0c3be8f227f",
+        "aff227742245a5b6fa09-a687248d7f0c1145e5cd",
+        "aff227742245a5b6fa09-7ec310e8eca22c16cb02",
+        "aff227742245a5b6fa09-1bd3dbbad46c4c4a20c6",
+        "aff227742245a5b6fa09-948a00e9c4dbcb5fdb9f"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE023.S02",
+      "observed": "Đã chạy các ca cập nhật lần đầu, rỗng, lỗi và quyền thao tác.",
+      "checksTotal": 70,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+        "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+        "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+        "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+        "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+        "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+        "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+        "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+        "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+        "8b3e3896f0384805ff9c-87b365119146817ad4ca",
+        "a61d4dc4786e53098726-aba685c46e45ae376c0f",
+        "a61d4dc4786e53098726-0e348720dc496f3a363f",
+        "a61d4dc4786e53098726-2ab0540ebb89631f2eef",
+        "a61d4dc4786e53098726-352dd918cfb297fb24ee",
+        "a61d4dc4786e53098726-8c06a2cb5b5a04124a34",
+        "a61d4dc4786e53098726-927f28ccc2f05ab1f7b9",
+        "a61d4dc4786e53098726-46f18013b3bac4422d40",
+        "a61d4dc4786e53098726-8d08dcfc95133b2a6ddf",
+        "a61d4dc4786e53098726-2c085b906f578f72f4e1",
+        "a61d4dc4786e53098726-599c8ab4eeaa6ad72652",
+        "a61d4dc4786e53098726-265755ea49018e21f7a7",
+        "a61d4dc4786e53098726-62b4a715a276db5b9fbd",
+        "a61d4dc4786e53098726-0f13e95b76744f90115e",
+        "a61d4dc4786e53098726-07dc40aea7a2e50786b4",
+        "a61d4dc4786e53098726-c5b1cad73bd2a91f5dc6",
+        "a61d4dc4786e53098726-cdbe8999bc35f215bdde",
+        "a61d4dc4786e53098726-56a5e4504d9e47583385",
+        "a61d4dc4786e53098726-968a7e496d90890aa5fa",
+        "a61d4dc4786e53098726-f38e93509dada9095fac",
+        "a61d4dc4786e53098726-fa2829e7e7498159514d",
+        "a61d4dc4786e53098726-a3801552c97088f15a6a",
+        "a61d4dc4786e53098726-a304445360fda4453698",
+        "a61d4dc4786e53098726-88d14a317e4caa8e9739",
+        "a61d4dc4786e53098726-56e8cb3dabe96841c31a",
+        "a61d4dc4786e53098726-98e2fc8c9426d5711e07",
+        "a61d4dc4786e53098726-0676814e4ef7785fcf73",
+        "a61d4dc4786e53098726-1ed895b59fe67373f511",
+        "a61d4dc4786e53098726-32cf2579de22a0a64ba0",
+        "73706a46e91c6ff9c64e-f42026eac5574833c961",
+        "73706a46e91c6ff9c64e-059db1f521b472840bb8",
+        "73706a46e91c6ff9c64e-c2283727b1cdeb5c4f94",
+        "73706a46e91c6ff9c64e-d0bf2cf6de65ab5112e0",
+        "73706a46e91c6ff9c64e-cb7c61cf03a9c20eb74b",
+        "73706a46e91c6ff9c64e-d5c743ca2d1877915516",
+        "73706a46e91c6ff9c64e-88dfb386f8f88783800f",
+        "73706a46e91c6ff9c64e-92973fc30bf1e240eb78",
+        "73706a46e91c6ff9c64e-c98fbbae542a4af70a59",
+        "73706a46e91c6ff9c64e-1b0cf8c448f1154fd703",
+        "73706a46e91c6ff9c64e-b2e2a279d28c4bc78a12",
+        "73706a46e91c6ff9c64e-53f48b1bd98e7e715365",
+        "73706a46e91c6ff9c64e-1b58eb6cc9f60a91a006",
+        "73706a46e91c6ff9c64e-7286f77f2374f9887eb4",
+        "aff227742245a5b6fa09-49c4d1b2dc2b9527d931",
+        "aff227742245a5b6fa09-d2067a163a12c2b736ec",
+        "aff227742245a5b6fa09-9961d78aaa7ad7897b78",
+        "aff227742245a5b6fa09-a33dc9a23219acd44ba7",
+        "aff227742245a5b6fa09-2abe688238db1428afe9",
+        "aff227742245a5b6fa09-90d047c31655e0a23799",
+        "aff227742245a5b6fa09-6c9be742e06da0c8dd8e",
+        "aff227742245a5b6fa09-bc33e4726f14437606a0",
+        "aff227742245a5b6fa09-6fc0d09d37d39b073b61",
+        "aff227742245a5b6fa09-b86f1866f0c3be8f227f",
+        "aff227742245a5b6fa09-a687248d7f0c1145e5cd",
+        "aff227742245a5b6fa09-7ec310e8eca22c16cb02",
+        "aff227742245a5b6fa09-1bd3dbbad46c4c4a20c6",
+        "aff227742245a5b6fa09-948a00e9c4dbcb5fdb9f",
+        "20718a09b8598dd06496-496bf8033c98272a5175",
+        "20718a09b8598dd06496-4be9982aa11a116d9278",
+        "20718a09b8598dd06496-85e00ac9b66681aa42dc",
+        "20718a09b8598dd06496-ef3beae1dc9af2a39734"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE023.S03",
+      "observed": "Đã chạy các ca mất quyền, lỗi nhập, focus, phân trang và xác nhận bỏ nháp.",
+      "checksTotal": 16,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+        "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+        "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+        "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+        "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+        "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+        "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+        "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+        "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+        "8b3e3896f0384805ff9c-87b365119146817ad4ca",
+        "e8992c0f7d2295b1941a-b84e27a1ecea677fb214",
+        "e8992c0f7d2295b1941a-a9b0fac998c890d60b56",
+        "e8992c0f7d2295b1941a-2fbbd9ef66e3d8077531",
+        "e8992c0f7d2295b1941a-c3c5a0233fd6ceff3c74",
+        "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+        "c6df3b6d506ebc22735f-8d96ef64679787de6e43"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE023.S04",
+      "observed": "Đã chạy các ca chuyển route/shop, lỗi thao tác, nhãn và điều khiển bằng bàn phím.",
+      "checksTotal": 34,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+        "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+        "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+        "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+        "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+        "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+        "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+        "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+        "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+        "8b3e3896f0384805ff9c-87b365119146817ad4ca",
+        "c6df3b6d506ebc22735f-7a747c4db23327609947",
+        "c6df3b6d506ebc22735f-7fc19f5510bab84f586c",
+        "c6df3b6d506ebc22735f-f3edc03b865fc6bea1fc",
+        "c6df3b6d506ebc22735f-a1227af11aa7135fe3c0",
+        "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+        "c6df3b6d506ebc22735f-eaaf56ad1644a267ffd9",
+        "c6df3b6d506ebc22735f-c872276545a21ed436cb",
+        "c6df3b6d506ebc22735f-ca329d2a0e7a34731ff9",
+        "c6df3b6d506ebc22735f-470d3052094e0cd31543",
+        "c6df3b6d506ebc22735f-fce6dde8d5ea5176665e",
+        "c6df3b6d506ebc22735f-ecc611a3af537ede6d4d",
+        "c6df3b6d506ebc22735f-91ef08cf05b2dcc073fb",
+        "c6df3b6d506ebc22735f-b1146b09ff8cbcb79217",
+        "c6df3b6d506ebc22735f-20fde07c9885f35b1570",
+        "c6df3b6d506ebc22735f-bec430d7d08abb1e7000",
+        "c6df3b6d506ebc22735f-15dd3de52ef0a063ecab",
+        "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+        "c6df3b6d506ebc22735f-61440c68642eee62d695",
+        "c6df3b6d506ebc22735f-6c34fab8e044186977d8",
+        "c6df3b6d506ebc22735f-44630cc24c7b30af8507",
+        "c6df3b6d506ebc22735f-88f0777aec5c2f347f0d",
+        "c6df3b6d506ebc22735f-114d8b6c26c11cd02f79",
+        "c6df3b6d506ebc22735f-ba3c58498de9f4b23338",
+        "c6df3b6d506ebc22735f-8c6ff0f322190cac2a11"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE023.S05",
+      "observed": "Đã chạy các ca phân quyền, trạng thái, lỗi, tiêu đề và trường chữ.",
+      "checksTotal": 68,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "b898981ec1c3af50c09a-eb0078c62ed1bcc4cae6",
+        "b898981ec1c3af50c09a-15511650e78817cd42f6",
+        "a61d4dc4786e53098726-aba685c46e45ae376c0f",
+        "a61d4dc4786e53098726-0e348720dc496f3a363f",
+        "a61d4dc4786e53098726-2ab0540ebb89631f2eef",
+        "a61d4dc4786e53098726-352dd918cfb297fb24ee",
+        "a61d4dc4786e53098726-8c06a2cb5b5a04124a34",
+        "a61d4dc4786e53098726-927f28ccc2f05ab1f7b9",
+        "a61d4dc4786e53098726-46f18013b3bac4422d40",
+        "a61d4dc4786e53098726-8d08dcfc95133b2a6ddf",
+        "a61d4dc4786e53098726-2c085b906f578f72f4e1",
+        "a61d4dc4786e53098726-599c8ab4eeaa6ad72652",
+        "a61d4dc4786e53098726-265755ea49018e21f7a7",
+        "a61d4dc4786e53098726-62b4a715a276db5b9fbd",
+        "a61d4dc4786e53098726-0f13e95b76744f90115e",
+        "a61d4dc4786e53098726-07dc40aea7a2e50786b4",
+        "a61d4dc4786e53098726-c5b1cad73bd2a91f5dc6",
+        "a61d4dc4786e53098726-cdbe8999bc35f215bdde",
+        "a61d4dc4786e53098726-56a5e4504d9e47583385",
+        "a61d4dc4786e53098726-968a7e496d90890aa5fa",
+        "a61d4dc4786e53098726-f38e93509dada9095fac",
+        "a61d4dc4786e53098726-fa2829e7e7498159514d",
+        "a61d4dc4786e53098726-a3801552c97088f15a6a",
+        "a61d4dc4786e53098726-a304445360fda4453698",
+        "a61d4dc4786e53098726-88d14a317e4caa8e9739",
+        "a61d4dc4786e53098726-56e8cb3dabe96841c31a",
+        "a61d4dc4786e53098726-98e2fc8c9426d5711e07",
+        "a61d4dc4786e53098726-0676814e4ef7785fcf73",
+        "a61d4dc4786e53098726-1ed895b59fe67373f511",
+        "a61d4dc4786e53098726-32cf2579de22a0a64ba0",
+        "73706a46e91c6ff9c64e-f42026eac5574833c961",
+        "73706a46e91c6ff9c64e-059db1f521b472840bb8",
+        "73706a46e91c6ff9c64e-c2283727b1cdeb5c4f94",
+        "73706a46e91c6ff9c64e-d0bf2cf6de65ab5112e0",
+        "73706a46e91c6ff9c64e-cb7c61cf03a9c20eb74b",
+        "73706a46e91c6ff9c64e-d5c743ca2d1877915516",
+        "73706a46e91c6ff9c64e-88dfb386f8f88783800f",
+        "73706a46e91c6ff9c64e-92973fc30bf1e240eb78",
+        "73706a46e91c6ff9c64e-c98fbbae542a4af70a59",
+        "73706a46e91c6ff9c64e-1b0cf8c448f1154fd703",
+        "73706a46e91c6ff9c64e-b2e2a279d28c4bc78a12",
+        "73706a46e91c6ff9c64e-53f48b1bd98e7e715365",
+        "73706a46e91c6ff9c64e-1b58eb6cc9f60a91a006",
+        "73706a46e91c6ff9c64e-7286f77f2374f9887eb4",
+        "aff227742245a5b6fa09-49c4d1b2dc2b9527d931",
+        "aff227742245a5b6fa09-d2067a163a12c2b736ec",
+        "aff227742245a5b6fa09-9961d78aaa7ad7897b78",
+        "aff227742245a5b6fa09-a33dc9a23219acd44ba7",
+        "aff227742245a5b6fa09-2abe688238db1428afe9",
+        "aff227742245a5b6fa09-90d047c31655e0a23799",
+        "aff227742245a5b6fa09-6c9be742e06da0c8dd8e",
+        "aff227742245a5b6fa09-bc33e4726f14437606a0",
+        "aff227742245a5b6fa09-6fc0d09d37d39b073b61",
+        "aff227742245a5b6fa09-b86f1866f0c3be8f227f",
+        "aff227742245a5b6fa09-a687248d7f0c1145e5cd",
+        "aff227742245a5b6fa09-7ec310e8eca22c16cb02",
+        "aff227742245a5b6fa09-1bd3dbbad46c4c4a20c6",
+        "aff227742245a5b6fa09-948a00e9c4dbcb5fdb9f",
+        "8b3e3896f0384805ff9c-cb22d8a1dbfcd59a0f94",
+        "8b3e3896f0384805ff9c-5bde7c44948781472fe6",
+        "8b3e3896f0384805ff9c-72a952924b43b3b660e0",
+        "8b3e3896f0384805ff9c-8fcff1d67f9b203bb0d0",
+        "8b3e3896f0384805ff9c-02e5a5d49f220c3f4402",
+        "8b3e3896f0384805ff9c-1f598750a1c56baa5aa3",
+        "8b3e3896f0384805ff9c-12e64bf3c13368022d81",
+        "8b3e3896f0384805ff9c-62c03755d65e8aced1b1",
+        "8b3e3896f0384805ff9c-4ba1ed63a56581de23f1",
+        "8b3e3896f0384805ff9c-87b365119146817ad4ca"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE025.S02",
+      "observed": "Các mẫu chiều rộng, cuộn, vùng bấm, bàn phím và focus đều đạt trên hai trình duyệt.",
+      "checksTotal": 58,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "62dd2b20202886d5aaa4-bf2d3bca0a20c3e62098",
+        "62dd2b20202886d5aaa4-e86254af53095dde6032",
+        "62dd2b20202886d5aaa4-4092c2310cdf1e923712",
+        "62dd2b20202886d5aaa4-5a72ca71b13f0bad6589",
+        "fe834797530fd64ec96f-5ba8ef5a269d022f4406",
+        "fe834797530fd64ec96f-3b569e66a91127507e9a",
+        "fe834797530fd64ec96f-506a324201db30e346dd",
+        "fe834797530fd64ec96f-0bfb85ca1799c34e99f7",
+        "fe834797530fd64ec96f-348be06968d9ecbee288",
+        "fe834797530fd64ec96f-988ea34fa44890373462",
+        "fe834797530fd64ec96f-97e0c1c289abc923084e",
+        "fe834797530fd64ec96f-140c7dafb399a61119d8",
+        "fe834797530fd64ec96f-bc146b3291bd7e759ca0",
+        "fe834797530fd64ec96f-e96ddcc970ba291be7b4",
+        "fe834797530fd64ec96f-77cdf2df568ab25788c0",
+        "fe834797530fd64ec96f-7b42a31ef369f186ee8b",
+        "fe834797530fd64ec96f-6327b1897296ddeda353",
+        "fe834797530fd64ec96f-0688a254b56c6b4eba05",
+        "fe834797530fd64ec96f-1e320178e934d60cb10e",
+        "fe834797530fd64ec96f-3937cc0c3715988fe168",
+        "fe834797530fd64ec96f-7a0d80d6c349600d601b",
+        "fe834797530fd64ec96f-d02b0d15560a2de930a5",
+        "fe834797530fd64ec96f-d06d548a88fd89b7adef",
+        "fe834797530fd64ec96f-55554a04ceeb71d44c54",
+        "df5e00d8bbdf11d41a8e-f62a257a84b344df3bc7",
+        "df5e00d8bbdf11d41a8e-bf1f01d78a6c1f823d89",
+        "df5e00d8bbdf11d41a8e-ee64ea3e5f98eb2d8568",
+        "df5e00d8bbdf11d41a8e-38874ffa7a0148103497",
+        "df5e00d8bbdf11d41a8e-5638a97d460c8b7a8479",
+        "df5e00d8bbdf11d41a8e-39eaf95acb4abaea6508",
+        "df5e00d8bbdf11d41a8e-a4f237fb41b943bbc14e",
+        "df5e00d8bbdf11d41a8e-04fb59f7cfea6c4224e7",
+        "df5e00d8bbdf11d41a8e-cbc874406a785f7caf48",
+        "df5e00d8bbdf11d41a8e-5aaa411a536ed8dfa2aa",
+        "c6df3b6d506ebc22735f-7a747c4db23327609947",
+        "c6df3b6d506ebc22735f-7fc19f5510bab84f586c",
+        "c6df3b6d506ebc22735f-f3edc03b865fc6bea1fc",
+        "c6df3b6d506ebc22735f-a1227af11aa7135fe3c0",
+        "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+        "c6df3b6d506ebc22735f-eaaf56ad1644a267ffd9",
+        "c6df3b6d506ebc22735f-c872276545a21ed436cb",
+        "c6df3b6d506ebc22735f-ca329d2a0e7a34731ff9",
+        "c6df3b6d506ebc22735f-470d3052094e0cd31543",
+        "c6df3b6d506ebc22735f-fce6dde8d5ea5176665e",
+        "c6df3b6d506ebc22735f-ecc611a3af537ede6d4d",
+        "c6df3b6d506ebc22735f-91ef08cf05b2dcc073fb",
+        "c6df3b6d506ebc22735f-b1146b09ff8cbcb79217",
+        "c6df3b6d506ebc22735f-20fde07c9885f35b1570",
+        "c6df3b6d506ebc22735f-bec430d7d08abb1e7000",
+        "c6df3b6d506ebc22735f-15dd3de52ef0a063ecab",
+        "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+        "c6df3b6d506ebc22735f-61440c68642eee62d695",
+        "c6df3b6d506ebc22735f-6c34fab8e044186977d8",
+        "c6df3b6d506ebc22735f-44630cc24c7b30af8507",
+        "c6df3b6d506ebc22735f-88f0777aec5c2f347f0d",
+        "c6df3b6d506ebc22735f-114d8b6c26c11cd02f79",
+        "c6df3b6d506ebc22735f-ba3c58498de9f4b23338",
+        "c6df3b6d506ebc22735f-8c6ff0f322190cac2a11"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    },
+    {
+      "key": "FE025.S04",
+      "observed": "Các ca tự động về bàn phím, tên và vai trò truy cập đạt trên hai trình duyệt.",
+      "checksTotal": 34,
+      "changedSource": [
+        {
+          "path": "apps/web/src/shared/ui/components.tsx",
+          "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+        }
+      ],
+      "checkedTestIds": [
+        "a07cfa0167fb674485e9-c03bfd37b56cd61f063d",
+        "a07cfa0167fb674485e9-a74f4b3658f650731ecf",
+        "a07cfa0167fb674485e9-7d33b07af131185ac9be",
+        "a07cfa0167fb674485e9-64950754a8a0e0192845",
+        "a07cfa0167fb674485e9-dc568726a1816118b722",
+        "a07cfa0167fb674485e9-5bf9e5fb384e21f01446",
+        "a07cfa0167fb674485e9-2a9fa516324a8dd443e0",
+        "a07cfa0167fb674485e9-11e02b344d1c3c76849a",
+        "c6df3b6d506ebc22735f-7a747c4db23327609947",
+        "c6df3b6d506ebc22735f-7fc19f5510bab84f586c",
+        "c6df3b6d506ebc22735f-f3edc03b865fc6bea1fc",
+        "c6df3b6d506ebc22735f-a1227af11aa7135fe3c0",
+        "c6df3b6d506ebc22735f-7d49300cd5930d9041d6",
+        "c6df3b6d506ebc22735f-eaaf56ad1644a267ffd9",
+        "c6df3b6d506ebc22735f-c872276545a21ed436cb",
+        "c6df3b6d506ebc22735f-ca329d2a0e7a34731ff9",
+        "c6df3b6d506ebc22735f-470d3052094e0cd31543",
+        "c6df3b6d506ebc22735f-fce6dde8d5ea5176665e",
+        "c6df3b6d506ebc22735f-ecc611a3af537ede6d4d",
+        "c6df3b6d506ebc22735f-91ef08cf05b2dcc073fb",
+        "c6df3b6d506ebc22735f-b1146b09ff8cbcb79217",
+        "c6df3b6d506ebc22735f-20fde07c9885f35b1570",
+        "c6df3b6d506ebc22735f-bec430d7d08abb1e7000",
+        "c6df3b6d506ebc22735f-15dd3de52ef0a063ecab",
+        "c6df3b6d506ebc22735f-8d96ef64679787de6e43",
+        "c6df3b6d506ebc22735f-61440c68642eee62d695",
+        "c6df3b6d506ebc22735f-6c34fab8e044186977d8",
+        "c6df3b6d506ebc22735f-44630cc24c7b30af8507",
+        "c6df3b6d506ebc22735f-88f0777aec5c2f347f0d",
+        "c6df3b6d506ebc22735f-114d8b6c26c11cd02f79",
+        "c6df3b6d506ebc22735f-ba3c58498de9f4b23338",
+        "c6df3b6d506ebc22735f-8c6ff0f322190cac2a11",
+        "0bcc47a342e589447a03-b5fa5885897156c386d6",
+        "0bcc47a342e589447a03-f02e5baf1f6ec0021547"
+      ],
+      "supplemental": [],
+      "browserEvidence": "PREVIOUS_MATCHING_INPUTS"
+    }
+  ]
+}

@@ -74,22 +74,35 @@ test('UI61 R49 keeps the bank empty action usable with compact spacing', async (
     const response = await bankRead;
     expect(response.status()).toBe(200);
     expect((await response.json()).data).toEqual([]);
+    const bank = page.getByRole('region', { name: 'Giao dịch sao kê ngân hàng', exact: true });
     const empty = page.getByRole('status').filter({ hasText: 'Chưa có giao dịch sao kê trong phạm vi đang xem.' });
     const action = empty.getByRole('button', { name: 'Nhập bảng sao kê', exact: true });
     const measurements = [];
-    for (const width of [320, 390, 1440]) {
+    for (const [width, layout] of [[320, 'cards'], [390, 'cards'], [1440, 'table']] as const) {
         await page.setViewportSize({ width, height: 900 });
+        await expect(bank).toHaveAttribute('data-ui-table-layout', layout);
         await expectCompactTableEmpty(empty, `R49 ${width}px`);
         await expect(action).toBeVisible();
-        const target = (await action.boundingBox())!;
-        const text = (await empty.locator('p').boundingBox())!;
-        expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
-        expect(target.y - text.y - text.height).toBeCloseTo(8, 3);
-        measurements.push({ width, targetWidth: target.width, targetHeight: target.height, gap: target.y - text.y - text.height });
+        const geometry = await action.evaluate(button => {
+            const text = button.closest('[role="status"]')?.querySelector('p');
+            if (!text) throw new Error('The bank empty state has no explanatory text');
+            const target = button.getBoundingClientRect();
+            return { targetWidth: target.width, targetHeight: target.height, gap: target.top - text.getBoundingClientRect().bottom };
+        });
+        expect(Math.min(geometry.targetWidth, geometry.targetHeight)).toBeGreaterThanOrEqual(44);
+        expect(geometry.gap).toBeCloseTo(8, 3);
+        await bank.focus();
+        await page.keyboard.press('Tab');
+        await expect(action.and(page.locator(':focus-visible')), `R49 ${width}px keyboard focus`).toBeFocused();
+        measurements.push({ width, layout, ...geometry, focusVisible: true });
     }
     await info.attach('bank-empty-action-geometry', { body: JSON.stringify(measurements), contentType: 'application/json' });
-    await action.click();
-    await expect(page.getByRole('dialog', { name: /Nhập bảng đối soát/ })).toBeVisible();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Nhập bảng đối soát', exact: true });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(action).toBeFocused();
 });
 
 test('UI61 R49 hides both statement import actions for a manager without reconcile permission', async ({ page }) => {
