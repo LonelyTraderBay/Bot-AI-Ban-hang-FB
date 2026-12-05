@@ -1,0 +1,82 @@
+{
+  "taskId": "FE018",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu route, operation, quyền và schema FE018 khớp mã hiện hành.",
+  "command": "node --test tests/fe018-source-map.test.mjs",
+  "commandId": "source-fe018-r59-r49-20261205",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-05T16:59:09.754Z",
+  "sourceRevision": "0e7d83e71ec18104b57251220d31acfa6a59af08",
+  "reviewer": "Codex đối chiếu chứng cứ theo checkpoint",
+  "environment": {
+    "name": "win32 / Node v24.22.3 / React MSW",
+    "details": "Các ca Playwright đã chọn và kiểm nguồn chạy trên cùng cây Frontend R59/R49 theo SHA-256.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 2,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/bot/index.tsx",
+      "sha256": "edf0490d9bf76c80e0ba475a97cb447f739d66fe15d618edfa8c6bb3dc1515e3"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "tests/fe018-source-map.test.mjs",
+      "sha256": "d1f1c5cb9bdfe5f94adcc43926c452d2388824540a4c2dfd526fcb2fe54115f6"
+    },
+    {
+      "path": "packages/contracts/src/generated.ts",
+      "sha256": "0969ae3fcaa0de367c2b9ff6ec7a2ab919be82b44186e6eb7351dc2b41669024"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "344afc20533af1041f13cd1ee638a4c8d0b774af56267e37a0e1c5b220c70d7a"
+    }
+  ],
+  "scopeLimits": [
+    "Live-provider capability/readiness is not inferred. Canonical map issue remains known: R51 route actions omit updateBudgetPolicy, which UI gates with operations.manage, matching OpenAPI. R28 gets getBotConfig through typed UI although route manifest omits that read."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE001/r59-r49-20261205-verification.json",
+  "logSha256": "10f53e177a7424d284296ed0404b02398afc51bfd49edbca07183ec499957cce",
+  "sourceSnapshotSha256": "625aaff63860ca49d1a52977a6171d32ede755e25c9b1f32278dc1aaf0e72d0a"
+}
