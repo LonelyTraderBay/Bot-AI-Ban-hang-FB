@@ -34,8 +34,26 @@ function validateStructure({allowPlanHashMismatch=false}={}){
  for(const t of plan.tasks){visit(t);const ts=state.tasks[t.id];if(!ts)fail('Missing task in progress '+t.id);if(!['NOT_STARTED','IN_PROGRESS','BLOCKED','DONE'].includes(ts.status))fail('Invalid task status '+t.id);if(new Set(t.implementationSteps.map(s=>s.id)).size!==t.implementationSteps.length)fail('Duplicate step');for(const s of t.implementationSteps){if(!Number.isFinite(s.weight)||s.weight<=0)fail('Invalid step weight');const ss=ts.steps[s.id];if(!ss||!['NOT_STARTED','VERIFIED','STALE'].includes(ss.status))fail('Invalid checkpoint '+t.id+'.'+s.id);if(ss.status==='VERIFIED'&&!ss.evidence)fail('VERIFIED without evidence');}if(Object.keys(ts.steps).some(k=>!t.implementationSteps.some(s=>s.id===k)))fail('Unknown extra step');}
  if(Object.keys(state.tasks).some(k=>!taskMap.has(k)))fail('Unknown progress task');
 }
-function verifyEvidence(t,s,evidencePath){
- const absolute=rel(ROOT,evidencePath),e=read(absolute);
+const routeAlignmentPath='execution/frontend-plan-migrations/FEPLAN-004.json';
+const planningInputs=['execution/frontend-plan.json','execution/FRONTEND_PLAN_GUIDE.md','scripts/progress.mjs'];
+let checkedCarryForward;
+function matchesMigratedPlanningInput(file,actualSha){
+ const prefix='botsales-kit/';
+ if(!frontend||!file.path.startsWith(prefix))return false;
+ const name=file.path.slice(prefix.length);
+ if(!planningInputs.includes(name))return false;
+ const applied=state.migrations?.find(entry=>entry.id==='FEPLAN-004');
+ if(applied?.path!==routeAlignmentPath||applied.toPlanSha256!==state.planSha256)return false;
+ if(!checkedCarryForward){
+  const bytes=fs.readFileSync(rel(ROOT,routeAlignmentPath));
+  if(sha(bytes)!==applied.sha256)fail('Changed FEPLAN-004 migration record');
+  checkedCarryForward=JSON.parse(bytes).planningFingerprints;
+ }
+ const fingerprint=checkedCarryForward[name];
+ return fingerprint?.before===file.sha256&&fingerprint?.after===actualSha;
+}
+function verifyEvidence(t,s,evidencePath,registeredSha256){
+ const absolute=rel(ROOT,evidencePath),bytes=fs.readFileSync(absolute),e=JSON.parse(bytes),evidenceSha=sha(bytes);
  if(e.taskId!==t.id||e.stepId!==s.id||e.result!=='PASS')fail('Wrong task/step or non-PASS evidence');
  if(e.kind!==s.requiredEvidenceKind)fail('Evidence kind mismatch: expected '+s.requiredEvidenceKind);
  for(const k of ['executedAt','sourceRevision','expected','observed','command','reviewer'])if(typeof e[k]!=='string'||e[k].trim().length<3)fail('Missing evidence '+k);
@@ -43,7 +61,7 @@ function verifyEvidence(t,s,evidencePath){
  if(!e.environment?.name||!e.environment?.details)fail('Missing actual environment');
  if(!Number.isInteger(e.checksTotal)||e.checksTotal<1||e.failed!==0)fail('No checks or failures present');
  if(!Array.isArray(e.sourceFiles)||!e.sourceFiles.length)fail('Missing actual source hashes');
- const unique=new Set();for(const f of e.sourceFiles){if(unique.has(f.path))fail('Duplicate source path');unique.add(f.path);if(!/^[a-f0-9]{64}$/.test(f.sha256||''))fail('Invalid source hash');if(sha(fs.readFileSync(sourceFile(f.path)))!==f.sha256)fail('Changed source '+f.path);}
+ const unique=new Set();for(const f of e.sourceFiles){if(unique.has(f.path))fail('Duplicate source path');unique.add(f.path);if(!/^[a-f0-9]{64}$/.test(f.sha256||''))fail('Invalid source hash');const actualSha=sha(fs.readFileSync(sourceFile(f.path)));if(actualSha!==f.sha256&&!(registeredSha256===evidenceSha&&matchesMigratedPlanningInput(f,actualSha)))fail('Changed source '+f.path);}
  const actualSnapshot=sha(Buffer.from(e.sourceFiles.map(f=>f.path+':'+f.sha256).sort().join('\n')));
  if(e.sourceSnapshotSha256!==actualSnapshot)fail('Snapshot digest mismatch');
  if(sha(fs.readFileSync(rel(ROOT,e.logFile)))!==e.logSha256)fail('Changed/missing log');
@@ -60,14 +78,14 @@ function verifyEvidence(t,s,evidencePath){
   if(e.environment.simulated!==false)fail('Actual environment/device evidence required, not a mock');
   if(!e.authorityRef)fail('Need actual permission/approval reference for environment/device check');
  }
- return {evidence:e,sha256:sha(fs.readFileSync(absolute))};
+ return {evidence:e,sha256:evidenceSha};
 }
 function effective(){
  const result=new Map();
  const evaluate=t=>{
   if(result.has(t.id))return result.get(t.id);
   const ts=state.tasks[t.id], depOK=t.dependsOn.every(d=>evaluate(taskMap.get(d)).done);
-  let earned=0, previousOK=true;const steps=t.implementationSteps.map(s=>{const ss=ts.steps[s.id];let status=ss.status,note='';if(status==='VERIFIED'){try{const v=verifyEvidence(t,s,ss.evidence.path);if(v.sha256!==ss.evidence.sha256)fail('Evidence modified');}catch(e){status='STALE';note=e.message;}}if(status==='VERIFIED'&&!depOK){status='STALE';note='Dependency is no longer fully verified';}if(status==='VERIFIED'&&!previousOK){status='STALE';note='Previous checkpoint is not verified';}if(status==='VERIFIED')earned+=s.weight;else previousOK=false;return {...s,status,note};});
+  let earned=0, previousOK=true;const steps=t.implementationSteps.map(s=>{const ss=ts.steps[s.id];let status=ss.status,note='';if(status==='VERIFIED'){try{const v=verifyEvidence(t,s,ss.evidence.path,ss.evidence.sha256);if(v.sha256!==ss.evidence.sha256)fail('Evidence modified');}catch(e){status='STALE';note=e.message;}}if(status==='VERIFIED'&&!depOK){status='STALE';note='Dependency is no longer fully verified';}if(status==='VERIFIED'&&!previousOK){status='STALE';note='Previous checkpoint is not verified';}if(status==='VERIFIED')earned+=s.weight;else previousOK=false;return {...s,status,note};});
   const total=t.implementationSteps.reduce((n,s)=>n+s.weight,0),done=earned===total;
   const status=done?'DONE':ts.status==='BLOCKED'?'BLOCKED':steps.some(s=>s.status==='STALE')?'STALE':earned>0||ts.status==='IN_PROGRESS'?'IN_PROGRESS':'NOT_STARTED';
   const r={...t,status,owner:ts.owner,blockedReason:ts.blockedReason,earned,total,percent:Math.round(earned/total*10000)/100,done,dependencyReady:depOK,steps};result.set(t.id,r);return r;
@@ -99,6 +117,48 @@ function taskFromReport(task){
  base.implementationSteps=steps.map(({status:stepStatus,note,...step})=>step);
  return base;
 }
+function alignPlanRouteReferences(previous,addedRoutes){
+ const append=(field,values)=>[...new Set([...previous[field],...values])];
+ const alignCount=text=>text.replace(/\b54 routes?\b/g,count=>count.replace('54','67'));
+ const steps=previous.implementationSteps.map(step=>({
+  ...step,
+  action:alignCount(step.action),
+  verification:alignCount(step.verification)
+ }));
+ return {
+  ...previous,
+  featureIds:append('featureIds',addedRoutes.flatMap(route=>route.featureIds)),
+  routeIds:append('routeIds',addedRoutes.map(route=>route.id)),
+  operationIds:append('operationIds',addedRoutes.flatMap(route=>[...route.readOperations,...route.actions.map(action=>action.operationId)])),
+  implementationSteps:steps,
+  acceptanceCases:previous.acceptanceCases.map(alignCount)
+ };
+}
+function verifyRouteAlignment(migration,report){
+ const manifest=fs.readFileSync(rel(ROOT,'contracts/route-manifest.json'));
+ if(sha(manifest)!==migration.routeManifestSha256)fail('FEPLAN-004 route manifest fingerprint mismatch');
+ const canonical=JSON.parse(manifest).routes;
+ const canonicalIds=new Set(canonical.map(route=>route.id));
+ const oldIds=new Set(report.tasks.flatMap(task=>task.routeIds));
+ const currentIds=new Set(plan.tasks.flatMap(task=>task.routeIds));
+ if(oldIds.size!==54||canonical.length!==67||canonicalIds.size!==67||currentIds.size!==67||[...oldIds].some(id=>!canonicalIds.has(id))||[...canonicalIds].some(id=>!currentIds.has(id)))fail('FEPLAN-004 must align the plan from 54 to all 67 canonical routes');
+ const changes=migration.changes;
+ const change=Array.isArray(changes)&&changes.length===1?changes[0]:null;
+ const additions=canonical.filter(route=>!oldIds.has(route.id));
+ const crossApp=new Set(['FE008','FE022','FE023','FE024','FE025','FE027','FE028']);
+ const owners={workspace:'FE009',catalog:'FE010',inventory:'FE011',fulfillment:'FE013',finance:'FE015',operations:'FE020'};
+ const additionsByTask=new Map(report.tasks.map(task=>[task.id,additions.filter(route=>crossApp.has(task.id)||owners[route.module]===task.id)]));
+ const addedRouteIdsByTask=Object.fromEntries([...additionsByTask].filter(([,routes])=>routes.length).map(([id,routes])=>[id,routes.map(route=>route.id)]));
+ if(change?.type!=='route_manifest_alignment'||stable(change.addedRouteIdsByTask)!==stable(addedRouteIdsByTask)||additions.length!==13||additions.some(route=>!owners[route.module]))fail('FEPLAN-004 route additions do not match the canonical route owners');
+ const fingerprints=migration.planningFingerprints;
+ if(stable(Object.keys(fingerprints||{}).sort())!==stable([...planningInputs].sort()))fail('FEPLAN-004 must pin only the three planning inputs');
+ for(const name of planningInputs){
+  const pair=fingerprints[name];
+  if(!/^[a-f0-9]{64}$/.test(pair?.before)||pair.before===pair.after||sha(fs.readFileSync(rel(ROOT,name)))!==pair.after)fail('FEPLAN-004 planning fingerprint mismatch: '+name);
+ }
+ if(fingerprints[planningInputs[0]].before!==migration.fromPlanSha256||fingerprints[planningInputs[0]].after!==migration.toPlanSha256)fail('FEPLAN-004 plan fingerprints must match the plan migration');
+ return additionsByTask;
+}
 function verifyPlanMigration(migration){
  if(!frontend)fail('Plan rebaseline is available only for the frontend ledger');
  if(migration?.version!==1||migration.status!=='APPROVED_BY_USER_AUTHORIZATION')fail('Migration record must be version 1 and explicitly authorized');
@@ -121,6 +181,7 @@ function verifyPlanMigration(migration){
  if(stable(phaseShape(plan.phases))!==stable(phaseShape(report.phases)))fail('Migration changes phase identities or weights');
   const changes=migration.changes;
   const pathOnly=migration.id==='FEPLAN-003';
+  const routeAlignment=migration.id==='FEPLAN-004'?verifyRouteAlignment(migration,report):null;
   if(pathOnly){
    const change=Array.isArray(changes)&&changes.length===1?changes[0]:null;
    if(!change||change.type!=='repository_path_only'||change.from!=='BotSalesAI_Frontend/botsales-kit'||change.to!=='botsales-kit'||stable(change.replacements)!==stable(planPathRewrites)||typeof change.reason!=='string'||change.reason.length<20)fail('FEPLAN-003 must contain only the approved repository path rewrite');
@@ -130,9 +191,9 @@ function verifyPlanMigration(migration){
   'FEPLAN-002':new Map([['FE017.acceptanceCases[0]','replace']])
  };
  const policy=policies[migration.id];
-  if(!pathOnly&&(!policy||!Array.isArray(changes)||changes.length!==policy.size))fail('Migration changes do not match an approved bounded plan update');
+  if(!pathOnly&&!routeAlignment&&(!policy||!Array.isArray(changes)||changes.length!==policy.size))fail('Migration changes do not match an approved bounded plan update');
  const changeMap=new Map();
-  for(const change of pathOnly?[]:changes){
+  for(const change of pathOnly||routeAlignment?[]:changes){
   const key=`${change.taskId}.${change.field}`,mode=policy.get(key);
   if(changeMap.has(key)||!mode)fail('Undeclared task/field change in migration');
   if(typeof change.reason!=='string'||change.reason.length<20)fail('Each plan change needs its user-authorized reason');
@@ -145,6 +206,7 @@ function verifyPlanMigration(migration){
   if(!previous)fail('Task added or removed: '+current.id);
    let expected=taskFromReport(previous);
    if(pathOnly){expected=rewritePlanPathReferences(expected);}
+   if(routeAlignment){expected=alignPlanRouteReferences(expected,routeAlignment.get(current.id));}
   for(const change of changeMap.values()){
    if(change.taskId!==current.id)continue;
    if(change.mode==='append'){
@@ -205,6 +267,7 @@ try{
  if(cmd==='rebaseline'){
   validateStructure({allowPlanHashMismatch:true});
   const migrationPath=rel(ROOT,id),migration=read(migrationPath),verified=verifyPlanMigration(migration);
+  if(migration.id==='FEPLAN-004'&&migrationPath!==rel(ROOT,routeAlignmentPath))fail('FEPLAN-004 must be applied from its recorded path');
   mutate(()=>{state.planSha256=verified.currentPlanSha;state.migrations=[...(state.migrations||[]),{id:migration.id,path:path.relative(ROOT,migrationPath).replaceAll('\\','/'),sha256:sha(fs.readFileSync(migrationPath)),fromPlanSha256:migration.fromPlanSha256,toPlanSha256:verified.currentPlanSha,baselineReportSha256:verified.reportSha,authorizationRef:migration.authorizationRef}];});
   console.log(JSON.stringify({applied:true,migrationId:migration.id,fromPlanSha256:migration.fromPlanSha256,toPlanSha256:verified.currentPlanSha,taskCount:verified.taskCount,stepCount:verified.stepCount,phaseWeights:plan.phases.map(phase=>phase.weightPercent)},null,2));
  }else{

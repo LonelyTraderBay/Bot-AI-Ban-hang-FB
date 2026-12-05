@@ -1,5 +1,15 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## S18–S20 · Đối chiếu sau PR #59 với main @ 10671e37
+
+| Hồ sơ | Kết quả |
+| --- | --- |
+| S18 | Verify và build demo cục bộ đạt. GitHub Actions trên cùng SHA đạt 23/23 job ở lần 2, đủ 9/9 shard Chromium, 9/9 shard Firefox và built-demo cả hai engine. Lần 1 còn lỗi FE013.C04 ở Firefox; giữ thông tin để truy vết. [S18](frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json) |
+| S19 | Bản demo React với API MSW đi qua đủ 67 route trên từng trình duyệt. Kiểm hồi quy R53, R59, R49 và FE013.C04. Hồ sơ phân biệt kết quả chạy mới với ma trận route/state/role và bằng chứng trước đây đã đối chiếu fingerprint. [S19](frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json) |
+| S20 | Bàn giao kỹ thuật, liên kết kế hoạch FE đủ R01–R67 và ghi rõ phần nghiệm thu còn mở. [S20](frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md) |
+
+Kết quả trên main thuộc phạm vi Frontend với API mô phỏng. S17 vẫn còn các mục OPEN. TalkBack và phát âm vi-VN ngoài phạm vi nghiệm thu hiện hành. [Lịch sử R59/R49](frontend-ui-improvements/ui-governance-rollout-20261007/S20-r59-r49-20261205.md) · [S17](frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json)
+
 ## PR #54 · R38, S19 và tracker FE
 
 Trong phép tái hiện kiểm soát trên Firefox, nút tạo ủy quyền dịch 42 CSS px khi phản hồi danh sách phê duyệt đến giữa thao tác nhấn và nhả chuột. Bài kiểm tra R38 chờ đúng phản hồi GET có giới hạn 20 mục và chờ hàng của bảng hiển thị trước khi nhấp. Kiểm tra hộp thoại mở được tách riêng khỏi các kiểm tra nhà cung cấp, báo giá, ngân sách và hình học.

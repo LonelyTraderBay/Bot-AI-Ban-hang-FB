@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='botsales-tracker-test-') as tmp:
  test('Block/resume updates next without auto-skip',block)
  test('No-op fabricated report does not change percentage',lambda:cmd('report'))
 
-def frontend_source_roots_test(escape=False):
+def frontend_source_roots_test(escape=False, carry_forward=False):
  with tempfile.TemporaryDirectory(prefix='botsales-frontend-tracker-test-') as tmp:
   base=Path(tmp);kit=base/'botsales-kit';source=base/'BotSalesAI_Frontend'
   (kit/'scripts').mkdir(parents=True);(kit/'execution').mkdir();(kit/'contracts').mkdir()
@@ -82,6 +82,12 @@ def frontend_source_roots_test(escape=False):
    {'path':'botsales-kit/contracts/route-manifest.json','sha256':sha((kit/'contracts/route-manifest.json').read_bytes())},
   ]
   if escape:sources[1]['path']='botsales-kit/../../outside/route-manifest.json'
+  guide_rel='execution/FRONTEND_PLAN_GUIDE.md'
+  original_guide=b'Prior planning snapshot'
+  guide=kit/guide_rel
+  if carry_forward:
+   guide.write_bytes(original_guide)
+   sources.append({'path':f'botsales-kit/{guide_rel}','sha256':sha(original_guide)})
   snap=sha('\n'.join(sorted(f["path"]+':'+f['sha256'] for f in sources)).encode())
   evidence={'taskId':'FE001','stepId':'S01','kind':'artifact_review','result':'PASS','verificationScope':'FRONTEND_WITH_SYNTHETIC_MOCK_API','executedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceRevision':'SELFTEST-SNAPSHOT-ONLY','expected':'Resolve Frontend and canonical kit source paths within their respective roots.','observed':'Isolated source-root resolver fixture.','command':'manual isolated path fixture','reviewer':'selftest-runner','environment':{'name':'Isolated tracker test','details':'Synthetic source path fixture, not product execution','dataSource':'source-only'},'checksTotal':1,'failed':0,'sourceFiles':sources,'sourceSnapshotSha256':snap,'logFile':log_rel,'logSha256':sha(log.read_bytes())}
   ev=kit/'execution/evidence/FE001-S01.json';ev.write_text(json.dumps(evidence),encoding='utf-8')
@@ -97,13 +103,53 @@ def frontend_source_roots_test(escape=False):
    run('checkpoint','FE001','S01','execution/evidence/FE001-S01.json')
    status=json.loads(run('status').stdout)
    if status['verifiedSteps']!=1:raise AssertionError(status)
+   if carry_forward:
+    check_route_alignment_carry_forward(kit,run,guide,guide_rel,original_guide,ev)
 
-def record_frontend_root_test(name,escape):
- try:frontend_source_roots_test(escape);results.append({'name':name,'status':'PASS'})
+def check_route_alignment_carry_forward(kit,run,guide,guide_rel,original_guide,ev):
+ migration_path='execution/frontend-plan-migrations/FEPLAN-004.json'
+ migration=kit/migration_path
+ migration.parent.mkdir()
+ aligned_guide=b'Authorized 67-route planning snapshot'
+ guide.write_bytes(aligned_guide)
+ def verified(expected):
+  status=json.loads(run('status').stdout)
+  assert status['verifiedSteps']==expected, status
+ verified(0)
+ migration_bytes=json.dumps({'planningFingerprints':{guide_rel:{'before':sha(original_guide),'after':sha(aligned_guide)}}}).encode()
+ migration.write_bytes(migration_bytes)
+ ledger=kit/'execution/frontend-progress.json'
+ state=json.loads(ledger.read_text(encoding='utf-8'))
+ state['migrations']=[{'id':'FEPLAN-004','path':migration_path,'toPlanSha256':state['planSha256'],'sha256':sha(migration_bytes)}]
+ ledger.write_text(json.dumps(state),encoding='utf-8')
+ verified(1)
+ guide.write_bytes(b'Later, unrelated planning edit')
+ verified(0)
+ guide.write_bytes(aligned_guide)
+ migration.write_bytes(migration_bytes+b' ')
+ verified(0)
+ migration.write_bytes(migration_bytes)
+ original_evidence=ev.read_bytes()
+ ev.write_bytes(original_evidence+b' ')
+ verified(0)
+ ev.write_bytes(original_evidence)
+ manifest=kit/'contracts/route-manifest.json'
+ manifest.write_bytes(manifest.read_bytes()+b' ')
+ verified(0)
+ manifest.write_bytes(manifest.read_bytes()[:-1])
+ verified(1)
+ run('invalidate','FE001','Check new evidence freshness rules')
+ run('start','FE001','selftest')
+ rejected=run('checkpoint','FE001','S01','execution/evidence/FE001-S01.json',ok=False)
+ assert f'Changed source botsales-kit/{guide_rel}' in rejected.stderr, rejected.stderr
+
+def record_frontend_root_test(name,**options):
+ try:frontend_source_roots_test(**options);results.append({'name':name,'status':'PASS'})
  except Exception as e:results.append({'name':name,'status':'FAIL','error':str(e)})
 
-record_frontend_root_test('Frontend receipts resolve FE and kit paths in separate approved roots',False)
-record_frontend_root_test('Frontend kit-prefixed paths cannot escape the approved kit root',True)
+record_frontend_root_test('Frontend receipts resolve FE and kit paths in separate approved roots')
+record_frontend_root_test('Frontend kit-prefixed paths cannot escape the approved kit root',escape=True)
+record_frontend_root_test('FEPLAN-004 carries only exact planning fingerprints for registered receipts',carry_forward=True)
 report={'scope':'TRACKER_SELF_TEST_ONLY_ISOLATED_COPIES','results':results,'passed':sum(r['status']=='PASS' for r in results),'total':len(results)}
 (R/'evidence/tracker-tests.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(json.dumps(report,ensure_ascii=False,indent=2))
 assert report['passed']==report['total']
