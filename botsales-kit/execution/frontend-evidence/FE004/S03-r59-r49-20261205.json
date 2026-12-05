@@ -1,0 +1,44 @@
+{
+  "taskId": "FE004",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Không module X import Y, shared import app/modules/mocks hoặc cycle/SDK lọt vào web. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Cổng boundaries và UI composition đều đạt trên mã đã kiểm.",
+  "command": "npm --script-shell=cmd.exe run verify",
+  "commandId": "verify-r59-r49-20261205",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-05T16:59:09.754Z",
+  "sourceRevision": "0e7d83e71ec18104b57251220d31acfa6a59af08",
+  "reviewer": "Codex đối chiếu chứng cứ theo checkpoint",
+  "environment": {
+    "name": "win32 / Node v24.22.3 / React MSW",
+    "details": "Các ca Playwright đã chọn và kiểm nguồn chạy trên cùng cây Frontend R59/R49 theo SHA-256.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 2,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "64e2453c1b4186bf86a6c74e3917ecb0d9d5b73e9d77195be3e401e97aec7d0f"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE001/r59-r49-20261205-verification.json",
+  "logSha256": "10f53e177a7424d284296ed0404b02398afc51bfd49edbca07183ec499957cce",
+  "sourceSnapshotSha256": "b37cc386667218a2da20556b802064659313d190211bfacc3264ea57e4d55ab9"
+}

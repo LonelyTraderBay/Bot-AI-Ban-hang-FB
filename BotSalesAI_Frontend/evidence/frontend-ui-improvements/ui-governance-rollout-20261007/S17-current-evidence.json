@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "step": "S17",
   "scope": "Governance ledger with current source fingerprints after the CI dependency and selector fixes. Existing command records are historical snapshots, including the prior UI pass; current CI/dependency validation is documented in evidence/ci-push-unblock-20261110. Does not close owner, screen-reader, native zoom or hosted acceptance. UI follow-up 20261110 records current source and limited local demo checks; earlier checks remain historical snapshots. S17 is not UI acceptance. Remaining tables and names 20261110: current synthetic demo results cover the affected routes and bounded lookup behavior; prior records remain historical. PR 20 CI correction 20261111: retained actor ID and updated accessible selectors; select values wrap under text stress. Hosted and native acceptance remain separate. Accessibility follow-up 20261111 records selected native zoom, text resize and service-case results; screen-reader and physical mobile acceptance remain open. Inbox follow-up: desktop native text-only initially found clipped conversation list text; final runs retest after wrapping. Shared dialog heading follow-up 20261111 fixes its accessible name; browser semantics and selected reflow checks are not a screen-reader speech verdict. Two named S17 tables received a scoped mobile reflow on 20261112; the remaining tables and acceptance stay open. Data synchronization follow-up 20261112 updates changed source fingerprints; scoped baseline, tests and limitations are in evidence/data-sync-20261112. S17 remains IN_PROGRESS. Module structure follow-up 20261113 updates only impacted fingerprints; scoped baseline and verification are in evidence/module-structure-20261113. S17 remains IN_PROGRESS. Data synchronization follow-up 20261113 updates impacted source fingerprints; current behavioral evidence is in evidence/data-sync-followup-20261113. S17 remains IN_PROGRESS. Return, approval and receipt synchronization follow-up 20261113 updates affected fingerprints; evidence is in evidence/data-sync-return-receipt-20261113. S17 remains IN_PROGRESS. Pilot shipping and exception queue 20261120 refreshes fingerprints for the affected routes and contracts. See evidence/pilot-shipping-exceptions-20261120/REPORT.md for the scoped mock checks. S17 remains IN_PROGRESS. P1 commerce and inventory routes R64-R67 on 20261120 refresh the affected source fingerprints. Scoped results are in evidence/p1-promotion-payments-inventory-20261120/REPORT.md. BE-05 R32 on 2026-11-21 refreshes the workspace consumer fingerprint after scoped Firefox HTTPS live checks on desktop and at 390px. Results and scope are in BotSalesAI_Backend/BACKEND_PLAN.md, Kết quả kiểm BE-05. Prior S17 checks remain historical. BE-06 on 2026-11-21 refreshes the scoped command recovery consumer fingerprints after a Firefox HTTPS live response-loss test at desktop and 390px. Baseline, exact scope and local outcomes are tracked in BotSalesAI_Backend/BACKEND_PLAN.md, Ket qua kiem BE-06. Dependency update for GHSA-6jcc-5g8w-32mx refreshes three fingerprints after a clean install, a clean npm audit and the FE023 Vietnamese localization checks.",
-  "recordedAt": "2026-12-04T05:12:26.584Z",
+  "recordedAt": "2026-12-05T16:58:29.308Z",
   "status": "IN_PROGRESS",
   "checks": [
     {
@@ -3328,6 +3328,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-pr58-inbox-cancel-20261204.json",
         "sha256": "2da14e118692457338813a4faabd5956d0822f002db5aa9201fa7bd972ba4a3d"
       }
+    },
+    {
+      "id": "r59-r49-focused-browser-20261205",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-table-reflow.spec.ts tests/ui61-consistency.spec.ts tests/ui-comparison-parity.spec.ts tests/ui-inventory-layout.spec.ts --grep 'trial balance keeps keyboard-focused|UI61 R49 keeps|trial balance and balance sheet|inventory has six columns|R15 keeps a one-character SKU' --retries=0 --reporter=line,json | node tables/native-focus.mjs",
+      "expected": "Chromium và Firefox đạt 12/12 ca Playwright có trọng tâm. R59 đạt thêm 4/4 phép đo gốc 200%. Nút R49 cao 44 px, cách thông báo 8 px ở 320/390/1440 CSS px và có focus khi dùng Tab.",
+      "observed": "Chromium và Firefox đạt 12/12 ca Playwright có trọng tâm. R59 đạt thêm 4/4 phép đo gốc 200%. Nút R49 cao 44 px, cách thông báo 8 px ở 320/390/1440 CSS px và có focus khi dùng Tab.",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/R59-R49-verification-20261205.json",
+        "sha256": "4e861f75c3e5317f8565711c2db46cf84c8eed00a92bd51d72e8b38e9c19d512"
+      }
     }
   ],
   "coverage": [
@@ -4591,6 +4603,13 @@
       "observed": 8,
       "missing": 0,
       "result": "COMPLETE"
+    },
+    {
+      "name": "r59-r49-focused-browser-20261205",
+      "expected": 16,
+      "observed": 16,
+      "missing": 0,
+      "result": "COMPLETE"
     }
   ],
   "baseline": {
@@ -4697,7 +4716,7 @@
     "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts": "1ec5a32a482a728d7398290a6d2347b7d2a279646af6f1074fc2821ac9a6b5a0",
     "BotSalesAI_Frontend/apps/web/src/shared/model/scope.tsx": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd",
     "BotSalesAI_Frontend/apps/web/src/shared/model/versioned-draft.ts": "2709b663ed7025ada096328573e30c530e9659389af1b548f2380ee764af794b",
-    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "a19c68e8b6c8138265137b834addbba035b3475c725b4db00c7d9e531ec76f3f",
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/composition.tsx": "534231feb41e0d22bbe308457220213fadaa6858ef76f751b437fb1cfe291bf3",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/draft-conflict.tsx": "1c5b6ace9adf7e3abfdb0c0642e81121478bc319c0ba3497f81e45615f799c91",
     "BotSalesAI_Frontend/apps/web/src/shared/ui/layout.ts": "7d08509aaa20d46d9dae0355c2bc41cbb7aaef7175a5aac9baeba80406009d77",
@@ -4907,11 +4926,11 @@
     ".github/scripts/require-success.test.mjs": "1504b7d492b901cf2a515da054f32f01466716b8bf210d682acf5349b0e5878c",
     ".github/workflows/repository-hygiene.yml": "e80f6432c70b2584a20fc5192a6b50386374b3ee00295f7faf02b609b83d6f04",
     "BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md": "a4e7f70faf6d997bca90ef6fae0bfb4be6a2ddc5487bb83d4ef95b941b751656",
-    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "172c5fd060634ba7a33c57617c36d7c9c3381b19aaf800e67c02b3650625cd3c",
+    "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "8af063cbf0a540f07c040d28d65c797d91577ac46c2c79622a0472f8fc7baf34",
     "BotSalesAI_Frontend/evidence/overview-consistency-20261019/refresh-s17.mjs": "cbd340961e9926c6d467ec4faf24f3ca4d9afd35e8dcf2152c753e7b509d9c18",
     "BotSalesAI_Frontend/apps/web/src/modules/finance/report-warnings.tsx": "907021efd2da1157a68bb3fbf9f0163c4a2e63f1d627596c36d2a7f0d2adc6fe",
     "BotSalesAI_Frontend/apps/web/tests/report-warnings.test.tsx": "8c039cbc9ea2eb9f1ab45ff0d3a3123aff9cc7f156004d37f80f271b410021e5",
-    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "0fd02c49b73b89ee282870f3de5be45568cbd0b5f6152eb925d1116fef91428e",
+    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f",
     "BotSalesAI_Frontend/tests/ui61-states.spec.ts": "7a1d9b0b1017602ae1f8daad2fd8cb2b62c27b7af9ed08c617c2fcb30987b7f3",
     "BotSalesAI_Frontend/tests/design/report-warnings-fixture.tsx": "888b79fce2b5378c9876633107100b4d95871c1d93185b7062ecc40fc09c1a0a",
     "BotSalesAI_Frontend/evidence/ui61-consistency-20261020/CONTRACT.md": "714926bed77ad2623f65bf9781f00fa28c59e7e19c1d6fcb767245df98a10100",
@@ -4984,7 +5003,7 @@
     "BotSalesAI_Frontend/evidence/frontend-ui-improvements/UI028/W30/capture-native-text-only-desktop-a11y-20261111.mjs": "fd43ef2444b8bf80ce699e990b0e2e9febecb1e2f68028fc011b57cb0cd6d8b6",
     "BotSalesAI_Frontend/tests/ui-dialog-heading-accessibility.spec.ts": "468dae61dac409828f2becdc948e31db1aff80f48149558d8a008911d9c28fb4",
     "BotSalesAI_Frontend/evidence/ui-screen-reader-heading-20261111/capture.mjs": "32b002c311e487f30397f524e381c28b318ade853b54b956f90b22f681a89410",
-    "BotSalesAI_Frontend/tests/ui-table-reflow.spec.ts": "5f705f2a4667bb9583e5ca3d36d2f3b22a17b6767d2b7628d65748063f6acca1",
+    "BotSalesAI_Frontend/tests/ui-table-reflow.spec.ts": "f50f658a07ec95260d62969befcfa35085ed806ae050978b6853136a69ad210f",
     "BotSalesAI_Frontend/evidence/ui-zoom-capture-20261112/diagnose-capture.mjs": "413104397d329c01f0f7e5448a54753536323b9ff24518b57b0104a6290bd4b6",
     "BotSalesAI_Frontend/evidence/ui-zoom-capture-20261112/RESULT.md": "25c856e720001f620f48d37df59e8a49b38d38565a0294d962051eefc2bd4f07",
     "BotSalesAI_Frontend/evidence/ui-zoom-capture-20261112/recapture-v5/diagnostic.json": "6239edfc53a25cefa4d93344bb66698666f7451cf3a7a1b9a77878aacf254407",

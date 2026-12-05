@@ -1,6 +1,6 @@
 import { Children, isValidElement, lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { visualSx } from './visual';
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
+import type { CSSProperties, Dispatch, FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode, SetStateAction } from 'react';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Alert, AlertTitle, Box, Button, Chip, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, IconButton, InputAdornment, LinearProgress, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography, useMediaQuery } from '@mui/material';
@@ -216,23 +216,24 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
     const narrow = !useMediaQuery(tabletAndUpQuery);
     const cards = narrow && mobile.layout === 'cards';
     const grid = mobile.layout === 'comparison' && mobile.appearance === 'grid';
+    const pinned = mobile.layout === 'comparison' && columns[0]?.key === mobile.pinnedKey ? mobile.pinnedKey : undefined;
     const compactRows = (density ?? (mobile.layout === 'cards' ? 'compact' : 'standard')) === 'compact';
     const emptyState = rows.length === 0 ? <EmptyState text={empty} action={emptyAction} withinTable/> : null;
     const regionOutlineOffset = 0 - tokens.focusRing.width - tokens.focusRing.globalOffset;
     const regionFocus = { '&:focus-visible': { outlineOffset: regionOutlineOffset } };
     const region = useRef<HTMLDivElement>(null);
-    const [overflows, setOverflows] = useState(false);
+    const [scrollGeometry, setScrollGeometry] = useState({ overflows: false, canPin: true });
     useLayoutEffect(() => {
         const element = region.current;
         const table = element?.querySelector('table');
         if (!grid || !element || !table) return;
-        const measure = () => setOverflows(element.scrollWidth > element.clientWidth + 1);
+        const measure = () => updateTableScrollGeometry(element, table, pinned !== undefined, setScrollGeometry);
         measure();
         const observer = new ResizeObserver(measure);
-        observer.observe(element);
-        observer.observe(table);
+        const observedHeaders = pinned === undefined ? [] : Array.from(table.tHead?.rows[0]?.cells ?? []);
+        for (const target of [element, table, ...observedHeaders]) observer.observe(target);
         return () => observer.disconnect();
-    }, [grid, cards, columns.length, rows.length]);
+    }, [grid, cards, columns.length, rows.length, pinned]);
     if (cards && mobile.layout === 'cards') {
         return <Box component="section" id={regionId} aria-label={tableLabel} tabIndex={0} data-ui-table-layout="cards" sx={regionFocus}>
             {rows.length > 0 ? <Suspense fallback={<Typography role="status" color="text.secondary" sx={layoutSx.surface.inset}>Đang tải dữ liệu</Typography>}>
@@ -244,13 +245,12 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
     const pinnedAction = { position: { xs: 'sticky', md: 'static' }, right: 0, backgroundColor: 'background.paper' } as const;
     const actionKey = mobile.layout === 'comparison' ? mobile.actionKey : undefined;
     const stickyColumn = actionKey !== undefined && columns.at(-1)?.key === actionKey ? actionKey : undefined;
-    const pinned = mobile.layout === 'comparison' && columns[0]?.key === mobile.pinnedKey ? mobile.pinnedKey : undefined;
     const widths = columns.map(column => column.width ?? 104);
     const gridWidth = `${widths.reduce((sum, width) => sum + width, 0) / 16}rem`;
     const tableMinWidth = grid ? gridWidth : Math.max(600, Math.min(760, columns.length * tokens.layout.touchTarget * 3));
     const gridCell = { borderInlineEnd: 1, borderColor: 'divider', overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums',
         '&:last-child': { borderInlineEnd: 0 } } as const;
-    const pinnedStart = { position: 'sticky', insetInlineStart: 0, zIndex: tokens.zIndex.sticky, backgroundColor: 'background.paper' } as const;
+    const pinnedStart = (!grid || scrollGeometry.canPin) && { position: 'sticky', insetInlineStart: 0, zIndex: tokens.zIndex.sticky, backgroundColor: 'background.paper' } as const;
     // Paint the inset ring above pinned columns without changing the scroll or focus owner.
     const tableFocusFrame = {
         position: 'relative', isolation: 'isolate', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'auto',
@@ -263,7 +263,7 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
             },
         },
     } as const;
-    const scrollTable = <TableContainer id={regionId} ref={region} sx={[regionFocus, { maxWidth: '100%', isolation: grid ? 'isolate' : undefined }]} tabIndex={0} role="region" aria-label={tableLabel} data-ui-table-layout="table" onKeyDown={event => {
+    const scrollTable = <TableContainer id={regionId} ref={region} sx={[regionFocus, { maxWidth: '100%', isolation: grid ? 'isolate' : undefined }]} tabIndex={0} role="region" aria-label={tableLabel} data-ui-table-layout="table" onFocus={pinned !== undefined ? revealFocusedTableCell : undefined} onKeyDown={event => {
             if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && event.target === event.currentTarget
                 && event.currentTarget.scrollWidth > event.currentTarget.clientWidth) {
                 event.preventDefault();
@@ -288,7 +288,7 @@ export function DataTable<T>({ rows, columns, rowKey, empty = 'Chưa có dữ li
         </TableContainer>;
     const tableWithEmptyState = <>{scrollTable}{emptyState}</>;
     return <>
-        {(!grid || (overflows && rows.length > 0)) && <Typography variant="caption" color="text.secondary"
+        {(!grid || (scrollGeometry.overflows && rows.length > 0)) && <Typography variant="caption" color="text.secondary"
             sx={[layoutSx.table.mobileHintInset, { display: grid ? 'block' : { xs: 'block', md: 'none' } }]}>Cuộn ngang để xem đủ cột.</Typography>}
         {pinned !== undefined || stickyColumn !== undefined ? <Box sx={tableFocusFrame}>{tableWithEmptyState}</Box> : tableWithEmptyState}
     </>;
@@ -868,3 +868,41 @@ export function DetailLine({ label: caption, children }: {
     label: string;
     children: ReactNode;
 }) { return <Box data-ui-detail-line sx={{ minWidth: 0, containerType: 'inline-size' }}><Box sx={[layoutSx.detail.valueGap, layoutSx.detail.rowInsetBlock, { display: 'grid', gridTemplateColumns: 'minmax(8ch, 35%) minmax(0, 1fr)', alignItems: 'start', '@container (max-width: 20rem)': { gridTemplateColumns: 'minmax(0, 1fr)' } }]}><Typography color="text.secondary" sx={{ minWidth: 0, overflowWrap: 'break-word' }}>{caption}</Typography><Box sx={{ textAlign: 'right', overflowWrap: 'anywhere', minWidth: 0, '@container (max-width: 20rem)': { textAlign: 'left' } }}>{children}</Box></Box><Divider /></Box>; }
+
+const tableFocusClearance = tokens.focusRing.width + tokens.focusRing.controlOffset;
+
+function updateTableScrollGeometry(
+    region: HTMLDivElement,
+    table: HTMLTableElement,
+    hasPin: boolean,
+    update: Dispatch<SetStateAction<{ overflows: boolean; canPin: boolean }>>,
+) {
+    const overflows = region.scrollWidth > region.clientWidth + 1;
+    const headers = hasPin && overflows ? Array.from(table.tHead?.rows[0]?.cells ?? []) : [];
+    const [leading, ...others] = headers;
+    const widestCell = Math.max(tokens.layout.touchTarget, ...others.map(cell => cell.getBoundingClientRect().width));
+    // Keep a complete comparison column visible beside the pin, even as the rem widths grow.
+    const canPin = !leading || region.clientWidth >= leading.getBoundingClientRect().width + widestCell + 2 * tableFocusClearance;
+    update(previous => previous.overflows === overflows && previous.canPin === canPin ? previous : { overflows, canPin });
+}
+
+function revealFocusedTableCell({ currentTarget: region, target }: ReactFocusEvent<HTMLDivElement>) {
+    if (!target.matches(':focus-visible') || region.scrollWidth <= region.clientWidth) return;
+    const cell = target.closest('td, th');
+    const pinned = cell?.parentElement?.firstElementChild;
+    if (!cell || !pinned || cell.closest('table')?.parentElement !== region) return;
+    const sticky = getComputedStyle(pinned).position === 'sticky';
+    if (sticky && cell === pinned) return;
+
+    const viewport = region.getBoundingClientRect();
+    let left = viewport.left + tableFocusClearance;
+    let right = viewport.right - tableFocusClearance;
+    if (sticky) {
+        const pin = pinned.getBoundingClientRect();
+        if (getComputedStyle(region).direction === 'rtl') right = pin.left - tableFocusClearance;
+        else left = pin.right + tableFocusClearance;
+    }
+    const focused = target.getBoundingClientRect();
+    if (focused.left < left) region.scrollLeft += focused.left - left;
+    else if (focused.right > right) region.scrollLeft += Math.min(focused.right - right, focused.left - left);
+}

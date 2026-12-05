@@ -1,0 +1,43 @@
+{
+  "taskId": "FE003",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "expected": "Tên/cwd/script khớp package.json; lệnh dự kiến vẫn DECLARED_NOT_RUN. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Danh mục lệnh ghi lệnh đã chạy, thư mục làm việc và phạm vi kiểm; các lệnh lịch sử vẫn truy xuất được.",
+  "command": "Đối chiếu mã, lệnh, kết quả và hồ sơ S19/S20 của R59/R49",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-05T16:59:09.754Z",
+  "sourceRevision": "0e7d83e71ec18104b57251220d31acfa6a59af08",
+  "reviewer": "Codex đối chiếu chứng cứ theo checkpoint",
+  "environment": {
+    "name": "win32 / Node v24.22.3 / React MSW",
+    "details": "Các ca Playwright đã chọn và kiểm nguồn chạy trên cùng cây Frontend R59/R49 theo SHA-256.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-command-map.json",
+      "sha256": "262e1d207dcc33853b7442651170eaf4fa2d73b6df08f6019266480868f009aa"
+    }
+  ],
+  "scopeLimits": [],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE001/r59-r49-20261205-verification.json",
+  "logSha256": "10f53e177a7424d284296ed0404b02398afc51bfd49edbca07183ec499957cce",
+  "sourceSnapshotSha256": "89ea8884257fa9a776fe6a159e0896bbef004d458adea483fb59a947e848b594"
+}

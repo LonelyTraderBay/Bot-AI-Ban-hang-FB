@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-05",
+  "recordedAt": "2026-12-05T16:58:29.305Z",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "sourceBase": "026c646b549a571f5588243aee8993488ccf3252",
+  "sourceFingerprints": {
+    "BotSalesAI_Frontend/apps/web/src/shared/ui/components.tsx": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457",
+    "BotSalesAI_Frontend/tests/ui-table-reflow.spec.ts": "f50f658a07ec95260d62969befcfa35085ed806ae050978b6853136a69ad210f",
+    "BotSalesAI_Frontend/tests/ui61-consistency.spec.ts": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+  },
+  "baseline": {
+    "command": "Playwright built demo on 026c646b, R59 trial balance 320 and 390 px, Chromium and Firefox, retries=0",
+    "exitCode": 1,
+    "reportSha256": "41f42305e993ebe3d191b4b79a175c955e8a8931b03eb0a283d072d06b580010",
+    "reproductions": [
+      {
+        "browser": "chromium",
+        "viewport": 320,
+        "observed": "PIN_OCCLUSION",
+        "message": "Error: Tab at 320px should reveal Đầu kỳ Nợ: 0 VND. Xem đầy đủ"
+      },
+      {
+        "browser": "chromium",
+        "viewport": 390,
+        "observed": "PIN_OCCLUSION",
+        "message": "Error: Shift+Tab at 390px should reveal Phát sinh Có: 25000 VND. Xem đầy đủ"
+      },
+      {
+        "browser": "firefox",
+        "viewport": 320,
+        "observed": "RENDER_TIMEOUT",
+        "message": "Error: expect(locator).toHaveCount(expected) failed"
+      },
+      {
+        "browser": "firefox",
+        "viewport": 390,
+        "observed": "PIN_OCCLUSION",
+        "message": "Error: Shift+Tab at 390px should reveal Phát sinh Có: 25000 VND. Xem đầy đủ"
+      }
+    ],
+    "firefox320Probe": {
+      "artifact": "frontend-build artifact from main workflow 47378720366",
+      "route": "finance/trial-balance?fromDate=2026-09-01&toDate=2026-10-01",
+      "observations": [
+        {
+          "key": "Shift+Tab",
+          "name": "Phát sinh Có: 25000 VND. Xem đầy đủ",
+          "cell": 4,
+          "left": 32.06666564941406,
+          "right": 95,
+          "top": 286.6000061035156,
+          "viewport": {
+            "left": 9,
+            "right": 311
+          },
+          "scrollLeft": 466,
+          "candidateWidth": 62.93333435058594,
+          "availableMidline": 0,
+          "cover": "111 · Tiền mặt",
+          "focusVisible": true
+        },
+        {
+          "key": "Shift+Tab",
+          "name": "Đầu kỳ Có: 0 VND. Xem đầy đủ",
+          "cell": 2,
+          "left": 34,
+          "right": 78,
+          "top": 286.6000061035156,
+          "viewport": {
+            "left": 9,
+            "right": 311
+          },
+          "scrollLeft": 275,
+          "candidateWidth": 44,
+          "availableMidline": 0,
+          "cover": "111 · Tiền mặt",
+          "focusVisible": true
+        }
+      ],
+      "reportSha256": "bf33d5913bac7c66fd4911ecfed6b3421a4af36db15e85db21f89427deff0d9a"
+    }
+  },
+  "focused": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-table-reflow.spec.ts tests/ui61-consistency.spec.ts tests/ui-comparison-parity.spec.ts tests/ui-inventory-layout.spec.ts --grep 'trial balance keeps keyboard-focused|UI61 R49 keeps|trial balance and balance sheet|inventory has six columns|R15 keeps a one-character SKU' --retries=0 --reporter=line,json",
+    "runtime": "preview",
+    "exitCode": 0,
+    "total": 12,
+    "reportSha256": "a9d9d8fc76490d8c9d81fec2ff73c01f2eb6015dab3660516730b7991043993d",
+    "cases": [
+      {
+        "id": "9279a531d8140d8c68ee-e5d5d180a6cc44010c1f",
+        "test": "inventory has six columns and keeps SKU, warehouse and update visible at the right edge",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "9279a531d8140d8c68ee-b3cde84bdea21df542f2",
+        "test": "trial balance and balance sheet keep account context and show full amounts on narrow screens",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "9279a531d8140d8c68ee-351c602e151b67f528bd",
+        "test": "inventory has six columns and keeps SKU, warehouse and update visible at the right edge",
+        "browser": "firefox",
+        "status": "passed"
+      },
+      {
+        "id": "9279a531d8140d8c68ee-609e4c936be7c7a19562",
+        "test": "trial balance and balance sheet keep account context and show full amounts on narrow screens",
+        "browser": "firefox",
+        "status": "passed"
+      },
+      {
+        "id": "56de5da451935946e925-67ade7deeffbaa3659c5",
+        "test": "R15 keeps a one-character SKU detail button at least 44 by 44 CSS pixels",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "56de5da451935946e925-13cd8d41cfd41c6015dc",
+        "test": "R15 keeps a one-character SKU detail button at least 44 by 44 CSS pixels",
+        "browser": "firefox",
+        "status": "passed"
+      },
+      {
+        "id": "5f3cf54f68777529e3c0-aa55dd7c9c42b758c231",
+        "test": "trial balance keeps keyboard-focused amounts clear of the pinned column at 320px",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "5f3cf54f68777529e3c0-b13725e3d4c3ff06ca2e",
+        "test": "trial balance keeps keyboard-focused amounts clear of the pinned column at 390px",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "5f3cf54f68777529e3c0-f24714d35ce4938213ea",
+        "test": "trial balance keeps keyboard-focused amounts clear of the pinned column at 320px",
+        "browser": "firefox",
+        "status": "passed"
+      },
+      {
+        "id": "5f3cf54f68777529e3c0-7d4cdbcb35e3d2c78e27",
+        "test": "trial balance keeps keyboard-focused amounts clear of the pinned column at 390px",
+        "browser": "firefox",
+        "status": "passed"
+      },
+      {
+        "id": "d9c57ac6ad1c3e323a28-9aa846092762b2620d77",
+        "test": "UI61 R49 keeps the bank empty action usable with compact spacing",
+        "browser": "chromium",
+        "status": "passed"
+      },
+      {
+        "id": "d9c57ac6ad1c3e323a28-737793e0b75f595fd5b9",
+        "test": "UI61 R49 keeps the bank empty action usable with compact spacing",
+        "browser": "firefox",
+        "status": "passed"
+      }
+    ],
+    "r49": [
+      {
+        "browser": "chromium",
+        "measurements": [
+          {
+            "width": 320,
+            "layout": "cards",
+            "targetWidth": 134.109375,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          },
+          {
+            "width": 390,
+            "layout": "cards",
+            "targetWidth": 134.109375,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          },
+          {
+            "width": 1440,
+            "layout": "table",
+            "targetWidth": 134.109375,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          }
+        ]
+      },
+      {
+        "browser": "firefox",
+        "measurements": [
+          {
+            "width": 320,
+            "layout": "cards",
+            "targetWidth": 134.13333129882812,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          },
+          {
+            "width": 390,
+            "layout": "cards",
+            "targetWidth": 134.13333129882812,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          },
+          {
+            "width": 1440,
+            "layout": "table",
+            "targetWidth": 134.13333129882812,
+            "targetHeight": 44,
+            "gap": 8,
+            "focusVisible": true
+          }
+        ]
+      }
+    ]
+  },
+  "native": {
+    "command": "node tables/native-focus.mjs with BOTSALES_TABLE_ARTIFACT targeting this built demo",
+    "exitCode": 0,
+    "reportSha256": "b91e88b37ab45e6ff236bb2ce1a854fb28a51bfba67fd2ef2b65ba42400088b0",
+    "measurements": [
+      {
+        "browser": "chromium",
+        "viewport": 320,
+        "method": "BROWSER_ZOOM_200",
+        "status": "PASS",
+        "pinMode": "sticky",
+        "issueCount": 0,
+        "focusReturned": "Đầu kỳ Nợ: 0 VND. Xem đầy đủ",
+        "minWidth": 44,
+        "minHeight": 44
+      },
+      {
+        "browser": "chromium",
+        "viewport": 390,
+        "method": "BROWSER_ZOOM_200",
+        "status": "PASS",
+        "pinMode": "sticky",
+        "issueCount": 0,
+        "focusReturned": "Đầu kỳ Nợ: 0 VND. Xem đầy đủ",
+        "minWidth": 44,
+        "minHeight": 44
+      },
+      {
+        "browser": "firefox",
+        "viewport": 320,
+        "method": "TEXT_RESIZE_200",
+        "status": "PASS",
+        "pinMode": "static",
+        "issueCount": 0,
+        "focusReturned": "Đầu kỳ Nợ: 0 VND. Xem đầy đủ",
+        "minWidth": 48.94999694824219,
+        "minHeight": 53.5
+      },
+      {
+        "browser": "firefox",
+        "viewport": 390,
+        "method": "TEXT_RESIZE_200",
+        "status": "PASS",
+        "pinMode": "static",
+        "issueCount": 0,
+        "focusReturned": "Đầu kỳ Nợ: 0 VND. Xem đầy đủ",
+        "minWidth": 48.94999694824219,
+        "minHeight": 53.5
+      }
+    ]
+  },
+  "verify": {
+    "command": "npm --script-shell=cmd.exe run verify",
+    "exitCode": 0,
+    "logSha256": "06856f378d9a70956b890eb2140e28ee408d1cde9c298ecdd23d93185230e76f",
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0
+      },
+      {
+        "script": "lint",
+        "exitCode": 0
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0
+      },
+      {
+        "script": "test",
+        "exitCode": 0
+      },
+      {
+        "script": "build",
+        "exitCode": 0
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0
+      }
+    ]
+  },
+  "limits": [
+    "Built React demo with MSW and synthetic data. Hosting and staging acceptance are recorded separately.",
+    "Browser result is scoped to the listed focus, sizing and comparison cases."
+  ]
+}
