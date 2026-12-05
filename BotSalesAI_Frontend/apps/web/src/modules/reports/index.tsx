@@ -306,7 +306,7 @@ export function MarketingPage() {
                     <Box role="img" aria-label={`Số đơn theo ${m.period?.bucket || 'kỳ'} trong khoảng đã chọn`} data-testid="marketing-trend-chart" sx={[{ height: 280 }, layoutSx.report.chartViewportInset]}>
                         {m.trend?.length ? <ResponsiveContainer width="100%" height="100%"><BarChart data={m.trend} accessibilityLayer>
                             <CartesianGrid stroke={colors.borderDecorative} vertical={false} />
-                            <XAxis dataKey="fromDate" stroke={colors.textSecondary} interval={Math.max(0, Math.ceil(m.trend.length / 7) - 1)} tickFormatter={value => formatDateOnly(String(value))} />
+                            <XAxis dataKey="fromDate" stroke={colors.textSecondary} interval="preserveStartEnd" tickFormatter={value => formatDateOnly(String(value))} />
                             <YAxis allowDecimals={false} stroke={colors.textSecondary} />
                             <Tooltip labelFormatter={value => formatDateOnly(String(value))} contentStyle={{ background: colors.raised, color: colors.textPrimary, borderColor: colors.borderDecorative }} />
                             <Legend />
