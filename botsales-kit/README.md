@@ -1,10 +1,10 @@
-# BotSales AI 2.1.1 — bộ dự án đã đồng bộ
+# BotSales AI — bộ tài liệu Kit 2.1.1
 
 Bắt đầu bằng **START_HERE.md**, sau đó **IMPLEMENTATION_PLAN.md**. Không chạy code production từ prototype.
 
-**Phạm vi checkout hiện hành 04/10/2026: chỉ triển khai Frontend React/TS + mock API.** Đọc [scope/tự thực hiện](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md), [kế hoạch UI + kiến trúc](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md) và [tiếp tục](../BotSalesAI_Frontend/docs/CONTINUE_FRONTEND.md). AI làm code/checks/evidence/handoff trước, người dùng nghiệm thu cuối. Backend/full-product dưới đây là đặc tả tham chiếu read-only, không giao việc xây server. Hosted CI/manual/owner không là prerequisite để chuẩn bị bàn giao local; bằng chứng chưa có giữ NOT_RUN, không giả PASS.
+**Phạm vi tracker FE theo quyết định 04/10/2026 là Frontend React/TypeScript và API mock tổng hợp.** Đọc [scope/tự thực hiện](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md), [kế hoạch UI + kiến trúc](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md) và [tiếp tục](../BotSalesAI_Frontend/docs/CONTINUE_FRONTEND.md). AI làm code/checks/evidence/handoff trước, người dùng nghiệm thu cuối. Backend trong repo có [workspace và kế hoạch BE riêng](../BotSalesAI_Backend/BACKEND_PLAN.md). Tracker toàn sản phẩm trong Kit là hồ sơ truy vết chỉ đọc. Hosted CI/manual/owner không là prerequisite để chuẩn bị bàn giao local; bằng chứng chưa có giữ NOT_RUN, không giả PASS.
 
-Gói hiện hành thay thế 2.1/2.0 cho dự án chưa triển khai (giữ cơ chế kế hoạch nghiệp vụ 2.0): 64 yêu cầu A–H, 54 route đặc tả, 84 task/420 bước triển khai và tiến độ ban đầu 0%. Ngày quyết định/phạm vi tại docs/00. AI_RULES.md Universal 3.1 giữ nguyên; bản riêng ở AI_RULES_PROJECT.md.
+Mốc phát hành Kit 2.1.1 ghi 64 yêu cầu A–H, 54 route đặc tả và kế hoạch tham chiếu 84 task/420 checkpoint. Hợp đồng trong repo hiện có 67 route theo [route manifest](contracts/route-manifest.json) và 64 tính năng theo [catalog](contracts/feature-catalog.json). Ngày quyết định/phạm vi tại docs/00. AI_RULES.md Universal 3.1 giữ nguyên; bản riêng ở AI_RULES_PROJECT.md.
 
 ## Chỉ cần làm ba việc
 
@@ -33,7 +33,7 @@ Bản 1.1 nén nằm trong reference/ chỉ làm lịch sử. Các core SC-* đ�
 
 ## Màu chính thức và phiên bản
 
-Gói **2.1.1** tiếp nhận **Graphite Gold dark-only** đã duyệt trong `design/decision.json`. Token vẫn phiên bản **2.1**, HEX giữ nguyên; API **2.0.0**, phạm vi/kế hoạch nghiệp vụ **2.0**, Universal **3.1** không bị nâng giả chỉ để trùng số phiên bản. `release.json` giải thích từng miền phiên bản.
+Gói **2.1.1** tiếp nhận **Graphite Gold dark-only** đã duyệt trong `design/decision.json`. Metadata hiện hành ghi API **2.6.1**, palette **2.1**, kế hoạch nghiệp vụ **2.0** và Universal **3.1**. Đọc phiên bản theo từng miền tại [release.json](release.json) và đối chiếu hợp đồng API tại [openapi.json](contracts/openapi.json).
 
 Đọc `DOCUMENT_INDEX.md` để tìm nguồn chuẩn, `UPGRADE.md` trước thay bộ cũ, và `RELEASE_NOTES.md` để biết điểm đã sửa. Hướng dẫn task đã đồng bộ nhưng không đổi 84 việc/420 bước hoặc cộng tiến độ sản phẩm. Chỉ một kit được chỉ định hiện hành trong repo; archive/reference không là nguồn màu hay kế hoạch đang chạy.
 

@@ -1,5 +1,7 @@
 # Đối chiếu chức năng BotSales AI theo module · BE và FE
 
+Các nhận định bên dưới thuộc mốc rà soát ghi trong báo cáo. Xem [danh mục và lần kiểm hiện hành](docs/DANH_MUC_TAI_LIEU.md) trước khi dùng chúng để nhận việc.
+
 Ngày rà soát 22/11/2026. Mã ứng dụng đang rà có cùng cây Git với [`main@1054b73f`](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/commit/1054b73f7174739b04faef74b7b55f9050a12466). Bản kế hoạch v1.77 đang sửa cục bộ được dùng làm chỉ mục bằng chứng. Nguồn đếm là [danh mục chức năng](./botsales-kit/contracts/feature-catalog.json), [danh mục màn hình](./botsales-kit/contracts/route-manifest.json), [hợp đồng OpenAPI](./botsales-kit/contracts/openapi.json) và [ca nghiệm thu](./botsales-kit/fixtures/acceptance-scenarios.json).
 
 **67 màn hình thuộc 16 module giao diện. 64 chức năng nghiệp vụ có mã A01–H08.** Danh mục gán 8 chức năng cho mỗi nhóm trong 8 nhóm, gồm 7 module có màn hình riêng và nhóm nền tảng `platform`. Một chức năng có thể đi qua màn hình ở module khác. Ví dụ C07 thuộc `fulfillment`, dùng R43 ở `orders` và R65 ở `finance`. Các module như `orders`, `catalog` và `inventory` vẫn có route, endpoint và hành vi đã thử dù cột chức năng được gán riêng bằng 0.

@@ -1,4 +1,4 @@
-import { waitForDemoMenu, setDemoControl } from './session/demo-controls';
+import { navigateDemoAndRead, waitForDemoMenu, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
@@ -47,7 +47,10 @@ test('FE013.C04 shipping preview distinguishes missing address, unserviceable zo
         const url = new URL(request.url());
         if (url.pathname.includes('/shops/') && request.method() !== 'GET') writes.push(`${request.method()} ${url.pathname}`);
     });
-    await gotoDemo(page, '/s/shop-demo/shipments');
+    const shipments = await navigateDemoAndRead(page, new URL('/s/shop-demo/shipments', demoUrl).toString(),
+        response => response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/shipments');
+    expect(shipments.status()).toBe(200);
+    expect(await shipments.finished()).toBeNull();
     await expect(page.getByRole('heading', { name: 'Vận đơn & giao hàng', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Mở bản xem thử phí giao hàng', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Xem thử phí và vùng giao hàng', exact: true })).toBeVisible();

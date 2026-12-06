@@ -1,0 +1,68 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-06T10:00:42.492Z",
+  "sourceRevision": "f0baa59baf62bac3ff7d556496f181d8340dea9b",
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đã chạy lại toàn bộ 12 bước npm run verify, gồm build và validator S17. Hồ sơ S17 khớp fingerprint và giữ IN_PROGRESS. Bằng chứng này xác minh gate Frontend và chưa xác nhận nghiệm thu.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "reviewer": "Codex local verify",
+  "environment": {
+    "name": "Windows, Node 24.22.0 và npm 11.17.0",
+    "details": "Full Frontend verify and current S17 evidence validator.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "checks": [
+    "S17 validator",
+    "S17 preserves historical checks and coverage",
+    "S17 four scope fingerprints",
+    "S19 historical artifact bytes"
+  ],
+  "logFile": "execution/frontend-evidence/FE013/verification-pr63-c04-20261206.json",
+  "logSha256": "18c2d286e219cb2d53c82f02bd208157ae3841e15c12461c7de72e57bac002a1",
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "0bc5836243b40ce12997d4808b04c1f6715d2232f95e9097d7b4a5f507201020"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "ada2afd86f6169018b8e136b768c22e52d7d5c44545a19182f6f4e3b648acd2c"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "cacaa4a9e59136a39746c222b0dadbdd9472b1a94a6539f5961f065784380d23"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "a935ee65fe78cf38fde2103b85fbdc343f07159accd4206db58c66902e62b063"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    }
+  ],
+  "sourceSnapshotSha256": "ce8e397d205634ad79c2c4682e7343b809d1530462aa6cbb97d84393aee3e42d",
+  "previousReceipt": {
+    "path": "execution/frontend-evidence/FE001/S04-pr61-browser-readiness-20261206.json",
+    "sha256": "f5b83710151d11ecf9cd21780430cedc6bba180f72d631b7954a5903a5de4d4e"
+  },
+  "commandId": "verify-current-20261002"
+}

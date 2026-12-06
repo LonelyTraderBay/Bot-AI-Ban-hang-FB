@@ -1,10 +1,16 @@
 # BotSales AI
 
-Repository tổng hợp cho đặc tả sản phẩm và các module BotSales AI. Checkout hiện tại có frontend và workspace API backend. Trạng thái triển khai được ghi trong kế hoạch BE.
+Repository tổng hợp cho đặc tả sản phẩm, Frontend React/TypeScript và API Backend NestJS. Mỗi phạm vi có nguồn kế hoạch và bằng chứng riêng.
+
+## Tìm tài liệu và kế hoạch
+
+- [Danh mục tài liệu và trạng thái kiểm chứng](docs/DANH_MUC_TAI_LIEU.md) dẫn đến nguồn chuẩn, báo cáo sinh và các mốc lịch sử.
+- [Kế hoạch Frontend sinh từ tracker](botsales-kit/IMPLEMENTATION_PLAN.md) và [kế hoạch cải tiến UI](BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) theo dõi hai phạm vi FE và UI riêng.
+- [Kế hoạch Backend](BotSalesAI_Backend/BACKEND_PLAN.md#bảng-theo-dõi) ghi tiến độ theo mã BE, kiểm local và điều kiện staging.
 
 ## Cấu trúc
 
-- [`botsales-kit/`](botsales-kit/README.md) — hợp đồng API, route, quyền, token thiết kế và kế hoạch tham chiếu toàn sản phẩm. `IMPLEMENTATION_PLAN.md` là tài liệu sinh từ nguồn kế hoạch trong `execution/`.
+- [`botsales-kit/`](botsales-kit/README.md) — sở hữu hợp đồng API, route, quyền, token và tracker FE. Kế hoạch toàn sản phẩm mang mã `Txxx` là tài liệu truy vết chỉ đọc.
 - [`BotSalesAI_Frontend/`](BotSalesAI_Frontend/README.md) — workspace React/TypeScript độc lập. `apps/`, `packages/`, `tests/`, `scripts/`, `docs/` và `evidence/` bên trong thuộc phạm vi Frontend.
 - `.github/` — workflow cấp repository; workflow Frontend chạy trong `BotSalesAI_Frontend/` và workflow Backend chạy trong `BotSalesAI_Backend/`.
 - `AGENTS.md` và `.gitignore` — hướng dẫn ranh giới chung và quy tắc bỏ qua artifact/cache cấp repository; mỗi workspace vẫn giữ hướng dẫn và ignore rule riêng khi cần.
