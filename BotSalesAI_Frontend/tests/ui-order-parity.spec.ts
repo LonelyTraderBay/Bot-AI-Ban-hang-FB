@@ -60,7 +60,11 @@ test('R17 retains each tab’s page history while paging the other tab', async (
     const drafts = main.getByRole('tab', { name: 'Đang nhập', exact: true });
     const hasBothCursors = (url: URL) => url.searchParams.get('cursor') === 'orders-page-2'
         && url.searchParams.get('draftCursor') === 'conversation-order-drafts-page-2';
-    await orderList.getByRole('button', { name: 'Trang tiếp', exact: true }).click();
+    const nextOrderPage = orderList.getByRole('button', { name: 'Trang tiếp', exact: true });
+    await expect(nextOrderPage).toBeEnabled({ timeout: 15_000 });
+    // Customer names can change row height while the pointer is over the pager.
+    await expect(orderList.getByRole('link', { name: /^Mã khách hàng:/ })).toHaveCount(0, { timeout: 15_000 });
+    await nextOrderPage.click();
     await expect(page).toHaveURL(/cursor=orders-page-2/);
 
     await drafts.click();

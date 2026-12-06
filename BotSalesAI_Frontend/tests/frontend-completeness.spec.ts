@@ -90,6 +90,32 @@ for (const width of [390, 1440]) {
     });
 }
 
+test('Completion R37 Escape restores the activated row when focus events omit their previous target', async ({ page }) => {
+    await page.addInitScript(() => {
+        document.addEventListener('focusin', event => {
+            const dialog = document.querySelector('[role="dialog"]');
+            const target = event.target;
+            if (dialog && target instanceof Element && (dialog.contains(target) || dialog.parentElement === target)) {
+                Object.defineProperty(event, 'relatedTarget', { value: null });
+            }
+        }, true);
+    });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url + '/s/shop-demo/operations', { waitUntil: 'domcontentloaded' });
+    const collection = page.getByRole('region', { name: 'Trạng thái thao tác', exact: true });
+    const opener = collection.getByRole('button', { name: 'Chi tiết thao tác', exact: true }).first();
+    await opener.click();
+    const dialog = page.getByRole('dialog', { name: 'Chi tiết trạng thái thao tác', exact: true });
+    await expect(dialog.getByText('Mã thao tác', { exact: true })).toBeVisible();
+    const content = dialog.getByRole('region', { name: 'Chi tiết trạng thái thao tác', exact: true });
+    await content.focus();
+    await expect(content).toBeFocused();
+    await page.keyboard.press('Escape');
+
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+});
+
 for (const detail of details) {
     test(`Completion ${detail.id} detail waits for GET data, renders fetched fields, closes and fits both viewports`, async ({ page }, testInfo) => {
         await interceptDetail(page, detail);

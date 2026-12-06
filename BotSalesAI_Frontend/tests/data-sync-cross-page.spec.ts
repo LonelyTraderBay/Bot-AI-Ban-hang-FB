@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
+import { navigateDemoAndRead } from './session/demo-controls';
 
 let url = '';
 let close: (() => Promise<void>) | undefined;
@@ -25,7 +26,10 @@ async function keepQueriesFreshWithoutEvents(page: Page) {
 
 test('return inspection refreshes dashboard, order and stock history without SSE', async ({ page }) => {
     await keepQueriesFreshWithoutEvents(page);
-    await page.goto(`${url}/s/shop-demo/returns`);
+    const returns = await navigateDemoAndRead(page, `${url}/s/shop-demo/returns`,
+        response => response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/returns');
+    expect(returns.status()).toBe(200);
+    expect(await returns.finished()).toBeNull();
     const row = page.getByRole('row').filter({ hasText: 'seed-returncase-10036' });
     await expect(row.getByRole('button', { name: 'Kiểm nhận' })).toBeVisible();
     const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
