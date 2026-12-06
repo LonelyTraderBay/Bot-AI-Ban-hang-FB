@@ -22,6 +22,22 @@ npm run dev
 
 Frontend dùng API mock trong chế độ demo. Tài liệu và trạng thái Backend, dịch vụ ngoài, staging hoặc production không được xác nhận bởi các bước chạy Frontend này.
 
+## Kiểm trước push
+
+Chạy lệnh sau từ gốc repository bằng Node.js 24.
+
+```bash
+node .github/scripts/pre-push-check.mjs
+```
+
+Lệnh dùng `origin/main` đang có trên máy làm mốc. Kết quả liệt kê thay đổi đã commit, đã stage, chưa stage và chưa được Git theo dõi. Dùng `--plan` để chỉ xem phân loại và danh sách kiểm tra, hoặc `--base <ref>` khi PR nhắm đến nhánh khác.
+
+Lượt kiểm chạy trên nội dung hiện có trong worktree. Lệnh kiểm whitespace của diff, quy tắc Git và SHA-256 của hồ sơ S17 cùng biên nhận Frontend đã đăng ký. Khi kiểm tra thất bại hoặc checksum lệch, lệnh trả mã thoát khác `0` và chỉ ra hồ sơ hoặc tệp liên quan.
+
+Thay đổi Frontend chọn kiểm mã sinh, lint, kiểu dữ liệu và unit test. Các tệp Playwright còn tồn tại trong diff được chạy trên Chromium và Firefox. Thay đổi Backend chọn lint, build và unit test. Thay đổi chỉ gồm tài liệu hoặc bằng chứng lịch sử dùng bộ kiểm Git và checksum.
+
+Đây là bước kiểm cục bộ. Workflow GitHub Actions vẫn chạy đầy đủ trên PR và trên `main`. [Chính sách CI](.github/CI_POLICY.md)
+
 ## Giữ repository sạch
 
 Từ repository root, chạy trước khi commit:
