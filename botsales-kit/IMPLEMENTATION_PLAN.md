@@ -72,12 +72,14 @@ Bắt đầu FE001 để tiếp nhận source; tiếp tục FE002 sửa môi tr�
 | FE-G01 | Môi trường tái lập | Node/dependency đúng baseline; npm install tạo lockfile thật; npm ci/build clean hoạt động. |
 | FE-G02 | Code và kiến trúc | Full typecheck/lint, generated freshness, import boundaries/cycles trên source thật; negative test chứng minh luật chặn vi phạm. |
 | FE-G03 | Contract và mocks | Schema checks request/response/fixtures; domain simulator tests, transport/component tests với negative cases. |
-| FE-G04 | Phủ chức năng | Ma trận route×states×roles gắn test/result; 54 route có luồng phù hợp; các feature UI A01–H08 và gap được truy vết, không tick tay thay test. |
+| FE-G04 | Phủ chức năng | Ma trận route×states×roles gắn test/result; 67 route có luồng phù hợp; các feature UI A01–H08 và gap được truy vết, không tick tay thay test. |
 | FE-G05 | UI/UX | Browser trên viewport theo docs/03; keyboard/focus/form errors/dirty drafts/i18n/a11y; kiểm thủ công phần axe không chứng minh. |
 | FE-G06 | An toàn frontend | Không secret/raw HTML nguy hiểm/cross-shop stale data; command unknown không resend mù; UI permission tests chỉ chứng minh hành vi UI. |
 | FE-G07 | Hiệu năng frontend | Đo bundle và luồng browser với dataset mock đã định danh; ngưỡng theo baseline/review FE025, không tự nhận SLO backend hoặc bịa tải sản phẩm. |
 | FE-G08 | Artifact | Build production và demo thành công; production bundle/network smoke không có mock/seed/fallback; demo có nhãn mô phỏng. CI hoặc clean local tương đương có log, chưa có CI run thì ghi chưa chạy CI. |
 | FE-G09 | UAT và bàn giao | Luồng mock UAT thực, báo cáo thiếu/đạt, giới hạn, cách chạy/build/thay API; acceptance của người dùng được ghi khi thực sự có. |
+
+[FEPLAN-004](execution/frontend-plan-migrations/FEPLAN-004.json) đồng bộ R01–R67 với [route manifest](contracts/route-manifest.json). 13 route bổ sung được gắn với task sở hữu theo module và với các task kiểm thử xuyên ứng dụng. 28 task, 140 checkpoint và trọng số giữ nguyên. Biên nhận checkpoint giữ phạm vi tại thời điểm chạy. Kết quả trên 67 route của bản dựng demo được ghi riêng trong [S19 trên main@10671e37](../BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json).
 
 Tất cả gate áp dụng dùng ĐẠT / CHƯA ĐẠT / CHƯA XÁC MINH / KHÔNG ÁP DỤNG với lý do đúng phạm vi. Missing dependency hoặc test chưa chạy là CHƯA XÁC MINH. Nhãn nghiệm thu được phép đề nghị: **"Frontend đã kiểm chứng với API mock tổng hợp; đáp ứng các gate kiến trúc/chất lượng frontend được liệt kê trên artifact/revision này."** Nhận sự chấp thuận UAT khi có thật; không tự nhận hệ thống bán hàng đã chạy production.
 
@@ -216,7 +218,7 @@ Số FE checkpoint chỉ tăng sau bằng chứng nguyên task đúng diff; stor
 
 #### FE001.S02 · 3/10 điểm · VERIFIED
 
-Map 54 route và 16 module hiện có qua route-implementation.json; phân biệt source có sẵn với browser chưa xác minh.
+Map 67 route và 16 module hiện có qua route-implementation.json; phân biệt source có sẵn với browser chưa xác minh.
 
 **Bằng chứng:** artifact_review. Mỗi route trỏ file/component thực hoặc gap rõ; không dựng lại scaffold. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
 
@@ -720,7 +722,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T012 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -752,7 +754,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 #### FE008.S01 · 1/10 điểm · VERIFIED
 
-Lập dataset/scenario theo 54 routes/feature-catalog và canonical schema; dùng hai shops và role presets thật.
+Lập dataset/scenario theo 67 routes/feature-catalog và canonical schema; dùng hai shops và role presets thật.
 
 **Bằng chứng:** test_run. Quan hệ ID/tiền/trạng thái hợp lệ, dữ liệu tổng hợp và seed/clock/reset tái lập. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
 
@@ -801,7 +803,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** B06, G01, G02, G03, G04, G05, G06, H05, H06, H07.
 
-**Route IDs:** R01, R02, R03, R07, R08, R32, R33, R34, R35, R36, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R07, R08, R32, R33, R34, R35, R36, R54, R61. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T018, T021, T063 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -879,9 +881,9 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Phụ thuộc phải DONE:** FE009. **Chủ nhiệm:** Codex.
 
-**Yêu cầu:** H07, H08.
+**Yêu cầu:** H07, H08, B05, G03.
 
-**Route IDs:** R09, R10, R11, R12, R13, R14. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R09, R10, R11, R12, R13, R14, R64. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T019, T020 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -957,9 +959,9 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Phụ thuộc phải DONE:** FE010. **Chủ nhiệm:** Codex.
 
-**Yêu cầu:** H07, H08.
+**Yêu cầu:** H07, H08, D01.
 
-**Route IDs:** R15, R16. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R15, R16, R55, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T022, T023, T024 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1119,7 +1121,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** C01, C02, C03, C04, C05, C06.
 
-**Route IDs:** R41, R42. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R41, R42, R62. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T031, T032, T035, T036 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1274,9 +1276,9 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Phụ thuộc phải DONE:** FE012, FE013, FE014. **Chủ nhiệm:** Codex.
 
-**Yêu cầu:** E01, E02, E03, E04, E05, E06, E07, E08.
+**Yêu cầu:** E01, E02, E03, E04, E05, E06, E07, E08, C07.
 
-**Route IDs:** R20, R21, R22, R48, R49, R50. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R20, R21, R22, R48, R49, R50, R56, R57, R58, R59, R60, R65. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T028, T049, T050, T051, T052, T054 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1675,7 +1677,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** F02, F03, F04, F05, F06, F07, F08, H01, H04, H08.
 
-**Route IDs:** R37, R38, R52. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R37, R38, R52, R63. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T055, T056, T059, T060 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1834,7 +1836,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T024, T030, T036, T048, T060, T066 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1888,7 +1890,7 @@ Chạy E2E các luồng happy/unhappy, edit/replay/partial/forbidden/version/tim
 
 Sinh ma trận route/feature/scenario từ kết quả test; ghi scope/gaps và regressions.
 
-**Bằng chứng:** test_run. 54 route và 64 feature UI được truy vết; khả năng backend thật không bị tick PASS. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+**Bằng chứng:** test_run. 67 route và 64 feature UI được truy vết; khả năng backend thật không bị tick PASS. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
 
 ### Kiểm tra nghiệm thu của đầu việc
 - FE022.AC01 — Luồng xuyên module chạy với mock HTTP đủ quan hệ dữ liệu.
@@ -1911,7 +1913,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T061, T065 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -1989,7 +1991,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T073 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -2066,7 +2068,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T061, T074, T078 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -2223,7 +2225,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T066, T080 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 
@@ -2259,7 +2261,7 @@ Lập UAT matrix route/feature/state/role từ nguồn canonical và coverage FE
 
 #### FE027.S02 · 3/10 điểm · VERIFIED
 
-Chạy 54 routes và các luồng chính với dataset đủ, hai shops/roles và mock HTTP lỗi/quyền/version/unknown.
+Chạy 67 routes và các luồng chính với dataset đủ, hai shops/roles và mock HTTP lỗi/quyền/version/unknown.
 
 **Bằng chứng:** test_run. Browser app có hành động và dữ liệu thay đổi đúng, không acceptance từ JSON/ảnh prototype. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
 
@@ -2282,7 +2284,7 @@ Bàn giao kết quả UAT cho người dùng; ghi người chấp thuận khi c�
 **Bằng chứng:** test_run. Báo cáo UAT phân biệt executed tests với owner acceptance pending; frontend mock đủ là phạm vi đã duyệt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
 
 ### Kiểm tra nghiệm thu của đầu việc
-- FE027.AC01 — 54 routes/feature UI và luồng mock UAT có evidence đúng artifact.
+- FE027.AC01 — 67 routes/feature UI và luồng mock UAT có evidence đúng artifact.
 - FE027.AC02 — Không còn mandatory UI gap chưa xử lý/ngoại lệ chưa được chấp nhận.
 - FE027.AC03 — User acceptance chỉ ghi khi có thật; không dùng mock UAT để tăng ledger toàn hệ thống.
 
@@ -2302,7 +2304,7 @@ Không chuyển checkpoint thành VERIFIED khi chưa có bằng chứng đúng b
 
 **Yêu cầu:** A01, A02, A03, A04, A05, A06, A07, A08, B01, B02, B03, B04, B05, B06, B07, B08, C01, C02, C03, C04, C05, C06, C07, C08, D01, D02, D03, D04, D05, D06, D07, D08, E01, E02, E03, E04, E05, E06, E07, E08, F01, F02, F03, F04, F05, F06, F07, F08, G01, G02, G03, G04, G05, G06, G07, G08, H01, H02, H03, H04, H05, H06, H07, H08.
 
-**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
+**Route IDs:** R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67. Operation IDs cụ thể nằm trong frontend-plan.json và route-manifest.json.
 
 **Mức kiểm:** V0–V3; V4 theo rủi ro frontend; API synthetic. Task T tham chiếu T081, T084 chỉ là đặc tả gốc, không phải dependency hoặc ledger đang nhận việc.
 

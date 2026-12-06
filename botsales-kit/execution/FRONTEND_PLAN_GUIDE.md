@@ -72,12 +72,14 @@ Bắt đầu FE001 để tiếp nhận source; tiếp tục FE002 sửa môi tr�
 | FE-G01 | Môi trường tái lập | Node/dependency đúng baseline; npm install tạo lockfile thật; npm ci/build clean hoạt động. |
 | FE-G02 | Code và kiến trúc | Full typecheck/lint, generated freshness, import boundaries/cycles trên source thật; negative test chứng minh luật chặn vi phạm. |
 | FE-G03 | Contract và mocks | Schema checks request/response/fixtures; domain simulator tests, transport/component tests với negative cases. |
-| FE-G04 | Phủ chức năng | Ma trận route×states×roles gắn test/result; 54 route có luồng phù hợp; các feature UI A01–H08 và gap được truy vết, không tick tay thay test. |
+| FE-G04 | Phủ chức năng | Ma trận route×states×roles gắn test/result; 67 route có luồng phù hợp; các feature UI A01–H08 và gap được truy vết, không tick tay thay test. |
 | FE-G05 | UI/UX | Browser trên viewport theo docs/03; keyboard/focus/form errors/dirty drafts/i18n/a11y; kiểm thủ công phần axe không chứng minh. |
 | FE-G06 | An toàn frontend | Không secret/raw HTML nguy hiểm/cross-shop stale data; command unknown không resend mù; UI permission tests chỉ chứng minh hành vi UI. |
 | FE-G07 | Hiệu năng frontend | Đo bundle và luồng browser với dataset mock đã định danh; ngưỡng theo baseline/review FE025, không tự nhận SLO backend hoặc bịa tải sản phẩm. |
 | FE-G08 | Artifact | Build production và demo thành công; production bundle/network smoke không có mock/seed/fallback; demo có nhãn mô phỏng. CI hoặc clean local tương đương có log, chưa có CI run thì ghi chưa chạy CI. |
 | FE-G09 | UAT và bàn giao | Luồng mock UAT thực, báo cáo thiếu/đạt, giới hạn, cách chạy/build/thay API; acceptance của người dùng được ghi khi thực sự có. |
+
+[FEPLAN-004](frontend-plan-migrations/FEPLAN-004.json) đồng bộ R01–R67 với [route manifest](../contracts/route-manifest.json). 13 route bổ sung được gắn với task sở hữu theo module và với các task kiểm thử xuyên ứng dụng. 28 task, 140 checkpoint và trọng số giữ nguyên. Biên nhận checkpoint giữ phạm vi tại thời điểm chạy. Kết quả trên 67 route của bản dựng demo được ghi riêng trong [S19 trên main@10671e37](../../BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json).
 
 Tất cả gate áp dụng dùng ĐẠT / CHƯA ĐẠT / CHƯA XÁC MINH / KHÔNG ÁP DỤNG với lý do đúng phạm vi. Missing dependency hoặc test chưa chạy là CHƯA XÁC MINH. Nhãn nghiệm thu được phép đề nghị: **"Frontend đã kiểm chứng với API mock tổng hợp; đáp ứng các gate kiến trúc/chất lượng frontend được liệt kê trên artifact/revision này."** Nhận sự chấp thuận UAT khi có thật; không tự nhận hệ thống bán hàng đã chạy production.
 

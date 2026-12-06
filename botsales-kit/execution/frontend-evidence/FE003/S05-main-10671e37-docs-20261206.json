@@ -1,0 +1,59 @@
+{
+  "taskId": "FE003",
+  "stepId": "S05",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-05T19:07:40.481Z",
+  "sourceRevision": "main@10671e37b9b6b97fb38dadf5d6a851f0961a30f1 plus the reviewed documentation and tracker updates",
+  "expected": "Có handoff tái hiện checks; không ghi CI PASS khi chưa có run. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Bàn giao dẫn đến lệnh và kết quả local theo đúng bản dựng. Đối chiếu GitHub Actions trên SHA main đã xác nhận 23/23 job ở lần 2, biết rõ Firefox từng lỗi ở lần 1. Phạm vi mock và nghiệm thu còn mở được ghi riêng.",
+  "command": "Đối chiếu hồ sơ, JSON Playwright và kết quả GitHub Actions. Chạy node scripts/validate-ui-evidence.mjs evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json tại BotSalesAI_Frontend.",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows / Node v24.22.3",
+    "details": "Đối chiếu link, hash và kết quả đã chạy trên MSW. GitHub API truy vấn lần chạy 2 theo đúng SHA.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 4,
+  "failed": 0,
+  "checks": [
+    "verifyAndBuild",
+    "demoPreview",
+    "hostedMain",
+    "documentation"
+  ],
+  "logFile": "execution/frontend-evidence/FE001/main-10671e37-document-review-20261206.json",
+  "logSha256": "b348a0ef26a0e319e9fbd68d5f6cdd7ac501823b6e0e03995f9b3109d9f069f9",
+  "sourceFiles": [
+    {
+      "path": "evidence/REPORT.md",
+      "sha256": "ec94ec445dbc9ee07a8fc2c27cc75eeea5f247a18e3814f3a57615d7cd9bcec5"
+    },
+    {
+      "path": "docs/CONTINUE_FRONTEND.md",
+      "sha256": "1174adfa155464dbdd0df885406d9cc3c467ad8463bd51420a424467b867cfd0"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    }
+  ],
+  "sourceSnapshotSha256": "72bf8e9981a9d7e726bd9fdb16271d5367725956c7d453bfce298792bf60d48f",
+  "previousReceipt": {
+    "path": "execution/frontend-evidence/FE003/S05-pr54-revalidation-20261203.json",
+    "sha256": "0ecca0befcf133747110657111277dc8ed99e829eed2e7a6e0b6784733de0bd6"
+  }
+}

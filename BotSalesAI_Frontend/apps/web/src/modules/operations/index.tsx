@@ -1,6 +1,6 @@
 import { label as businessLabel } from '@/shared/model/labels';
 import { ActionGroup, FormFields, PageSections, SectionGrid, SurfaceContent } from '../../shared/ui/composition';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { visualSx } from '@/shared/ui/visual';
 import { Alert, Box, Button, MenuItem, Stack, TextField, Typography } from '@mui/material';
@@ -23,6 +23,16 @@ function CommandsPanel() {
     const [params] = useSearchParams();
     const list = useApi('listCommands', { query: { limit: 10, cursor: params.get('commandCursor') || undefined } });
     const [commandId, setCommandId] = useState('');
+    const commandOpener = useRef<HTMLButtonElement | null>(null);
+    useEffect(() => {
+        if (commandId) return;
+        const opener = commandOpener.current;
+        commandOpener.current = null;
+        // Restore after the dialog unmounts even when focus events lacked a related target.
+        if (opener?.isConnected && opener.ownerDocument.activeElement === opener.ownerDocument.body) {
+            opener.focus({ preventScroll: true });
+        }
+    }, [commandId]);
     return <Panel title="Trạng thái thao tác" beforeGap="section">
         <SurfaceContent bodyMode="insetAfterHeader"><Typography color="text.secondary">Trạng thái do API trả về. Kết quả chưa rõ cần kiểm tra riêng; xem lịch sử không mở khóa thao tác đang chờ đối soát.</Typography></SurfaceContent>
         <QueryState query={list} pendingProfile="section">{list.data && <>
@@ -32,6 +42,7 @@ function CommandsPanel() {
                 { key: 'updated', label: 'Cập nhật', render: command => dateTime(command.updatedAt, shop.timezone) },
                 { key: 'detail', label: 'Thao tác', render: command => <Button onClick={event => {
                     // Give the dialog the row action to restore even when activation did not focus it.
+                    commandOpener.current = event.currentTarget;
                     event.currentTarget.focus({ preventScroll: true });
                     setCommandId(command.id);
                 }}>Chi tiết thao tác</Button> },

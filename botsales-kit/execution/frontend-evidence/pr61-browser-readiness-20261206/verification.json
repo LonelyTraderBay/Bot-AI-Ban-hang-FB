@@ -1,0 +1,216 @@
+{
+  "sourceCommit": "adbeac0914a09d0469a084d9c9880281273afcb4",
+  "baselineCommit": "b231abd71419322371edfe80827a72db02615c4f",
+  "recordedAt": "2026-12-06T04:07:33.142Z",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "recordedFailures": {
+    "R17": {
+      "job": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47557823481/job/145792008296",
+      "observation": "First pager click left the URL at /orders. The failing archive is no longer available to the authenticated artifact API.",
+      "local": "Controlled user input and delayed customer label data moved the pager between pointerdown and pointerup by about 121 CSS px. Waiting for pager data and resolved labels preserved pointer click and the cursor assertions.",
+      "focused": {
+        "chromium": 4,
+        "firefox": 4
+      }
+    },
+    "R37": {
+      "job": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47557823481/job/145795602035",
+      "observation": "The 1440 CSS px case closed the dialog but did not restore focus to the same activated row. Native relatedTarget was not captured by CI.",
+      "local": "Without focus relatedTarget, the pre-fix focused assertion failed on both browsers. CommandsPanel now restores the exact connected opener after close if focus has fallen to body.",
+      "baselineFailed": 2,
+      "afterPassed": {
+        "chromium": 14,
+        "firefox": 14
+      }
+    },
+    "returns": {
+      "job": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47557823481/job/145795601917",
+      "observation": "The exact return fixture was present in the successful response, and the expected row appeared just after the locator timed out.",
+      "local": "A 5.6 second initial GET delay reproduced the failure on both browsers. The same delay passed after waiting for HTTP status 200 and response completion.",
+      "baselineFailed": 2,
+      "afterPassed": {
+        "chromium": 1,
+        "firefox": 1
+      }
+    }
+  },
+  "integration": {
+    "verify": {
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "exitCode": 0,
+      "steps": [
+        {
+          "script": "generate:check",
+          "exitCode": 0,
+          "seconds": 0.5624166
+        },
+        {
+          "script": "test:visual-tokens",
+          "exitCode": 0,
+          "seconds": 8.7670476
+        },
+        {
+          "script": "test:source",
+          "exitCode": 0,
+          "seconds": 22.7290938
+        },
+        {
+          "script": "boundaries",
+          "exitCode": 0,
+          "seconds": 2.6628781999999993
+        },
+        {
+          "script": "lint",
+          "exitCode": 0,
+          "seconds": 2.855205600000001
+        },
+        {
+          "script": "typecheck",
+          "exitCode": 0,
+          "seconds": 5.097231999999996
+        },
+        {
+          "script": "test:domain",
+          "exitCode": 0,
+          "seconds": 14.877121999999996
+        },
+        {
+          "script": "test",
+          "exitCode": 0,
+          "seconds": 12.316360000000001
+        },
+        {
+          "script": "build",
+          "exitCode": 0,
+          "seconds": 11.098160400000008
+        },
+        {
+          "script": "test:ui-composition",
+          "exitCode": 0,
+          "seconds": 90.37756200000001
+        },
+        {
+          "script": "test:layout",
+          "exitCode": 0,
+          "seconds": 127.4876975
+        },
+        {
+          "script": "test:evidence",
+          "exitCode": 0,
+          "seconds": 0.6853839999999909
+        }
+      ]
+    },
+    "buildDemo": {
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "exitCode": 0
+    },
+    "browser": {
+      "command": "node node_modules/@playwright/test/cli.js test --config \"<local-artifacts>/returns-playwright.config.mjs\" tests/ui-order-parity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe012.spec.ts tests/frontend-completeness.spec.ts tests/fe020.spec.ts tests/ui-operations-layout.spec.ts tests/ui-popup-spacing.spec.ts --retries=0 --reporter=line,json",
+      "exitCode": 0,
+      "workers": 3,
+      "previewWithExplicitDevOptIns": true,
+      "stats": {
+        "startTime": "2026-12-06T04:03:42.060Z",
+        "duration": 218126.683,
+        "expected": 222,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "browserCases": {
+        "chromium": 111,
+        "firefox": 111
+      },
+      "byFile": {
+        "data-sync-cross-page.spec.ts": {
+          "chromium": 10,
+          "firefox": 10
+        },
+        "fe012.spec.ts": {
+          "chromium": 11,
+          "firefox": 11
+        },
+        "fe020.spec.ts": {
+          "chromium": 19,
+          "firefox": 19
+        },
+        "frontend-completeness.spec.ts": {
+          "chromium": 35,
+          "firefox": 35
+        },
+        "ui-operations-layout.spec.ts": {
+          "chromium": 4,
+          "firefox": 4
+        },
+        "ui-order-parity.spec.ts": {
+          "chromium": 11,
+          "firefox": 11
+        },
+        "ui-popup-spacing.spec.ts": {
+          "chromium": 21,
+          "firefox": 21
+        }
+      },
+      "checkpoints": {
+        "FE012": {
+          "focusedFiles": [
+            "ui-order-parity.spec.ts",
+            "data-sync-cross-page.spec.ts",
+            "fe012.spec.ts"
+          ],
+          "browserCases": {
+            "chromium": 32,
+            "firefox": 32
+          }
+        },
+        "FE020": {
+          "focusedFiles": [
+            "frontend-completeness.spec.ts",
+            "fe020.spec.ts",
+            "ui-operations-layout.spec.ts",
+            "ui-popup-spacing.spec.ts"
+          ],
+          "browserCases": {
+            "chromium": 79,
+            "firefox": 79
+          }
+        },
+        "FE022": {
+          "focusedFiles": [
+            "data-sync-cross-page.spec.ts"
+          ],
+          "browserCases": {
+            "chromium": 10,
+            "firefox": 10
+          }
+        }
+      }
+    }
+  },
+  "sourceFingerprints": {
+    "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx": "0bdbc4ac3ac64da3049c63213c54d1080b2119760414d81d199a188c5a0d6ca8",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "7bc497766aef1f9010c2ef6c353290aaee1bfb84bd30857af3b215a53949199e",
+    "BotSalesAI_Frontend/tests/data-sync-cross-page.spec.ts": "f93b8cb6d664b3020f3abcb595a1a03dfbb150b5f2f0f6980af751f4226ab43e",
+    "BotSalesAI_Frontend/tests/frontend-completeness.spec.ts": "c1105a010186fb6b0ebc45a778d6075b6b7580a25a6cf0e2e54e39deac730776",
+    "BotSalesAI_Frontend/tests/ui-order-parity.spec.ts": "f913105be5a7ae194f884880fd858ac17bd012ff8e4cd605fc9b15416aef5c15"
+  },
+  "rawSha256": {
+    "baseline-and-plan.json": "57a5fe3526180f26983c85b2aa34b0c7aafff57979b5dd2655dca055e57f4982",
+    "r17-reflow-ready.log": "a34387c1e09cbc8dd48461aafeed67c303bee8ba9d9ce7b2959fb4756801fad4",
+    "r17-focused.json": "ef14cecba529459ee8f1db9af3cc8b5a7bd84e4af2410007d5751e384b4f9542",
+    "r37-baseline/red.json": "ad38b014fb6980e5ec27076807be1be87d051e2eaab05484c66c6b9a8e423779",
+    "r37-green/green.json": "8ed16f0dede8005099cddce24be5c3044cc6b92adc39404781a0e576870553f3",
+    "returns-hosted-observation.json": "e398d4428e84be242864beb449821b551e13043ff918d33d01dad86cdfa972ef",
+    "returns-red.json": "b09d6771b38cb53c1a35dda16015583ef20c18dec7f536a2decf1e6c9e7f6b6c",
+    "returns-green-startup-delay.json": "051f9dfda1fa23074a86b2861ad0e11024c07d80d9fea896c1dcab172c812836",
+    "returns-verified-suite.json": "39c36411c15fe64fec15cc71246599a53d502c8a319dcbd8ad97a1b17373fb80",
+    "integration-build-final.log": "45b91a7d75320ed15049e8340e709be474ff302e7252897d0589a303e58d0591",
+    "integration-verify.log": "718fd51152393dd7316387fa7333397de569e85289603c2329c7c60a11866225",
+    "integration-e2e.json": "345514ae30e4b230be82f2220dcf65b60b5286dc7daa302099efc3aa77a39604"
+  },
+  "knownLimits": [
+    "S17 remains IN_PROGRESS. This receipt validates the scoped React and synthetic MSW regressions.",
+    "The hosted PR results are tracked separately on GitHub Actions."
+  ]
+}

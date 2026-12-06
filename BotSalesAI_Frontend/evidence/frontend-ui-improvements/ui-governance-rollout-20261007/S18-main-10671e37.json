@@ -1,0 +1,1450 @@
+{
+  "step": "S18",
+  "sourceCommit": "10671e37b9b6b97fb38dadf5d6a851f0961a30f1",
+  "recordedAt": "2026-12-05T19:05:53.335Z",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "workflowSha256": "cf2a17aadf37f60a4534313ab86a8d1b4835b0bafdcde3f48b6586609af6770e",
+  "local": {
+    "frontendVerify": {
+      "command": "npm --script-shell=cmd.exe run verify",
+      "exitCode": 0,
+      "steps": [
+        {
+          "script": "generate:check",
+          "exitCode": 0,
+          "seconds": 0.302355
+        },
+        {
+          "script": "test:visual-tokens",
+          "exitCode": 0,
+          "seconds": 8.483631299999999
+        },
+        {
+          "script": "test:source",
+          "exitCode": 0,
+          "seconds": 20.260231500000003
+        },
+        {
+          "script": "boundaries",
+          "exitCode": 0,
+          "seconds": 2.0713197
+        },
+        {
+          "script": "lint",
+          "exitCode": 0,
+          "seconds": 2.352915200000003
+        },
+        {
+          "script": "typecheck",
+          "exitCode": 0,
+          "seconds": 4.1397108000000005
+        },
+        {
+          "script": "test:domain",
+          "exitCode": 0,
+          "seconds": 14.588381100000003
+        },
+        {
+          "script": "test",
+          "exitCode": 0,
+          "seconds": 11.4149462
+        },
+        {
+          "script": "build",
+          "exitCode": 0,
+          "seconds": 10.168036500000001
+        },
+        {
+          "script": "test:ui-composition",
+          "exitCode": 0,
+          "seconds": 103.0236017
+        },
+        {
+          "script": "test:layout",
+          "exitCode": 0,
+          "seconds": 113.929437
+        },
+        {
+          "script": "test:evidence",
+          "exitCode": 0,
+          "seconds": 0.5753849000000045
+        }
+      ],
+      "docFingerprints": {
+        "BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7",
+        "BotSalesAI_Frontend/evidence/REPORT.md": "ec94ec445dbc9ee07a8fc2c27cc75eeea5f247a18e3814f3a57615d7cd9bcec5",
+        "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "3c8bf6b3839664756c95ac094a76e1a8603eae339db60e41f11bc876f023dc95"
+      },
+      "rawLogSha256": "249ad2d1b3a0c393f92458affcc561a4c71c529f9e556696a3e7b9c7407d0490"
+    },
+    "demoBuild": {
+      "command": "npm --script-shell=cmd.exe run build:demo",
+      "exitCode": 0,
+      "environment": {
+        "VITE_E2E_MOCK_CONTROL": "1"
+      },
+      "rawLogSha256": "d9a58746521a90c02b8542394c14b0e29c352fcc630d76ac3cd50e3f7e060f64",
+      "demoIndexSha256": "00ba849e1b617f673721026de2ba71f9807fa85a41db9699ec4499d1b14600c8"
+    },
+    "browserPreview": {
+      "command": "node node_modules/@playwright/test/cli.js test tests/frontend.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-table-reflow.spec.ts tests/ui61-consistency.spec.ts tests/fe013.spec.ts --grep 'all canonical routes render|R53 date labels fit|trial balance keeps keyboard-focused|UI61 R49 keeps|FE013.C04' --retries=0 --reporter=line,json",
+      "exitCode": 0,
+      "environment": {
+        "BOTSALES_E2E_RUNTIME": "preview",
+        "BOTSALES_E2E_WORKERS": "2"
+      },
+      "rawReportSha256": "e4dcb5867854d6c9a55522b9a5673a1354021886cd16bb190257a932347d445e",
+      "stats": {
+        "startTime": "2026-12-05T19:00:52.252Z",
+        "duration": 103372.652,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "browsers": {
+        "chromium": {
+          "passed": 8,
+          "routesRenderedByCanonicalRouteWalk": 67
+        },
+        "firefox": {
+          "passed": 8,
+          "routesRenderedByCanonicalRouteWalk": 67
+        }
+      },
+      "r53GeometryCases": 18,
+      "cases": [
+        {
+          "browser": "chromium",
+          "file": "tests/fe013.spec.ts",
+          "name": "FE013.C04 shipping preview distinguishes missing address, unserviceable zone, and expired mock quote",
+          "status": "passed"
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/fe013.spec.ts",
+          "name": "FE013.C04 shipping preview distinguishes missing address, unserviceable zone, and expired mock quote",
+          "status": "passed"
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/frontend.spec.ts",
+          "name": "all canonical routes render inside the real React demo application",
+          "status": "passed"
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/frontend.spec.ts",
+          "name": "all canonical routes render inside the real React demo application",
+          "status": "passed"
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 320 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 320,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 79.95758819580078,
+                  "right": 129.05523681640625,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 137.10044860839844,
+                  "right": 186.19810485839844,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 246.34375,
+                  "right": 295.44140625,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                }
+              ],
+              "gaps": [
+                8.045211791992188,
+                60.14564514160156
+              ],
+              "minimumGap": 8.045211791992188
+            },
+            {
+              "width": 320,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 72.6711196899414,
+                  "right": 114.2219009399414,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "9/9/26",
+                  "left": 124.28401184082031,
+                  "right": 165.8347930908203,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "17/9/26",
+                  "left": 172.1234893798828,
+                  "right": 221.2211456298828,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 246.34375,
+                  "right": 295.44140625,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                }
+              ],
+              "gaps": [
+                10.062110900878906,
+                6.2886962890625,
+                25.122604370117188
+              ],
+              "minimumGap": 6.2886962890625
+            },
+            {
+              "width": 320,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 89.4453125,
+                  "right": 130.99609375,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 165.671875,
+                  "right": 214.76953125,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 245.671875,
+                  "right": 294.76953125,
+                  "top": 469.25250244140625,
+                  "bottom": 488.25250244140625
+                }
+              ],
+              "gaps": [
+                34.67578125,
+                30.90234375
+              ],
+              "minimumGap": 30.90234375
+            }
+          ]
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 390 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 390,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 84.95759582519531,
+                  "right": 134.0552520751953,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 162.10044860839844,
+                  "right": 211.19810485839844,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "29/9/26",
+                  "left": 239.24331665039062,
+                  "right": 288.3409729003906,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 316.34375,
+                  "right": 365.44140625,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                }
+              ],
+              "gaps": [
+                28.045196533203125,
+                28.045211791992188,
+                28.002777099609375
+              ],
+              "minimumGap": 28.002777099609375
+            },
+            {
+              "width": 390,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 73.8001480102539,
+                  "right": 115.3509292602539,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 126.05821228027344,
+                  "right": 167.60899353027344,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "13/9/26",
+                  "left": 174.5428466796875,
+                  "right": 223.6405029296875,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "20/9/26",
+                  "left": 235.51058959960938,
+                  "right": 284.6082458496094,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 316.34375,
+                  "right": 365.44140625,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                }
+              ],
+              "gaps": [
+                10.707283020019531,
+                6.9338531494140625,
+                11.870086669921875,
+                31.735504150390625
+              ],
+              "minimumGap": 6.9338531494140625
+            },
+            {
+              "width": 390,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 96.4453125,
+                  "right": 137.99609375,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 150.4453125,
+                  "right": 191.99609375,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 200.671875,
+                  "right": 249.76953125,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "21/9/26",
+                  "left": 254.671875,
+                  "right": 303.76953125,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 308.671875,
+                  "right": 357.76953125,
+                  "top": 489.67437744140625,
+                  "bottom": 508.67437744140625
+                }
+              ],
+              "gaps": [
+                12.44921875,
+                8.67578125,
+                4.90234375,
+                4.90234375
+              ],
+              "minimumGap": 4.90234375
+            }
+          ]
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 1440 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 1440,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 339.95758056640625,
+                  "right": 389.05523681640625,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "26/9/26",
+                  "left": 408.5290222167969,
+                  "right": 457.6266784667969,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 477.1004333496094,
+                  "right": 526.1981201171875,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 545.671875,
+                  "right": 594.76953125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "29/9/26",
+                  "left": 614.2432861328125,
+                  "right": 663.3409423828125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "30/9/26",
+                  "left": 682.814697265625,
+                  "right": 731.912353515625,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 751.3861694335938,
+                  "right": 800.4838256835938,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                }
+              ],
+              "gaps": [
+                19.473785400390625,
+                19.4737548828125,
+                19.4737548828125,
+                19.4737548828125,
+                19.4737548828125,
+                19.47381591796875
+              ],
+              "minimumGap": 19.4737548828125
+            },
+            {
+              "width": 1440,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 317.187255859375,
+                  "right": 358.738037109375,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "4/9/26",
+                  "left": 362.63885498046875,
+                  "right": 405.18963623046875,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 410.0904541015625,
+                  "right": 451.6412353515625,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "11/9/26",
+                  "left": 468.2525329589844,
+                  "right": 517.3502197265625,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "15/9/26",
+                  "left": 530.18798828125,
+                  "right": 579.28564453125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "19/9/26",
+                  "left": 592.1234741210938,
+                  "right": 641.2211303710938,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "23/9/26",
+                  "left": 654.0589599609375,
+                  "right": 703.1566162109375,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 766.34375,
+                  "right": 815.44140625,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                }
+              ],
+              "gaps": [
+                3.90081787109375,
+                4.90081787109375,
+                16.611297607421875,
+                12.8377685546875,
+                12.83782958984375,
+                12.83782958984375,
+                63.1871337890625
+              ],
+              "minimumGap": 3.90081787109375
+            },
+            {
+              "width": 1440,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 357.4453125,
+                  "right": 398.99609375,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 453.4453125,
+                  "right": 494.99609375,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 545.671875,
+                  "right": 594.76953125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "21/9/26",
+                  "left": 641.671875,
+                  "right": 690.76953125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 737.671875,
+                  "right": 786.76953125,
+                  "top": 810.6900024414062,
+                  "bottom": 829.6900024414062
+                }
+              ],
+              "gaps": [
+                54.44921875,
+                50.67578125,
+                46.90234375,
+                46.90234375
+              ],
+              "minimumGap": 46.90234375
+            }
+          ]
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 320 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 320,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 78.94999694824219,
+                  "right": 129.63333129882812,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 136.0833282470703,
+                  "right": 186.76666259765625,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 245.35000610351562,
+                  "right": 296,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                }
+              ],
+              "gaps": [
+                6.4499969482421875,
+                58.583343505859375
+              ],
+              "minimumGap": 6.4499969482421875
+            },
+            {
+              "width": 320,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 71.66667175292969,
+                  "right": 114.78334045410156,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "9/9/26",
+                  "left": 123.26666259765625,
+                  "right": 166.39999389648438,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "17/9/26",
+                  "left": 171.11666870117188,
+                  "right": 221.8000030517578,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 245.35000610351562,
+                  "right": 296,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                }
+              ],
+              "gaps": [
+                8.483322143554688,
+                4.7166748046875,
+                23.550003051757812
+              ],
+              "minimumGap": 4.7166748046875
+            },
+            {
+              "width": 320,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 88.43333435058594,
+                  "right": 131.56666564941406,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 164.6666717529297,
+                  "right": 215.35000610351562,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 244.6666717529297,
+                  "right": 295.3500061035156,
+                  "top": 468.2833251953125,
+                  "bottom": 489.29998779296875
+                }
+              ],
+              "gaps": [
+                33.100006103515625,
+                29.316665649414062
+              ],
+              "minimumGap": 29.316665649414062
+            }
+          ]
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 390 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 390,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 83.94999694824219,
+                  "right": 134.63333129882812,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 161.10000610351562,
+                  "right": 211.78334045410156,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "29/9/26",
+                  "left": 238.23333740234375,
+                  "right": 288.8999938964844,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 315.33331298828125,
+                  "right": 365.99998474121094,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                }
+              ],
+              "gaps": [
+                26.4666748046875,
+                26.449996948242188,
+                26.433319091796875
+              ],
+              "minimumGap": 26.433319091796875
+            },
+            {
+              "width": 390,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 72.78334045410156,
+                  "right": 115.91667175292969,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 125.05000305175781,
+                  "right": 168.18333435058594,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "13/9/26",
+                  "left": 173.53334045410156,
+                  "right": 224.21665954589844,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "20/9/26",
+                  "left": 234.5,
+                  "right": 285.1666717529297,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 315.33331298828125,
+                  "right": 365.99998474121094,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                }
+              ],
+              "gaps": [
+                9.133331298828125,
+                5.350006103515625,
+                10.283340454101562,
+                30.166641235351562
+              ],
+              "minimumGap": 5.350006103515625
+            },
+            {
+              "width": 390,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 95.43333435058594,
+                  "right": 138.56666564941406,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 149.43333435058594,
+                  "right": 192.56666564941406,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 199.6666717529297,
+                  "right": 250.35000610351562,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "21/9/26",
+                  "left": 253.6666717529297,
+                  "right": 304.3500061035156,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 307.6499938964844,
+                  "right": 358.3333282470703,
+                  "top": 488.70001220703125,
+                  "bottom": 509.7166748046875
+                }
+              ],
+              "gaps": [
+                10.866668701171875,
+                7.100006103515625,
+                3.3166656494140625,
+                3.29998779296875
+              ],
+              "minimumGap": 3.29998779296875
+            }
+          ]
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui-marketing-chart-ticks.spec.ts",
+          "name": "R53 date labels fit at 1440 CSS px without losing chart endpoints or table rows",
+          "status": "passed",
+          "measurements": [
+            {
+              "width": 1440,
+              "fromDate": "2026-09-25",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "25/9/26",
+                  "left": 338.933349609375,
+                  "right": 389.6333465576172,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "26/9/26",
+                  "left": 407.5,
+                  "right": 458.1999969482422,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "27/9/26",
+                  "left": 476.1000061035156,
+                  "right": 526.7666625976562,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 544.6500244140625,
+                  "right": 595.3333587646484,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "29/9/26",
+                  "left": 613.2333374023438,
+                  "right": 663.8999938964844,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "30/9/26",
+                  "left": 681.816650390625,
+                  "right": 732.4999847412109,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 750.36669921875,
+                  "right": 801.0500335693359,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                }
+              ],
+              "gaps": [
+                17.866653442382812,
+                17.900009155273438,
+                17.88336181640625,
+                17.899978637695312,
+                17.916656494140625,
+                17.866714477539062
+              ],
+              "minimumGap": 17.866653442382812
+            },
+            {
+              "width": 1440,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "day",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 316.183349609375,
+                  "right": 359.3166809082031,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "4/9/26",
+                  "left": 362.6166687011719,
+                  "right": 405.75,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 409.066650390625,
+                  "right": 452.1999816894531,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "11/9/26",
+                  "left": 467.25,
+                  "right": 517.9333343505859,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "15/9/26",
+                  "left": 529.1666870117188,
+                  "right": 579.8500213623047,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "19/9/26",
+                  "left": 591.11669921875,
+                  "right": 641.7833709716797,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "23/9/26",
+                  "left": 653.0333251953125,
+                  "right": 703.7166442871094,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "1/10/26",
+                  "left": 765.3333129882812,
+                  "right": 815.9999847412109,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                }
+              ],
+              "gaps": [
+                3.29998779296875,
+                3.316650390625,
+                15.050018310546875,
+                11.233352661132812,
+                11.266677856445312,
+                11.249954223632812,
+                61.616668701171875
+              ],
+              "minimumGap": 3.29998779296875
+            },
+            {
+              "width": 1440,
+              "fromDate": "2026-09-01",
+              "toDate": "2026-10-01",
+              "bucket": "week",
+              "labels": [
+                {
+                  "text": "1/9/26",
+                  "left": 356.433349609375,
+                  "right": 399.5666809082031,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "7/9/26",
+                  "left": 452.433349609375,
+                  "right": 495.5666809082031,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "14/9/26",
+                  "left": 544.6500244140625,
+                  "right": 595.3333587646484,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "21/9/26",
+                  "left": 640.6500244140625,
+                  "right": 691.3333587646484,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                },
+                {
+                  "text": "28/9/26",
+                  "left": 736.6500244140625,
+                  "right": 787.3333587646484,
+                  "top": 509.7166748046875,
+                  "bottom": 530.7333526611328
+                }
+              ],
+              "gaps": [
+                52.866668701171875,
+                49.083343505859375,
+                45.31666564941406,
+                45.31666564941406
+              ],
+              "minimumGap": 45.31666564941406
+            }
+          ]
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui-table-reflow.spec.ts",
+          "name": "trial balance keeps keyboard-focused amounts clear of the pinned column at 320px",
+          "status": "passed"
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui-table-reflow.spec.ts",
+          "name": "trial balance keeps keyboard-focused amounts clear of the pinned column at 390px",
+          "status": "passed"
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui-table-reflow.spec.ts",
+          "name": "trial balance keeps keyboard-focused amounts clear of the pinned column at 320px",
+          "status": "passed"
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui-table-reflow.spec.ts",
+          "name": "trial balance keeps keyboard-focused amounts clear of the pinned column at 390px",
+          "status": "passed"
+        },
+        {
+          "browser": "chromium",
+          "file": "tests/ui61-consistency.spec.ts",
+          "name": "UI61 R49 keeps the bank empty action usable with compact spacing",
+          "status": "passed"
+        },
+        {
+          "browser": "firefox",
+          "file": "tests/ui61-consistency.spec.ts",
+          "name": "UI61 R49 keeps the bank empty action usable with compact spacing",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "hosted": {
+    "workflowRun": 47551865076,
+    "attempts": [
+      {
+        "run": {
+          "id": 47551865076,
+          "head_sha": "10671e37b9b6b97fb38dadf5d6a851f0961a30f1",
+          "event": "push",
+          "head_branch": "main",
+          "run_attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47551865076",
+          "run_started_at": "2026-12-05T18:08:00Z",
+          "updated_at": "2026-12-05T18:19:08Z"
+        },
+        "jobs": [
+          {
+            "id": 145773160364,
+            "name": "verify (source and build)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160524,
+            "name": "e2e (firefox 9-of-9)",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 145773160607,
+            "name": "build (browser artifacts)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160672,
+            "name": "e2e (chromium 1-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160674,
+            "name": "e2e (chromium 8-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160680,
+            "name": "e2e (firefox 5-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160698,
+            "name": "e2e (firefox 7-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160718,
+            "name": "e2e (firefox 6-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160738,
+            "name": "e2e (chromium 3-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160745,
+            "name": "e2e (firefox 3-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160766,
+            "name": "e2e (chromium 9-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160772,
+            "name": "e2e (firefox 8-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160811,
+            "name": "e2e (firefox 4-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160819,
+            "name": "e2e (chromium 4-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160821,
+            "name": "e2e (firefox 2-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160827,
+            "name": "e2e (chromium 2-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160830,
+            "name": "e2e (firefox 1-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160846,
+            "name": "e2e (chromium 7-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160858,
+            "name": "e2e (chromium 5-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773160883,
+            "name": "e2e (chromium 6-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145773544100,
+            "name": "built demo (both engines)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776560842,
+            "name": "e2e (chromium all)",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 145776603218,
+            "name": "gate frontend (success only)",
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ],
+        "browserShards": {
+          "chromium": {
+            "passed": 9,
+            "total": 9
+          },
+          "firefox": {
+            "passed": 8,
+            "total": 9
+          }
+        }
+      },
+      {
+        "run": {
+          "id": 47551865076,
+          "head_sha": "10671e37b9b6b97fb38dadf5d6a851f0961a30f1",
+          "event": "push",
+          "head_branch": "main",
+          "run_attempt": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47551865076",
+          "run_started_at": "2026-12-05T18:19:56Z",
+          "updated_at": "2026-12-05T18:35:10Z"
+        },
+        "jobs": [
+          {
+            "id": 145776898371,
+            "name": "verify (source and build)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898575,
+            "name": "build (browser artifacts)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898652,
+            "name": "e2e (firefox 3-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898830,
+            "name": "e2e (firefox 7-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898834,
+            "name": "e2e (chromium 9-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898841,
+            "name": "e2e (chromium 8-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898849,
+            "name": "e2e (firefox 6-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898870,
+            "name": "e2e (firefox 5-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898877,
+            "name": "e2e (firefox 1-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898888,
+            "name": "e2e (firefox 2-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898897,
+            "name": "e2e (firefox 9-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898931,
+            "name": "e2e (chromium 1-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898947,
+            "name": "e2e (chromium 6-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898965,
+            "name": "e2e (chromium 7-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776898987,
+            "name": "e2e (chromium 5-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776899015,
+            "name": "e2e (firefox 4-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776899025,
+            "name": "e2e (chromium 2-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776899028,
+            "name": "e2e (chromium 3-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776899046,
+            "name": "e2e (firefox 8-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145776899065,
+            "name": "e2e (chromium 4-of-9)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145777277395,
+            "name": "built demo (both engines)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145781596980,
+            "name": "e2e (chromium all)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 145781676879,
+            "name": "gate frontend (success only)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "browserShards": {
+          "chromium": {
+            "passed": 9,
+            "total": 9
+          },
+          "firefox": {
+            "passed": 9,
+            "total": 9
+          }
+        }
+      }
+    ],
+    "firstAttemptFailure": {
+      "jobId": 145773160524,
+      "case": "FE013.C04 shipping preview distinguishes missing address, unserviceable zone, and expired mock quote",
+      "observation": "Firefox timed out waiting for the shipping heading. The same SHA passed on a full rerun. No FE013 source change was made between attempts."
+    }
+  }
+}
