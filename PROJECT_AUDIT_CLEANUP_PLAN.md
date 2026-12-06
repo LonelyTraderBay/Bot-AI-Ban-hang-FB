@@ -1,5 +1,7 @@
 # Kế hoạch kiểm tra và dọn dẹp BotSales AI
 
+Các số đo trong kế hoạch gắn với từng lượt audit ghi ngày và SHA. Xem [danh mục tài liệu](docs/DANH_MUC_TAI_LIEU.md) để đối chiếu trạng thái FE, BE và Kit trên bản mới.
+
 Phiên bản 1.63 · 25/11/2026 · Kế hoạch thực thi và theo dõi audit
 
 Mốc đối chiếu là `main` tại `292d4bd4115820d23c27f97a7fa1b2ff124ec061`. Kế hoạch áp dụng cho [Frontend](BotSalesAI_Frontend/AGENTS.md), [Backend](BotSalesAI_Backend/AGENTS.md), [đặc tả và generator](botsales-kit/AGENTS.md), CI và các tệp phát sinh trong checkout. Tiến độ BE-22, BE-23 và BE-24 tiếp tục được quản lý trong [BACKEND_PLAN.md](BotSalesAI_Backend/BACKEND_PLAN.md).
