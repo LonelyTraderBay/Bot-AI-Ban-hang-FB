@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T09:58:14.231Z",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "baselineHead": "5828c52f02f99ca95a853ad38286a0de4b2d660b",
+  "sourcePath": "BotSalesAI_Frontend/tests/fe013.spec.ts",
+  "sourceSha256": "2b22870408cb4c7d5a8d1f02ba2d004a5cb139147108b4588d264133ef211394",
+  "hostedFailure": {
+    "attempt": 1,
+    "job": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47634049593/job/146032929717",
+    "cause": "The heading expectation reached its 5000 ms limit after navigation while the demo shell and lazy Fulfillment page were starting.",
+    "observation": "The shipment list GET returned 200 and the intended heading and preview action were present in the final Playwright snapshot.",
+    "artifactSha256": "ca316a0a299ee01b96db8d324a4d5aa6dbc86626c49872943fc0e17f04086ec8"
+  },
+  "local": {
+    "runtime": "Windows Playwright, built React demo with synthetic MSW",
+    "command": "BOTSALES_E2E_RUNTIME=preview node node_modules/@playwright/test/cli.js test tests/fe013.spec.ts --project=chromium --project=firefox --reporter=line,json",
+    "nodeVersion": "v24.22.0",
+    "result": {
+      "expected": 8,
+      "chromium": 4,
+      "firefox": 4,
+      "unexpected": 0
+    },
+    "reportSha256": "5d455c24c94c37ccdaa51b3ae83716f5c89a1b85647f9f5fd54ae3ffcaec3994"
+  },
+  "delayedSession": {
+    "method": "Delay GET /api/v2/session by 6200 ms using a browser init script; preserve the actual MSW response.",
+    "before": [
+      {
+        "browser": "chromium",
+        "result": "failed"
+      },
+      {
+        "browser": "firefox",
+        "result": "failed"
+      }
+    ],
+    "after": [
+      {
+        "browser": "chromium",
+        "result": "passed"
+      },
+      {
+        "browser": "firefox",
+        "result": "passed"
+      }
+    ],
+    "reportSha256": {
+      "baseline": "6fb587e3a1c8efbde3097f3e115066bc816944d2cc7f2d826f829ca455a3b171",
+      "fix": "62ee1569c98605580cb9f090d50cd30be4f2d53f1a1cf38b8654d52e7f05a32e"
+    }
+  }
+}
