@@ -1,0 +1,293 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkRepository } from './check-repository-hygiene.mjs';
+
+const frontend = 'BotSalesAI_Frontend';
+const backend = 'BotSalesAI_Backend';
+const kit = 'botsales-kit';
+const stateLabels = {
+    committed: 'đã commit',
+    staged: 'đã stage',
+    unstaged: 'chưa stage',
+    untracked: 'chưa được theo dõi',
+};
+const noExternalDiff = ['--no-ext-diff', '--no-textconv', '--no-renames'];
+
+function git(root, args) {
+    return execFileSync('git', args, {
+        cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
+    });
+}
+
+export function parseArguments(args) {
+    const options = { base: 'origin/main', plan: false, help: false };
+    for (let index = 0; index < args.length; index++) {
+        const arg = args[index];
+        if (arg === '--plan') options.plan = true;
+        else if (arg === '--help' || arg === '-h') options.help = true;
+        else if (arg === '--base') {
+            const ref = args[++index];
+            if (!ref || ref.startsWith('-')) throw new Error('--base cần một ref hoặc SHA Git.');
+            options.base = ref;
+        } else throw new Error('Tham số không hợp lệ ' + JSON.stringify(arg));
+    }
+    return options;
+}
+
+export function classifyPath(file) {
+    if (/(^|\/)(evidence|frontend-evidence|backend-evidence)(\/|$)/.test(file)) return 'Bằng chứng';
+    if (/\.mdx?$/i.test(file)) return 'Tài liệu';
+    if (file.startsWith(kit + '/contracts/') || file.startsWith(kit + '/fixtures/')) return 'Hợp đồng dùng chung';
+    if (file.startsWith(frontend + '/')) return 'Frontend';
+    if (file.startsWith(backend + '/')) return 'Backend';
+    if (file.startsWith(kit + '/')) return 'Kit';
+    if (/^(\.github|scripts)\//.test(file) || ['.gitattributes', '.gitignore', '.editorconfig'].includes(file)) {
+        return 'CI và công cụ repo';
+    }
+    return 'Khác';
+}
+
+export function collectChanges(root, baseRef) {
+    const head = git(root, ['rev-parse', '--verify', 'HEAD^{commit}']).trim();
+    let base;
+    try {
+        base = git(root, ['rev-parse', '--verify', '--end-of-options', baseRef + '^{commit}']).trim();
+    } catch {
+        throw new Error('Không tìm thấy mốc Git ' + JSON.stringify(baseRef) + '. Cập nhật ref hoặc truyền --base REF.');
+    }
+    let mergeBase;
+    try {
+        mergeBase = git(root, ['merge-base', base, head]).trim();
+    } catch {
+        throw new Error('HEAD và ' + JSON.stringify(baseRef) + ' chưa có tổ tiên chung trong checkout này.');
+    }
+
+    const diff = ['diff', '--name-only', '-z', ...noExternalDiff];
+    const sources = {
+        committed: [...diff, mergeBase, head, '--'],
+        staged: [...diff, '--cached', head, '--'],
+        unstaged: [...diff, '--'],
+        untracked: ['ls-files', '--others', '--exclude-standard', '-z'],
+    };
+    const statesByFile = new Map();
+    for (const [state, args] of Object.entries(sources)) {
+        for (const file of git(root, args).split('\0').filter(Boolean)) {
+            if (!statesByFile.has(file)) statesByFile.set(file, []);
+            statesByFile.get(file).push(state);
+        }
+    }
+    const changes = [...statesByFile].sort(([left], [right]) => left.localeCompare(right))
+        .map(([file, states]) => ({ file, states, category: classifyPath(file) }));
+    return { baseRef, base, head, mergeBase, changes };
+}
+
+function npmCheck(workspace, script, requires = []) {
+    return {
+        id: (workspace === frontend ? 'frontend:' : 'backend:') + script,
+        tool: 'npm', cwd: workspace, args: ['run', script], requires,
+    };
+}
+
+function nodeCheck(id, cwd, args, requires = [], browser = false) {
+    return { id, tool: 'node', cwd, args, requires, browser };
+}
+
+function playwrightPath(file) {
+    // Playwright matches absolute paths. Anchor the literal suffix on both platforms.
+    return file.split('/').map(segment => segment.replace(/[.*+?^$|()[\]{}]/g, '\\$&'))
+        .join('[/\\\\]') + '$';
+}
+
+export function buildPlan(changeSet, { fileExists = () => true } = {}) {
+    const { changes, mergeBase, head } = changeSet;
+    const hasCategory = category => changes.some(change => change.category === category);
+    const files = changes.map(change => change.file);
+    const hasFrontend = hasCategory('Frontend') || files.includes('.github/workflows/frontend.yml');
+    const hasSharedContract = hasCategory('Hợp đồng dùng chung');
+    const hasBackend = hasCategory('Backend') || hasSharedContract || files.includes('.github/workflows/backend.yml');
+    const hasKit = hasCategory('Kit') || hasSharedContract;
+    const checks = [
+        { id: 'git:committed', tool: 'git', args: ['diff', '--check', ...noExternalDiff, mergeBase, head, '--'] },
+        { id: 'git:staged', tool: 'git', args: ['diff', '--check', ...noExternalDiff, '--cached', head, '--'] },
+        { id: 'git:unstaged', tool: 'git', args: ['diff', '--check', ...noExternalDiff, '--'] },
+        { id: 'repository:hygiene', tool: 'hygiene' },
+        { id: 'evidence:checksum', tool: 'evidence' },
+    ];
+
+    if (hasCategory('CI và công cụ repo')) {
+        const tests = [...new Set([
+            'check-repository-hygiene', 'require-success', 'pre-push-check', 'pre-push-evidence',
+        ].map(name => '.github/scripts/' + name + '.test.mjs').concat(
+            files.filter(file => file.startsWith('.github/scripts/') && file.endsWith('.test.mjs')),
+        ))].filter(fileExists);
+        checks.push(nodeCheck('repository:tests', '.', ['--test', ...tests]));
+    }
+    if (hasKit) checks.push(nodeCheck('kit:plan', '.', ['botsales-kit/scripts/progress.mjs', 'validate']));
+    if (hasFrontend || hasSharedContract || files.some(file => file.startsWith(kit + '/design/'))) {
+        checks.push(npmCheck(frontend, 'generate:check'));
+    }
+    if (hasFrontend) {
+        checks.push(...['lint', 'typecheck', 'test'].map(script => npmCheck(frontend, script)));
+        const survivingTests = files.filter(file => file.startsWith(frontend + '/tests/') && fileExists(file))
+            .map(file => file.slice(frontend.length + 1));
+        const nodeTests = survivingTests.filter(file => file.endsWith('.test.mjs'));
+        if (nodeTests.length) checks.push(nodeCheck('frontend:node-tests', frontend, ['--test', ...nodeTests]));
+
+        const builtSpecName = '/built-demo-regression.spec.ts';
+        const browserSpecs = survivingTests.filter(file => file.endsWith('.spec.ts') && !file.endsWith(builtSpecName));
+        const builtSpec = survivingTests.some(file => file.endsWith(builtSpecName));
+        const browserArgs = ['node_modules/@playwright/test/cli.js', 'test', '--forbid-only', '--retries=0'];
+        if (browserSpecs.length || builtSpec) {
+            checks.push(npmCheck(frontend, 'build:demo', ['frontend:generate:check']));
+        }
+        if (browserSpecs.length) {
+            checks.push(nodeCheck('frontend:playwright', frontend, [...browserArgs, ...browserSpecs.map(playwrightPath)],
+                ['frontend:build:demo'], true));
+        } else if (files.includes(frontend + '/playwright.config.ts')) {
+            checks.push(nodeCheck('frontend:playwright:list', frontend, [...browserArgs, '--list'], [], true));
+        }
+        if (builtSpec) {
+            checks.push(nodeCheck('frontend:playwright:built-demo', frontend,
+                [...browserArgs, '--config', 'playwright.built-demo.config.ts'], ['frontend:build:demo'], true));
+        } else if (files.includes(frontend + '/playwright.built-demo.config.ts')) {
+            checks.push(nodeCheck('frontend:playwright:built-demo:list', frontend,
+                [...browserArgs, '--config', 'playwright.built-demo.config.ts', '--list'], [], true));
+        }
+    }
+    if (hasBackend) {
+        checks.push(npmCheck(backend, 'lint'), npmCheck(backend, 'build'), npmCheck(backend, 'test', ['backend:build']));
+    }
+    return checks;
+}
+
+export function runChecks(checks, run, log = console.log) {
+    const passed = [];
+    const failed = [];
+    const skipped = [];
+    for (const check of checks) {
+        const unavailable = (check.requires ?? []).filter(id => !passed.includes(id));
+        if (unavailable.length) {
+            log('Bỏ qua ' + check.id + ' vì chưa đạt ' + unavailable.join(', '));
+            skipped.push(check.id);
+            continue;
+        }
+        log('Đang chạy ' + check.id);
+        try {
+            if (run(check)) passed.push(check.id);
+            else failed.push(check.id);
+        } catch (error) {
+            log(check.id + ' lỗi ' + error.message);
+            failed.push(check.id);
+        }
+    }
+    return { passed, failed, skipped };
+}
+
+function describeCheck(check) {
+    return check.tool === 'hygiene' || check.tool === 'evidence'
+        ? check.id
+        : check.id + ' (' + (check.cwd ?? '.') + ') ' + check.tool + ' ' + check.args.map(arg => JSON.stringify(arg)).join(' ');
+}
+
+function reportPlan(changeSet, checks) {
+    console.log('Mốc ' + changeSet.baseRef + ' tại ' + changeSet.base);
+    console.log('Merge base ' + changeSet.mergeBase + ', HEAD ' + changeSet.head);
+    const count = Object.keys(stateLabels).map(state =>
+        stateLabels[state] + ' ' + changeSet.changes.filter(change => change.states.includes(state)).length);
+    console.log(changeSet.changes.length + ' đường dẫn thay đổi (' + count.join(', ') + ')');
+    for (const change of changeSet.changes) {
+        console.log('  [' + change.category + '] ' + JSON.stringify(change.file) + ' (' +
+            change.states.map(state => stateLabels[state]).join(', ') + ')');
+    }
+    const isDirty = changeSet.changes.some(change => change.states.some(state => state !== 'committed'));
+    console.log(isDirty ? 'Phạm vi kiểm thử là working tree hiện tại, gồm các thay đổi local.'
+        : 'Phạm vi kiểm thử là checkout sạch hiện tại của HEAD.');
+    console.log('Bộ kiểm đã chọn');
+    for (const check of checks) console.log('  ' + describeCheck(check));
+}
+
+function spawnCheck(check, root, env) {
+    let executable = check.tool === 'node' ? process.execPath : check.tool;
+    let args = check.args;
+    if (check.tool === 'npm') {
+        if (process.env.npm_execpath && existsSync(process.env.npm_execpath)) {
+            executable = process.execPath;
+            args = [process.env.npm_execpath, ...check.args];
+        } else if (process.platform === 'win32') {
+            // npm.cmd needs cmd.exe. buildPlan supplies only fixed script names here.
+            executable = process.env.ComSpec || 'cmd.exe';
+            args = ['/d', '/s', '/c', 'npm.cmd ' + check.args.join(' ')];
+        }
+    }
+    const result = spawnSync(executable, args, {
+        cwd: path.resolve(root, check.cwd ?? '.'),
+        stdio: 'inherit', windowsHide: true, env,
+    });
+    if (result.error) throw result.error;
+    if (result.status !== 0) console.error(check.id + ' kết thúc với ' + (result.status ?? result.signal));
+    return result.status === 0;
+}
+
+async function main() {
+    const options = parseArguments(process.argv.slice(2));
+    if (options.help) {
+        console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan]');
+        console.log('--base REF   Mốc Git để tính merge base, mặc định origin/main đã có trên máy.');
+        console.log('--plan       Chỉ xem tệp và bộ kiểm sẽ chạy.');
+        return;
+    }
+    const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).trim();
+    const changeSet = collectChanges(root, options.base);
+    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)) });
+    reportPlan(changeSet, plan);
+    if (options.plan) {
+        console.log('Chế độ báo cáo, chưa chạy kiểm tra.');
+        return;
+    }
+
+    const { checkEvidence } = await import('./pre-push-evidence.mjs');
+    let artifactRoot;
+    const run = check => {
+        if (check.tool === 'hygiene') {
+            const result = checkRepository(root);
+            console.log(result.trackedPaths + ' đường dẫn trong Git index, ' + result.violations.length + ' vi phạm.');
+            for (const issue of result.violations) {
+                console.error(issue.rule + ' ' + JSON.stringify(issue.path) + ' ' + issue.detail);
+            }
+            return result.violations.length === 0;
+        }
+        if (check.tool === 'evidence') {
+            const result = checkEvidence(root);
+            console.log(result.checked + ' hồ sơ đã kiểm, ' + result.issues.length + ' vấn đề.');
+            for (const issue of result.issues) console.error(issue);
+            return result.issues.length === 0;
+        }
+        if (check.browser && !artifactRoot) {
+            artifactRoot = mkdtempSync(path.join(os.tmpdir(), 'botsales-pre-push-'));
+            console.log('Thư mục kết quả Playwright ' + artifactRoot);
+        }
+        const env = { ...process.env };
+        if (check.browser) {
+            env.BOTSALES_ARTIFACT_ROOT = artifactRoot;
+            env.BOTSALES_E2E_RUNTIME = 'preview';
+        }
+        if (check.browser || check.id === 'frontend:build:demo') env.VITE_E2E_MOCK_CONTROL = '1';
+        return spawnCheck(check, root, env);
+    };
+    const result = runChecks(plan, run);
+    console.log('Kết quả kiểm cục bộ ' + result.passed.length + ' đạt, ' +
+        result.failed.length + ' lỗi, ' + result.skipped.length + ' bỏ qua. CI đầy đủ chạy trên PR và main.');
+    if (result.failed.length || result.skipped.length) process.exitCode = 1;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    try {
+        await main();
+    } catch (error) {
+        console.error('Lỗi kiểm trước push ' + error.message);
+        process.exitCode = 1;
+    }
+}
