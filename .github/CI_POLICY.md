@@ -50,6 +50,9 @@ Mọi thay đổi vào main đi qua PR. Branch protection yêu cầu các gate m
 ## Kiểm chứng và giới hạn
 
 - Regression local/Ubuntu/Windows: `node --test .github/scripts/check-repository-hygiene.test.mjs .github/scripts/require-success.test.mjs`.
+- Trên Ubuntu và Windows, `repository-hygiene` kiểm thêm API, bản phân phối token, quy tắc Universal và các trường hợp sai lệch biên nhận bằng `node --test .github/scripts/document-sources.test.mjs .github/scripts/check-document-links.test.mjs .github/scripts/pre-push-evidence.test.mjs`. Kiểm cấu trúc FE bằng `node botsales-kit/scripts/progress.mjs validate`.
+- Từ gốc repo, `node .github/scripts/check-document-links.mjs` kiểm đường dẫn nội bộ trong Markdown một dòng theo danh sách tệp trong Git index. Khi chạy local, đích mới cần có trong index. Bỏ qua nguồn trong kho bằng chứng và thư mục reference, URL ngoài repo và tên mục sau dấu `#`.
+- Kiểm Kit bằng `python -B botsales-kit/scripts/test_release_sync.py` và chạy `generate-theme.py`, `prototype/build.py`, `sync-release.py` của Kit với `--check`. Kiểm phát hành đầy đủ dùng chín hợp đồng lịch sử theo [UPGRADE](../botsales-kit/UPGRADE.md) khi có bản gốc cục bộ. CI không tự tải bản lưu này.
 - Regression kiểm `skipped/neutral` tại từng producer, kể cả trường hợp `needs` gộp báo success; kiểm inventory và lỗi API; kiểm hai workflow giữ `always()` và quyền đọc.
 - S17 theo dõi workflow frontend. Cập nhật evidence bằng owning refresh với log, exit code và source hash thực; không sửa hash bằng tay để né validator.
 - Hosted CI phải được kiểm theo SHA/run/event/attempt, gồm kết luận hai gate và bằng chứng browser. CI hoặc kiểm chứng âm cố ý thất bại phải được ghi riêng, không gộp thành kết quả CI sản phẩm.

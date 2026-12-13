@@ -27,6 +27,8 @@ AI tự khảo sát, dùng kế hoạch Frontend trong phạm vi đã giao và c
 
 ## Kiểm tra bộ giao này
 
+Các công cụ bên dưới có thể ghi kết quả vào `evidence/` hoặc `prototype/evidence/`. Chạy nhóm này trên bản sao riêng để giữ nguyên bằng chứng lịch sử. Để kiểm tại chỗ, dùng nhóm lệnh chỉ đọc trong [UPGRADE](UPGRADE.md).
+
 Node: `node scripts/validate-kit.mjs`, `node scripts/progress.mjs validate`, `node prototype/test_domain_v2.cjs`. Python tùy chọn: `python scripts/validate_contracts.py`, `python scripts/test_progress.py`, `python prototype/test_browser_v2.py`. Bổ sung kiểm giao diện: `python scripts/generate-theme.py --check`, `python scripts/validate-theme.py`, `python prototype/test_visual.py`. Các bằng chứng tại evidence/ và prototype/evidence/ chỉ có scope tài liệu/công cụ/demo, không phải sản phẩm thật.
 
 Bản 1.1 nén nằm trong reference/ chỉ làm lịch sử. Các core SC-* đã được chuyển v2 trong fixtures/core-acceptance-scenarios.json; file reference cũ không là expectation hiện hành. Quy tắc code và dark-only QA-* giữ dưới governance/, chưa phải lint/CI đã cấu hình trên repo mục tiêu.
@@ -48,6 +50,11 @@ python prototype/build.py
 node scripts/progress.mjs report
 python scripts/generate-theme.py --check
 python scripts/sync-release.py --check
-python scripts/validate-release.py
+python prototype/build.py --check
+python scripts/test_release_sync.py
+python scripts/validate-release.py --no-write --historical-contracts "$KIT_21_CONTRACTS"
+python scripts/test_release.py --no-write --historical-contracts "$KIT_21_CONTRACTS"
 ```
+Đặt `KIT_21_CONTRACTS` trỏ đến thư mục hợp đồng gốc theo [UPGRADE](UPGRADE.md).
+
 `validate-release.py --distribution` thêm kiểm tracker 0% dành riêng cho ZIP mới; không dùng cờ đó trên repo đã làm dở. Lượt kiểm gói không cộng điểm sản phẩm. Xem evidence/DELIVERY_REPORT_VI.md cho kết quả chạy cụ thể.

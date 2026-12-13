@@ -1,0 +1,87 @@
+{
+  "taskId": "FE027",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T16:32:07.804Z",
+  "sourceRevision": "6a8879cd2738aa0752e06de44130e3ba5eca4139",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE027/S05-pr54-revalidation-20261203.json",
+    "sha256": "8401854d639c18a34186f681b6b511db81ddbf60f1304fa5b4b1194cd0b838fc"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "README.md",
+    "docs/FRONTEND_SCOPE.md",
+    "docs/KNOWN_GAPS.md",
+    "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md"
+  ],
+  "expected": "Báo cáo UAT phân biệt executed tests với owner acceptance pending; frontend mock đủ là phạm vi đã duyệt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Báo cáo có kết quả kiểm tự động demo trên hai trình duyệt và giới hạn phạm vi. Không ghi người dùng đã chấp thuận hoặc kết luận UAT thật từ các phép kiểm này.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Frontend React, MSW. Demo tĩnh và bản kiểm tương tác được dựng riêng. Xem lệnh cùng phạm vi từng lượt trong nhật ký chung.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Đối chiếu tài liệu và chạy lại các kiểm tra liên quan trên Windows với dữ liệu mô phỏng. Chưa xác minh CI GitHub, API thật, thiết bị thật hoặc nghiệm thu người dùng. Giữ phạm vi của các lần đo lịch sử.",
+  "logFile": "execution/frontend-evidence/FE001/verification-docs-20261213.json",
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bc51f6405818c9ebf8ed8fd231656b1da1ff7d3fc45b55a5ce11ff5b146727bf"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "e1b076250c67ead3e0ba1cb662281c8417fdb3febeab5acef49f7564cbb34d47"
+    },
+    {
+      "path": "tests/browser-runtime-identity.spec.ts",
+      "sha256": "cd6e58440c917a42aa5bd8639a38a9e68daebc3ee4e5021f1591b2d65af2e9af"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    }
+  ],
+  "sourceSnapshotSha256": "e0009a9acb6a12f097230661c27533d42bff04ba2601b4f1eff5b0a470ca59ad",
+  "logSha256": "347812b7bfc30a08b1b9d1f6b4fedebb0b7847f6ea42691dfaef32d9dd83a272"
+}

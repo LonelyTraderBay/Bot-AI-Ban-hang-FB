@@ -1,5 +1,7 @@
 # Bàn giao Frontend — cập nhật 08/10/2026
 
+> Bản lưu tháng 10/2026. Các nhãn “hiện hành” bên dưới chỉ áp dụng tại ngày ghi. Xem [UI §16.6](../../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và chạy `node botsales-kit/scripts/progress.mjs status` từ gốc repo để kiểm tra trạng thái hiện tại.
+
 <!-- CORRECTIONS_CURRENT -->
 ## Kết quả hiện hành — component A01–A07 sau F01–F09 và Toolbar/Shell
 

@@ -2,14 +2,13 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateUiEvidence } from '../../BotSalesAI_Frontend/scripts/validate-ui-evidence.mjs';
+import { planningCarry } from '../../botsales-kit/scripts/planning-fingerprints.mjs';
 
 const frontendDirectory = 'BotSalesAI_Frontend';
 const kitDirectory = 'botsales-kit';
 const activeUiEvidence = 'evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json';
 const activePlan = 'execution/frontend-plan.json';
 const activeLedger = 'execution/frontend-progress.json';
-const migrationPath = 'execution/frontend-plan-migrations/FEPLAN-004.json';
-const carriedPaths = new Set([activePlan, 'execution/FRONTEND_PLAN_GUIDE.md', 'scripts/progress.mjs']);
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const isHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -56,21 +55,6 @@ function checkHash(issues, label, expected, actual) {
     else if (actual !== expected) issues.push(label + ': Lệch SHA-256. Đã ghi ' + expected + ', hiện tại ' + actual + '.');
 }
 
-function readCarryForward(kit, ledger, issues) {
-    const applied = ledger.migrations?.find(entry => entry?.id === 'FEPLAN-004');
-    if (!applied) return {};
-    return reportFailure(issues, kitDirectory + '/' + migrationPath, () => {
-        if (applied.path !== migrationPath || applied.toPlanSha256 !== ledger.planSha256) {
-            throw new Error('FEPLAN-004 không khớp kế hoạch đã đăng ký.');
-        }
-        const bytes = fs.readFileSync(regularFile(kit, migrationPath));
-        if (sha256(bytes) !== applied.sha256) throw new Error('Lệch SHA-256 của migration đã đăng ký.');
-        const { planningFingerprints } = parseObject(bytes);
-        if (!isObject(planningFingerprints)) throw new Error('Thiếu planningFingerprints.');
-        return planningFingerprints;
-    }) ?? {};
-}
-
 function checkReceipt({ kit, frontend, step, checkpoint, issues, carry, getHash }) {
     const registered = step.evidence;
     const label = checkpoint + ' (' + (registered?.path ?? 'chưa đăng ký hồ sơ') + ')';
@@ -107,10 +91,7 @@ function checkReceipt({ kit, frontend, step, checkpoint, issues, carry, getHash 
                 const shared = source.path.startsWith(sharedPrefix);
                 const relative = shared ? source.path.slice(sharedPrefix.length) : source.path;
                 const actual = getHash(shared ? kit : frontend, relative);
-                // Mirror the applied FEPLAN-004 exception for original receipt bytes only.
-                const transition = shared && carriedPaths.has(relative) ? carry[relative] : undefined;
-                const carried = receiptHash === registered.sha256
-                    && transition?.before === source.sha256 && transition?.after === actual;
+                const carried = shared && receiptHash === registered.sha256 && carry?.(relative, source.sha256, actual);
                 if (!carried) checkHash(issues, sourceLabel, source.sha256, actual);
             });
         }
@@ -209,7 +190,8 @@ export function checkEvidence(root) {
             return { expected: plannedSteps(plan), matches: ledger.planSha256 === actual };
         });
         if (planCheck) checkLedgerKeys(issues, ledgerLabel, planCheck.expected, ledger.tasks);
-        const carry = planCheck?.matches ? readCarryForward(kit, ledger, issues) : {};
+        const carry = planCheck?.matches ? reportFailure(issues, ledgerLabel, () =>
+            planningCarry(ledger, name => fs.readFileSync(regularFile(kit, name)))) : undefined;
         const hashes = new Map();
         const getHash = (base, relative) => {
             const file = regularFile(base, relative);

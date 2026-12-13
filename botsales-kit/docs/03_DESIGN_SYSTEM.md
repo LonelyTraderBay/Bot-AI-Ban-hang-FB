@@ -11,7 +11,7 @@ Nguồn phiên bản: `release.json`; quyết định màu: `design/decision.jso
 
 `design/tokens.json` là nguồn chuẩn. Màu dùng semantic role, không trỏ hex trong module. `tokens.css` là bản sinh; theme MUI phải map từ token, không tạo palette riêng. Bản PDF tài liệu có nền sáng để đọc/in, không thay đổi yêu cầu dark của sản phẩm.
 
-Trong Frontend hiện hành, quy định runtime/layout duy nhất là [FRONTEND_SPACING_STANDARD](../../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md), còn API/owner ở [shared catalog](../../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md). Các giá trị baseline trong đặc tả full-product này không tạo spacing workflow hoặc consumer override thứ hai. Hash tại ADR-VIS-021 là snapshot palette 2.1; [extension record](../execution/frontend-token-extension-record.json) đối chiếu 24 leaf non-palette đã có trong source, giữ nguyên mọi leaf được duyệt và toàn bộ màu.
+Trong Frontend hiện hành, quy định runtime/layout duy nhất là [FRONTEND_SPACING_STANDARD](../../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md), còn API/owner ở [shared catalog](../../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md). Các giá trị baseline trong đặc tả full-product này không tạo spacing workflow hoặc consumer override thứ hai. ADR-VIS-021 lưu mã băm của bộ token 2.1 đã duyệt. [Hồ sơ mở rộng Frontend](../execution/frontend-token-extension-record.json) ghi 30 khóa mới ngoài bảng màu và một thay đổi ở `layout.sidebarCompact` từ 72 xuống 64 px. Toàn bộ màu được giữ nguyên.
 
 ## 2. Tokens cơ sở
 
@@ -41,7 +41,7 @@ Typography dùng system sans-serif hỗ trợ tiếng Việt; không đưa file 
 
 ## 3. Layout và responsive
 
-Desktop ≥1280: sidebar 240 px, topbar 64 px, content padding 24 px. Tablet 768–1279: sidebar compact 72 px hoặc drawer; không ép inbox ba cột nhỏ. Mobile <768: menu drawer, topbar 56 px, padding 16 px, một pane chính. Đây là breakpoint thiết kế; kiểm cả 320 CSS px ở reflow/zoom ngoài viewport test 390/768/1440.
+Desktop ≥1280: sidebar 240 px, topbar 64 px, content padding 24 px. Tablet 768–1279: sidebar compact 64 px theo token hiện hành (72 px ở mốc 2.1) hoặc drawer; không ép inbox ba cột nhỏ. Mobile <768: menu drawer, topbar 56 px, padding 16 px, một pane chính. Đây là breakpoint thiết kế; kiểm cả 320 CSS px ở reflow/zoom ngoài viewport test 390/768/1440.
 
 Inbox desktop có list 300 px, conversation linh hoạt ≥400 px, customer/context panel 320 px. Khi không đủ chiều ngang, context chuyển drawer, sau đó conversation thành route chi tiết một pane. Nút Back quay về cùng filters/scroll. Composer không bị bàn phím mobile che; không dùng fixed height phá zoom.
 

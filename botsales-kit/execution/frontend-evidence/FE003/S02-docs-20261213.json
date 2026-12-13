@@ -1,0 +1,53 @@
+{
+  "taskId": "FE003",
+  "stepId": "S02",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T16:32:07.804Z",
+  "sourceRevision": "6a8879cd2738aa0752e06de44130e3ba5eca4139",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE003/S02-pr54-revalidation-20261203.json",
+    "sha256": "ad8af2130248348bf036e446b7fee6aaeafc27c2877f395a737e8642d6c9461a"
+  },
+  "changedSources": [
+    "docs/FRONTEND_SCOPE.md",
+    "docs/KNOWN_GAPS.md",
+    "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md"
+  ],
+  "expected": "Ma trận kiểm có phạm vi frontend; không yêu cầu DB/Meta/staging thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu phạm vi Frontend với các bước kiểm nguồn, theme, layout, test, build và bằng chứng. Các ca trình duyệt dùng dữ liệu tổng hợp. Tách điều kiện staging và nghiệm thu thật.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Frontend React, MSW. Demo tĩnh và bản kiểm tương tác được dựng riêng. Xem lệnh cùng phạm vi từng lượt trong nhật ký chung.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Đối chiếu tài liệu và chạy lại các kiểm tra liên quan trên Windows với dữ liệu mô phỏng. Chưa xác minh CI GitHub, API thật, thiết bị thật hoặc nghiệm thu người dùng. Giữ phạm vi của các lần đo lịch sử.",
+  "logFile": "execution/frontend-evidence/FE001/verification-docs-20261213.json",
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "175d054e393ecc9307b9e41d3e1f2185d744e3d92f0808fe3499fa4c815cc718",
+  "logSha256": "347812b7bfc30a08b1b9d1f6b4fedebb0b7847f6ea42691dfaef32d9dd83a272"
+}

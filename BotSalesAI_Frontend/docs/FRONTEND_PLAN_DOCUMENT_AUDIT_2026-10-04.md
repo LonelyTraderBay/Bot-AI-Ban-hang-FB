@@ -105,7 +105,7 @@ Phần công việc kỹ thuật trong phạm vi đã được chạy tự độ
 
 ## 5. Bằng chứng kỹ thuật Frontend mới nhất
 
-Các log và artifact được chốt tại [FE028 handoff](../botsales-kit/execution/frontend-evidence/FE028/handoff.md), [quality-gate matrix](../botsales-kit/execution/frontend-evidence/FE028/quality-gate-matrix-current-20261004.json), [architecture review](../botsales-kit/execution/frontend-evidence/FE028/architecture-review-current-20261004.md) và [evidence report](../evidence/REPORT.md).
+Các log và artifact được chốt tại [FE028 handoff](../../botsales-kit/execution/frontend-evidence/FE028/handoff.md), [quality-gate matrix](../../botsales-kit/execution/frontend-evidence/FE028/quality-gate-matrix-current-20261004.json), [architecture review](../../botsales-kit/execution/frontend-evidence/FE028/architecture-review-current-20261004.md) và [evidence report](../evidence/REPORT.md).
 
 | Đo lường | Kết quả trong scope |
 |---|---|

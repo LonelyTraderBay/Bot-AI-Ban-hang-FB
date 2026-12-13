@@ -38,6 +38,8 @@ ADR-VIS-021: một palette dark-only Graphite Gold. Tham khảo nguồn công kh
 
 ## Quyết định màu hiện hành — đã duyệt trong gói 2.1.1
 
+> Mục này ghi quyết định tại ngày đóng gói. Tra API hiện hành ở [release.json](../release.json) và phần thay đổi sau mốc duyệt ở [hồ sơ token Frontend](../execution/frontend-token-extension-record.json).
+
 Ngày 29/09/2026 lúc 15:30:32Z, Jokertrader yêu cầu cập nhật bộ tài liệu chuẩn theo quyết định màu mới và đồng bộ toàn bộ. Tiếp nhận **ADR-VIS-021 — APPROVED**, Graphite Gold dark-only trong `design/decision.json`. Giữ nguyên toàn bộ token của gói 2.1, không thiết kế thêm palette.
 
 Nguồn HEX duy nhất là `design/tokens.json`; trạng thái và phạm vi duyệt là `design/decision.json`; phiên bản đóng gói tại `release.json`. Phiên bản gói 2.1.1 không làm đổi API 2.0.0, phạm vi A–H, 84 task/420 bước, điểm/phụ thuộc hoặc Universal 3.1. Hướng dẫn task được cập nhật để bắt buộc dùng quyết định màu đã duyệt. Đây không phải phê duyệt UAT cuối hoặc quyền đưa sản phẩm live.

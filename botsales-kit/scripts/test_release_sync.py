@@ -1,22 +1,52 @@
 """Regression checks for token preservation and generated documentation ownership."""
-import copy, importlib.util, pathlib, unittest
+import hashlib, importlib.util, json, pathlib, unittest
 
 spec=importlib.util.spec_from_file_location('release_validator',pathlib.Path(__file__).with_name('validate-release.py'))
 validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
 
 class TokenExtensionTests(unittest.TestCase):
     def setUp(self):
-        self.approved={'theme':'dark-only','colors':{'accent':'#FFC857'},'radius':{'control':8}}
-        self.current=copy.deepcopy(self.approved);self.current['radius']['bubble']=20
-        self.record={'scope':'EXISTING_NON_PALETTE_ADDITIVE_FRONTEND_TOKENS','currentSource':{'path':'design/tokens.json','sha256':'current'},'addedLeafPaths':['radius.bubble']}
-    def result(self):
-        return validator.token_extension_integrity(self.approved,self.current,self.record,'current')
-    def test_existing_additive_role_is_accepted(self):
+        self.approved=json.loads((validator.R/'reference/tokens-v2.1-approved.json').read_bytes())
+        source=(validator.R/'design/tokens.json').read_bytes()
+        self.current=json.loads(source)
+        self.digest=hashlib.sha256(source).hexdigest()
+        self.record=json.loads((validator.R/'execution/frontend-token-extension-record.json').read_bytes())
+    def result(self,rebind=False):
+        if rebind:
+            source=(json.dumps(self.current,ensure_ascii=False,indent=2)+'\n').encode()
+            self.digest=self.record['currentSource']['sha256']=hashlib.sha256(source).hexdigest()
+        return validator.token_extension_integrity(self.approved,self.current,self.record,self.digest)
+    def test_existing_frontend_delta_is_accepted(self):
         self.assertEqual(self.result(),(True,True))
+        self.assertEqual(len(self.record['addedLeafPaths']),30)
+        self.assertEqual(self.record['changedLeaves'],[{'path':'layout.sidebarCompact','from':72,'to':64}])
     def test_changed_approved_color_fails_even_with_a_current_digest(self):
-        self.current['colors']['accent']='#FFFFFF';self.assertFalse(self.result()[0])
+        self.current['colors']['accent']='#FFFFFF';self.assertFalse(self.result(rebind=True)[0])
     def test_removed_approved_leaf_fails(self):
         del self.current['radius']['control'];self.assertFalse(self.result()[0])
+    def test_only_observed_sidebar_widths_are_allowed(self):
+        for before,after in [(72,65),(71,64),(72,72)]:
+            with self.subTest(before=before,after=after):
+                self.approved['layout']['sidebarCompact']=before
+                self.current['layout']['sidebarCompact']=after
+                self.record['changedLeaves']=[{'path':'layout.sidebarCompact','from':before,'to':after}]
+                self.assertEqual(self.result(rebind=True),(False,False))
+    def test_another_change_cannot_be_authorized_by_the_record(self):
+        self.current['radius']['control']=9
+        self.record['changedLeaves'].append({'path':'radius.control','from':8,'to':9})
+        self.assertEqual(self.result(rebind=True),(False,False))
+    def test_missing_or_forged_exception_fails_even_with_unchanged_source(self):
+        for declaration in [[],[{'path':'layout.headerDesktop','from':72,'to':64}]]:
+            self.record['changedLeaves']=declaration
+            self.assertFalse(self.result()[1])
+    def test_modified_extension_cannot_be_rebound_with_a_new_digest(self):
+        self.current['radius']['bubble']=21
+        self.assertFalse(self.result(rebind=True)[1])
+    def test_swapped_extension_cannot_be_rebound_with_the_same_count(self):
+        self.current['radius']['extra']=self.current['radius'].pop('bubble')
+        declared=self.record['addedLeafPaths']
+        declared[declared.index('radius.bubble')]='radius.extra'
+        self.assertFalse(self.result(rebind=True)[1])
     def test_undeclared_addition_fails(self):
         self.current['radius']['extra']=30;self.assertFalse(self.result()[1])
     def test_duplicate_declaration_fails(self):

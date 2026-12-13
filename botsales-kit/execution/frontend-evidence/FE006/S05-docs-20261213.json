@@ -1,0 +1,99 @@
+{
+  "taskId": "FE006",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T16:32:07.804Z",
+  "sourceRevision": "6a8879cd2738aa0752e06de44130e3ba5eca4139",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE006/S05-r38-r42-20261204.json",
+    "sha256": "8def025e4af6c1b6b157ec28b57596fd32e95b732064b88a3e76f1b30c108f78"
+  },
+  "changedSources": [
+    "apps/web/src/shared/ui/README.md"
+  ],
+  "expected": "Bridge và tokens đồng nhất; public props rõ, không generic form/table engine. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đã kiểm nguồn token của Kit và FE, bridge, kiểu dữ liệu, hợp đồng thành phần và quy tắc kiểm token. 133 tệp qua bộ kiểm token, không có phát hiện.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Frontend React, MSW. Demo tĩnh và bản kiểm tương tác được dựng riêng. Xem lệnh cùng phạm vi từng lượt trong nhật ký chung.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Đối chiếu tài liệu và chạy lại các kiểm tra liên quan trên Windows với dữ liệu mô phỏng. Chưa xác minh CI GitHub, API thật, thiết bị thật hoặc nghiệm thu người dùng. Giữ phạm vi của các lần đo lịch sử.",
+  "logFile": "execution/frontend-evidence/FE001/verification-docs-20261213.json",
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "tests/visual-token-checker.test.mjs",
+      "sha256": "7f39234f4d7f60750a8645d85389e2cf7285e16e4e5243a84b61982962aef9d2"
+    },
+    {
+      "path": "tests/ui-shared-api-contract.test.mjs",
+      "sha256": "2cd3d9ec66ed865aae3fef689b8300f4168fbe1f26bae3d2f12ee7ee74653f6d"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "11170e47f517bc95b67b90fca47223dd3431db736830ce186037b33e31dda4d1"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    },
+    {
+      "path": "tests/fe013.spec.ts",
+      "sha256": "2b22870408cb4c7d5a8d1f02ba2d004a5cb139147108b4588d264133ef211394"
+    },
+    {
+      "path": "tests/ui-finance-layout.spec.ts",
+      "sha256": "a1d6a105c1e6f4e23349e51aa72a6b508eae7abc050099cffb1496b6d8085eeb"
+    },
+    {
+      "path": "tests/ui61-consistency.spec.ts",
+      "sha256": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    }
+  ],
+  "sourceSnapshotSha256": "158196be54bf8fa7cc67c253022dc3319c1526545a9aa8a2e6fcd4e904dff79f",
+  "logSha256": "347812b7bfc30a08b1b9d1f6b4fedebb0b7847f6ea42691dfaef32d9dd83a272"
+}

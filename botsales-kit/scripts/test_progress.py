@@ -68,6 +68,7 @@ def frontend_source_roots_test(escape=False, carry_forward=False):
   (kit/'scripts').mkdir(parents=True);(kit/'execution').mkdir();(kit/'contracts').mkdir()
   (source/'apps/web/src').mkdir(parents=True)
   shutil.copy2(R/'scripts/progress.mjs',kit/'scripts/progress.mjs')
+  shutil.copy2(R/'scripts/planning-fingerprints.mjs',kit/'scripts/planning-fingerprints.mjs')
   shutil.copy2(R/'release.json',kit/'release.json')
   (kit/'contracts/route-manifest.json').write_text('{"fixture":true}',encoding='utf-8')
   (source/'apps/web/src/main.tsx').write_text('export const fixture = true;\n',encoding='utf-8')
@@ -116,10 +117,10 @@ def check_route_alignment_carry_forward(kit,run,guide,guide_rel,original_guide,e
   status=json.loads(run('status').stdout)
   assert status['verifiedSteps']==expected, status
  verified(0)
- migration_bytes=json.dumps({'planningFingerprints':{guide_rel:{'before':sha(original_guide),'after':sha(aligned_guide)}}}).encode()
- migration.write_bytes(migration_bytes)
  ledger=kit/'execution/frontend-progress.json'
  state=json.loads(ledger.read_text(encoding='utf-8'))
+ migration_bytes=json.dumps({'id':'FEPLAN-004','toPlanSha256':state['planSha256'],'planningFingerprints':{guide_rel:{'before':sha(original_guide),'after':sha(aligned_guide)}}}).encode()
+ migration.write_bytes(migration_bytes)
  state['migrations']=[{'id':'FEPLAN-004','path':migration_path,'toPlanSha256':state['planSha256'],'sha256':sha(migration_bytes)}]
  ledger.write_text(json.dumps(state),encoding='utf-8')
  verified(1)
