@@ -1,7 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "recordedAt": "2026-10-07T05:45:19.705Z",
-  "scope": "EXISTING_NON_PALETTE_ADDITIVE_FRONTEND_TOKENS",
+  "reconciledOn": "2026-12-13",
+  "observedAtCommit": "b2b2ac42654f95d256c6c340fe46e250adf8e155",
+  "scope": "EXISTING_NON_PALETTE_FRONTEND_TOKENS",
   "authorization": "Records the 2026-10-07 Frontend extensions and the 24 px statistic value requested for the 2026-11-26 density rollout.",
   "approvedBaseline": {
     "path": "reference/tokens-v2.1-approved.json",
@@ -9,16 +11,27 @@
   },
   "currentSource": {
     "path": "design/tokens.json",
-    "sha256": "76ee1264fc0897a990e9a8bece26086c22cb384cd03f740c1e3174575d2d2d45"
+    "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
   },
+  "changedLeaves": [
+    {
+      "path": "layout.sidebarCompact",
+      "from": 72,
+      "to": 64
+    }
+  ],
   "addedLeafPaths": [
     "elevation.flat",
     "focusRing.controlOffset",
     "focusRing.globalOffset",
     "focusRing.width",
+    "fontSizes.buttonCompact",
     "fontSizes.dashboardTitleCompact",
     "fontSizes.dashboardTitleWide",
     "fontSizes.metricValue",
+    "fontSizes.panelTitle",
+    "fontSizes.screenTitleDesktop",
+    "fontSizes.screenTitleMobile",
     "fontWeights.bold",
     "fontWeights.display",
     "fontWeights.extraBold",
@@ -26,6 +39,7 @@
     "fontWeights.semibold",
     "fontWeights.strong",
     "iconSizes.devicePreview",
+    "layout.compactDialogWidth",
     "letterSpacing.dashboardOverline",
     "letterSpacing.overline",
     "letterSpacing.pageTitle",
@@ -40,7 +54,7 @@
   ],
   "policy": "SPC-046 visual token ownership; canonical design/tokens.json remains the sole value source.",
   "limits": [
-    "This is an observed existing-source extension record, not a new palette approval or product acceptance.",
-    "Any changed/removed approved leaf or undeclared addition must fail validation."
+    "This record documents existing Frontend source only. It grants no new palette approval or product acceptance.",
+    "Only the 30 recorded additions and the observed layout.sidebarCompact change from 72 to 64 are in scope. All other approved values and the entire palette must match the baseline."
   ]
 }

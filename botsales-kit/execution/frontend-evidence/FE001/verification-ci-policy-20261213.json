@@ -1,0 +1,37 @@
+{
+  "executedAt": "2026-12-13T16:35:42.447Z",
+  "cwd": "BotSalesAI_Frontend",
+  "command": "npm.cmd --script-shell=cmd.exe run test:evidence",
+  "exitCode": 0,
+  "results": [
+    "",
+    "> botsales-frontend@0.1.0 test:evidence",
+    "> node --test tests/ui-evidence-validator.test.mjs && node scripts/validate-ui-evidence.mjs evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+    "",
+    "✔ accepts current fingerprints, honest open coverage, and explained N/A (6.059ms)",
+    "✔ rejects a stale source fingerprint (3.3324ms)",
+    "✔ rejects a stale command log (3.1437ms)",
+    "✔ rejects missing, absolute, and escaping source paths (2.8342ms)",
+    "✔ rejects unrun, missing, duplicate, and nonzero command results marked PASS (2.9874ms)",
+    "✔ rejects PASS when expected and observed results differ (2.7736ms)",
+    "✔ rejects inconsistent coverage and N/A without a reason (2.8031ms)",
+    "✔ rejects a baseline falsely dated after implementation started and detects changed baseline artifacts (5.6262ms)",
+    "✔ COMPLETE cannot contain open coverage or failed commands (5.1304ms)",
+    "✔ S19 must explicitly reconcile files, APIs, routes, rendered routes, slots, and states (4.9254ms)",
+    "✔ rejects malformed top-level evidence instead of treating missing fields as success (2.0362ms)",
+    "ℹ tests 11",
+    "ℹ suites 0",
+    "ℹ pass 11",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 110.4438",
+    "ui-evidence PASS: S17; 283 command/log record(s), 182 coverage row(s), 460 current fingerprint(s); status=IN_PROGRESS"
+  ],
+  "scope": "Xác minh riêng hồ sơ S17 sau khi đồng bộ hướng dẫn kiểm CI. Các kết quả verify và Playwright được giữ theo lần đo trước.",
+  "previousVerification": {
+    "path": "execution/frontend-evidence/FE001/verification-docs-20261213.json",
+    "sha256": "347812b7bfc30a08b1b9d1f6b4fedebb0b7847f6ea42691dfaef32d9dd83a272"
+  }
+}

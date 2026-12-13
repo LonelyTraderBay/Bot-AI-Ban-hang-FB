@@ -47,7 +47,7 @@ Bắt đầu FE001 để tiếp nhận source; tiếp tục FE002 sửa môi tr�
 | app | Bootstrap, providers, router, session/scope và composition giữa public entry của module. Một theme/provider/cache/router cho app. |
 | modules | Nghiệp vụ riêng; tách api/model/ui theo trách nhiệm khi sửa phần đó. Module X chỉ import X/shared/contracts/tokens; không import module Y. Giữ public entry rõ ràng. |
 | shared | Cơ chế không phụ thuộc nghiệp vụ: transport, validation, scope, formatting, UI nền. Không gọi provider SDK hoặc import app/modules/mocks. |
-| contracts | OpenAPI 3.1 API2.0.0, route-manifest, permission-catalog và events schema là nguồn. OperationId/types sinh tự động; không tạo DTO/API song song. |
+| contracts | OpenAPI 3.1 API2.6.1, route-manifest, permission-catalog và events schema là nguồn. OperationId/types sinh tự động; không tạo DTO/API song song. |
 | state | Query giữ server state; RHF giữ form; Router giữ trạng thái URL phù hợp; UI state cục bộ. Query key có principal/shop/permissionVersion và filters. |
 | network | UI → module api/hooks → shared HTTP client → live HTTP hoặc MSW do bootstrap chọn rõ. Đổi transport không đổi component/nghiệp vụ UI. Không fallback mock khi live lỗi. |
 | command | 202 chỉ accepted; 409/412/422/428/429 và timeout có UI phù hợp. Giữ form/key/commandId; unknown phải reconcile trước gửi lại. Không optimistic cho tác động tiền/kho/quyền/AI. |

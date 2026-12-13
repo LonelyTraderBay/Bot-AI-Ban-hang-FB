@@ -14,7 +14,35 @@ Trang này dẫn tới nguồn có thẩm quyền cho từng phạm vi. Mốc đ
 | Đối chiếu và dọn dự án | [Báo cáo BE–FE](../BAO_CAO_DOI_CHIEU_CHUC_NANG_BE_FE.md), [kế hoạch audit và dọn](../PROJECT_AUDIT_CLEANUP_PLAN.md), [sơ đồ kiến trúc](botsales-ai-architecture.html) | Theo dõi phát hiện, phạm vi từng đợt kiểm và việc còn mở. |
 | Bằng chứng và lịch sử | [Frontend evidence](../BotSalesAI_Frontend/evidence/), [receipt FE](../botsales-kit/execution/frontend-evidence/), [bản lưu Kit](../botsales-kit/reference/) | Tra theo commit, ngày, môi trường và hash. Các nhãn như `CURRENT` trong bản lưu có hiệu lực tại mốc của bản lưu. |
 
-## Kết quả đối chiếu theo mốc kiểm
+## Chọn đúng phiên bản
+
+Đối chiếu ngày 13/12/2026 trên nhánh chuẩn hóa tách từ `main@6a8879cd`. Mỗi dòng có vòng đời riêng. Chỉ sửa nguồn thuộc phạm vi được giao. Với API, sửa OpenAPI JSON rồi dùng `scripts/generate-reference.py` của Kit để sinh YAML và chỉ mục thao tác. Với thiết kế, giữ quyết định và bản duyệt gốc, ghi riêng phần mở rộng trước khi sinh theme và prototype.
+
+| Phạm vi | Nguồn phiên bản | Cách đọc |
+|---|---|---|
+| Phát hành | [Kit 2.1.1](../botsales-kit/release.json) | Gói phát hành ngày 29/09/2026. Nghiệp vụ 2.0, tài liệu task 2.1.1 và quy tắc Universal 3.1 có số riêng. |
+| API | [OpenAPI JSON](../botsales-kit/contracts/openapi.json), [YAML](../botsales-kit/contracts/openapi.yaml), [kế hoạch FE](../botsales-kit/execution/frontend-plan.json) | API **2.6.1** theo `info.version`, dùng định dạng OpenAPI 3.1.0. [FEPLAN-005](../botsales-kit/execution/frontend-plan-migrations/FEPLAN-005.json) ghi chuyển đổi từ 2.0.0. Đối chiếu 270 thao tác theo ID, phương thức và đường dẫn, 398 schema theo hợp đồng. |
+| Phạm vi | [Route 2.3](../botsales-kit/contracts/route-manifest.json), [tính năng](../botsales-kit/contracts/feature-catalog.json), [quyền 2.2](../botsales-kit/contracts/permission-catalog.json) | 67 màn hình, 64 tính năng và 56 quyền. Mốc 54 route thuộc đặc tả cũ. Dùng mã R, ID tính năng và quyền để tra từng mục. |
+| Thiết kế | [Quyết định 2.1](../botsales-kit/design/decision.json), [token hiện hành](../botsales-kit/design/tokens.json), [hồ sơ mở rộng](../botsales-kit/execution/frontend-token-extension-record.json) | Graphite Gold giữ nguyên bảng màu. Frontend bổ sung 30 khóa và đổi `layout.sidebarCompact` từ 72 xuống 64 px. So SHA-256 của nguồn với hai bản phân phối Frontend và prototype. |
+| Giao diện | [Chuẩn spacing](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), [kế hoạch UI §16.6](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) | Dùng chuẩn để thiết kế, kế hoạch để tra trạng thái. Số mục §16.6 chỉ vị trí trong tài liệu. Luôn đọc kết quả S17–S20 cùng commit và phạm vi đã đo. |
+
+Với tài liệu thiếu số phiên bản hoặc giữ nguyên nhãn qua nhiều lần sửa, tra lần đổi gần nhất bằng `git log -1 --format=%H -- <đường-dẫn>`. Kiểm tra thêm `git status --short` và SHA-256 của tệp đang mở bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>` trên PowerShell. Bản có sửa cục bộ cần ghi cả commit gốc và SHA-256 của nội dung đã kiểm.
+
+### Bản phân phối và bằng chứng
+
+Kiểm kê Markdown tại `6a8879cd` có 22 nhóm trùng SHA-256, gồm 46 tệp. Số liệu này mô tả mốc gốc trước khi cập nhật liên kết và hướng dẫn.
+
+| Loại | Nhóm | Tệp | Xử lý |
+|---|---:|---:|---|
+| Quy tắc đóng gói | 1 | 2 | Giữ `AI_RULES.md` tại Kit và Frontend. Đối chiếu cả hai với [mã băm Universal](../botsales-kit/execution/universal-source.json). |
+| Tài liệu có bản chụp kiểm thử | 6 | 14 | Gồm DESIGN, UX-CONTRACT, hai báo cáo kiểm kế hoạch 04–05/10, IMPLEMENTATION_NOTES và PALETTE. Sửa tại nguồn hoặc trình sinh. Giữ bản chụp theo lần chạy. |
+| Chỉ nằm trong bằng chứng | 15 | 30 | Giữ cấu trúc từng lần kiểm để truy lại tài liệu, ngữ cảnh lỗi và đường dẫn trong log. |
+
+Các thư mục `evidence/`, `execution/frontend-evidence/` và `reference/` lưu kết quả hoặc bản đối chiếu theo mốc. Khi kiểm lại, lập biên nhận mới và giữ liên kết với lần trước. Bản chụp cục bộ ngoài Git không thuộc bản phân phối. Không di chuyển hoặc xóa tệp chỉ vì trùng mã băm.
+
+## Kết quả lịch sử tại main@7c7aeda4 và các mốc ghi riêng
+
+Giữ nguyên số liệu bên dưới để đối chiếu. [Đợt chuẩn hóa 13/12](superpowers/plans/2026-12-13-chuan-hoa-tai-lieu.md) đã xử lý năm lỗi ở mốc 279/284. [Nhật ký kiểm tại máy](../BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/docs-api-tokens-20261213.json) ghi 287/287 phép kiểm Kit với chín hợp đồng lịch sử, 18/18 ca tự kiểm validator và 14/14 ca kiểm đồng bộ. Tổng số phép kiểm tăng do bổ sung liên kết trong tài liệu.
 
 | Phạm vi | Kết quả và phần cần theo dõi |
 |---|---|

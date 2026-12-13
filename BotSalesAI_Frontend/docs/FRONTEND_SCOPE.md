@@ -8,7 +8,7 @@ Chính sách phạm vi: mọi công việc sản phẩm trong `BotSalesAI_Fronte
 
 **Current status:** AI tự triển khai, kiểm thử và chuẩn bị hồ sơ nghiệm thu theo dependency trong §16.6. Không chờ Backend/owner/hosted CI giữa chừng; gate scoped không được coi là full UI acceptance.
 
-Công việc và thứ tự kỹ thuật lấy từ [plan v16.0 §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan); current status/evidence are recorded per S-step. Không ghi checkpoint/PASS từ policy hoặc dùng current source scan để nhận enforcement100%.
+Công việc và thứ tự kỹ thuật lấy từ [plan §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan); current status/evidence are recorded per S-step. Không ghi checkpoint/PASS từ policy hoặc dùng current source scan để nhận enforcement100%.
 
 - Sản phẩm triển khai: `apps/web`; test, mock HTTP, generator, packages contracts/tokens và cấu hình phục vụ app Frontend. Kiểm tra hiện tại có `apps/web`; không có `apps/api`, `apps/worker` hoặc `infra` triển khai sản phẩm.
 - Frontend dùng một MUI/theme, TanStack Query, Router, RHF/Zod và i18next. App ghép public entries; module không import module khác; shared không import app/modules/mocks. Không port prototype HTML.
@@ -25,7 +25,7 @@ Công việc và thứ tự kỹ thuật lấy từ [plan v16.0 §16](FRONTEND_U
 | Task FE001–FE028 / ledger | `../botsales-kit/execution/frontend-plan.json` / `frontend-progress.json` |
 | Quy trình và tiêu chí FE-G01..09 | `../botsales-kit/execution/FRONTEND_PLAN_GUIDE.md` |
 | Bản đọc sinh tự động | `../botsales-kit/IMPLEMENTATION_PLAN.md`, `frontend-tasks/FE*.md`, `FRONTEND_PROGRESS.md`, `frontend-progress-report.json` |
-| Backlog UI + kiến trúc bổ sung | [FRONTEND_UI_IMPROVEMENT_PLAN v16.0 §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan), cùng backlog UI hiện có; không tạo ledger chép tay |
+| Backlog UI + kiến trúc bổ sung | [FRONTEND_UI_IMPROVEMENT_PLAN §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan), cùng backlog UI hiện có; không tạo ledger chép tay |
 | Quy tắc/UI workflow | [FRONTEND_SPACING_STANDARD v1.29](FRONTEND_SPACING_STANDARD.md#unified-workflow), SPC-001–075; nguồn normative duy nhất. [Shared catalog](../apps/web/src/shared/ui/README.md) giải thích CURRENT/TARGET API, không nguồn rule/scale mới. |
 | Bằng chứng thực / tiếp tục | `evidence/REPORT.md`, `docs/CONTINUE_FRONTEND.md`; luôn đối chiếu source/artifact hashes |
 | Audit toàn bộ tài liệu | Mục 12 của kế hoạch UI và inventory từng file trong `evidence/frontend-scope-automation-audit-20261004/` |

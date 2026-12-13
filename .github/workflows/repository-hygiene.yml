@@ -27,6 +27,22 @@ jobs:
           node-version: '24'
       - name: Test repository policy and failure cases
         run: node --test .github/scripts/check-repository-hygiene.test.mjs .github/scripts/require-success.test.mjs
+      - name: Check documentation, API and evidence rules
+        shell: bash
+        run: |
+          node --test .github/scripts/document-sources.test.mjs .github/scripts/check-document-links.test.mjs .github/scripts/pre-push-evidence.test.mjs
+          node .github/scripts/check-document-links.mjs
+          node botsales-kit/scripts/progress.mjs validate
+      - name: Verify generated Kit documentation and design tokens
+        shell: bash
+        env:
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python botsales-kit/scripts/test_release_sync.py
+          python botsales-kit/scripts/generate-theme.py --check
+          python botsales-kit/prototype/build.py --check
+          python botsales-kit/scripts/sync-release.py --check
       - name: Check tracked paths and checkout cleanliness
         run: node .github/scripts/check-repository-hygiene.mjs --require-clean
 

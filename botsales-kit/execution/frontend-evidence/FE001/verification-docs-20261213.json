@@ -1,0 +1,195 @@
+{
+  "baseCommit": "6a8879cd2738aa0752e06de44130e3ba5eca4139",
+  "recordedAt": "2026-12-13T16:32:07.804Z",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Frontend React, MSW. Demo tĩnh và bản kiểm tương tác được dựng riêng. Xem lệnh cùng phạm vi từng lượt trong nhật ký chung.",
+    "dataSource": "synthetic-msw"
+  },
+  "cwd": "BotSalesAI_Frontend",
+  "limits": "Đối chiếu tài liệu và chạy lại các kiểm tra liên quan trên Windows với dữ liệu mô phỏng. Chưa xác minh CI GitHub, API thật, thiết bị thật hoặc nghiệm thu người dùng. Giữ phạm vi của các lần đo lịch sử.",
+  "verify": {
+    "command": "npm.cmd --script-shell=cmd.exe run verify",
+    "exitCode": 0,
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.3868042
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 10.882982400000001
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 25.0626991
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 2.6496119
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 4.3134372
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 5.9554555
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 18.372593199999997
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 12.272943500000002
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 12.790103099999993
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 115.9251084
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 149.4306888
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.8934119999999821
+      }
+    ],
+    "outputs": [
+      "{\"status\":\"PASS\",\"outputs\":15,\"schemas\":398,\"operations\":270,\"routes\":67}",
+      "visual-token-check PASS: 133 source files, 0 finding(s)",
+      "{\"status\":\"PASS\",\"simulatorChecks\":92,\"networkChecks\":31,\"networkHandlers\":270,\"passed\":123,\"operations\":106,\"node\":\"v24.22.3\",\"typescript\":\"5.9.2\"}",
+      " Test Files  35 passed (35)",
+      "      Tests  301 passed (301)",
+      "{\"status\":\"PASS\",\"outputs\":15,\"schemas\":398,\"operations\":270,\"routes\":67}",
+      "ui-composition PASS: 132 source files, 0 finding(s)",
+      "layout-check PASS: 134 source files, 0 finding(s), 1 exception(s) used",
+      "ui-evidence PASS: S17; 282 command/log record(s), 182 coverage row(s), 460 current fingerprint(s); status=IN_PROGRESS"
+    ],
+    "buildWarning": "Vite cảnh báo một số chunk lớn hơn 500 kB."
+  },
+  "browsers": {
+    "chromium": "159.0.8154.58",
+    "firefox": "155.0"
+  },
+  "builtDemo": {
+    "build": "npm.cmd --script-shell=cmd.exe run build:demo",
+    "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --reporter=line --retries=0",
+    "passed": 6,
+    "exitCode": 0,
+    "fileCount": 51,
+    "routeReports": [
+      {
+        "browser": "chromium",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0,
+        "artifactSha256": "ed2e534625a345d35d4464429bb0fa2cb848a1127942a7519329e860f19133db",
+        "fileName": "built-demo-routes-chromium-390-20261213-232525-33292.json",
+        "reportSha256": "ce441a75169a1b47c9a1fee53b737bb84a0e0dbbb83380132b2e4ecbbbc78adc"
+      },
+      {
+        "browser": "chromium",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0,
+        "artifactSha256": "ed2e534625a345d35d4464429bb0fa2cb848a1127942a7519329e860f19133db",
+        "fileName": "built-demo-routes-chromium-1440-20261213-232525-33292.json",
+        "reportSha256": "0f0f36b006c541332183f836085a1e8e2bfec62512ad9fc829f4365e140f7af3"
+      },
+      {
+        "browser": "firefox",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0,
+        "artifactSha256": "ed2e534625a345d35d4464429bb0fa2cb848a1127942a7519329e860f19133db",
+        "fileName": "built-demo-routes-firefox-390-20261213-232705-10912.json",
+        "reportSha256": "44be5b52024dc8671388e607eb784b5b573c1f7d62caefc528e1f97bfbdfa022"
+      },
+      {
+        "browser": "firefox",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0,
+        "artifactSha256": "ed2e534625a345d35d4464429bb0fa2cb848a1127942a7519329e860f19133db",
+        "fileName": "built-demo-routes-firefox-1440-20261213-232705-10912.json",
+        "reportSha256": "51633a2304170da489574b77663aa18be7486ed7a5461fef0d904813f160d57f"
+      }
+    ]
+  },
+  "interactionTests": {
+    "initialRun": {
+      "exitCode": 1,
+      "passed": 2,
+      "failed": 4,
+      "reason": "Bản demo xem thử thiếu VITE_E2E_MOCK_CONTROL=1. Dựng lại với cờ kiểm thử theo scripts/run-e2e.mjs."
+    },
+    "env": {
+      "VITE_E2E_MOCK_CONTROL": "1",
+      "BOTSALES_E2E_RUNTIME": "preview"
+    },
+    "build": "npm.cmd --script-shell=cmd.exe run build:demo",
+    "suites": [
+      {
+        "command": "node node_modules/@playwright/test/cli.js test tests/fe013.spec.ts tests/ui61-consistency.spec.ts tests/ui-finance-layout.spec.ts --grep \"R49 keeps|R59/R60|FE013.AC05\" --project=chromium --project=firefox --reporter=line --retries=0",
+        "exitCode": 0,
+        "passed": 6,
+        "casesPerBrowser": [
+          "FE013.AC01 role scope and FE013.AC05 responsive shipment/preparation views remain accessible",
+          "R59/R60 money disclosures keep a 44px target in their tables",
+          "UI61 R49 keeps the bank empty action usable with compact spacing"
+        ]
+      },
+      {
+        "command": "node node_modules/@playwright/test/cli.js test tests/ui012-keyboard.spec.ts --project=chromium --project=firefox --reporter=line --retries=0",
+        "exitCode": 0,
+        "passed": 24,
+        "casesPerBrowser": [
+          "UI012 keyboard-only finance edit handles select, discard warning and focus return",
+          "UIC08 reconciliation tabs expose their name and keep keyboard focus visible at 320px",
+          "UIC08 inbox message auto-scroll stays inside the list on a compact viewport",
+          "UIC08 inbox scroll reaches the latest message when messages resolve before conversation",
+          "UI012 keyboard validation focuses the field named by a synthetic 422 response",
+          "UI012 keyboard activates the CSV chooser and discards its selected file without upload",
+          "UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling",
+          "UI012 marketing chart keeps every category label visible beside its data table",
+          "UI012 inbox feedback actions identify their message and return focus after Escape",
+          "UI012 order draft does not announce an untouched required customer as invalid",
+          "UI012 human-confirmation policy copy wraps inside its alert at a 320 CSS-pixel viewport",
+          "UI012 dashboard CTA separates hover and pressed feedback while keeping keyboard focus visible"
+        ]
+      }
+    ]
+  },
+  "logsSha256": {
+    "verify.log": "155683b9544a990b0e1a39d5719097600c29328bcf0bd95e84eaf7a525405aee",
+    "demo.log": "ad025a90f759210b6906c067ccb79346045473c687577b189ef56a03426055a5",
+    "browsers.log": "293ec2f4e7fe1e46b2e2bd9c20c32079aa8c859a6a8771035bffd6d501d7b672",
+    "focus.log": "656b9f7e98484a85b66fc67e768a8d16c724d30eb0734754a4fd206ede47d8a7",
+    "demo-control.log": "79d9ce194c3b9eedb1764092ed9df4433c22449800d253d69fa8001e2d022958",
+    "focus-control.log": "9ff07f62045940b7acefe0f88c648e96637536e82814d5eb636620e7cf6e9b1d",
+    "keyboard.log": "82d47391784ccb97d99cd546b2f2228a39ab0ce819d5b5bbfff28f17bf5725d0"
+  }
+}

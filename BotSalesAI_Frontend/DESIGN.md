@@ -41,7 +41,7 @@ The sole normative UI policy is [FRONTEND_SPACING_STANDARD v1.29](docs/FRONTEND_
 
 Use the [shared catalog CURRENT/TARGET](apps/web/src/shared/ui/README.md) to select an existing owner and distinguish planned contracts from runtime APIs. Responsive geometry and semantic profiles are defined by canonical tokens and the spacing standard. Tables may scroll within a named region; inbox panes retain independent scroll owners, record identity and primary actions remain usable, and long content reflows.
 
-The [v16.0 plan §16](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan) owns rollout priorities, dependencies and current status. [Plan §16.17](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#preimplementation-review-20261007) records the shared-UI review rationale. Earlier W/UI028/shared-composition evidence is historical by source hash. This document does not grant a source/browser PASS, checkpoint or Enterprise certification.
+The [plan §16](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan) owns rollout priorities, dependencies and current status. [Plan §16.17](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#preimplementation-review-20261007) records the shared-UI review rationale. Earlier W/UI028/shared-composition evidence is historical by source hash. This document does not grant a source/browser PASS, checkpoint or Enterprise certification.
 
 ## Elevation & Depth
 

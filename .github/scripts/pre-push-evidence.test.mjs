@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { planningCarry } from '../../botsales-kit/scripts/planning-fingerprints.mjs';
 import { checkEvidence } from './pre-push-evidence.mjs';
 
 const FE = 'BotSalesAI_Frontend/';
@@ -192,7 +193,9 @@ test('accepts only the exact carried FEPLAN-004 planning fingerprint on a pinned
         id: 'FEPLAN-004',
         path: migrationFile,
         toPlanSha256: ledger.planSha256,
-        sha256: put(KIT + migrationFile, { planningFingerprints: { [guide]: { before, after } } }),
+        sha256: put(KIT + migrationFile, {
+            id: 'FEPLAN-004', toPlanSha256: ledger.planSha256, planningFingerprints: { [guide]: { before, after } },
+        }),
     }];
     register();
     assert.deepEqual(checkEvidence(root), { checked: 2, issues: [] });
@@ -204,6 +207,115 @@ test('accepts only the exact carried FEPLAN-004 planning fingerprint on a pinned
     const migrated = checkEvidence(root).issues.join('\n');
     assert.ok(migrated.includes(migrationFile), migrated);
     assert.ok(migrated.includes(guide), migrated);
+});
+
+function apiAlignmentFixture(t) {
+    const { root, put, receipt, ledger, register } = fixture(t);
+    const plan = 'execution/frontend-plan.json';
+    const guide = 'execution/FRONTEND_PLAN_GUIDE.md';
+    const tracker = 'scripts/progress.mjs';
+    const newRecord = 'execution/frontend-plan-migrations/FEPLAN-005.json';
+    const oldPlan = JSON.parse(fs.readFileSync(path.join(root, planFile), 'utf8'));
+    const transitions = {};
+    const previous = {};
+    for (const [file, input, output] of [
+        [plan, { ...oldPlan, sourceApiVersion: '2.0.0' }, { ...oldPlan, sourceApiVersion: '2.6.1' }],
+        [guide, 'API2.0.0', 'API2.6.1'],
+        [tracker, 'original tracker', 'updated tracker'],
+    ]) {
+        const before = put(KIT + file, input);
+        previous[file] = { before: sha('legacy ' + file), after: before };
+        transitions[file] = { before, after: put(KIT + file, output) };
+    }
+    const openApiSha256 = put(KIT + 'contracts/openapi.json', { info: { version: '2.6.1' } });
+    put(KIT + 'release.json', { versions: { api: '2.6.1' } });
+    function apply(id, file, planningFingerprints, extra = {}) {
+        const { before: fromPlanSha256, after: toPlanSha256 } = planningFingerprints[plan];
+        const record = { id, fromPlanSha256, toPlanSha256, planningFingerprints, ...extra };
+        ledger.migrations.push({ id, path: file, fromPlanSha256, toPlanSha256, sha256: put(KIT + file, record) });
+        ledger.planSha256 = toPlanSha256;
+        return record;
+    }
+    apply('FEPLAN-004', migrationFile, previous);
+    const record = apply('FEPLAN-005', newRecord, transitions, {
+        validatorSha256: put(KIT + 'scripts/planning-fingerprints.mjs', 'validator'),
+        openApiSha256,
+        changes: [{ type: 'source_api_version', from: '2.0.0', to: '2.6.1' }],
+    });
+    receipt.sourceFiles.push({ path: planFile, sha256: previous[plan].before },
+        { path: KIT + guide, sha256: transitions[guide].before });
+    register();
+    return { root, put, receipt, ledger, register, guide, newRecord, transitions, record };
+}
+
+test('FEPLAN-005 checks the original plan and guide even when replacement hashes are supplied', t => {
+    const { root, put, ledger, guide, transitions, record } = apiAlignmentFixture(t);
+    ledger.migrations.pop();
+    ledger.planSha256 = record.fromPlanSha256;
+    const read = file => fs.readFileSync(path.join(root, KIT, file));
+    const pending = () => planningCarry(ledger, read, record);
+    assert.doesNotThrow(pending);
+    for (const file of ['scripts/planning-fingerprints.mjs', 'scripts/progress.mjs', guide]) {
+        const original = read(file).toString();
+        put(KIT + file, original + ' ');
+        assert.throws(pending, /fingerprint mismatch/);
+        put(KIT + file, original);
+    }
+    const plan = 'execution/frontend-plan.json';
+    const approved = JSON.parse(read(plan));
+    record.toPlanSha256 = transitions[plan].after = put(planFile, { ...approved, changed: true });
+    assert.throws(pending, /outside sourceApiVersion/);
+    record.toPlanSha256 = transitions[plan].after = put(planFile, approved);
+    transitions[guide].after = put(KIT + guide, 'API2.6.1 unrelated edit');
+    assert.throws(pending, /FRONTEND_PLAN_GUIDE/);
+    transitions[guide].after = put(KIT + guide, 'API2.6.1');
+    put(KIT + 'release.json', { versions: { api: '2.6.2' } });
+    assert.throws(pending, /release API version/);
+    put(KIT + 'release.json', { versions: { api: '2.6.1' } });
+    put(KIT + 'contracts/openapi.json', { info: { version: '2.6.1' }, changed: true });
+    assert.throws(pending, /OpenAPI fingerprint/);
+});
+
+test('FEPLAN-005 allows revalidated inputs while other sources still use their pinned snapshots', t => {
+    const { root, put, receipt, register, guide } = apiAlignmentFixture(t);
+    const tracker = 'scripts/progress.mjs';
+    const helper = 'scripts/planning-fingerprints.mjs';
+    receipt.sourceFiles.push({ path: KIT + tracker, sha256: sha('original tracker') },
+        { path: KIT + helper, sha256: sha('validator') });
+    register();
+    assert.deepEqual(checkEvidence(root).issues, []);
+    for (const file of [guide, tracker, helper]) {
+        const hash = put(KIT + file, 'later edit');
+        const issues = checkEvidence(root).issues;
+        assert.equal(issues.length, 1, issues.join('\n'));
+        assert.ok(issues[0].includes(file));
+        receipt.sourceFiles.find(source => source.path === KIT + file).sha256 = hash;
+        register();
+        assert.deepEqual(checkEvidence(root).issues, []);
+    }
+});
+
+test('FEPLAN-005 requires an unbroken chain from either pinned planning snapshot', t => {
+    const { root, put, receipt, ledger, register, guide, newRecord, transitions, record } = apiAlignmentFixture(t);
+    assert.deepEqual(checkEvidence(root), { checked: 2, issues: [] });
+    put(KIT + 'contracts/openapi.json', { info: { version: '2.6.1' }, future: true });
+    assert.deepEqual(checkEvidence(root), { checked: 2, issues: [] });
+    put(KIT + receiptFile, { ...receipt, observed: 'edited' });
+    assert.match(checkEvidence(root).issues.join('\n'), /sourceFiles botsales-kit\/execution\/frontend-plan/);
+    register();
+    put(KIT + guide, 'unrelated change');
+    assert.match(checkEvidence(root).issues.join('\n'), /FRONTEND_PLAN_GUIDE/);
+    transitions[guide].after = put(KIT + guide, 'API2.6.1 unrelated change');
+    ledger.migrations[1].sha256 = put(KIT + newRecord, record);
+    register();
+    assert.match(checkEvidence(root).issues.join('\n'), /FRONTEND_PLAN_GUIDE/);
+    transitions[guide].after = put(KIT + guide, 'API2.6.1');
+    put(KIT + newRecord, { ...record, altered: true });
+    assert.match(checkEvidence(root).issues.join('\n'), /FEPLAN-005/);
+    transitions[guide].before = sha('broken link');
+    ledger.migrations[1].sha256 = put(KIT + newRecord, record);
+    register();
+    assert.match(checkEvidence(root).issues.join('\n'), /FRONTEND_PLAN_GUIDE/);
 });
 
 test('rejects traversal and a symlink outside the appropriate workspace', t => {

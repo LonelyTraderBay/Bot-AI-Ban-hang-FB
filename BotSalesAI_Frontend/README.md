@@ -1,7 +1,9 @@
 # BotSales AI — Frontend 0.1.0
 
+> Các kết quả tháng 10 bên dưới chỉ áp dụng cho bản đã đo. Xem [UI §16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và chạy `node botsales-kit/scripts/progress.mjs status` từ gốc repo để kiểm tra trạng thái hiện tại.
+
 <!-- CORRECTIONS_CURRENT -->
-## Phạm vi hiện hành — UX và nghiệp vụ bổ sung 09/10/2026
+## Phạm vi tháng 10 — UX và nghiệp vụ bổ sung 09/10/2026
 
 Đang thực hiện UX01–UX15 và sáu nhóm chức năng theo [kế hoạch UI §16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status). Baseline và impact tại [contract](evidence/frontend-ux-completion-20261009/CONTRACT.md). Trạng thái chỉ đọc từ kế hoạch; các gate của đợt trước không chứng minh source đang sửa đã hoàn tất. FE vẫn có 140 checkpoint; freshness phải đọc lại bằng CLI canonical.
 
@@ -18,11 +20,11 @@ Scope local Frontend/mock; speech/hosted CI NOT_RUN, user acceptance PENDING; Ba
 
 **Dự án trong folder này triển khai Frontend React/TypeScript với API mock tổng hợp.** Scope và thực hiện tự động được chốt ngày 04/10/2026 tại [FRONTEND_SCOPE](docs/FRONTEND_SCOPE.md). AI tự sửa/kiểm thử/bàn giao trong scope; bạn chỉ nghiệm thu cuối. Kit có đặc tả Backend/toàn sản phẩm để tham chiếu contract, không giao task xây server ở đây.
 
-Quy định UI duy nhất là [workflow canonical v1.29](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), SPC-001–075. [Shared catalog](apps/web/src/shared/ui/README.md) mô tả API/source CURRENT và tiêu chí TARGET; [plan v16.0 §16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) sở hữu trạng thái/dependency. Kết quả đo và giới hạn hiện hành tại [evidence report](evidence/REPORT.md); không lấy trạng thái rollout hoặc phần trăm từ snapshot lịch sử.
+Quy định UI duy nhất là [workflow canonical v1.29](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), SPC-001–075. [Shared catalog](apps/web/src/shared/ui/README.md) mô tả API/source CURRENT và tiêu chí TARGET; [plan §16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) sở hữu trạng thái/dependency. Kết quả đo và giới hạn hiện hành tại [evidence report](evidence/REPORT.md); không lấy trạng thái rollout hoặc phần trăm từ snapshot lịch sử.
 
-UI và FE dùng hai tracker khác nhau; FE có 28 task/140 checkpoint, còn trạng thái VERIFIED/STALE/BLOCKED/next luôn đọc trực tiếp bằng `node ../botsales-kit/scripts/progress.mjs status` trên checkout hiện tại. Không dùng số trong README làm trạng thái ledger. Hồ sơ scope, giới hạn và bằng chứng đặt tại [REPORT](evidence/REPORT.md), [FE027 UAT hiện hành](../botsales-kit/execution/frontend-evidence/FE027/uat-matrix-current-20261008.json) và [FE028 handoff 08/10](../botsales-kit/execution/frontend-evidence/FE028/handoff.md); các snapshot không thay source freshness hiện hành.
+UI và FE dùng hai tracker khác nhau; FE có 28 task/140 checkpoint, còn trạng thái VERIFIED/STALE/BLOCKED/next luôn đọc trực tiếp bằng `node ../botsales-kit/scripts/progress.mjs status` trên checkout hiện tại. Không dùng số trong README làm trạng thái ledger. Hồ sơ scope, giới hạn và bằng chứng đặt tại [REPORT](evidence/REPORT.md), [FE027 UAT 08/10](../botsales-kit/execution/frontend-evidence/FE027/uat-matrix-current-20261008.json) và [FE028 handoff 08/10](../botsales-kit/execution/frontend-evidence/FE028/handoff.md); các snapshot không thay source freshness hiện hành.
 
-## Kiểm chứng hiện hành — 08/10/2026
+## Kiểm chứng tại ngày 08/10/2026
 
 Đối tượng là checkout React/TypeScript hiện tại, `HEAD 53c0ba8f413b1f1e0fa16a747ed27f728b861dd6` cộng working-tree changes. `npm run verify` exit 0; full local demo E2E đạt 512/512 (256 Chromium + 256 Firefox). FE027 matrix hiện hành ghi 54 route, 64 feature, 65 feature-route rows, 22 journey, 357/357 ca route-role, empty 11/11, error 51/51 và 0 applicable state cell chưa kiểm. Đây là bằng chứng local dùng dữ liệu MSW tổng hợp.
 

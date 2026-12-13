@@ -12,7 +12,7 @@ Mở `index.html` bằng Chrome/Edge. File đã gói sẵn CSS/JS, không cài N
 
 ## Phạm vi chính xác
 
-45 trang được kiểm render trong trình duyệt. Đây không phải 54 route sản phẩm đã hoàn thành. Chi tiết đầy đủ và phần chỉ có thiết kế trong PROTOTYPE_SCOPE.json. Đổi trả chỉ tới tạo yêu cầu/kiểm nhận cách ly, chưa hoàn tiền. Kế toán demo chỉ có bút toán các thao tác V2, không giả làm sổ đầy đủ cho số liệu cũ. Các trình soạn chính sách chỉ là cấu hình mẫu, chưa chạy giờ trực/nhắc nền thực.
+Đợt thử nghiệm trước đã kiểm 45 trang demo trong trình duyệt. Phạm vi đặc tả khi đó có 54 route. [Manifest sản phẩm](../contracts/route-manifest.json) hiện liệt kê 67 route, cần kiểm riêng trên ứng dụng. Chi tiết đầy đủ và phần chỉ có thiết kế trong PROTOTYPE_SCOPE.json. Đổi trả chỉ tới tạo yêu cầu/kiểm nhận cách ly, chưa hoàn tiền. Kế toán demo chỉ có bút toán các thao tác V2, không giả làm sổ đầy đủ cho số liệu cũ. Các trình soạn chính sách chỉ là cấu hình mẫu, chưa chạy giờ trực/nhắc nền thực.
 
 Dữ liệu nghiệp vụ chỉ ở tab; tải lại sẽ reset. Góp ý lưu trên thiết bị khi trình duyệt cho phép, nên xuất file để bảo toàn. Không nhập dữ liệu khách thật, mật khẩu hoặc API key. Chuyển vai trò trong demo để review UX không phải cơ chế bảo mật sản phẩm.
 
@@ -24,6 +24,8 @@ Bằng chứng tại evidence/ được gắn hash artifact/nguồn. Những tes
 
 ## Màu chính thức và phiên bản
 
-Gói **2.1.1** tiếp nhận **Graphite Gold dark-only** đã duyệt trong `design/decision.json`. Token vẫn phiên bản **2.1**, HEX giữ nguyên; API **2.0.0**, phạm vi/kế hoạch nghiệp vụ **2.0**, Universal **3.1** không bị nâng giả chỉ để trùng số phiên bản. `release.json` giải thích từng miền phiên bản.
+Bản demo ghi kết quả ở mốc đóng gói. Hợp đồng hiện hành trong [release.json](../release.json) và [OpenAPI](../contracts/openapi.json) là **2.6.1**. Bản dựng mới lấy token từ [nguồn của Kit](../design/tokens.json) theo [hồ sơ mở rộng](../execution/frontend-token-extension-record.json). Kết quả demo lịch sử chỉ áp dụng cho bản đã đo.
+
+Tại ngày phát hành, gói **2.1.1** tiếp nhận **Graphite Gold dark-only** đã duyệt trong `design/decision.json`. Token vẫn phiên bản **2.1**, HEX giữ nguyên; API **2.0.0**, phạm vi/kế hoạch nghiệp vụ **2.0**, Universal **3.1** không bị nâng giả chỉ để trùng số phiên bản. `release.json` giải thích từng miền phiên bản.
 
 Đọc `DOCUMENT_INDEX.md` để tìm nguồn chuẩn, `UPGRADE.md` trước thay bộ cũ, và `RELEASE_NOTES.md` để biết điểm đã sửa. Hướng dẫn task đã đồng bộ nhưng không đổi 84 việc/420 bước hoặc cộng tiến độ sản phẩm. Chỉ một kit được chỉ định hiện hành trong repo; archive/reference không là nguồn màu hay kế hoạch đang chạy.

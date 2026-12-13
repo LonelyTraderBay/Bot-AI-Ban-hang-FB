@@ -1,5 +1,7 @@
 # Tiếp tục Frontend — 18/10/2026
 
+> Bản lưu tháng 10/2026. Các nhãn “hiện hành” bên dưới chỉ áp dụng tại ngày ghi. Xem [UI §16.6](FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và chạy `node botsales-kit/scripts/progress.mjs status` từ gốc repo để kiểm tra trạng thái hiện tại.
+
 ## Cập nhật tiếp tục — 18/10/2026
 
 Checkout chính của người dùng được giữ nguyên; worktree release riêng ở branch codex/uic07-corrected-sequence, local HEAD UIC10 85e2a677951e0e46aef6919e775de3e0c0d54103. Remote origin/codex/ui-consistency-plan-20261016 hiện ở UIC07 corrective SHA 8f4ada345e03af18e607ee87b8044dce418df8db. Xem bảng [UIC00–UIC13](FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và [UIC10 report](../evidence/frontend-ui-consistency-20261017/UIC10/REPORT.md).

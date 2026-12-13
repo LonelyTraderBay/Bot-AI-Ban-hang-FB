@@ -59,6 +59,8 @@ ADR-VIS-021: một palette dark-only Graphite Gold. Tham khảo nguồn công kh
 
 ## Quyết định màu hiện hành — đã duyệt trong gói 2.1.1
 
+> Mục này ghi quyết định tại ngày đóng gói. Tra API hiện hành ở [release.json](release.json) và phần thay đổi sau mốc duyệt ở [hồ sơ token Frontend](execution/frontend-token-extension-record.json).
+
 Ngày 29/09/2026 lúc 15:30:32Z, Jokertrader yêu cầu cập nhật bộ tài liệu chuẩn theo quyết định màu mới và đồng bộ toàn bộ. Tiếp nhận **ADR-VIS-021 — APPROVED**, Graphite Gold dark-only trong `design/decision.json`. Giữ nguyên toàn bộ token của gói 2.1, không thiết kế thêm palette.
 
 Nguồn HEX duy nhất là `design/tokens.json`; trạng thái và phạm vi duyệt là `design/decision.json`; phiên bản đóng gói tại `release.json`. Phiên bản gói 2.1.1 không làm đổi API 2.0.0, phạm vi A–H, 84 task/420 bước, điểm/phụ thuộc hoặc Universal 3.1. Hướng dẫn task được cập nhật để bắt buộc dùng quyết định màu đã duyệt. Đây không phải phê duyệt UAT cuối hoặc quyền đưa sản phẩm live.
@@ -287,7 +289,7 @@ Nguồn phiên bản: `release.json`; quyết định màu: `design/decision.jso
 
 `design/tokens.json` là nguồn chuẩn. Màu dùng semantic role, không trỏ hex trong module. `tokens.css` là bản sinh; theme MUI phải map từ token, không tạo palette riêng. Bản PDF tài liệu có nền sáng để đọc/in, không thay đổi yêu cầu dark của sản phẩm.
 
-Trong Frontend hiện hành, quy định runtime/layout duy nhất là [FRONTEND_SPACING_STANDARD](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md), còn API/owner ở [shared catalog](../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md). Các giá trị baseline trong đặc tả full-product này không tạo spacing workflow hoặc consumer override thứ hai. Hash tại ADR-VIS-021 là snapshot palette 2.1; [extension record](execution/frontend-token-extension-record.json) đối chiếu 24 leaf non-palette đã có trong source, giữ nguyên mọi leaf được duyệt và toàn bộ màu.
+Trong Frontend hiện hành, quy định runtime/layout duy nhất là [FRONTEND_SPACING_STANDARD](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md), còn API/owner ở [shared catalog](../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md). Các giá trị baseline trong đặc tả full-product này không tạo spacing workflow hoặc consumer override thứ hai. ADR-VIS-021 lưu mã băm của bộ token 2.1 đã duyệt. [Hồ sơ mở rộng Frontend](execution/frontend-token-extension-record.json) ghi 30 khóa mới ngoài bảng màu và một thay đổi ở `layout.sidebarCompact` từ 72 xuống 64 px. Toàn bộ màu được giữ nguyên.
 
 ## 2. Tokens cơ sở
 
@@ -317,7 +319,7 @@ Typography dùng system sans-serif hỗ trợ tiếng Việt; không đưa file 
 
 ## 3. Layout và responsive
 
-Desktop ≥1280: sidebar 240 px, topbar 64 px, content padding 24 px. Tablet 768–1279: sidebar compact 72 px hoặc drawer; không ép inbox ba cột nhỏ. Mobile <768: menu drawer, topbar 56 px, padding 16 px, một pane chính. Đây là breakpoint thiết kế; kiểm cả 320 CSS px ở reflow/zoom ngoài viewport test 390/768/1440.
+Desktop ≥1280: sidebar 240 px, topbar 64 px, content padding 24 px. Tablet 768–1279: sidebar compact 64 px theo token hiện hành (72 px ở mốc 2.1) hoặc drawer; không ép inbox ba cột nhỏ. Mobile <768: menu drawer, topbar 56 px, padding 16 px, một pane chính. Đây là breakpoint thiết kế; kiểm cả 320 CSS px ở reflow/zoom ngoài viewport test 390/768/1440.
 
 Inbox desktop có list 300 px, conversation linh hoạt ≥400 px, customer/context panel 320 px. Khi không đủ chiều ngang, context chuyển drawer, sau đó conversation thành route chi tiết một pane. Nút Back quay về cùng filters/scroll. Composer không bị bàn phím mobile che; không dùng fixed height phá zoom.
 
@@ -3056,7 +3058,7 @@ Dùng templates/CHECKPOINT_EVIDENCE.json làm shape, thay bằng actual outputs/
 
 ## Tiếp nhận quyết định màu và nâng gói
 
-Root loader phải tham chiếu đúng một kit hiện hành. Trước UI, đọc `design/decision.json`, docs/03,19 và design/IMPLEMENTATION_NOTES.md; không tự chọn bảng màu khác. Hướng dẫn gói ở `release.json`, nguồn màu chỉ ở `design/tokens.json`. Repo có tiến độ đi qua `UPGRADE.md`, không dùng tracker 0% của ZIP để ghi đè. Chạy `python scripts/validate-release.py` để kiểm gói, không suy kết quả này thành CI sản phẩm đã cấu hình.
+Root loader phải tham chiếu đúng một kit hiện hành. Trước UI, đọc `design/decision.json`, docs/03,19 và design/IMPLEMENTATION_NOTES.md; không tự chọn bảng màu khác. Hướng dẫn gói ở `release.json`, nguồn màu chỉ ở `design/tokens.json`. Repo có tiến độ đi qua `UPGRADE.md`, không dùng tracker 0% của ZIP để ghi đè. Trên repo đang dùng, chạy `python scripts/validate-release.py --no-write --historical-contracts "$KIT_21_CONTRACTS"` theo UPGRADE.md để giữ nguyên bằng chứng phát hành. Kết quả này chỉ xác minh Kit.
 
 
 ---

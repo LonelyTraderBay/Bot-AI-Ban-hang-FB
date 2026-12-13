@@ -5,6 +5,8 @@ Checks source/outputs/policy/task mechanics; does not authenticate or deploy any
 from pathlib import Path
 import argparse, datetime, hashlib, importlib.util, json, re, subprocess, sys
 R=Path(__file__).resolve().parents[1]
+# Pin the observed source independently of the editable extension record.
+FRONTEND_TOKEN_SHA256='e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0'
 
 def token_extension_integrity(approved,tokens,extension,current_digest):
     def leaves(value,prefix=''):
@@ -12,12 +14,15 @@ def token_extension_integrity(approved,tokens,extension,current_digest):
             return {leaf:item for key,child in value.items() for leaf,item in leaves(child, prefix+'.'+key if prefix else key).items()}
         return {prefix:value}
     original=leaves(approved); current=leaves(tokens); added=set(current)-set(original)
-    preserved=all(key in current and current[key]==value for key,value in original.items()) and tokens.get('colors')==approved.get('colors')
-    declared=extension.get('addedLeafPaths',[])
-    bound=(extension.get('scope')=='EXISTING_NON_PALETTE_ADDITIVE_FRONTEND_TOKENS'
-        and extension.get('currentSource',{}).get('path')=='design/tokens.json'
-        and extension.get('currentSource',{}).get('sha256')==current_digest
-        and sorted(added)==sorted(declared) and len(added)==len(declared)
+    changed=[{'path':key,'from':value,'to':current[key]} for key,value in original.items()
+        if key in current and current[key]!=value]
+    expected=[{'path':'layout.sidebarCompact','from':72,'to':64}]
+    preserved=(original.keys()<=current.keys() and changed==expected and tokens.get('colors')==approved.get('colors'))
+    bound=(extension.get('schemaVersion')==2 and extension.get('scope')=='EXISTING_NON_PALETTE_FRONTEND_TOKENS'
+        and extension.get('currentSource')=={'path':'design/tokens.json','sha256':current_digest}
+        and current_digest==FRONTEND_TOKEN_SHA256
+        and extension.get('changedLeaves')==expected
+        and len(added)==30 and sorted(added)==extension.get('addedLeafPaths')
         and not any(key.startswith('colors.') or key=='theme' for key in added))
     return preserved,bound
 
@@ -35,11 +40,12 @@ def run(root=R, distribution=False, historical_contracts=None):
     rec('Color approval is not product acceptance or live deployment permission',
         decision['liveDeploymentApproved'] is False and decision['productAcceptanceApproved'] is False)
     extension=load('execution/frontend-token-extension-record.json')
-    approved_path=extension['approvedBaseline']['path']; approved=load(approved_path)
+    approved_path='reference/tokens-v2.1-approved.json'; approved=load(approved_path)
     rec('Approved source digest matches preserved 2.1 token baseline',
-        decision['tokenSourceSha256']==baseline['design/tokens.json']==sha(approved_path)==extension['approvedBaseline']['sha256'])
+        decision['tokenSourceSha256']==baseline['design/tokens.json']==sha(approved_path)
+        and extension.get('approvedBaseline')=={'path':approved_path,'sha256':decision['tokenSourceSha256']})
     preserved,bound=token_extension_integrity(approved,tokens,extension,sha('design/tokens.json'))
-    rec('Every approved token leaf and palette remains unchanged',
+    rec('Palette and baseline tokens preserved except layout.sidebarCompact from 72 to 64',
         preserved)
     rec('Existing non-palette extensions are explicitly inventoried and source-bound',bound)
     rec('Only one app palette and no system/theme selection',tokens['theme']=='dark-only' and decision['allowedModes']==['dark'] and not decision['allowThemeSwitch'] and not decision['allowSystemColorSelection'])

@@ -1,5 +1,7 @@
 # Giới hạn còn lại sau UI027 Frontend update — cập nhật 08/10/2026
 
+> Bản lưu tháng 10/2026. Các nhãn “hiện hành” bên dưới chỉ áp dụng tại ngày ghi. Xem [UI §16.6](FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và chạy `node botsales-kit/scripts/progress.mjs status` từ gốc repo để kiểm tra trạng thái hiện tại.
+
 <!-- CORRECTIONS_CURRENT -->
 ## Bằng chứng source cuối — 13/10/2026
 

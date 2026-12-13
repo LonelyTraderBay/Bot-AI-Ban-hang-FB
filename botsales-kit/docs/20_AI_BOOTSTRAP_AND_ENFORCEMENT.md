@@ -21,4 +21,4 @@ Dùng templates/CHECKPOINT_EVIDENCE.json làm shape, thay bằng actual outputs/
 
 ## Tiếp nhận quyết định màu và nâng gói
 
-Root loader phải tham chiếu đúng một kit hiện hành. Trước UI, đọc `design/decision.json`, docs/03,19 và design/IMPLEMENTATION_NOTES.md; không tự chọn bảng màu khác. Hướng dẫn gói ở `release.json`, nguồn màu chỉ ở `design/tokens.json`. Repo có tiến độ đi qua `UPGRADE.md`, không dùng tracker 0% của ZIP để ghi đè. Chạy `python scripts/validate-release.py` để kiểm gói, không suy kết quả này thành CI sản phẩm đã cấu hình.
+Root loader phải tham chiếu đúng một kit hiện hành. Trước UI, đọc `design/decision.json`, docs/03,19 và design/IMPLEMENTATION_NOTES.md; không tự chọn bảng màu khác. Hướng dẫn gói ở `release.json`, nguồn màu chỉ ở `design/tokens.json`. Repo có tiến độ đi qua `UPGRADE.md`, không dùng tracker 0% của ZIP để ghi đè. Trên repo đang dùng, chạy `python scripts/validate-release.py --no-write --historical-contracts "$KIT_21_CONTRACTS"` theo UPGRADE.md để giữ nguyên bằng chứng phát hành. Kết quả này chỉ xác minh Kit.

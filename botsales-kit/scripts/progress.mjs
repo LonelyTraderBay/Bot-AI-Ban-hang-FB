@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {planningCarry, planningInputs} from './planning-fingerprints.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const cliArgs=process.argv.slice(2).filter(a=>a!=='--full-product'&&a!=='--defer-reports');
 const hasFrontendPlan=fs.existsSync(path.join(ROOT,'execution/frontend-plan.json'));
@@ -34,23 +35,15 @@ function validateStructure({allowPlanHashMismatch=false}={}){
  for(const t of plan.tasks){visit(t);const ts=state.tasks[t.id];if(!ts)fail('Missing task in progress '+t.id);if(!['NOT_STARTED','IN_PROGRESS','BLOCKED','DONE'].includes(ts.status))fail('Invalid task status '+t.id);if(new Set(t.implementationSteps.map(s=>s.id)).size!==t.implementationSteps.length)fail('Duplicate step');for(const s of t.implementationSteps){if(!Number.isFinite(s.weight)||s.weight<=0)fail('Invalid step weight');const ss=ts.steps[s.id];if(!ss||!['NOT_STARTED','VERIFIED','STALE'].includes(ss.status))fail('Invalid checkpoint '+t.id+'.'+s.id);if(ss.status==='VERIFIED'&&!ss.evidence)fail('VERIFIED without evidence');}if(Object.keys(ts.steps).some(k=>!t.implementationSteps.some(s=>s.id===k)))fail('Unknown extra step');}
  if(Object.keys(state.tasks).some(k=>!taskMap.has(k)))fail('Unknown progress task');
 }
-const routeAlignmentPath='execution/frontend-plan-migrations/FEPLAN-004.json';
-const planningInputs=['execution/frontend-plan.json','execution/FRONTEND_PLAN_GUIDE.md','scripts/progress.mjs'];
+const planningBytes=name=>fs.readFileSync(rel(ROOT,name));
 let checkedCarryForward;
 function matchesMigratedPlanningInput(file,actualSha){
  const prefix='botsales-kit/';
  if(!frontend||!file.path.startsWith(prefix))return false;
  const name=file.path.slice(prefix.length);
  if(!planningInputs.includes(name))return false;
- const applied=state.migrations?.find(entry=>entry.id==='FEPLAN-004');
- if(applied?.path!==routeAlignmentPath||applied.toPlanSha256!==state.planSha256)return false;
- if(!checkedCarryForward){
-  const bytes=fs.readFileSync(rel(ROOT,routeAlignmentPath));
-  if(sha(bytes)!==applied.sha256)fail('Changed FEPLAN-004 migration record');
-  checkedCarryForward=JSON.parse(bytes).planningFingerprints;
- }
- const fingerprint=checkedCarryForward[name];
- return fingerprint?.before===file.sha256&&fingerprint?.after===actualSha;
+ checkedCarryForward??=planningCarry(state,planningBytes);
+ return checkedCarryForward(name,file.sha256,actualSha);
 }
 function verifyEvidence(t,s,evidencePath,registeredSha256){
  const absolute=rel(ROOT,evidencePath),bytes=fs.readFileSync(absolute),e=JSON.parse(bytes),evidenceSha=sha(bytes);
@@ -181,6 +174,8 @@ function verifyPlanMigration(migration){
  if(stable(phaseShape(plan.phases))!==stable(phaseShape(report.phases)))fail('Migration changes phase identities or weights');
   const changes=migration.changes;
   const pathOnly=migration.id==='FEPLAN-003';
+  const apiAlignment=migration.id==='FEPLAN-005';
+  if(apiAlignment)planningCarry(state,planningBytes,migration);
   const routeAlignment=migration.id==='FEPLAN-004'?verifyRouteAlignment(migration,report):null;
   if(pathOnly){
    const change=Array.isArray(changes)&&changes.length===1?changes[0]:null;
@@ -191,9 +186,9 @@ function verifyPlanMigration(migration){
   'FEPLAN-002':new Map([['FE017.acceptanceCases[0]','replace']])
  };
  const policy=policies[migration.id];
-  if(!pathOnly&&!routeAlignment&&(!policy||!Array.isArray(changes)||changes.length!==policy.size))fail('Migration changes do not match an approved bounded plan update');
+  if(!pathOnly&&!routeAlignment&&!apiAlignment&&(!policy||!Array.isArray(changes)||changes.length!==policy.size))fail('Migration changes do not match an approved bounded plan update');
  const changeMap=new Map();
-  for(const change of pathOnly||routeAlignment?[]:changes){
+  for(const change of pathOnly||routeAlignment||apiAlignment?[]:changes){
   const key=`${change.taskId}.${change.field}`,mode=policy.get(key);
   if(changeMap.has(key)||!mode)fail('Undeclared task/field change in migration');
   if(typeof change.reason!=='string'||change.reason.length<20)fail('Each plan change needs its user-authorized reason');
@@ -267,11 +262,12 @@ try{
  if(cmd==='rebaseline'){
   validateStructure({allowPlanHashMismatch:true});
   const migrationPath=rel(ROOT,id),migration=read(migrationPath),verified=verifyPlanMigration(migration);
-  if(migration.id==='FEPLAN-004'&&migrationPath!==rel(ROOT,routeAlignmentPath))fail('FEPLAN-004 must be applied from its recorded path');
+  if(['FEPLAN-004','FEPLAN-005'].includes(migration.id)&&migrationPath!==rel(ROOT,'execution/frontend-plan-migrations/'+migration.id+'.json'))fail(migration.id+' must be applied from its recorded path');
   mutate(()=>{state.planSha256=verified.currentPlanSha;state.migrations=[...(state.migrations||[]),{id:migration.id,path:path.relative(ROOT,migrationPath).replaceAll('\\','/'),sha256:sha(fs.readFileSync(migrationPath)),fromPlanSha256:migration.fromPlanSha256,toPlanSha256:verified.currentPlanSha,baselineReportSha256:verified.reportSha,authorizationRef:migration.authorizationRef}];});
   console.log(JSON.stringify({applied:true,migrationId:migration.id,fromPlanSha256:migration.fromPlanSha256,toPlanSha256:verified.currentPlanSha,taskCount:verified.taskCount,stepCount:verified.stepCount,phaseWeights:plan.phases.map(phase=>phase.weightPercent)},null,2));
  }else{
  validateStructure();
+ if(frontend&&cmd==='validate')planningCarry(state,planningBytes);
  if(cmd==='validate'){console.log(JSON.stringify({valid:true,tasks:plan.tasks.length,checkpoints:plan.tasks.reduce((n,t)=>n+t.implementationSteps.length,0),scope:'Structure only; does not run product tests'}));}
  else if(cmd==='status'){const r=summary();console.log(JSON.stringify({overallPercent:r.overallPercent,verifiedSteps:r.verifiedSteps,totalSteps:r.totalSteps,phases:r.phases,next:nextTasks().slice(0,3).map(t=>({id:t.id,title:t.title,nextStep:t.steps.find(s=>s.status!=='VERIFIED')})),blocked:r.tasks.filter(t=>t.status==='BLOCKED').map(t=>({id:t.id,reason:t.blockedReason})),stale:r.tasks.filter(t=>t.status==='STALE').map(t=>t.id)},null,2));}
  else if(cmd==='next'){const t=nextTasks()[0];console.log(JSON.stringify(t||{message:'No ready task. Check blockers, dependencies and release authority; do not bypass.'},null,2));}
