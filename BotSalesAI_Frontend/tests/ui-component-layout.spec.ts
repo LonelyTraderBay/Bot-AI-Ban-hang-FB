@@ -222,12 +222,26 @@ test('A06 Empty wraps unbroken reference text and retains its keyboard action', 
     }
 });
 
-test('A07 canonical order address selection exposes full text and edit lines retain intrinsic actions', async ({ page }) => {
-    for (const width of [320, 768, 1440]) {
+// Escape closes the listbox but leaves an unsaved edit. Give each width its own page.
+for (const width of [320, 768, 1440]) {
+    test(`A07 canonical order address selection exposes full text and edit lines retain intrinsic actions at ${width}px`, async ({ page }) => {
+        let promptedToLeaveDraft = false;
+        page.on('dialog', dialog => {
+            if (dialog.type() === 'beforeunload') promptedToLeaveDraft = true;
+        });
         await page.setViewportSize({ width, height: 900 }); await ready(page, 'orders', true);
         const moduleUrl = '/@fs/' + path.resolve('tests/design/component-layout-fixture.tsx').replaceAll('\\', '/');
         const expected = await page.evaluate(async moduleUrl => (await import(/* @vite-ignore */ moduleUrl)).installReadonlyAddressFixture(), moduleUrl);
-        await page.locator('main a[href="/s/shop-demo/orders/DH-1001"]').click();
+        const orderPath = '/s/shop-demo/orders/DH-1001';
+        const [detail] = await Promise.all([
+            page.waitForResponse(response => response.request().method() === 'GET'
+                && response.url() === url + '/api/v2/shops/shop-demo/orders/DH-1001'),
+            page.locator(`main a[href="${orderPath}"]`).click(),
+        ]);
+        await expect(page).toHaveURL(url + orderPath);
+        expect(detail.status()).toBe(200);
+        expect(await detail.finished()).toBeNull();
+        expect(promptedToLeaveDraft, `Unexpected draft beforeunload at ${width}px`).toBe(false);
         await page.getByRole('button', { name: 'Sửa đơn nháp', exact: true }).click();
         const dialog = page.getByRole('dialog', { name: 'Sửa đơn nháp', exact: true }); await expect(dialog).toBeVisible();
         const address = dialog.getByRole('group', { name: 'Thông tin địa chỉ giao hàng', exact: true });
@@ -253,5 +267,5 @@ test('A07 canonical order address selection exposes full text and edit lines ret
             return getComputedStyle(node).whiteSpace === 'normal' && [...range.getClientRects()].every(rect => rect.left >= paper.left - 1 && rect.right <= paper.right + 1);
         })).toBe(true);
         await page.keyboard.press('Escape'); await expect(page.getByRole('listbox')).toHaveCount(0);
-    }
-});
+    });
+}
