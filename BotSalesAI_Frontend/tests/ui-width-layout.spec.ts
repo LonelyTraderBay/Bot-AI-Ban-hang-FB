@@ -101,42 +101,48 @@ for (const count of [0, 1, 2, 3]) test(`W01 workspace collection handles ${count
     await info.attach('W01-workspaces', { body: JSON.stringify(observations), contentType: 'application/json' });
 });
 
-test('W02 full-width form groups fill their panel and retain input/mapping/shipping behavior', async ({ page }, info) => {
+test('W02 full-width form groups fill their panel and retain input/mapping/shipping behavior', async ({ context }, info) => {
     const observed = [];
     for (const width of [320, 768, 1280, 1920]) for (const route of ['settings/shop', 'imports', 'shipments']) {
-        await ready(page, route, width);
-        if (route === 'shipments') await page.getByRole('button', { name: 'Mở bản xem thử phí giao hàng', exact: true }).click();
-        const panel = page.locator('main .MuiPaper-root').filter({ has: page.getByRole('heading', { name: route === 'settings/shop' ? 'Thông tin cơ sở' : route === 'imports' ? 'Tệp & ánh xạ' : 'Xem thử phí và vùng giao hàng', exact: true }) }).first();
-        const geometry = await panel.locator('[data-ui-composition="form-fields"]').first().evaluate(form => {
-            const body = form.closest('.MuiPaper-root')!.lastElementChild!;
-            const style = getComputedStyle(body);
-            return { width: form.getBoundingClientRect().width, available: body.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), maxWidth: getComputedStyle(form).maxWidth };
-        });
-        expect(geometry.width).toBeCloseTo(geometry.available, 0);
-        expect(geometry.maxWidth).toBe('none');
-        if (route === 'settings/shop') {
-            await page.getByRole('textbox', { name: 'Tên cửa hàng', exact: true }).fill('Tên cửa hàng cần giữ');
-            if (width < 1280) await page.getByRole('button', { name: 'Mở menu', exact: true }).click();
-            await page.getByRole('link', { name: 'Sản phẩm', exact: true }).click();
-            await expect(page.getByRole('dialog', { name: 'Rời màn hình chưa lưu?', exact: true })).toBeVisible();
-            await page.getByRole('button', { name: 'Tiếp tục chỉnh sửa', exact: true }).click();
-            await expect(page.getByRole('dialog', { name: 'Rời màn hình chưa lưu?', exact: true })).toHaveCount(0);
-            if (width < 1280) {
-                await page.keyboard.press('Escape');
-                await expect(page.locator('.MuiDrawer-modal')).toHaveCount(0);
+        // A retained shop draft would trigger beforeunload on the next route.
+        const page = await context.newPage();
+        try {
+            await ready(page, route, width);
+            if (route === 'shipments') await page.getByRole('button', { name: 'Mở bản xem thử phí giao hàng', exact: true }).click();
+            const panel = page.locator('main .MuiPaper-root').filter({ has: page.getByRole('heading', { name: route === 'settings/shop' ? 'Thông tin cơ sở' : route === 'imports' ? 'Tệp & ánh xạ' : 'Xem thử phí và vùng giao hàng', exact: true }) }).first();
+            const geometry = await panel.locator('[data-ui-composition="form-fields"]').first().evaluate(form => {
+                const body = form.closest('.MuiPaper-root')!.lastElementChild!;
+                const style = getComputedStyle(body);
+                return { width: form.getBoundingClientRect().width, available: body.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), maxWidth: getComputedStyle(form).maxWidth };
+            });
+            expect(geometry.width).toBeCloseTo(geometry.available, 0);
+            expect(geometry.maxWidth).toBe('none');
+            if (route === 'settings/shop') {
+                await page.getByRole('textbox', { name: 'Tên cửa hàng', exact: true }).fill('Tên cửa hàng cần giữ');
+                if (width < 1280) await page.getByRole('button', { name: 'Mở menu', exact: true }).click();
+                await page.getByRole('link', { name: 'Sản phẩm', exact: true }).click();
+                await expect(page.getByRole('dialog', { name: 'Rời màn hình chưa lưu?', exact: true })).toBeVisible();
+                await page.getByRole('button', { name: 'Tiếp tục chỉnh sửa', exact: true }).click();
+                await expect(page.getByRole('dialog', { name: 'Rời màn hình chưa lưu?', exact: true })).toHaveCount(0);
+                if (width < 1280) {
+                    await page.keyboard.press('Escape');
+                    await expect(page.locator('.MuiDrawer-modal')).toHaveCount(0);
+                }
+                await expect(page.getByRole('textbox', { name: 'Tên cửa hàng', exact: true })).toHaveValue('Tên cửa hàng cần giữ');
+            } else if (route === 'imports') {
+                await page.getByRole('textbox', { name: 'Tên cột trong tệp', exact: true }).first().fill('sku-width');
+                await page.locator('main').getByRole('button', { name: /^Bỏ ánh xạ / }).last().click();
+                await page.getByRole('button', { name: 'Thêm cột', exact: true }).click();
+                await expect(page.getByRole('textbox', { name: 'Tên cột trong tệp', exact: true }).first()).toHaveValue('sku-width');
+            } else {
+                await page.getByRole('checkbox', { name: 'Có địa chỉ giao hàng mẫu', exact: true }).uncheck();
+                await expect(page.getByText('Thiếu địa chỉ giao hàng; chưa thể xác định vùng hoặc hiển thị phí.', { exact: true })).toBeVisible();
             }
-            await expect(page.getByRole('textbox', { name: 'Tên cửa hàng', exact: true })).toHaveValue('Tên cửa hàng cần giữ');
-        } else if (route === 'imports') {
-            await page.getByRole('textbox', { name: 'Tên cột trong tệp', exact: true }).first().fill('sku-width');
-            await page.locator('main').getByRole('button', { name: /^Bỏ ánh xạ / }).last().click();
-            await page.getByRole('button', { name: 'Thêm cột', exact: true }).click();
-            await expect(page.getByRole('textbox', { name: 'Tên cột trong tệp', exact: true }).first()).toHaveValue('sku-width');
-        } else {
-            await page.getByRole('checkbox', { name: 'Có địa chỉ giao hàng mẫu', exact: true }).uncheck();
-            await expect(page.getByText('Thiếu địa chỉ giao hàng; chưa thể xác định vùng hoặc hiển thị phí.', { exact: true })).toBeVisible();
+            await documentFits(page, width);
+            observed.push({ route, viewportWidth: width, ...geometry });
+        } finally {
+            await page.close();
         }
-        await documentFits(page, width);
-        observed.push({ route, width, ...geometry });
     }
     await info.attach('W02-panel-form-widths', { body: JSON.stringify(observed), contentType: 'application/json' });
 });
