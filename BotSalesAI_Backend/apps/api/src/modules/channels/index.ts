@@ -4,11 +4,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, Module, NotFoundExc
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { ChannelStatus, type ChannelAuthorization, type ChannelConnection, type Prisma, type PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { API_PREFIX, ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
@@ -29,8 +28,8 @@ const checkOperation = 'checkChannelHealth';
 const fixturePolicy = 'messenger-fixture-v1';
 export { fixturePolicy as messengerFixturePolicy };
 const authorizationPath = '/integrations/messenger-fixture/authorize';
-const connectInput = new SchemaPipe(validator.compile(schemaFromContract('ConnectRequest')));
-const disconnectInput = new SchemaPipe(validator.compile(schemaFromContract('VersionedReason')));
+const connectInput = schemaPipe('ConnectRequest');
+const disconnectInput = schemaPipe('VersionedReason');
 type Connect = { channelKind: typeof kind; returnPath: string };
 type VersionReason = { expectedVersion: number; reason: string };
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
@@ -256,7 +255,7 @@ class ChannelsController {
     async connect(@Param('shopId', idPipe) shopId: string, @Body(connectInput) input: Connect,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.channels.start(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.channels.start(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':channelId/reconnect')
@@ -265,7 +264,7 @@ class ChannelsController {
     async reconnect(@Param('shopId', idPipe) shopId: string, @Param('channelId', idPipe) id: string, @Body(connectInput) input: Connect,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.channels.start(request.headers, shopId, input, String(response.getHeader('X-Request-Id')), id));
+        return envelope(response, await this.channels.start(request.headers, shopId, input, requestId(response), id));
     }
 
     @Post(':channelId/disconnect')
@@ -274,7 +273,7 @@ class ChannelsController {
     async disconnect(@Param('shopId', idPipe) shopId: string, @Param('channelId', idPipe) id: string, @Body(disconnectInput) input: VersionReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.channels.disconnect(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.channels.disconnect(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':channelId/check')
@@ -283,7 +282,7 @@ class ChannelsController {
     async check(@Param('shopId', idPipe) shopId: string, @Param('channelId', idPipe) id: string,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.channels.check(request.headers, shopId, id, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.channels.check(request.headers, shopId, id, requestId(response)));
     }
 }
 
@@ -294,7 +293,7 @@ class FixtureAuthorizationController {
     @Get('authorize')
     async authorize(@Query() query: Record<string, unknown>, @Req() request: IncomingMessage, @Res() response: ServerResponse) {
         noStore(response);
-        const location = await this.channels.authorize(request.headers, query, String(response.getHeader('X-Request-Id')));
+        const location = await this.channels.authorize(request.headers, query, requestId(response));
         response.writeHead(302, { Location: location }).end();
     }
 }

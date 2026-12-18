@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
+import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -14,9 +15,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 test('FE019.S01 maps integrations and notification routes, actions, schemas, and mock boundaries', () => {
     const root = process.cwd();

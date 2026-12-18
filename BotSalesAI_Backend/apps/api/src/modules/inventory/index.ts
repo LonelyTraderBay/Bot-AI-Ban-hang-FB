@@ -5,11 +5,10 @@ import {
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type PrismaClient, type Warehouse, type WarehouseStatus } from '../../generated/prisma/client.js';
 import { StockMovementKind } from '../../generated/prisma/enums.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto, type ResourceRef } from '../../platform/commands/index.js';
 import { proportionalAmount } from '../../platform/money/index.js';
@@ -27,9 +26,9 @@ export { stockCommands } from './stock-commands.js';
 export const warehouseCommands = ['createWarehouse', 'updateWarehouse', 'archiveWarehouse'].map(operationId => ({ operationId, resourceType: 'warehouse' }));
 type WarehouseInput = { code: string; name: string; addressLine: string };
 type WarehouseArchive = { expectedVersion: number; reason: string };
-const warehouseWrite = new SchemaPipe(validator.compile(schemaFromContract('WarehouseWrite')));
-const warehousePatch = new SchemaPipe(validator.compile(schemaFromContract('WarehouseWritePatch')));
-const archiveInput = new SchemaPipe(validator.compile(schemaFromContract('VersionedReason')));
+const warehouseWrite = schemaPipe('WarehouseWrite');
+const warehousePatch = schemaPipe('WarehouseWritePatch');
+const archiveInput = schemaPipe('VersionedReason');
 
 async function warehouseInShop(tx: Prisma.TransactionClient, shopId: string, id: string) {
     if (!validUuid(id)) throw new NotFoundException();
@@ -244,7 +243,7 @@ class InventoryController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(warehouseWrite) input: WarehouseInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.inventory.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.inventory.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch('warehouses/:warehouseId')
@@ -252,7 +251,7 @@ class InventoryController {
     async patch(@Param('shopId', idPipe) shopId: string, @Param('warehouseId', idPipe) id: string, @Body(warehousePatch) input: Partial<WarehouseInput>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.inventory.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.inventory.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post('warehouses/:warehouseId/archive')
@@ -261,7 +260,7 @@ class InventoryController {
     async archive(@Param('shopId', idPipe) shopId: string, @Param('warehouseId', idPipe) id: string, @Body(archiveInput) input: WarehouseArchive,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.inventory.archive(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.inventory.archive(request.headers, shopId, id, input, requestId(response)));
     }
 }
 

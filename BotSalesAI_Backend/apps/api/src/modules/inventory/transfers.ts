@@ -5,7 +5,7 @@ import type { Prisma, PrismaClient, StockTransferStatus } from '../../generated/
 import { StockTransferStatus as States } from '../../generated/prisma/enums.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { ExactDecimal, proportionalAmount } from '../../platform/money/index.js';
 import { bookBusinessPairs, financeShop } from '../finance/index.js';
 import { readAsSession, requireShopAccess, type AuthConfig } from '../workspace/index.js';
@@ -207,7 +207,7 @@ export class TransfersController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(stockInput('StockTransferDraft')) input: Draft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.transfers.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.transfers.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch(':resourceId')
@@ -215,6 +215,6 @@ export class TransfersController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(stockInput('StockTransferUpdate')) input: Update,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.transfers.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.transfers.update(request.headers, shopId, id, input, requestId(response)));
     }
 }

@@ -1,14 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import { AiConnections, type ConnectionPatch, type ConnectionWrite } from './connections.js';
-
-const body = (schema: string) => new SchemaPipe(validator.compile(schemaFromContract(schema)));
-const requestId = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
 
 @Controller('shops/:shopId/integrations/ai')
 export class AiConnectionsController {
@@ -42,7 +38,7 @@ export class AiConnectionsController {
 
     @Post()
     @ContractOperation('createAIConnection')
-    async create(@Param('shopId', idPipe) shopId: string, @Body(body('AIConnectionWrite')) input: ConnectionWrite,
+    async create(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('AIConnectionWrite')) input: ConnectionWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return versionedEnvelope(response, await this.connections.create(request.headers, shopId, input, requestId(response)));
@@ -50,7 +46,7 @@ export class AiConnectionsController {
 
     @Patch(':connectionId')
     @ContractOperation('updateAIConnection')
-    async update(@Param('shopId', idPipe) shopId: string, @Param('connectionId', idPipe) id: string, @Body(body('AIConnectionPatch')) patch: ConnectionPatch,
+    async update(@Param('shopId', idPipe) shopId: string, @Param('connectionId', idPipe) id: string, @Body(schemaPipe('AIConnectionPatch')) patch: ConnectionPatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return versionedEnvelope(response, await this.connections.update(request.headers, shopId, id, patch, requestId(response)));

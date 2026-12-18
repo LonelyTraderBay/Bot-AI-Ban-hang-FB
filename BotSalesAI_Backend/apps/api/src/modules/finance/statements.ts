@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, Param, Post, Query,
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Prisma, PrismaClient, StatementKind } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging } from '../../http/query.js';
-import { envelope, noStore } from '../../http/response.js';
+import { envelope, noStore, requestId } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { scheduleJob, type JobHandler } from '../../platform/jobs/index.js';
 import { jobDetails, jobDto } from '../../platform/jobs/view.js';
@@ -15,7 +14,7 @@ import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } f
 import { financeKey, financeShop, localAccountingDate } from './journal.js';
 import { readStatementRows, statementFile, statementFormats, statementOptions, type StatementInput } from './statement-data.js';
 
-const statementBody = new SchemaPipe(validator.compile(schemaFromContract('StatementImport')));
+const statementBody = schemaPipe('StatementImport');
 const previewLifetimeMs = 15 * 60 * 1000;
 const permission = 'finance.reconcile';
 const imports = { bank: 'importBankStatement', cod: 'importCODStatement' } as const;
@@ -203,7 +202,7 @@ export class StatementsController {
     async preview(@Param('shopId', idPipe) shopId: string, @Body(statementBody) input: StatementInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.statements.preview(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.statements.preview(request.headers, shopId, input, requestId(response)));
     }
 
     @Post('bank-transactions/import')
@@ -212,7 +211,7 @@ export class StatementsController {
     async bank(@Param('shopId', idPipe) shopId: string, @Body(statementBody) input: StatementInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.statements.queue(request.headers, shopId, input, 'bank', String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.statements.queue(request.headers, shopId, input, 'bank', requestId(response)));
     }
 
     @Post('cod-settlements/import')
@@ -221,6 +220,6 @@ export class StatementsController {
     async cod(@Param('shopId', idPipe) shopId: string, @Body(statementBody) input: StatementInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.statements.queue(request.headers, shopId, input, 'cod', String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.statements.queue(request.headers, shopId, input, 'cod', requestId(response)));
     }
 }

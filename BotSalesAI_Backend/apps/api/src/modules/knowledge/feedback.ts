@@ -2,19 +2,19 @@ import { Body, ConflictException, Controller, Get, HttpCode, NotFoundException, 
     UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { FeedbackStatus, type ConversationFeedback, type FeedbackRating, type PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe, UnprocessableInput } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
+import { UnprocessableInput } from '../../http/contracts.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
 import { initializeDocument, knowledgeKey, knowledgeText } from './data.js';
 
 type Write = { conversationId: string; messageId: string; rating: FeedbackRating; correction: string };
 type Review = { expectedVersion: number; decision: 'approve' | 'reject'; reason: string; redactedCorrection: string };
-const writePipe = new SchemaPipe(validator.compile(schemaFromContract('FeedbackWrite')));
-const reviewPipe = new SchemaPipe(validator.compile(schemaFromContract('FeedbackReview')));
+const writePipe = schemaPipe('FeedbackWrite');
+const reviewPipe = schemaPipe('FeedbackReview');
 export const feedbackCommands = ['createFeedback', 'reviewFeedback'].map(operationId => ({ operationId, resourceType: 'feedback' }));
 
 const contactEmail = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/u;
@@ -116,7 +116,7 @@ export class FeedbackController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(writePipe) input: Write,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.feedback.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.feedback.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':feedbackId/review')
@@ -125,6 +125,6 @@ export class FeedbackController {
     async review(@Param('shopId', idPipe) shopId: string, @Param('feedbackId', idPipe) id: string, @Body(reviewPipe) input: Review,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.feedback.review(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.feedback.review(request.headers, shopId, id, input, requestId(response)));
     }
 }

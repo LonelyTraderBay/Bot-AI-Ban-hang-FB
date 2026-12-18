@@ -1,11 +1,10 @@
 import { Body, ConflictException, Controller, Get, HttpCode, Module, NotFoundException, Param, Post, Query, Req, Res, type DynamicModule } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { AppNotification, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
@@ -14,7 +13,7 @@ import { NotificationPolicyController, NotificationPolicyService } from './polic
 import { TelegramWebhook, TelegramWebhookController, type TelegramConfig } from './telegram.js';
 import type { WebPushConfig } from './web-push.js';
 
-const ackBody = new SchemaPipe(validator.compile(schemaFromContract('ClaimWorkRequest')));
+const ackBody = schemaPipe('ClaimWorkRequest');
 export const acknowledgeCommand = { operationId: 'acknowledgeNotification', resourceType: 'notification' };
 export { acceptFixturePairing, deviceCommands, deviceTestHandler } from './devices.js';
 export { notificationPolicyCommand } from './policy.js';
@@ -115,7 +114,7 @@ class NotificationsController {
     async acknowledge(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(ackBody) input: { expectedVersion: number },
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.notifications.acknowledge(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.notifications.acknowledge(request.headers, shopId, id, input, requestId(response)));
     }
 }
 

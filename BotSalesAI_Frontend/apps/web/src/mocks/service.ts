@@ -2,7 +2,7 @@ import operationIndex from '../../../../packages/contracts/src/operations.json';
 import { sha256Text } from '../shared/api/sha256';
 import { isShopTransition, permitsClosedShopWrite } from '../shared/model/shop-lifecycle';
 import collections from './collections.json';
-import { command, db, all, first, find, insert, resetDb, restoreDb, ensure, str, num, record, rows, id, now, future, grantedPermissions, audit, MockFailure } from './database';
+import { command, db, all, first, find, insert, resetDb, restoreDb, ensure, str, num, record, rows, strings, id, now, future, grantedPermissions, audit, MockFailure } from './database';
 import type { Row, Input } from './database';
 import { catalog } from './catalog';
 import { orders } from './orders';
@@ -240,7 +240,20 @@ async function read(op: string, input: Input): Promise<unknown> {
             const { safeConsentChallenge } = await import('./privacy');
             data = data.map(safeConsentChallenge);
         }
-        return collection === 'orders' ? data.map(order => visibleOrderAddress(order,shopId)) : data;
+        if (op !== 'listOrders') return data;
+        const customers = new Map(all('customers', shopId).map(customer => [customer.id, customer]));
+        const canRead = input.permissions?.includes('customers.read');
+        return data.map(order => {
+            const customer = customers.get(order.customerId);
+            const canSeeCustomer = canRead && customer && !customer.privacyErasedAt;
+            const visible = visibleOrderAddress(order, shopId, canSeeCustomer ? customer : { redactedFields: ['addresses'] });
+            const redactedFields = strings(visible.redactedFields);
+            if (!canSeeCustomer && !redactedFields.includes('shippingAddressSnapshot')) redactedFields.push('shippingAddressSnapshot');
+            if (redactedFields.includes('customerName')) return { ...visible, customerName: null, redactedFields };
+            if (!canSeeCustomer || strings(customer.redactedFields).includes('displayName'))
+                return { ...visible, customerName: null, redactedFields: [...redactedFields, 'customerName'] };
+            return { ...visible, customerName: str(customer.displayName) };
+        });
     }
     const found = find(collection, input.id, shopId);
     return collection === 'orders' ? visibleOrderAddress(found,shopId) : found;

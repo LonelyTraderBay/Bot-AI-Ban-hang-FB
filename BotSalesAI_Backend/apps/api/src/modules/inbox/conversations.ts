@@ -3,11 +3,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, Module, NotFoundExc
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { MessageDeliveryStatus, type Prisma, type PrismaClient, type ConversationStatus } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -19,8 +18,6 @@ import { conversationDetails, conversationInShop, conversationView, inboxKey, me
 import { MessengerFixture, MessengerFixtureController } from './messenger-fixture.js';
 import { MetaMessenger, MetaMessengerController } from './meta-messenger.js';
 
-const body = (schema: string) => new SchemaPipe(validator.compile(schemaFromContract(schema)));
-const requestId = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
 type MessageWrite = { clientMessageId: string; expectedConversationVersion: number; text?: string; fileIds?: string[] };
 type NoteWrite = { text: string; transcriptSource?: { messageId: string; fileId: string } };
 type VersionedReason = { expectedVersion: number; reason: string };
@@ -225,7 +222,7 @@ class ConversationsController {
     @Post(':conversationId/messages')
     @HttpCode(202)
     @ContractOperation('sendMessage')
-    async send(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('MessageWrite')) input: MessageWrite,
+    async send(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('MessageWrite')) input: MessageWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.send(request.headers, shopId, id, input, requestId(response)));
@@ -233,7 +230,7 @@ class ConversationsController {
 
     @Post(':conversationId/notes')
     @ContractOperation('addInternalNote')
-    async note(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('NoteWrite')) input: NoteWrite,
+    async note(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('NoteWrite')) input: NoteWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.note(request.headers, shopId, id, input, requestId(response)));
@@ -242,7 +239,7 @@ class ConversationsController {
     @Post(':conversationId/takeover')
     @HttpCode(202)
     @ContractOperation('takeoverConversation')
-    async takeover(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('VersionedReason')) input: VersionedReason,
+    async takeover(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: VersionedReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.mode(request.headers, shopId, id, 'takeoverConversation', input, requestId(response)));
@@ -251,7 +248,7 @@ class ConversationsController {
     @Post(':conversationId/release')
     @HttpCode(202)
     @ContractOperation('releaseConversation')
-    async release(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('VersionedReason')) input: VersionedReason,
+    async release(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: VersionedReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.mode(request.headers, shopId, id, 'releaseConversation', input, requestId(response)));
@@ -260,7 +257,7 @@ class ConversationsController {
     @Post(':conversationId/resolve')
     @HttpCode(202)
     @ContractOperation('resolveConversation')
-    async resolve(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('VersionedReason')) input: VersionedReason,
+    async resolve(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: VersionedReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.mode(request.headers, shopId, id, 'resolveConversation', input, requestId(response)));
@@ -269,7 +266,7 @@ class ConversationsController {
     @Post(':conversationId/assign')
     @HttpCode(202)
     @ContractOperation('assignConversation')
-    async assign(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(body('Assignment')) input: Assignment,
+    async assign(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Body(schemaPipe('Assignment')) input: Assignment,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return envelope(response, await this.conversations.mode(request.headers, shopId, id, 'assignConversation', input, requestId(response)));

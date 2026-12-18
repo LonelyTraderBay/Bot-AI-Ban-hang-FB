@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
@@ -15,9 +15,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function expectComposerActionBesideSubmit(action: Locator, width: number) {
     // Read both positions in one layout snapshot while the inbox reflows after a resize.

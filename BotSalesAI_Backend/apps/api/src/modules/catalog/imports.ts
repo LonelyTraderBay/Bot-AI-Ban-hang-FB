@@ -2,11 +2,11 @@ import { Body, ConflictException, Controller, HttpCode, NotFoundException, Param
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Job, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe, validator } from '../../http/contract-source.js';
+import { schemaFromContract } from '../../http/contracts.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore } from '../../http/response.js';
+import { envelope, noStore, requestId } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { scheduleJob, type JobHandler } from '../../platform/jobs/index.js';
 import { jobDetails, jobDto } from '../../platform/jobs/view.js';
@@ -19,8 +19,8 @@ const previewOperation = 'createProductImport';
 const commitOperation = 'commitProductImport';
 const importPermission = 'catalog.import';
 const tokenLifetimeMs = 30 * 60 * 1000;
-const importInput = new SchemaPipe(validator.compile(schemaFromContract('ImportRequest')));
-const commitInput = new SchemaPipe(validator.compile(schemaFromContract('ImportCommit')));
+const importInput = schemaPipe('ImportRequest');
+const commitInput = schemaPipe('ImportCommit');
 const parseProduct = validator.compile(schemaFromContract('ProductWrite'));
 
 type ImportField = 'sku' | 'name' | 'description' | 'category' | 'price' | 'currency' | 'variantName';
@@ -186,7 +186,7 @@ export class ImportsController {
     async preview(@Param('shopId', idPipe) shopId: string, @Body(importInput) input: PreviewInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.imports.preview(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.imports.preview(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':jobId/commit')
@@ -195,7 +195,7 @@ export class ImportsController {
     async confirm(@Param('shopId', idPipe) shopId: string, @Param('jobId', idPipe) jobId: string, @Body(commitInput) input: ConfirmInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.imports.commit(request.headers, shopId, jobId, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.imports.commit(request.headers, shopId, jobId, input, requestId(response)));
     }
 }
 

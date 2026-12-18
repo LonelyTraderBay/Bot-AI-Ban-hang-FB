@@ -29,9 +29,9 @@ export function addressSnapshot(shopId: string, customerId: string, addressId: s
     return { addressId:address.id, addressVersion:address.version, label:address.label, ...Object.fromEntries(addressFields.map(field => [field,address[field] ?? null])) };
 }
 /** Stored snapshots remain immutable; reads apply the customer's current field masking. */
-export function visibleOrderAddress(order: Row, shopId: string): Row {
+export function visibleOrderAddress(order: Row, shopId: string, customer?: Row): Row {
     if (!order.shippingAddressSnapshot) return order;
-    const customer = find('customers', str(order.customerId), shopId), hidden = hiddenAddressFields(customer);
+    const hidden = hiddenAddressFields(customer ?? find('customers', str(order.customerId), shopId));
     return { ...order, shippingAddressSnapshot:{ ...record(order.shippingAddressSnapshot), ...Object.fromEntries(hidden.map(field => [field,null])), redactedFields:hidden } };
 }
 function uniqueCode(collection: string, shopId: string, code: unknown, exceptId?: unknown) {

@@ -4,7 +4,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma, PrismaClient, ReorderMode } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -216,7 +216,7 @@ export class ReorderController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('ReorderRuleCreate')) input: Rule,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.reorder.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.reorder.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Put('reorder-rules/:resourceId')
@@ -224,7 +224,7 @@ export class ReorderController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('ReorderRuleWrite')) input: VersionedRule,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.reorder.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.reorder.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Get('purchase-suggestions')
@@ -250,6 +250,6 @@ export class ReorderController {
     async evaluate(@Param('shopId', idPipe) shopId: string, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.reorder.evaluate(request.headers, shopId, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.reorder.evaluate(request.headers, shopId, requestId(response)));
     }
 }
