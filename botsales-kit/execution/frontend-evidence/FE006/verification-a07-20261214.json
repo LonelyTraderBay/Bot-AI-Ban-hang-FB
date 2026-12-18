@@ -1,0 +1,84 @@
+{
+  "baseCommit": "2bdfde47bb21e4d7c15fa635e7044a9b57d159d3",
+  "executedAt": "2026-12-13T19:07:03.658Z",
+  "cwd": "BotSalesAI_Frontend",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "exitCode": 0,
+  "steps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.39401400000000003
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 10.3611448
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 23.4743503
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 2.6126052999999994
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 2.8090813999999993
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 5.316295899999997
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 17.5413018
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 11.730101999999999
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 12.734605399999992
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 114.8008686
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 142.3102596
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.8258268999999855
+    }
+  ],
+  "verifyLogSha256": "f52a64db757ee60f8f522c3a38f6f75ee504460e11d397e3e477f020123bd5f7",
+  "browserResults": {
+    "path": "BotSalesAI_Frontend/evidence/a07-firefox-20261214/browser-results.json",
+    "sha256": "d61691ffe0e77dde0e20230ed1a2a3946eb7895daa121125507602d2f5021de3"
+  },
+  "scope": "Kiểm thử Frontend trên Windows với API mô phỏng. Không xác nhận API thật, thiết bị thật hay nghiệm thu người dùng. Kết quả GitHub Actions được theo dõi riêng trên PR.",
+  "evidenceReview": {
+    "executedAt": "2026-12-13T19:08:32.615Z",
+    "command": "npm.cmd --script-shell=cmd.exe run test:evidence",
+    "exitCode": 0,
+    "passed": 11,
+    "logSha256": "0429ca1048a885d1149f55c2712b8726ae30e0f81d035a60f094e0250d8eaea4",
+    "s17Sha256": "2b58c2fafcfbc410acf266c61afa0f96a4496bc217756ece191b7d951ee5b728",
+    "note": "Sau verify đã làm rõ trình duyệt phát beforeunload và mã demo bắt sự kiện. Chạy lại kiểm tra hồ sơ với nội dung và mã băm cuối. Mã kiểm thử và kết quả Playwright giữ nguyên."
+  }
+}

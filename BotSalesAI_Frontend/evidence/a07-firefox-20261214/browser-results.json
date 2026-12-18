@@ -1,0 +1,133 @@
+{
+  "task": "A07",
+  "baseCommit": "2bdfde47bb21e4d7c15fa635e7044a9b57d159d3",
+  "recordedAt": "2026-12-13T19:04:38.429Z",
+  "cwd": "BotSalesAI_Frontend",
+  "environment": "Windows, Playwright, MSW. A07 dùng máy chủ Vite dev để cài dữ liệu kiểm thử trong cùng trang. Các ca dùng preview chạy trên bản demo.",
+  "source": {
+    "path": "BotSalesAI_Frontend/tests/ui-component-layout.spec.ts",
+    "before": "8976283b3dfda818ad1c08f1a5b501cd8dd951014cca82d3d8ffc8c635b2261d",
+    "after": "dd5b9e37913421bec99be4a0c9f10a01bb7d9574ea3b684f78163c34b87a6d53"
+  },
+  "incident": {
+    "job": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/49143821644/job/151174706409",
+    "observed": "Firefox 3/9 hết 15 giây chờ nút Sửa đơn nháp. Theo lần đối chiếu trace gốc, ở 1440 px trình duyệt vẫn còn tại danh sách, chưa thấy GET chi tiết. Lượt chạy lại trên cùng commit đạt."
+  },
+  "baseline": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --grep \"A07 canonical\" --project=firefox --workers=2 --retries=0 --repeat-each=6 --trace=on --reporter=line",
+    "passed": 6,
+    "traceSummary": {
+      "firefox": {
+        "traces": 6,
+        "viewports": {
+          "320": 6,
+          "768": 6,
+          "1440": 6
+        },
+        "beforeunload": 12,
+        "serviceWorkerErrors": 12,
+        "detailResponses200": 18,
+        "editClicks": 18
+      }
+    },
+    "logSha256": "265e90c9073a598e5d2bf45ab6eec61be919ddf2e4039273376399ef1c45b4ae"
+  },
+  "finding": "Escape đóng danh sách sản phẩm nhưng để hộp thoại sửa đơn có thay đổi. A07 cũ đổi chiều rộng rồi gọi goto trên cùng trang. Trình duyệt phát beforeunload. Trong bản demo, apps/web/src/mocks/browser.ts yêu cầu xác nhận rời trang khi còn nháp và trình xử lý chung của bài kiểm tự chấp nhận. Phép kiểm cũ chuyển thẳng từ click sang chờ nút mà chưa xác nhận đơn đã mở.",
+  "regression": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --grep 'A07 canonical' --project=chromium --project=firefox --workers=2 --retries=0 --reporter=line",
+    "before": {
+      "change": "Quan sát beforeunload trước vòng lặp cũ, kiểm tra ngay sau ready.",
+      "exitCode": 1,
+      "failures": {
+        "chromium": "Unexpected draft beforeunload at 768px",
+        "firefox": "Unexpected draft beforeunload at 768px"
+      },
+      "logSha256": "c0538319f17179d5176fdf0a56ef3e3cc526f41724f747ace78016bbe13f9a0a"
+    },
+    "after": {
+      "change": "Tách trang riêng cho mỗi chiều rộng. Quan sát beforeunload và xác nhận URL, GET DH-1001 trả 200, đọc xong phản hồi trước khi bấm Sửa đơn nháp.",
+      "exitCode": 0,
+      "passed": 6,
+      "logSha256": "d02c0efe2eb37c7b5659b9bca4c17d6227b59963dc7cdda0720032c96b51b791"
+    }
+  },
+  "repeated": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --grep 'A07 canonical' --repeat-each=4 --trace=on --project=chromium --project=firefox --workers=2 --retries=0 --reporter=line,json",
+    "exitCode": 0,
+    "results": {
+      "chromium": {
+        "passed": 12,
+        "a07ByWidth": {
+          "320px": 4,
+          "768px": 4,
+          "1440px": 4
+        }
+      },
+      "firefox": {
+        "passed": 12,
+        "a07ByWidth": {
+          "320px": 4,
+          "768px": 4,
+          "1440px": 4
+        }
+      }
+    },
+    "flaky": 0,
+    "skipped": 0,
+    "failed": 0,
+    "logSha256": "21493fe9193ed9c9f99b5f64652119bed5fcc5d09fd082b1c4af2376bb640d10",
+    "traceSummary": {
+      "chromium": {
+        "traces": 12,
+        "viewports": {
+          "320": 4,
+          "768": 4,
+          "1440": 4
+        },
+        "beforeunload": 0,
+        "serviceWorkerErrors": 0,
+        "detailResponses200": 12,
+        "editClicks": 12
+      },
+      "firefox": {
+        "traces": 12,
+        "viewports": {
+          "320": 4,
+          "768": 4,
+          "1440": 4
+        },
+        "beforeunload": 0,
+        "serviceWorkerErrors": 0,
+        "detailResponses200": 12,
+        "editClicks": 12
+      }
+    }
+  },
+  "componentSuite": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --project=chromium --project=firefox --workers=2 --retries=0 --reporter=line,json",
+    "exitCode": 0,
+    "results": {
+      "chromium": {
+        "passed": 11,
+        "a07ByWidth": {
+          "320px": 1,
+          "768px": 1,
+          "1440px": 1
+        }
+      },
+      "firefox": {
+        "passed": 11,
+        "a07ByWidth": {
+          "320px": 1,
+          "768px": 1,
+          "1440px": 1
+        }
+      }
+    },
+    "flaky": 0,
+    "skipped": 0,
+    "failed": 0,
+    "logSha256": "8bc5a4057d8fa32d87e4313b2c2d3706a1eb254546c92a12c46dffc19c8a356c"
+  },
+  "limits": "Chưa tái hiện được chính xác lần mất điều hướng ở CI. Chưa đủ bằng chứng quy mọi lần mất click cho beforeunload hay Service Worker. Các lượt đo dùng API mô phỏng. Không thay đổi hành vi ứng dụng."
+}
