@@ -214,7 +214,16 @@ export class OrdersService {
                 },
                 orderBy: page.orderBy, take: page.limit + 1, include: orderDetails,
             }));
-            return { ...result, data: result.data.map(order => orderView(order, scope)) };
+            const showNames = scope.permissions.includes('customers.read');
+            const data = result.data.map(order => {
+                const { customer } = order;
+                const view = orderView(order, scope);
+                const customerName = showNames && !customer.privacyErasedAt && !customer.redactedFields.includes('displayName')
+                    ? customer.displayName : null;
+                if (customerName === null) view.redactedFields.push('customerName');
+                return { ...view, customerName };
+            });
+            return { ...result, data };
         });
     }
 

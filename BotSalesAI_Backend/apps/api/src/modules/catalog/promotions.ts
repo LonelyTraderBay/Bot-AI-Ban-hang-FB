@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, Get, NotFoundException, Param, Pat
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
 import { PromotionStatus } from '../../generated/prisma/enums.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { allocateAmountByValue, ExactDecimal, proportionalAmount } from '../../platform/money/index.js';
 import { sellableStockPositions } from '../inventory/index.js';
@@ -19,8 +18,8 @@ type PromotionDecision = { action: 'activate' | 'pause'; reason: string };
 type OrderPromotion = { id: string; version: number; name: string; discount: { amount: string; currency: string } };
 type EligibleLine = Component & { unitPrice: Prisma.Decimal };
 type Action = 'createPromotion' | 'updatePromotion' | 'decidePromotion';
-const draftBody = new SchemaPipe(validator.compile(schemaFromContract('PromotionDraft')));
-const decisionBody = new SchemaPipe(validator.compile(schemaFromContract('PromotionDecision')));
+const draftBody = schemaPipe('PromotionDraft');
+const decisionBody = schemaPipe('PromotionDecision');
 const resourceType = 'promotion';
 export const promotionCommands = ['createPromotion', 'updatePromotion', 'decidePromotion'].map(operationId => ({ operationId, resourceType }));
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
@@ -210,7 +209,7 @@ export class PromotionsController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(draftBody) input: PromotionDraft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.promotions.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.promotions.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch(':resourceId')
@@ -218,7 +217,7 @@ export class PromotionsController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(draftBody) input: PromotionDraft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.promotions.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.promotions.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Patch(':resourceId/decision')
@@ -226,6 +225,6 @@ export class PromotionsController {
     async decide(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(decisionBody) input: PromotionDecision,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.promotions.decide(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.promotions.decide(request.headers, shopId, id, input, requestId(response)));
     }
 }

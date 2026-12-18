@@ -1,14 +1,10 @@
 import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import { ConversationDrafts, type DraftAccess, type DraftEdit, type DraftSave } from './conversation-drafts.js';
-
-const input = (schema: string) => new SchemaPipe(validator.compile(schemaFromContract(schema)));
-const requestId = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
 
 @Controller('shops/:shopId')
 export class ConversationDraftsController {
@@ -35,7 +31,7 @@ export class ConversationDraftsController {
     @HttpCode(200)
     @ContractOperation('accessConversationOrderDraft')
     async access(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string,
-        @Body(input('ConversationOrderDraftAccess')) body: DraftAccess, @Req() request: IncomingMessage,
+        @Body(schemaPipe('ConversationOrderDraftAccess')) body: DraftAccess, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return versionedEnvelope(response, await this.drafts.access(request.headers, shopId, id, body, requestId(response)));
@@ -44,7 +40,7 @@ export class ConversationDraftsController {
     @Patch('conversations/:conversationId/order-draft/:draftId')
     @ContractOperation('saveConversationOrderDraft')
     async save(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Param('draftId', idPipe) draftId: string,
-        @Body(input('ConversationOrderDraftSave')) body: DraftSave, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
+        @Body(schemaPipe('ConversationOrderDraftSave')) body: DraftSave, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return versionedEnvelope(response, await this.drafts.save(request.headers, shopId, id, draftId, body));
     }
@@ -61,7 +57,7 @@ export class ConversationDraftsController {
     @HttpCode(200)
     @ContractOperation('discardConversationOrderDraft')
     async discard(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Param('draftId', idPipe) draftId: string,
-        @Body(input('ConversationOrderDraftEdit')) body: DraftEdit, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
+        @Body(schemaPipe('ConversationOrderDraftEdit')) body: DraftEdit, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         await this.drafts.finish(request.headers, shopId, id, draftId, body, 'discardConversationOrderDraft', requestId(response));
         return envelope(response, null);
@@ -71,7 +67,7 @@ export class ConversationDraftsController {
     @HttpCode(201)
     @ContractOperation('convertConversationOrderDraft')
     async convert(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Param('draftId', idPipe) draftId: string,
-        @Body(input('ConversationOrderDraftEdit')) body: DraftEdit, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
+        @Body(schemaPipe('ConversationOrderDraftEdit')) body: DraftEdit, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         const order = await this.drafts.finish(request.headers, shopId, id, draftId, body, 'convertConversationOrderDraft', requestId(response));
         return versionedEnvelope(response, order!);

@@ -1,16 +1,12 @@
 import { Body, Controller, Get, HttpCode, Param, Post, Put, Query, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import { AutomationService, type ControlWrite, type RoleWrite } from './automation.js';
 import { BudgetService, type BudgetWrite } from './budgets.js';
 import { OperationsOverview } from './overview.js';
-
-const input = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
-const trace = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
 
 @Controller('shops/:shopId')
 export class GovernanceController {
@@ -35,10 +31,10 @@ export class GovernanceController {
 
     @Put('agent-roles/:resourceId')
     @ContractOperation('updateAgentRole')
-    async updateAgentRole(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(input('AgentRoleWrite')) body: RoleWrite,
+    async updateAgentRole(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('AgentRoleWrite')) body: RoleWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.automation.updateRole(request.headers, shopId, id, body, trace(response)));
+        return versionedEnvelope(response, await this.automation.updateRole(request.headers, shopId, id, body, requestId(response)));
     }
 
     @Get('budget-policies')
@@ -60,10 +56,10 @@ export class GovernanceController {
 
     @Put('budget-policies/:resourceId')
     @ContractOperation('updateBudgetPolicy')
-    async updateBudgetPolicy(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(input('BudgetPolicyWrite')) body: BudgetWrite,
+    async updateBudgetPolicy(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('BudgetPolicyWrite')) body: BudgetWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.budgets.update(request.headers, shopId, id, body, trace(response)));
+        return versionedEnvelope(response, await this.budgets.update(request.headers, shopId, id, body, requestId(response)));
     }
 
     @Get('digests')
@@ -94,9 +90,9 @@ export class GovernanceController {
     @Post('automation-control')
     @HttpCode(202)
     @ContractOperation('controlAutomation')
-    async controlAutomation(@Param('shopId', idPipe) shopId: string, @Body(input('ControlRequest')) body: ControlWrite,
+    async controlAutomation(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('ControlRequest')) body: ControlWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.automation.control(request.headers, shopId, body, trace(response)));
+        return envelope(response, await this.automation.control(request.headers, shopId, body, requestId(response)));
     }
 }

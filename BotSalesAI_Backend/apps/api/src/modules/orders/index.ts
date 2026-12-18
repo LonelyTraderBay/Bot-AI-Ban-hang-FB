@@ -1,11 +1,10 @@
 import { Body, Controller, Get, HttpCode, Module, Param, Patch, Post, Query, Req, Res, type DynamicModule } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import type { MetaInboundConfig } from '../channels/index.js';
 import type { AuthConfig } from '../workspace/index.js';
 import { OrdersService, type CancelOrder, type ConfirmOrder, type CustomerEvidence, type DraftPatch } from './orders-service.js';
@@ -20,12 +19,11 @@ export { returnCommands } from './returns.js';
 import { ReturnsController, ReturnsService } from './returns.js';
 export { expireOrdersWithReservations } from './order-expiry.js';
 export { confirmedOrderMarketing } from './marketing.js';
-const draftInput = new SchemaPipe(validator.compile(schemaFromContract('OrderDraft')));
-const patchInput = new SchemaPipe(validator.compile(schemaFromContract('OrderDraftPatch')));
-const evidenceInput = new SchemaPipe(validator.compile(schemaFromContract('CustomerConfirmationRequest')));
-const confirmInput = new SchemaPipe(validator.compile(schemaFromContract('ConfirmOrder')));
-const cancelInput = new SchemaPipe(validator.compile(schemaFromContract('VersionedReason')));
-const requestId = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
+const draftInput = schemaPipe('OrderDraft');
+const patchInput = schemaPipe('OrderDraftPatch');
+const evidenceInput = schemaPipe('CustomerConfirmationRequest');
+const confirmInput = schemaPipe('ConfirmOrder');
+const cancelInput = schemaPipe('VersionedReason');
 
 @Controller('shops/:shopId/orders')
 class OrdersController {

@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { expectDialogWithinViewport } from './design/viewport';
+import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -12,9 +14,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 test('SC2-C01 R41 filters preparation by stage and assignee and shows the work item deadline', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -35,17 +35,6 @@ test('SC2-C01 R41 filters preparation by stage and assignee and shows the work i
     await expect(table.getByRole('link', { name: 'Mã đơn: DH-DEMO-PAID-01' })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
-
-async function expectDialogWithinViewport(page: import('@playwright/test').Page, dialog: import('@playwright/test').Locator, width: number, height: number) {
-    await expect(dialog).toBeVisible();
-    const bounds = await dialog.boundingBox();
-    expect(bounds).not.toBeNull();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
-    expect(bounds!.y).toBeGreaterThanOrEqual(0);
-    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(height);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-}
 
 test('Fulfillment R41/R42 preserve shell gutter and contain responsive route layouts from 320-1440px', async ({ page }) => {
     const pageErrors: string[] = [];

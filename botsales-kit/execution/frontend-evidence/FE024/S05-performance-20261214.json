@@ -1,0 +1,88 @@
+{
+  "taskId": "FE024",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE024/S05-pr54-revalidation-20261203.json",
+    "sha256": "96d92e5b0186825fd7ace43e3ff0bae0c2bc54ce653c8ec0c48aedfbc995af1a"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "tests/frontend.spec.ts"
+  ],
+  "expected": "Không tự nâng cả repo hoặc hạ rule; chưa kiểm advisory ghi CHƯA XÁC MINH. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "npm audit Frontend hoàn tất, không có cảnh báo trong báo cáo JSON. Không thay quy tắc hoặc dependency. Kiểm các tệp Playwright liên quan, 13/13 ca đạt trên mỗi trình duyệt.",
+  "command": "npm.cmd --script-shell=cmd.exe audit --json",
+  "commandId": "npm-audit-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 27,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/frontend.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a5bd372b567cb6828d137e711590388802c5491c5415dfb12a8f47affa75138c"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    }
+  ],
+  "sourceSnapshotSha256": "49a16f7fce20238e9d0de2783ebc7a4e2123280eb720dce182a8fe17ec0a7a46",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

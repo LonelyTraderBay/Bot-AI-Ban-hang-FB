@@ -1,0 +1,117 @@
+{
+  "taskId": "FE028",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "expected": "Người tiếp quản tái lập được; tương lai nối API qua transport mà không import mocks vào UI. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE028.S03.json",
+    "sha256": "be6b0bbc22bc9e628630f080cf93586de4fdb2ef791f83e9403f864d6ca7ba1d"
+  },
+  "supplementalEvidence": {
+    "path": "execution/frontend-evidence/FE028/S03-performance-20261214.json",
+    "sha256": "866329c70dcf28e7b322154f1ab2e5d2813ead9c6abf45a683f3f4eab9c4be05"
+  },
+  "changedSources": [
+    "tests/frontend.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/built-demo-regression.spec.ts",
+    "tests/frontend.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bc51f6405818c9ebf8ed8fd231656b1da1ff7d3fc45b55a5ce11ff5b146727bf"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    }
+  ],
+  "sourceSnapshotSha256": "5cef512a06ec0cece243491a712e1bcec10a0159d758d5dfc851914e660126b4",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T16:18:46.988+00:00",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "observed": "Kiểm ranh giới trên 125 tệp, 1080 import, không có lỗi. Bàn giao trong phạm vi kỹ thuật cục bộ. 3 tệp Playwright liên quan đạt 16 ca trên Chromium và 16 ca trên Firefox, không thử lại. Verify đạt 12/12 bước, gồm 307 ca Vitest.",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Xem verification.json để đối chiếu lệnh, thời gian, phiên bản trình duyệt và SHA-256."
+  },
+  "checksTotal": 44,
+  "failed": 0,
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "logFile": "execution/frontend-evidence/perf-sync-c1f1e50e/verification.json",
+  "logSha256": "e6082d89f0ba7e7549d8309f688ee670db5ea345c24e2879e874d31a4db6e397"
+}

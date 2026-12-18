@@ -1,0 +1,75 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/f02-playwright-2fa4bedd/FE001.S04.json",
+    "sha256": "28866fc62a59c006a5c4aa7cb71f29a7f5abc09d859b390cbf0d615682736237"
+  },
+  "changedSources": [
+    "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json"
+  ],
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "5d55ed236b906e5bf6eb2f8863bc2848423434c9db298363ee0b002d94aff790"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/measure-routes.mjs",
+      "sha256": "27919cb768d66159b06e7961511430327edbdfe85b403677b3abbeede6c8949e"
+    }
+  ],
+  "sourceSnapshotSha256": "3f6935f709f95bef23da9b39a1ccf4c264453428e8778cdb859ea47ba5ba5a33",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ thay ca Playwright W02 và dấu vân tay tương ứng trong S17. Mã chạy ứng dụng giữ nguyên. Chỉ chạy lại W02 trong phạm vi trình duyệt, giữ kết quả khác qua previousEvidence. S17 vẫn IN_PROGRESS. Không xác nhận CI từ xa, API thật, nghiệm thu hay phát hành.",
+  "executedAt": "2026-12-18T18:01:23.506+00:00",
+  "sourceRevision": "6122f056f5730afc0d9f2dbda16e1d4e9066959a1e4585eb445da339046d7a21",
+  "observed": "Validator S17 kiểm 285 bản ghi, 182 dòng phạm vi và 463 dấu vân tay. W02 mở trang riêng cho từng tổ hợp. Mỗi lượt có 12 phép đo trên 3 màn hình ở 320, 768, 1280 và 1920 px. Chiều rộng biểu mẫu khớp vùng khả dụng với sai lệch dưới 0,5 px. Đạt 2/2 lượt trên Chromium và 2/2 trên Firefox, không thử lại. Verify đạt 12/12 bước, Vitest đạt 307/307 ca.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows",
+    "dataSource": "synthetic-msw",
+    "details": "Vitest và Playwright cục bộ với React và dữ liệu tổng hợp. W02 dùng Vite dev."
+  },
+  "checksTotal": 16,
+  "failed": 0,
+  "logFile": "execution/frontend-evidence/w02-playwright-e8e2c245/verification.json",
+  "logSha256": "d2cd3fec11ed375f4ce59c94d6edb710344e5a73f679cb379e4bb3296292517e"
+}

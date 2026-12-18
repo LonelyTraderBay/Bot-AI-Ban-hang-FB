@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -13,9 +13,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function clickNavigation(page: import('@playwright/test').Page, label: string) {
     await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: label, exact: true }).click();

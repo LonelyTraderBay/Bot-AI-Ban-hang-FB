@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -154,7 +154,7 @@ export class ReceiptController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('GoodsReceiptCreate')) input: Draft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.receipts.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.receipts.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/post')
@@ -163,6 +163,6 @@ export class ReceiptController {
     async post(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('VersionRequest')) input: Version,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.receipts.post(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.receipts.post(request.headers, shopId, id, input, requestId(response)));
     }
 }

@@ -42973,6 +42973,17 @@
           "customerId": {
             "$ref": "#/components/schemas/Id"
           },
+          "customerName": {
+            "description": "listOrders returns the current display name. Without customers.read or when the name is hidden or erased, it returns null and includes customerName in redactedFields.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "conversationId": {
             "anyOf": [
               {

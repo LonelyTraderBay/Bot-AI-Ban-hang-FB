@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectDialogFits, expectDocumentFits } from './design/viewport';
 import { setDemoControl } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -41,21 +42,6 @@ async function openRoute(page: import('@playwright/test').Page, route: typeof ro
     currentRouteId = route.id;
     await page.goto(new URL(route.path, demoUrl).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: route.heading, exact: true }).first()).toBeVisible();
-}
-
-async function expectDocumentFits(page: import('@playwright/test').Page, width: number) {
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
-}
-
-async function expectDialogFits(page: import('@playwright/test').Page, width: number, height: number) {
-    const dialog = page.getByRole('dialog').first();
-    await expect(dialog).toBeVisible();
-    const bounds = await dialog.boundingBox();
-    expect(bounds).not.toBeNull();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.y).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
-    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(height + 1);
 }
 
 test('workspace routes stay within the supported page-width boundaries', async ({ page }) => {

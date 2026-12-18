@@ -1,0 +1,116 @@
+{
+  "baseCommit": "2fa4bedd88ac01fcc23a76848afbc4cd30e5d3bc",
+  "sourceRevision": "ee050cf00f13a50a28f5452eb49980ac22fc6938fa1335aa4d0a70f94f82c797",
+  "inputs": {
+    "tests/frontend-corrections.spec.ts": "c1139133e8855be52e69f59d3dc0aa550b33d3fd7cb313085cd6c268c0a43559",
+    "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "e235d473b90d53b5387e227d22ab46c138134aee0f6032ba411ccd78644b25e0"
+  },
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ thay ca Playwright F02 và dấu vân tay tương ứng trong S17. Mã chạy ứng dụng giữ nguyên. Chỉ chạy lại F02 trong phạm vi trình duyệt, giữ kết quả khác qua previousEvidence. S17 vẫn IN_PROGRESS. Không xác nhận CI từ xa, API thật, nghiệm thu hay phát hành.",
+  "sourceMethod": "sourceRevision là SHA-256 của hai dòng path:sha256 trong inputs, sắp xếp tăng dần và ghép bằng LF.",
+  "commands": {
+    "repeat": {
+      "id": "f02-repeat",
+      "command": "node node_modules/@playwright/test/cli.js test tests/frontend-corrections.spec.ts --grep F02 --repeat-each=4 --workers=2 --forbid-only --retries=0 --reporter=line,json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T17:16:36.5007740+00:00",
+      "finished": "2026-12-18T17:17:18.3739024+00:00",
+      "exitCode": 0,
+      "sha256": "262d4d3108f0c92b18d7be7e9616ecc1e8207927cf1953c68731f34a3173e0f9"
+    },
+    "verify": {
+      "id": "f02-verify",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T17:16:21.1423860+00:00",
+      "finished": "2026-12-18T17:18:52.2106292+00:00",
+      "exitCode": 0,
+      "sha256": "c92e2761395c1fea8038fa599c5d7f859119f27b843be306cbbda2c6ed2c1822"
+    }
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-18T17:16:36.892Z",
+      "duration": 41459.883,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "passedByBrowser": {
+      "chromium": 4,
+      "firefox": 4
+    },
+    "reportSha256": "648c0604b893890fecba0107d5aa25affc348ed3476ed00a47a5470ba537d44e"
+  },
+  "verifySteps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.3543909
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 10.645537000000001
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 25.5032985
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 2.966092499999999
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 5.318223500000004
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 5.751603300000003
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 18.588762799999998
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 12.706661800000001
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 12.538288199999995
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 115.5529278
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 149.7467163
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.6986053000000247
+    }
+  ],
+  "vitestPassed": 307,
+  "s17": {
+    "status": "IN_PROGRESS",
+    "checks": 285,
+    "coverage": 182,
+    "fingerprints": 463
+  },
+  "method": "Chạy song song trên hai bản cùng commit với cùng mã băm của F02 và S17. Verify chạy trong f02-source, Playwright trong src. checksTotal đếm 12 bước verify và 8 lượt F02 không thử lại."
+}

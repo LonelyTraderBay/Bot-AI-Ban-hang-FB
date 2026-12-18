@@ -1,0 +1,124 @@
+{
+  "taskId": "FE006",
+  "stepId": "S02",
+  "kind": "test_run",
+  "expected": "Các trạng thái/layout dùng theme/token; không wrapper từng primitive vô nghĩa hoặc flash nền trắng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr65-a07-sync-8ba8df56/FE006.S02.json",
+    "sha256": "64a7d97e616d4b89a4f8387f771f3f9dae6a6cc47edf6eca5a1739043625d7a0"
+  },
+  "supplementalEvidence": {
+    "path": "execution/frontend-evidence/FE006/S02-performance-20261214.json",
+    "sha256": "324dc9196d0950c58f91343c6ea2d28aaf1ad6d2631b41fb136568112af76225"
+  },
+  "changedSources": [
+    "tests/fe013.spec.ts",
+    "tests/ui-finance-layout.spec.ts"
+  ],
+  "addedSources": [
+    "tests/design/viewport.ts"
+  ],
+  "specsVerified": [
+    "tests/built-demo-regression.spec.ts",
+    "tests/fe013.spec.ts",
+    "tests/ui-component-layout.spec.ts",
+    "tests/ui-finance-layout.spec.ts",
+    "tests/ui-query-state-layout.spec.ts",
+    "tests/ui012-keyboard.spec.ts",
+    "tests/ui61-consistency.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/app/bootstrap.css",
+      "sha256": "3379c7160d961586913648b5c8e9583ebf17333cab5efa251b7e8525d91b7082"
+    },
+    {
+      "path": "tests/ui-component-layout.spec.ts",
+      "sha256": "dd5b9e37913421bec99be4a0c9f10a01bb7d9574ea3b684f78163c34b87a6d53"
+    },
+    {
+      "path": "tests/ui-query-state-layout.spec.ts",
+      "sha256": "18c8d5a9cf2efe91f2c21468bdfb762760339c576c628f6743a920ddc165ca83"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "11170e47f517bc95b67b90fca47223dd3431db736830ce186037b33e31dda4d1"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    },
+    {
+      "path": "tests/fe013.spec.ts",
+      "sha256": "894ec13fc7cf6333392084368a327890dc5375304f5d45ef0e7cfd0535fc21cc"
+    },
+    {
+      "path": "tests/ui-finance-layout.spec.ts",
+      "sha256": "60164e6a16eb1ef8b9a0a05bcafa36342e46ddd24c345c1c442efe7be0bb7aec"
+    },
+    {
+      "path": "tests/ui61-consistency.spec.ts",
+      "sha256": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "25d3c46c5ece27fb18b0b6d2e02db0e00d7cac5ffe7616f5298c5b2be8ab46f9"
+    }
+  ],
+  "sourceSnapshotSha256": "5c3a363eca65831e216e0aba53c0f44acb3631ff30f0102fd56df5b84e5e6081",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T16:18:46.988+00:00",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "observed": "Design system Graphite Gold và UI nền. 7 tệp Playwright liên quan đạt 48 ca trên Chromium và 48 ca trên Firefox, không thử lại. Verify đạt 12/12 bước, gồm 307 ca Vitest.",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Xem verification.json để đối chiếu lệnh, thời gian, phiên bản trình duyệt và SHA-256."
+  },
+  "checksTotal": 108,
+  "failed": 0,
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "logFile": "execution/frontend-evidence/perf-sync-c1f1e50e/verification.json",
+  "logSha256": "e6082d89f0ba7e7549d8309f688ee670db5ea345c24e2879e874d31a4db6e397"
+}

@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { BudgetReservationStatus, Prisma, PurchaseDelegation, PurchaseDelegationReservation, SupplierOffer } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
 import { financeMoney, financeShop, parseMoney, type Money } from '../finance/index.js';
@@ -214,7 +214,7 @@ export class DelegationController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('PurchaseDelegationCreateRequest')) input: DelegationCreate,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.delegations.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.delegations.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch('purchase-delegations/:resourceId')
@@ -222,6 +222,6 @@ export class DelegationController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('PurchaseDelegationUpdateRequest')) input: DelegationUpdate,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.delegations.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.delegations.update(request.headers, shopId, id, input, requestId(response)));
     }
 }

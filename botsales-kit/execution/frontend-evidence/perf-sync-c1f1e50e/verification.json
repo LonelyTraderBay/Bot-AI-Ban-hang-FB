@@ -1,0 +1,379 @@
+{
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "baseCommit": "c1f1e50eec77e19fedf63b1f8a54a7934e02d01b",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "sourceMethod": "SHA-256 của 200 tệp thay đổi trên baseCommit trước khi đăng ký. Mỗi dòng là đường dẫn từ gốc repo, dấu hai chấm và SHA-256 theo byte. Sắp xếp dòng tăng dần rồi ghép bằng LF, không thêm LF cuối.",
+  "method": "Đối chiếu 30 bước trên bản tích hợp. previousEvidence trỏ về biên nhận trên main. supplementalEvidence giữ lịch sử nhánh hiệu năng. changedSources và addedSources so với previousEvidence. checksTotal của mỗi bước là số kiểm của lệnh chính cộng số ca Playwright trên các tệp được dẫn, có trùng giữa các bước.",
+  "browserMethod": "Các giá trị env lấy từ lệnh điều phối đã đối chiếu. built chạy trên demo-build không đặt VITE_E2E_MOCK_CONTROL. focus mặc định dùng Vite preview với interactive-build và điều khiển MSW. Các ca chỉ định runtime dev dùng Vite dev, gồm cả máy chủ riêng khi cần cô lập bộ nhớ đệm. Hai lệnh discover chỉ liệt kê ca. Đối chiếu từng ID của 26 tệp đã chọn với kết quả thực tế từng trình duyệt. testIdsSha256 tính trên các ID sắp xếp tăng dần ghép bằng LF, không thêm LF cuối.",
+  "commands": {
+    "fe-ci": {
+      "id": "fe-ci",
+      "command": "npm.cmd ci --no-audit --script-shell=cmd.exe",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:55:42.0909490+00:00",
+      "finished": "2026-12-18T15:55:55.3662050+00:00",
+      "exitCode": 0,
+      "sha256": "71f0d0858ebacd26517cd752ed44c7d74e62c5da20376c3f6e2077444e347a74"
+    },
+    "fe-setup": {
+      "id": "fe-setup",
+      "command": "npm.cmd --script-shell=powershell.exe run setup",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:55:55.3707475+00:00",
+      "finished": "2026-12-18T15:55:56.2651175+00:00",
+      "exitCode": 0,
+      "sha256": "cfd51f2f5b888374df9ca5282833a37d825ba39428382c5d7e4b3c019a6b9efd"
+    },
+    "fe-audit-full": {
+      "id": "fe-audit-full",
+      "command": "npm.cmd --script-shell=cmd.exe audit --json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:56:31.5792746+00:00",
+      "finished": "2026-12-18T15:56:32.4219697+00:00",
+      "exitCode": 0,
+      "sha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa"
+    },
+    "fe-verify": {
+      "id": "fe-verify",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:56:32.4388727+00:00",
+      "finished": "2026-12-18T15:58:38.0741786+00:00",
+      "exitCode": 0,
+      "sha256": "aee2721035616adc5029053e9b69107fb75d08002a84c5736730707c92d8fa89"
+    },
+    "doctor": {
+      "id": "doctor",
+      "command": "npm.cmd --script-shell=cmd.exe run doctor",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:57:51.1386475+00:00",
+      "finished": "2026-12-18T15:57:51.3851801+00:00",
+      "exitCode": 0,
+      "sha256": "898254ed11c4e5e4e72b4fcc9f35a2cbe3571d41db66c005c1dfbd66bb66e4e5"
+    },
+    "interactive-build": {
+      "id": "interactive-build",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T16:00:55.1830225+00:00",
+      "finished": "2026-12-18T16:01:03.9008701+00:00",
+      "exitCode": 0,
+      "sha256": "4867ce84510410ee2ca82b15077c970f71a5eea8b7d2ede6c7eca62520d31bd5",
+      "env": {
+        "VITE_E2E_MOCK_CONTROL": "1",
+        "BOTSALES_E2E_RUNTIME": "preview",
+        "BOTSALES_E2E_WORKERS": "4"
+      }
+    },
+    "demo-build": {
+      "id": "demo-build",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:58:38.0814421+00:00",
+      "finished": "2026-12-18T15:58:46.3783814+00:00",
+      "exitCode": 0,
+      "sha256": "8eee8b5c035834e06752526aad4d077c5d8d3143eccf6d2aefea53bb0f5d3622"
+    },
+    "built": {
+      "id": "built",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --workers=2 --retries=0 --reporter=line,json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T15:58:46.3858750+00:00",
+      "finished": "2026-12-18T16:00:47.3137819+00:00",
+      "exitCode": 0,
+      "sha256": "bba58a6dab166bc2f5df928478e24f9b0c3eb7269f0ef64dc8ec67c2b0e7f20b"
+    },
+    "discoverChromium": {
+      "id": "discoverChromium",
+      "command": "node node_modules/@playwright/test/cli.js test --project=chromium --list --reporter=json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T16:00:47.3226980+00:00",
+      "finished": "2026-12-18T16:00:49.6891718+00:00",
+      "exitCode": 0,
+      "sha256": "72523a719d534536d95387a25ae2a34e49ed18733d30339fbf43c7fd908d6d3d"
+    },
+    "discoverFirefox": {
+      "id": "discoverFirefox",
+      "command": "node node_modules/@playwright/test/cli.js test --project=firefox --list --reporter=json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T16:00:49.6948157+00:00",
+      "finished": "2026-12-18T16:00:52.0161708+00:00",
+      "exitCode": 0,
+      "sha256": "1d3d7ec610f71f10c0d3a877857c33340fc02ebe95afce1e2f2ec3298b1d08d7"
+    },
+    "focus": {
+      "id": "focus",
+      "command": "node node_modules/@playwright/test/cli.js test tests/accessibility/routes.spec.ts tests/artifacts/demo-preview.spec.ts tests/browser-runtime-identity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe013.spec.ts tests/fe015.spec.ts tests/fe018.spec.ts tests/fe019.spec.ts tests/fe021.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/security.spec.ts tests/session/session-revocation.spec.ts tests/states/route-role-command-unknown-master-actions.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-component-layout.spec.ts tests/ui-finance-layout.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-query-state-layout.spec.ts tests/ui012-keyboard.spec.ts tests/ui61-consistency.spec.ts tests/vertical-slices/fe022-flows.spec.ts --workers=4 --forbid-only --retries=0 --reporter=line,json",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T16:02:29.4052392+00:00",
+      "finished": "2026-12-18T16:18:46.9883230+00:00",
+      "exitCode": 0,
+      "sha256": "49577f43c01c8cccbb628797176cabfd1a67d83c2f1f40db9649749c893cc0bb",
+      "env": {
+        "VITE_E2E_MOCK_CONTROL": "1",
+        "BOTSALES_E2E_RUNTIME": "preview",
+        "BOTSALES_E2E_WORKERS": "4"
+      }
+    }
+  },
+  "setup": {
+    "status": "PASS",
+    "outputs": 15,
+    "schemas": 398,
+    "operations": 270,
+    "routes": 67
+  },
+  "doctorPassed": 9,
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 195,
+      "dev": 270,
+      "optional": 54,
+      "peer": 7,
+      "peerOptional": 0,
+      "total": 464
+    }
+  },
+  "verifySteps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.2882588
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 9.0169226
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 20.885016
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 1.9880953999999984
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 3.8707754999999997
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 4.402734700000001
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 13.50097
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 11.787705199999996
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 10.164580700000005
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 79.3595318
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 124.5991504
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.5316364999999933
+    }
+  ],
+  "vitest": {
+    "passed": 307,
+    "files": 36
+  },
+  "domain": {
+    "status": "PASS",
+    "simulatorChecks": 92,
+    "networkChecks": 31,
+    "networkHandlers": 270,
+    "passed": 123,
+    "operations": 106,
+    "node": "v24.22.3",
+    "typescript": "5.9.2"
+  },
+  "boundaries": {
+    "checkedAt": "2026-12-18T15:56:55.773Z",
+    "scope": "AST imports resolve aliases/relative paths, module boundaries and cycles; parser diagnostics are errors",
+    "files": 125,
+    "imports": 1080,
+    "negativeFixtures": "Boundary fixtures: PASS 10/10 scenarios (allowed shared/public imports, alias, relative, app deep import, type-only, dynamic, unresolved, cycle, parser error).",
+    "status": "PASS",
+    "issues": []
+  },
+  "matrix": {
+    "routes": 67,
+    "features": 64,
+    "operations": 270,
+    "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+  },
+  "s17": {
+    "status": "IN_PROGRESS",
+    "checks": 285,
+    "coverage": 182,
+    "fingerprints": 463,
+    "testsPassed": 11
+  },
+  "built": {
+    "stats": {
+      "startTime": "2026-12-18T15:58:46.710Z",
+      "duration": 120588.413,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "reportSha256": "35e36e88fb506f35961584fcc5d551f17f0e22c551604a42e31737dc929c08ef",
+    "casesPerFile": {
+      "chromium": {
+        "tests/built-demo-regression.spec.ts": 3
+      },
+      "firefox": {
+        "tests/built-demo-regression.spec.ts": 3
+      }
+    },
+    "testIdsSha256": "a6f88063bd54a55e2133e223eef31a32cbfe54b9a543d8620b2f38335b36d57e",
+    "artifactSha256": "59d0054c7c1af6805a66b28fb50b124aaec67420a8f4b54a96b034815ec613b2",
+    "browserVersions": {
+      "chromium": "159.0.8154.60",
+      "firefox": "155.0"
+    },
+    "routes": [
+      {
+        "browser": "chromium",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "chromium",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "focus": {
+    "stats": {
+      "startTime": "2026-12-18T16:02:29.692Z",
+      "duration": 977247.194,
+      "expected": 442,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "reportSha256": "97c40c7255b4c2f92601b3d1ff844d9cb24c29b921cec895c96532c2189d3615",
+    "casesPerFile": {
+      "chromium": {
+        "tests/vertical-slices/fe022-flows.spec.ts": 5,
+        "tests/ui61-consistency.spec.ts": 11,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/ui-query-state-layout.spec.ts": 2,
+        "tests/ui-marketing-chart-ticks.spec.ts": 3,
+        "tests/ui-finance-layout.spec.ts": 5,
+        "tests/ui-component-layout.spec.ts": 11,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-command-unknown-master-actions.spec.ts": 42,
+        "tests/session/session-revocation.spec.ts": 1,
+        "tests/security.spec.ts": 4,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/frontend.spec.ts": 10,
+        "tests/fe021.spec.ts": 14,
+        "tests/fe019.spec.ts": 10,
+        "tests/fe018.spec.ts": 16,
+        "tests/fe015.spec.ts": 15,
+        "tests/fe013.spec.ts": 4,
+        "tests/data-sync-cross-page.spec.ts": 10,
+        "tests/browser-runtime-identity.spec.ts": 1,
+        "tests/artifacts/demo-preview.spec.ts": 3,
+        "tests/accessibility/routes.spec.ts": 5
+      },
+      "firefox": {
+        "tests/vertical-slices/fe022-flows.spec.ts": 5,
+        "tests/ui61-consistency.spec.ts": 11,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/ui-query-state-layout.spec.ts": 2,
+        "tests/ui-marketing-chart-ticks.spec.ts": 3,
+        "tests/ui-finance-layout.spec.ts": 5,
+        "tests/ui-component-layout.spec.ts": 11,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-command-unknown-master-actions.spec.ts": 42,
+        "tests/session/session-revocation.spec.ts": 1,
+        "tests/security.spec.ts": 4,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/frontend.spec.ts": 10,
+        "tests/fe021.spec.ts": 14,
+        "tests/fe019.spec.ts": 10,
+        "tests/fe018.spec.ts": 16,
+        "tests/fe015.spec.ts": 15,
+        "tests/fe013.spec.ts": 4,
+        "tests/data-sync-cross-page.spec.ts": 10,
+        "tests/browser-runtime-identity.spec.ts": 1,
+        "tests/artifacts/demo-preview.spec.ts": 3,
+        "tests/accessibility/routes.spec.ts": 5
+      }
+    },
+    "testIdsSha256": "acf5765da31ff66f1b0f7da51da6be540f34b8b0886d7402bcacc8978f2a18ae",
+    "initialRouteGzipBytes": {
+      "chromium": 509847,
+      "firefox": 509847
+    },
+    "initialRouteBudgetBytes": 512000,
+    "pagination": {
+      "total": 1004,
+      "pageSize": 20,
+      "hasMore": true
+    }
+  }
+}

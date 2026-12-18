@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectDialogFits, expectDocumentFits } from './design/viewport';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -22,21 +23,6 @@ const routes = [
 async function openRoute(page: import('@playwright/test').Page, route: string, heading: string) {
     await page.goto(new URL(route, demoUrl).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
-}
-
-async function expectDocumentFits(page: import('@playwright/test').Page, width: number) {
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
-}
-
-async function expectDialogFits(page: import('@playwright/test').Page, width: number, height: number) {
-    const dialog = page.getByRole('dialog').first();
-    await expect(dialog).toBeVisible();
-    const bounds = await dialog.boundingBox();
-    expect(bounds).not.toBeNull();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.y).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
-    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(height + 1);
 }
 
 test('Bot routes R26/R27/R28/R51 fit the supported page-width boundaries', async ({ page }) => {

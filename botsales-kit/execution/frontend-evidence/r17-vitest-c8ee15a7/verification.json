@@ -1,0 +1,102 @@
+{
+  "baseCommit": "c8ee15a7dffd36dc266333df8dd7af45a87df19d",
+  "sourceRevision": "dbe6e3c57f02904602a15f7149c662a1516b6ecff5de3707e554ea03e3283265",
+  "inputs": {
+    "apps/web/tests/order-customer-name.test.tsx": "0efe84e01547913b4aa6fdd813913c0d6cf723f99e1ccbda5eeb4c55fa36d7d8",
+    "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "e4a8178841da7ef2289073c003811efc9d805788ee04555d634c08f2e31f76d8"
+  },
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ thay bài Vitest R17 và dấu vân tay tương ứng trong S17. Mã chạy ứng dụng và các bài E2E giữ nguyên. Giữ kết quả E2E trước qua previousEvidence, không chạy lại trình duyệt trong lần xác minh này. S17 vẫn IN_PROGRESS. Không xác nhận CI từ xa, API thật, nghiệm thu hay phát hành.",
+  "sourceMethod": "sourceRevision là SHA-256 của hai dòng path:sha256 trong inputs, sắp xếp tăng dần và ghép bằng LF.",
+  "commands": {
+    "focused": {
+      "id": "r17-focused",
+      "command": "node node_modules/vitest/vitest.mjs run --config apps/web/vitest.config.ts apps/web/tests/order-customer-name.test.tsx",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T17:03:40.8404082+00:00",
+      "finished": "2026-12-18T17:03:46.0435640+00:00",
+      "exitCode": 0,
+      "sha256": "f57495b5387b68f381229f2f5b5a9d408f80170d8f4e4f5f676caf040843ba37"
+    },
+    "verify": {
+      "id": "r17-verify",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "BotSalesAI_Frontend",
+      "started": "2026-12-18T17:04:51.0881245+00:00",
+      "finished": "2026-12-18T17:07:11.1672915+00:00",
+      "exitCode": 0,
+      "sha256": "e4f0f1f18a504592df4298785c7a27561e2bf67b92b1f287efa7e31079ae87e2"
+    }
+  },
+  "focusedPassed": 5,
+  "verifySteps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.35248979999999996
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 9.436539
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 21.3431075
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 2.0298917000000003
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 4.4239152
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 5.2338165000000005
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 16.321918699999994
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 13.180434399999998
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 9.6716019
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 95.0320043
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 138.8356274
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.6244734999999928
+    }
+  ],
+  "vitestPassed": 307,
+  "s17": {
+    "status": "IN_PROGRESS",
+    "checks": 285,
+    "coverage": 182,
+    "fingerprints": 463
+  },
+  "method": "checksTotal đếm 12 bước verify. Năm ca trong lần chạy riêng R17 cũng thuộc bộ Vitest của verify."
+}

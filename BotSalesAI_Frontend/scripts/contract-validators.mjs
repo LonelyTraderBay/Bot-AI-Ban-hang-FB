@@ -28,7 +28,8 @@ export function compileContractValidators({ esm = true } = {}) {
     const operations = JSON.parse(readFileSync(operationFile, 'utf8'));
     const ajv = new Ajv({
         ...validatorOptions,
-        inlineRefs: false, loopRequired: 4, loopEnum: 4,
+        // Loop over multi-field requirements instead of emitting each check in the live bundle.
+        inlineRefs: false, loopRequired: 2, loopEnum: 4,
         code: { source: true, esm, lines: true },
     });
     addFormats(ajv);
