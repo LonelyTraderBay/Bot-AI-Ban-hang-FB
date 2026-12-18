@@ -1,0 +1,68 @@
+{
+  "taskId": "FE001",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T09:53:04.800Z",
+  "sourceRevision": "5eaffbebc0d809670470166d6b60316ec84ff611",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE001/S03-docs-20261213.json",
+    "sha256": "fc96d4a569a179987a661f90060a49f97b19b8799e4cc3b3189a16486f57872e"
+  },
+  "changedSources": [
+    "evidence/REPORT.md",
+    "package.json"
+  ],
+  "expected": "Kết quả lịch sử không biến thành PASS hiện tại; không suy DNS cũ vẫn bị chặn hôm nay. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đã đọc phạm vi và lịch sử báo cáo. npm audit ở ngưỡng low trả 0 phát hiện sau khi cài sạch. Bản kiểm mới dùng dữ liệu mô phỏng. Các kết quả cũ tiếp tục gắn với phiên bản cũ.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Lệnh chính và số kiểm tra của lệnh được ghi tại biên nhận. Xem verification.json cho các phép kiểm bổ sung, nguồn dữ liệu và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Phạm vi kỹ thuật của Frontend React với MSW. Các bài kiểm tự động không xác nhận API thật, thiết bị thật, chấp thuận của người dùng hoặc quyền phát hành. S17 giữ IN_PROGRESS.",
+  "logFile": "execution/frontend-evidence/pr66-vite-semver/verification.json",
+  "logSha256": "4cdc2a44c9050ba6a149e59b4cf1d01b27a3dc787fba91dc19916614dd60752c",
+  "evidenceSections": [
+    "staticReview.checks.FE001.S03",
+    "local.commands.verify"
+  ],
+  "sourceFiles": [
+    {
+      "path": "evidence/REPORT.md",
+      "sha256": "eae4e7482d397c85ac6605b59c26ce5c125b7f55c386fc454609484c4adc57b6"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "a629d89f10adc1cdb953486015c8232cf85d0c5f7fb940a3c75e5503fe2d50bc"
+}

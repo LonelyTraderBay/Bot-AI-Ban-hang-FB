@@ -1,5 +1,9 @@
 # Báo cáo Frontend — nguồn kết quả hiện hành
 
+## Bản vá Vite và semver · PR #66
+
+Trên `d6acf659`, `npm audit --audit-level=low` báo hai vấn đề. Đã nâng [Vite](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) từ 7.3.7 lên 7.3.8 và cập nhật [semver](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) lên 6.3.2 cho Babel, 7.8.6 cho TypeScript ESLint. Sau khi cài đặt, `npm ls vite semver --all` xác nhận đúng các phiên bản và audit cục bộ ở cùng ngưỡng trả về 0 phát hiện. S17 giữ nguyên trạng thái `IN_PROGRESS` và kết quả lịch sử.
+
 ## S18–S20 · Đối chiếu sau PR #59 với main @ 10671e37
 
 | Hồ sơ | Kết quả |

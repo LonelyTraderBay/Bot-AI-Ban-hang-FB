@@ -1,0 +1,211 @@
+{
+  "sourceTree": "c7ac39f49905fbb5987936e1eefc015118b17bc8",
+  "parents": [
+    "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+    "8ba8df56c40238b98dcee1aeec83e13ddb3c013a"
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Frontend React và API MSW trên Windows với dữ liệu tổng hợp. S17 giữ IN_PROGRESS. Không xác nhận API thật, thiết bị thật, CI từ xa, nghiệm thu người dùng hay quyền phát hành.",
+  "method": "Hai bản làm việc cùng cây Git trước khi đăng ký bằng chứng. Bản thứ hai chạy ciVerify, setupVerify và verify. SHA-256 mỗi lệnh tính trên byte nhật ký gốc. A07 dùng Vite dev, mỗi chiều rộng mở trang riêng, lặp 4 lần trên mỗi trình duyệt, không thử lại khi lỗi. Đối chiếu một GET chi tiết DH-1001 trả 200 sau khi mở liên kết và trước khi bấm sửa trong mỗi trace. Dữ liệu mạng của 24 trace còn ghi nhận 24 GET chi tiết bị hủy (12 net::ERR_ABORTED và 12 NS_BINDING_ABORTED). Playwright không chạy lại ca lỗi. Đếm riêng beforeunload, lỗi Service Worker và lỗi console khi tải favicon.ico.",
+  "commands": {
+    "ci": {
+      "id": "ci",
+      "command": "npm.cmd --script-shell=cmd.exe ci",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "7f66c9ce79955712418ab5e0dd51ff309ad4b1ad2f062ad793f12664224e3bfd",
+      "started": "2026-12-18T10:28:00.0047853+00:00",
+      "finished": "2026-12-18T10:28:18.0612846+00:00"
+    },
+    "setup": {
+      "id": "setup",
+      "command": "npm.cmd --script-shell=powershell.exe run setup",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "c25c6782a1f6f4e09ca741800ccd763f59c568a3f9aaaf564bd305201d4cdea6",
+      "started": "2026-12-18T10:28:18.0887418+00:00",
+      "finished": "2026-12-18T10:28:19.0609083+00:00"
+    },
+    "audit": {
+      "id": "audit",
+      "command": "npm.cmd audit --audit-level=low --json",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa",
+      "started": "2026-12-18T10:28:19.0684867+00:00",
+      "finished": "2026-12-18T10:28:19.9574431+00:00"
+    },
+    "evidence": {
+      "id": "evidence",
+      "command": "npm.cmd --script-shell=cmd.exe run test:evidence",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "d295ef2a802802d9f444850ca226f188ac0b3973b50e7b1ef5ab16218930c990",
+      "started": "2026-12-18T10:28:19.9637790+00:00",
+      "finished": "2026-12-18T10:28:20.6915721+00:00"
+    },
+    "buildDemo": {
+      "id": "buildDemo",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "038009e016c30ebec702912a05bbfa4295a72599a50e1d531914492e28db95fc",
+      "started": "2026-12-18T10:28:35.1149579+00:00",
+      "finished": "2026-12-18T10:28:47.9645776+00:00"
+    },
+    "a07": {
+      "id": "a07",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --grep \"A07 canonical\" --project=chromium --project=firefox --workers=2 --retries=0 --repeat-each=4 --trace=on --reporter=line,json",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "852a28cdafa427fb1fff900f597f45b61526c71553f19162ab00f9cafcb300a9",
+      "started": "2026-12-18T10:28:47.9893896+00:00",
+      "finished": "2026-12-18T10:30:10.3811281+00:00"
+    },
+    "component": {
+      "id": "component",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-component-layout.spec.ts --project=chromium --project=firefox --workers=2 --retries=0 --reporter=line,json",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "fb05d0f8782d180b3f699a01b616bd37b1485ab5d4f9dcedc17fcadc4ff8af16",
+      "started": "2026-12-18T10:30:10.3918798+00:00",
+      "finished": "2026-12-18T10:31:22.0372435+00:00"
+    },
+    "verify": {
+      "id": "verify",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "27647289cbd8e405063f41ec8d6f95a38bd058c89162bb64c8422afd43388c95",
+      "started": "2026-12-18T10:29:23.4373183+00:00",
+      "finished": "2026-12-18T10:32:02.3033080+00:00"
+    },
+    "ciVerify": {
+      "id": "ciVerify",
+      "command": "npm.cmd --script-shell=cmd.exe ci",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "f2cd0768e045dfc19ff9082dd324b4a291d4e0db57759a6b6ad65623361ccf9b",
+      "started": "2026-12-18T10:29:05.3072167+00:00",
+      "finished": "2026-12-18T10:29:22.5936047+00:00"
+    },
+    "setupVerify": {
+      "id": "setupVerify",
+      "command": "npm.cmd --script-shell=powershell.exe run setup",
+      "cwd": "BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sha256": "8d21b47740bf1f11e121031d97cf39c2fe5423df0ccd2163e1191cfb9548e4b9",
+      "started": "2026-12-18T10:29:22.6176877+00:00",
+      "finished": "2026-12-18T10:29:23.4311474+00:00"
+    }
+  },
+  "auditVulnerabilities": 0,
+  "s17": {
+    "status": "IN_PROGRESS",
+    "checks": 284,
+    "coverage": 182,
+    "fingerprints": 460,
+    "testsPassed": 11
+  },
+  "a07": {
+    "passed": 24,
+    "traceSummary": {
+      "traces": 24,
+      "detailResponses200": 24,
+      "editClicks": 24,
+      "beforeunload": 0,
+      "serviceWorkerErrors": 0,
+      "browsers": {
+        "chromium": 12,
+        "firefox": 12
+      },
+      "widths": {
+        "chromium": {
+          "320": 4,
+          "768": 4,
+          "1440": 4
+        },
+        "firefox": {
+          "320": 4,
+          "768": 4,
+          "1440": 4
+        }
+      },
+      "consoleErrors": {
+        "favicon.ico": 4
+      },
+      "traceSetSha256": "76094ffb8ae1d813e60668dd3207bd1a48fb5fdee5a4823589c89122a00caece"
+    },
+    "traceSummarySha256": "2619c77a16ed57f527f687af5b3d86b728fd259b8c9fcef14c7779e00c63506a"
+  },
+  "component": {
+    "passed": 22,
+    "chromium": 11,
+    "firefox": 11
+  },
+  "verify": {
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.29335180000000005
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 10.393921999999998
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 23.2300443
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 2.352304700000001
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 5.068272000000001
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 6.395866499999997
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 18.4880895
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 15.157742499999992
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 14.5483943
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 113.7155522
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 157.63957509999997
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.7010047999999952
+      }
+    ],
+    "vitestPassed": 301
+  }
+}

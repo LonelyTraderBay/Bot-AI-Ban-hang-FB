@@ -14,6 +14,7 @@
 - Read this file and the nearest applicable `AGENTS.md` before changing a component. More specific instructions in `BotSalesAI_Frontend/AGENTS.md`, `BotSalesAI_Backend/AGENTS.md`, and `botsales-kit/AGENTS.md` govern work within those areas.
 - Keep package-local instructions and files needed to distribute either component with that component. In particular, do not relocate or remove package-local `AI_RULES.md` copies without updating the package's release, checksum, and validation process.
 - Before moving files, inspect all path consumers, generated artifacts, workflow filters, and package commands; update them together and preserve historical evidence as historical evidence.
+- Trước khi dọn bằng chứng, áp dụng [quy tắc lưu trữ Frontend](BotSalesAI_Frontend/evidence/README.md). Giữ các tệp mà CI, test, tracker và bộ kiểm checksum sử dụng. Chỉ chuyển dữ liệu lịch sử sau khi khôi phục thử và đối chiếu SHA-256.
 - Preserve existing staged, unstaged, and untracked work. Do not reset, clean, bulk-stage, or commit unrelated changes.
 - Verify structural changes with path/reference checks and the validators or generators owned by the affected component. Report which application checks were not run; static consistency checks are not application or backend verification.
 
