@@ -1,0 +1,56 @@
+{
+  "taskId": "FE003",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T09:53:04.811Z",
+  "sourceRevision": "5eaffbebc0d809670470166d6b60316ec84ff611",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE003/S01-r53-pr59-20261206.json",
+    "sha256": "ea3e903838cad956d104dc8ae23ec5b3ea97fb205bac15c43dbc883623c1bd59"
+  },
+  "changedSources": [
+    "package.json",
+    "botsales-kit/execution/frontend-command-map.json"
+  ],
+  "expected": "Tên/cwd/script khớp package.json; lệnh dự kiến vẫn DECLARED_NOT_RUN. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu tên script và thư mục chạy với package.json, lệnh npm 11.17.0 và lệnh Playwright trong log. Các lệnh mới trong bảng chỉ được đăng ký sau khi chạy thành công.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Lệnh chính và số kiểm tra của lệnh được ghi tại biên nhận. Xem verification.json cho các phép kiểm bổ sung, nguồn dữ liệu và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Phạm vi kỹ thuật của Frontend React với MSW. Các bài kiểm tự động không xác nhận API thật, thiết bị thật, chấp thuận của người dùng hoặc quyền phát hành. S17 giữ IN_PROGRESS.",
+  "logFile": "execution/frontend-evidence/pr66-vite-semver/verification.json",
+  "logSha256": "4cdc2a44c9050ba6a149e59b4cf1d01b27a3dc787fba91dc19916614dd60752c",
+  "evidenceSections": [
+    "staticReview.checks.FE003.S01",
+    "local.commands.verify"
+  ],
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/run-e2e.mjs",
+      "sha256": "fe34c495ddf518ce6b26e2fb265ce8b8b9b1dddd4a0f6ef0815e5b60892cf275"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-command-map.json",
+      "sha256": "d4edca2ee181854dda20a83bd9c9960ad0f8b3faacaf1c164c18ad581888ee5d"
+    }
+  ],
+  "sourceSnapshotSha256": "9d9fa4c9215850d18846a29d9cac304b54ebd6c6d8114e16f5030f0fc2bc5d76"
+}

@@ -1,0 +1,54 @@
+{
+  "taskId": "FE002",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T09:53:04.807Z",
+  "sourceRevision": "5eaffbebc0d809670470166d6b60316ec84ff611",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE002/S03-pr54-revalidation-20261203.json",
+    "sha256": "e785782bc3c0da110f1dccaa45a8f905b9bd62142814ca7ba7447a1584a0fa41"
+  },
+  "changedSources": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "expected": "Install thành công, manifest/lock khớp; không lockfile tự viết hoặc stub thư viện. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Cài đặt thành công trong bản sao riêng, SHA-256 của manifest và lockfile không đổi. Đối chiếu cây npm với các phiên bản đã ghim.",
+  "command": "npm.cmd --script-shell=powershell.exe install",
+  "commandId": "install",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Lệnh chính và số kiểm tra của lệnh được ghi tại biên nhận. Xem verification.json cho các phép kiểm bổ sung, nguồn dữ liệu và giới hạn.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "scopeLimits": "Phạm vi kỹ thuật của Frontend React với MSW. Các bài kiểm tự động không xác nhận API thật, thiết bị thật, chấp thuận của người dùng hoặc quyền phát hành. S17 giữ IN_PROGRESS.",
+  "logFile": "execution/frontend-evidence/pr66-vite-semver/verification.json",
+  "logSha256": "4cdc2a44c9050ba6a149e59b4cf1d01b27a3dc787fba91dc19916614dd60752c",
+  "evidenceSections": [
+    "local.commands.install",
+    "local.commands.doctor",
+    "local.commands.ls",
+    "local.setupRepeatPreservedExistingEnv"
+  ],
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "27aa1cb856fe6f8522b2c46b62bc250071b2dd991589a9afef17fe711d850d57"
+    }
+  ],
+  "sourceSnapshotSha256": "ded42b3da701b1dfd485dfbd3e03e2f0b407e19cb46c458bf72a36931eac1d3f"
+}
