@@ -1,0 +1,78 @@
+{
+  "taskId": "FE024",
+  "stepId": "S01",
+  "kind": "test_run",
+  "expected": "Scope XSS/secret/tenant cache/client actions rõ; server enforcement ngoài phạm vi. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE024.S01.json",
+    "sha256": "a63129014ee2dfaaa4670d18a420318754017a93cac1d3852825e3c70403cc0e"
+  },
+  "supplementalEvidence": {
+    "path": "execution/frontend-evidence/FE024/S01-performance-20261214.json",
+    "sha256": "bf9780ca733ea300e23dd7b12abc757c53f20490ada0e4f2a496888e3a72ea69"
+  },
+  "changedSources": [
+    "tests/security.spec.ts",
+    "tests/fe019.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/fe019.spec.ts",
+    "tests/route-role-matrix.spec.ts",
+    "tests/security.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.ts",
+      "sha256": "7b354da2d3c1434410a25a89f1e1fae695acb3342f1ba89a03c3cadca5cc9384"
+    },
+    {
+      "path": "tests/security.spec.ts",
+      "sha256": "99189eb3d385ff60860dd3bc869a0a23125fe502b25d1202a18526edd95f05d1"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "d672bd98896e0fa8f6b3b32c5eeff293600bf2852b02102e8f8cb7f08389d824"
+    }
+  ],
+  "sourceSnapshotSha256": "ebe9ac443a9299ec3c16e2889bf50170b4aec556d33bb7f6455e4bb9eab579e4",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T16:18:46.988+00:00",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "observed": "An toàn và phân quyền frontend. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. 3 tệp Playwright liên quan đạt 15 ca trên Chromium và 15 ca trên Firefox, không thử lại. Verify đạt 12/12 bước, gồm 307 ca Vitest.",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Xem verification.json để đối chiếu lệnh, thời gian, phiên bản trình duyệt và SHA-256."
+  },
+  "checksTotal": 42,
+  "failed": 0,
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "logFile": "execution/frontend-evidence/perf-sync-c1f1e50e/verification.json",
+  "logSha256": "e6082d89f0ba7e7549d8309f688ee670db5ea345c24e2879e874d31a4db6e397"
+}

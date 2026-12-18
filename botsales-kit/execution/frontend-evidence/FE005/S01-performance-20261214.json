@@ -1,0 +1,58 @@
+{
+  "taskId": "FE005",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE005/S01-pr54-revalidation-20261203.json",
+    "sha256": "e5cf03b96d6457b9c9621b864f4e19af0dbfecf0be69b49a463127ecd1e00049"
+  },
+  "changedSources": [
+    "botsales-kit/contracts/openapi.json"
+  ],
+  "expected": "Tất cả refs/operation đang dùng tồn tại; Money/id/optional/null khớp source. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Kiểm tra 398 schema và 23 tham số cho 7.157 đầu vào cho cùng kết quả và lỗi. Trường Order.customerName là string hoặc null và có thể thiếu. Đối chiếu OpenAPI với a88104ea, chỉ thêm Order.customerName tùy chọn, giữ nguyên đường dẫn và quyền. Kiểm các tệp Playwright liên quan, 16/16 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 44,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe018.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "botsales-kit/contracts/events.schema.json",
+      "sha256": "7b67ae36fabe0b22978fbb47e897b635ca4b7518b7599eee486d3a1af23f18fc"
+    },
+    {
+      "path": "scripts/check-source.mjs",
+      "sha256": "593b95de828d54edfd04e0dd847007a71d36175b7fe7b9bc1cb83bea88af6fd3"
+    }
+  ],
+  "sourceSnapshotSha256": "f6736c742f1ce414b0ed2dd941aa676d593108f31acb2408b8df92824220dc78",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

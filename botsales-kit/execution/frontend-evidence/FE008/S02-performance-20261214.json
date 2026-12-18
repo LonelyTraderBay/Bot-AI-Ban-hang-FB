@@ -1,0 +1,52 @@
+{
+  "taskId": "FE008",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE008/S02-pr54-revalidation-20261203.json",
+    "sha256": "0ec75ee1dfa4eed3af0ddb1d1045d5757ab07d1c2d7e5b39a0ae6bb502beb9bc"
+  },
+  "changedSources": [
+    "apps/web/src/mocks/service.ts"
+  ],
+  "expected": "UI dùng cùng transport; không fixture trong JSX hoặc mock fallback live. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu 106 phản hồi mô phỏng với bản trước. Chỉ listOrders thêm customerName. Kiểm tra quyền và địa chỉ trong test R17. 5/5 ca R17 đạt, gồm phân quyền, làm mới dữ liệu và phản hồi API cũ. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "229b5dcabda8a75df09d69f7453bbc3c6f4c4238561586cc36ee66a3f5a0585c"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "15fa539222a9a43d514e5b816e2fd9e49020e5e13ffc06b7639e77b9ea2ec129"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "81aa9b044a6647713323c05dffe5bd8fed5f0fbc4d59b6e4dcf9679c24e72dff"
+    }
+  ],
+  "sourceSnapshotSha256": "c672ea84831ce2f250a8229f8714b9b61cf24e0e30e027c17184edd026abf5e4",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

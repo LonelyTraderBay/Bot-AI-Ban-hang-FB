@@ -1,0 +1,107 @@
+{
+  "taskId": "FE023",
+  "stepId": "S01",
+  "kind": "test_run",
+  "expected": "Không ép trạng thái vô nghĩa; thiếu case/translation được định danh. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE023.S01.json",
+    "sha256": "c80c092a7322a6c18963660e12e20fcfff1ce6e28b435dec469f6335c7341644"
+  },
+  "supplementalEvidence": {
+    "path": "execution/frontend-evidence/FE023/S01-performance-20261214.json",
+    "sha256": "719c6634336b4585ef8f15caf3eb24180992daf69ac68599c4241297408b14a5"
+  },
+  "changedSources": [
+    "tests/frontend.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/frontend.spec.ts",
+    "tests/route-role-matrix.spec.ts",
+    "tests/states/route-role-empty-list-composition.spec.ts",
+    "tests/states/route-role-ready-composition.spec.ts",
+    "tests/states/route-role-state-composition.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/states/route-role-state-composition.spec.ts",
+      "sha256": "6b8da38d0dd9ac98c3ae56b3e55c156823fbc9ea8d8235611de7865622274966"
+    },
+    {
+      "path": "tests/states/route-role-ready-composition.spec.ts",
+      "sha256": "a87cda8e5912dabe4a30fcffb4f2a46acedc4412a4f8e3f323b36b30ec96e4ef"
+    },
+    {
+      "path": "tests/states/route-role-empty-list-composition.spec.ts",
+      "sha256": "80826c3ae1477c3b93d7ac25ff49a4cea0b08cff071b1253710ce954ae619714"
+    }
+  ],
+  "sourceSnapshotSha256": "60ccb3ebdb88c086a532c95cea826eaf903761fb784c4dae5c8349789317c30b",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T16:18:46.988+00:00",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "observed": "States, forms, i18n và khôi phục UI. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. 5 tệp Playwright liên quan đạt 39 ca trên Chromium và 39 ca trên Firefox, không thử lại. Verify đạt 12/12 bước, gồm 307 ca Vitest.",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Xem verification.json để đối chiếu lệnh, thời gian, phiên bản trình duyệt và SHA-256."
+  },
+  "checksTotal": 90,
+  "failed": 0,
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "logFile": "execution/frontend-evidence/perf-sync-c1f1e50e/verification.json",
+  "logSha256": "e6082d89f0ba7e7549d8309f688ee670db5ea345c24e2879e874d31a4db6e397"
+}
