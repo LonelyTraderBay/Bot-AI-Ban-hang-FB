@@ -1,0 +1,115 @@
+{
+  "taskId": "FE019",
+  "stepId": "S03",
+  "kind": "test_run",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE019/S03-performance-20261214.json",
+    "sha256": "36e0a2ec179c9b92b6bb1591754956c50f278d6164fbf2c9327d8ff804a9fc14"
+  },
+  "changedSources": [
+    "apps/web/tests/order-customer-name.test.tsx"
+  ],
+  "expected": "Luồng âm giữ dữ liệu người dùng và hiện lý do phù hợp; không hành động vượt allowedActions hoặc báo thành công giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/integrations/index.tsx",
+      "sha256": "797e523d7d52c9b8a42b2d6fea017ebde7e01685a4856311b7fa046bc07ce1f9"
+    },
+    {
+      "path": "apps/web/src/modules/notifications/index.tsx",
+      "sha256": "6dd4eabbe82b90a83d75dce9d2d7de5bf4e0621f7dfed71748b2681c65b81ae0"
+    },
+    {
+      "path": "apps/web/src/modules/notifications/push-capabilities.ts",
+      "sha256": "3a6c7c60dfcf03225133f9b83b3dafc920391076fd163e15d6ec20fe4c7bc613"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "15fa539222a9a43d514e5b816e2fd9e49020e5e13ffc06b7639e77b9ea2ec129"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "5ee11e2ebbc57068222efc441e256deb1342f3eb614e625b703c91309779be30"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "d672bd98896e0fa8f6b3b32c5eeff293600bf2852b02102e8f8cb7f08389d824"
+    },
+    {
+      "path": "tests/ui-notifications-layout.spec.ts",
+      "sha256": "1e4c95abc576c67f50bd04bf94c0747aafed8f14e10c219c8fbf20a7f220baff"
+    },
+    {
+      "path": "apps/web/tests/push-capabilities.test.ts",
+      "sha256": "986551686a4e7014d94f0055d7340729e1a63e7731217ecf17334a423d3debef"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "0efe84e01547913b4aa6fdd813913c0d6cf723f99e1ccbda5eeb4c55fa36d7d8"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "25d3c46c5ece27fb18b0b6d2e02db0e00d7cac5ffe7616f5298c5b2be8ab46f9"
+    }
+  ],
+  "sourceSnapshotSha256": "3571356b4ea2191547b1044db5c1d2ba23a66433362dd66fd958a2bc061ad3e5",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ thay bài Vitest R17 và dấu vân tay tương ứng trong S17. Mã chạy ứng dụng và các bài E2E giữ nguyên. Giữ kết quả E2E trước qua previousEvidence, không chạy lại trình duyệt trong lần xác minh này. S17 vẫn IN_PROGRESS. Không xác nhận CI từ xa, API thật, nghiệm thu hay phát hành.",
+  "executedAt": "2026-12-18T17:07:11.1672915+00:00",
+  "sourceRevision": "dbe6e3c57f02904602a15f7149c662a1516b6ecff5de3707e554ea03e3283265",
+  "observed": "Vitest R17 đạt 5/5 ca. Sau khi lưu tên khách hàng, bài kiểm tra chờ hộp thoại đóng và xác nhận tên mới trước khi mở lại danh sách đơn. Verify đạt 12/12 bước, Vitest đạt 307/307 ca.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows",
+    "dataSource": "synthetic-msw",
+    "details": "Vitest cục bộ với React và dữ liệu tổng hợp."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "logFile": "execution/frontend-evidence/r17-vitest-c8ee15a7/verification.json",
+  "logSha256": "ba1dcf96ffb969a5db682ab81bf2c219fdc8b2c72542e55884f7a96adf5d87bd"
+}

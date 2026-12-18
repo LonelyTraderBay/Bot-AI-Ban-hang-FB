@@ -137,10 +137,13 @@ it('refreshes the cached order list on return after editing a customer without a
     const [link] = await screen.findAllByText('Linh (khách mẫu)');
     fireEvent.click(link);
     fireEvent.click(await screen.findByRole('button', { name: 'Chỉnh sửa hồ sơ' }));
-    const dialog = within(await screen.findByRole('dialog', { name: 'Chỉnh sửa hồ sơ' }));
+    const editDialog = await screen.findByRole('dialog', { name: 'Chỉnh sửa hồ sơ' });
+    const dialog = within(editDialog);
     fireEvent.change(dialog.getByLabelText('Tên khách hàng'), { target: { value: 'Tên sau khi lưu' } });
     fireEvent.click(dialog.getByRole('button', { name: 'Lưu thay đổi' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() => expect(editDialog).not.toBeInTheDocument(), { timeout: 3000 });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Tên sau khi lưu', level: 1 })).toBeInTheDocument();
     view.unmount();
     render(ordersPage());
     expect(await screen.findAllByText('Tên sau khi lưu')).toHaveLength(3);
