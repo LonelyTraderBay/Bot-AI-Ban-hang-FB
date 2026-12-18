@@ -1,0 +1,112 @@
+{
+  "taskId": "FE025",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T09:53:04.838Z",
+  "sourceRevision": "5eaffbebc0d809670470166d6b60316ec84ff611",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE025/S04-docs-20261213.json",
+    "sha256": "33146122c95a33553d87fb91ba138b6169467e3fcb77e438246dcdb0bcce58f3"
+  },
+  "changedSources": [
+    "package-lock.json"
+  ],
+  "expected": "Critical violations trong scope được xử lý; mock data không thay kiểm hành vi browser. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Kiểm bàn phím, focus, ca axe theo phạm vi test, vùng bấm và bố cục tài chính. Không suy rộng phép đo axe sang tất cả trang hay thiết bị thật.",
+  "command": "node scripts/run-ci-e2e.mjs chromium 9/9",
+  "commandId": "pr66-chromium-9",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "GitHub Actions Ubuntu, Node 24, npm 11.17.0",
+    "details": "Lệnh chính và số kiểm tra của lệnh được ghi tại biên nhận. Xem verification.json cho các phép kiểm bổ sung, nguồn dữ liệu và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 98,
+  "failed": 0,
+  "scopeLimits": "Phạm vi kỹ thuật của Frontend React với MSW. Các bài kiểm tự động không xác nhận API thật, thiết bị thật, chấp thuận của người dùng hoặc quyền phát hành. S17 giữ IN_PROGRESS.",
+  "logFile": "execution/frontend-evidence/pr66-vite-semver/verification.json",
+  "logSha256": "4cdc2a44c9050ba6a149e59b4cf1d01b27a3dc787fba91dc19916614dd60752c",
+  "evidenceSections": [
+    "ci.shards[8]",
+    "ci.fileCoverage",
+    "ci.shards",
+    "local.builtDemo",
+    "local.focused",
+    "local.performance",
+    "local.builds"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bc51f6405818c9ebf8ed8fd231656b1da1ff7d3fc45b55a5ce11ff5b146727bf"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    },
+    {
+      "path": "tests/browser-runtime-identity.spec.ts",
+      "sha256": "cd6e58440c917a42aa5bd8639a38a9e68daebc3ee4e5021f1591b2d65af2e9af"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/fe013.spec.ts",
+      "sha256": "2b22870408cb4c7d5a8d1f02ba2d004a5cb139147108b4588d264133ef211394"
+    },
+    {
+      "path": "tests/ui-finance-layout.spec.ts",
+      "sha256": "a1d6a105c1e6f4e23349e51aa72a6b508eae7abc050099cffb1496b6d8085eeb"
+    },
+    {
+      "path": "tests/ui61-consistency.spec.ts",
+      "sha256": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+    }
+  ],
+  "sourceSnapshotSha256": "d6376d6f16d59f45855e462b45c3b98df323ba897fa4f6f9e268595b8089b854"
+}

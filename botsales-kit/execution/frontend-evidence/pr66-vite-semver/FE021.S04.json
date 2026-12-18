@@ -1,0 +1,75 @@
+{
+  "taskId": "FE021",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T09:53:04.815Z",
+  "sourceRevision": "5eaffbebc0d809670470166d6b60316ec84ff611",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE021/S04-r53-pr59-20261206.json",
+    "sha256": "e729684d3116015fa6d99d72a7df78a2be3ecfdf265db3fa97d8071caac05b3e"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "package-lock.json"
+  ],
+  "expected": "Ca hợp lệ/không hợp lệ kiểm behavior thực, không chỉ snapshots; action gửi đúng operation/body/version và scope. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Kiểm sửa bộ lọc trong khi chờ phản hồi, tham số URL, khoảng ngày hợp lệ và không hợp lệ trên cả Chromium và Firefox.",
+  "command": "node node_modules/@playwright/test/cli.js test tests/fe021.spec.ts tests/vertical-slices/fe022-flows.spec.ts tests/states/fe023.spec.ts tests/security.spec.ts tests/artifacts/demo-preview.spec.ts tests/ui012-keyboard.spec.ts tests/ui-marketing-chart-ticks.spec.ts --retries=0 --reporter=line,json",
+  "commandId": "pr66-interactive",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "Lệnh chính và số kiểm tra của lệnh được ghi tại biên nhận. Xem verification.json cho các phép kiểm bổ sung, nguồn dữ liệu và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 92,
+  "failed": 0,
+  "scopeLimits": "Phạm vi kỹ thuật của Frontend React với MSW. Các bài kiểm tự động không xác nhận API thật, thiết bị thật, chấp thuận của người dùng hoặc quyền phát hành. S17 giữ IN_PROGRESS.",
+  "logFile": "execution/frontend-evidence/pr66-vite-semver/verification.json",
+  "logSha256": "4cdc2a44c9050ba6a149e59b4cf1d01b27a3dc787fba91dc19916614dd60752c",
+  "evidenceSections": [
+    "local.commands.focus",
+    "ci.fileCoverage",
+    "ci.shards",
+    "local.builtDemo",
+    "local.focused"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "0dfb5ab0a99aa32d37c70a512aa13995bcc5680bbc89e37a9169eabaa3ea6e3b"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "ca228176838bfab9e33ae34254d5ef520b4231902a29eec0d744a7a514e2896d"
+    }
+  ],
+  "sourceSnapshotSha256": "43bc26482d02b40bda520428bb2fa100ffb0762e0bd95a8da9eeb9207f9529b7"
+}
