@@ -5,7 +5,7 @@ import type { Approval, Prisma, PrismaClient } from '../../generated/prisma/clie
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { financeMoney } from '../finance/index.js';
@@ -139,8 +139,7 @@ export class ApprovalController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.approvals.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.approvals.list(request.headers, shopId, query));
     }
 
     @Get(':resourceId')

@@ -4,7 +4,7 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import { ConsentService, type Confirmation, type ConsentRequest } from './consent.js';
 import { PrivacyService, type PolicyPatch, type PrivacyRequestInput, type ReauthApproval } from './requests.js';
@@ -46,8 +46,7 @@ class PrivacyController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.service.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.service.list(request.headers, shopId, query));
     }
 
     @Post('requests')
@@ -77,8 +76,7 @@ class ConsentController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.service.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.service.list(request.headers, shopId, query));
     }
 
     @Get('customer-consent-challenges')
@@ -86,8 +84,7 @@ class ConsentController {
     async challenges(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.service.challenges(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.service.challenges(request.headers, shopId, query));
     }
 
     @Post('customers/:customerId/consent-challenges')

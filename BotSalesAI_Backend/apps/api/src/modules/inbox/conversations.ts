@@ -6,7 +6,7 @@ import { MessageDeliveryStatus, type Prisma, type PrismaClient, type Conversatio
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -191,8 +191,7 @@ class ConversationsController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.conversations.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.conversations.list(request.headers, shopId, query));
     }
 
     @Get('metadata')
@@ -215,8 +214,7 @@ class ConversationsController {
     async messages(@Param('shopId', idPipe) shopId: string, @Param('conversationId', idPipe) id: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.conversations.messages(request.headers, shopId, id, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.conversations.messages(request.headers, shopId, id, query));
     }
 
     @Post(':conversationId/messages')

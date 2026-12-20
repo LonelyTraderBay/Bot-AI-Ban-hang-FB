@@ -8,7 +8,7 @@ import { StockMovementKind } from '../../generated/prisma/enums.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto, type ResourceRef } from '../../platform/commands/index.js';
 import { proportionalAmount } from '../../platform/money/index.js';
@@ -232,8 +232,7 @@ class InventoryController {
     async snapshots(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.snapshots(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.snapshots(request.headers, shopId, query));
     }
 
     @Get('inventory/movements')
@@ -241,8 +240,7 @@ class InventoryController {
     async movements(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.movements(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.movements(request.headers, shopId, query));
     }
 
     @Get('warehouses')
@@ -250,8 +248,7 @@ class InventoryController {
     async warehouses(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.warehouses(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.warehouses(request.headers, shopId, query));
     }
 
     @Get('warehouses/:warehouseId')

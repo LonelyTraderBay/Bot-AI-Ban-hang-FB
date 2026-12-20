@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma, SupplierOffer, SupplierSendMethod, SupplierStatus } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { financeMoney, parseMoney, type Money } from '../finance/index.js';
 import { ProcurementAccess, procurementInput, procurementKey, procurementText, quantity, requireResourceId } from './access.js';
 
@@ -122,8 +122,7 @@ export class SupplierController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.suppliers.suppliers(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.suppliers.suppliers(request.headers, shopId, query));
     }
 
     @Get('suppliers/:resourceId')
@@ -164,8 +163,7 @@ export class SupplierController {
     async listOffers(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.suppliers.offers(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.suppliers.offers(request.headers, shopId, query));
     }
 
     @Get('supplier-offers/:resourceId')
