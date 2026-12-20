@@ -409,6 +409,33 @@ test('R38 delegation dialog keeps missing prerequisites compact with no empty se
     await expect(dialog).toHaveCount(0);
 });
 
+test('R38 defers delegation lookups until needed and reuses a valid budget on reopen', async ({ page }) => {
+    const reads: string[] = [];
+    page.on('request', request => {
+        const url = new URL(request.url());
+        const resource = url.pathname.split('/').at(-1);
+        if (request.method() === 'GET' && (resource === 'supplier-offers' || resource === 'budget-policies'
+            || (resource === 'approvals' && url.searchParams.get('limit') === '100'))) reads.push(resource);
+    });
+    await gotoApprovalsWithList(page, 'populated');
+    const create = page.getByRole('button', { name: 'Tạo ủy quyền có giới hạn', exact: true });
+    await expect(create).toBeEnabled();
+    expect(reads).toEqual([]);
+
+    await create.click();
+    const dialog = page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' });
+    const budget = dialog.getByRole('combobox', { name: 'Ngân sách mua hàng đã bật và được duyệt' });
+    await expect(budget).toHaveText('Chọn ngân sách');
+    expect([...reads].sort()).toEqual(['approvals', 'budget-policies']);
+    await dialog.getByRole('button', { name: 'Hủy', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await create.click();
+    await expect(budget).toContainText('budget-2');
+    await chooseOption(page, 'Nhà cung cấp đã duyệt', 'Xưởng hàng mẫu');
+    await expect(dialog.getByRole('combobox', { name: 'Báo giá nằm trong phạm vi' })).toHaveText('Chọn báo giá');
+    expect(reads.filter(resource => resource === 'supplier-offers')).toHaveLength(1);
+});
+
 test('R38 delegation fields prompt for a choice when lookups finish after opening', async ({ page }) => {
     await page.addInitScript(() => {
         const fetcher = window.fetch;

@@ -158,6 +158,20 @@ test('FE017.AC02 knowledge file upload sends canonical purpose and detail reads 
     await expect(page.getByText('Sẵn sàng', { exact: true })).toBeVisible();
 });
 
+test('R23 skips both source lookups when bot_admin lacks inventory access', async ({ page }) => {
+    await gotoDemo(page, '/s/shop-demo/overview');
+    await setDemoControl(page, 'role', 'bot_admin');
+    const sources: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (request.method() === 'GET' && /\/(products|inventory)$/.test(path)) sources.push(path);
+    });
+    await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Kiến thức cửa hàng' }).click();
+    await expect(page.getByText(/Cần quyền xem sản phẩm và tồn kho/)).toBeVisible();
+    await expect(page.getByRole('table', { name: 'Nguồn giá và snapshot tồn kho' })).toHaveCount(0);
+    expect(sources).toEqual([]);
+});
+
 test('FE017 price and stock source preview uses canonical product and timestamped inventory APIs', async ({ page }) => {
     const productsWait = page.waitForResponse(response => response.request().method() === 'GET' && new URL(response.url()).pathname.endsWith('/products'));
     const snapshotsWait = page.waitForResponse(response => response.request().method() === 'GET' && new URL(response.url()).pathname.endsWith('/inventory'));

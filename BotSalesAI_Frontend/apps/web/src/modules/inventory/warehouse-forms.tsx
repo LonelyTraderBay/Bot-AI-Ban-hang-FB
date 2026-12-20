@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLookupSearch } from '@/shared/model/filters';
 import { Button, MenuItem, TextField, Typography } from '@mui/material';
 import { useApi, usePagedApi } from '@/shared/api/hooks';
 import { referenceLabel } from '@/shared/api/reference-label';
@@ -52,13 +52,13 @@ export function StockPositionPicker({ warehouseId, selected, change, withQuantit
     change: (value: PickedSku[]) => void;
     withQuantity?: boolean;
 }) {
-    const [search, setSearch] = useState('');
-    const stocks = usePagedApi('listStockSnapshots', { query: { warehouseId, q: search.trim() || undefined, limit: 20 } }, Boolean(warehouseId));
+    const search = useLookupSearch();
+    const stocks = usePagedApi('listStockSnapshots', { query: { warehouseId, q: search.q, limit: 20 } }, Boolean(warehouseId) && search.ready);
     const options = stocks.data?.data.filter(stock => !selected.some(item => item.id === stock.variantId)) ?? [];
     if (!warehouseId) return <Typography variant="body2" color="text.secondary" role="status">Chọn kho để tìm SKU trong tồn kho.</Typography>;
     return <FormFields density="compact">
         <ErrorNotice error={stocks.error} />
-        <TextField size="small" label="Tìm mã SKU trong kho" value={search} onChange={event => setSearch(event.target.value)} />
+        <TextField size="small" label="Tìm mã SKU trong kho" value={search.value} onChange={event => search.change(event.target.value)} />
         <PopupSelect lookup={stocks} emptyText="Chưa có SKU phù hợp để chọn." label="Thêm SKU từ tồn kho" value="" disabled={selected.length >= 100} onChange={event => {
             const stock = options.find(item => item.variantId === event.target.value);
             if (stock) change([...selected, { id: stock.variantId, sku: stock.sku, quantity: '1' }]);

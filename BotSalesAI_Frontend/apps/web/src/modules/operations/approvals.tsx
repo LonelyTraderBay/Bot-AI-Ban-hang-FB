@@ -165,9 +165,6 @@ function PurchaseDelegationsPanel() {
     const agents = usePagedApi('listAgentRoles', {}, canManage);
     const suppliers = usePagedApi('listSuppliers', {}, canManage);
     const warehouses = usePagedApi('listWarehouses', { query: { status: 'active' } }, canManage);
-    const offers = usePagedApi('listSupplierOffers', {}, canManage);
-    const budgets = usePagedApi('listBudgetPolicies', {}, canManage);
-    const budgetApprovals = usePagedApi('listApprovals', { query: { limit: 100 } }, canManage);
     const create = useCommand('createPurchaseDelegation', ['listPurchaseDelegations']);
     const update = useCommand('updatePurchaseDelegation', ['listPurchaseDelegations', 'listPurchaseDelegationReservations', 'listReorderRules', 'listPurchaseSuggestions']);
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -186,6 +183,10 @@ function PurchaseDelegationsPanel() {
     const selectedAgent = readyAgents.find(agent => agent.id === agentId);
     const selectedSupplier = approvedSuppliers.find(supplier => supplier.id === supplierId);
     const selectedWarehouse = activeWarehouses.find(warehouse => warehouse.id === warehouseId);
+    const lookupEnabled = canManage && dialogOpen;
+    const offers = usePagedApi('listSupplierOffers', {}, lookupEnabled && !!selectedSupplier);
+    const budgets = usePagedApi('listBudgetPolicies', {}, lookupEnabled);
+    const budgetApprovals = usePagedApi('listApprovals', { query: { limit: 100 } }, lookupEnabled);
     const eligibleOffers = offers.data?.data.filter(offer => offer.supplierId === selectedSupplier?.id) || [];
     const selectedOfferIds = offerIds.filter(id => eligibleOffers.some(offer => offer.id === id));
     const procurementBudgets = budgets.data?.data.filter((budget: BudgetPolicy) => budget.kind === 'procurement' && budget.enabled && !!budget.limitAmount && !!budget.approvalId && !!budgetApprovals.data?.meta.asOf && budgetApprovals.data.data.some(approval => approval.id === budget.approvalId && approval.status === 'approved' && approval.resource.type === 'budget_policy' && approval.resource.id === budget.id && approval.resourceVersion === budget.version && Date.parse(approval.expiresAt) > Date.parse(budgetApprovals.data?.meta.asOf || '')) ) || [];
