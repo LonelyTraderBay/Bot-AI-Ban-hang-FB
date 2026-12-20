@@ -50,7 +50,9 @@ export const handlers = Object.entries(operations).filter(([id]) => id !== 'subs
                     if (op === 'listShops' && item && typeof item === 'object' && 'id' in item)
                         return (url.searchParams.get('status') ?? 'active') + ':' + item.id;
                     if (item && typeof item === 'object')
-                    return String('id' in item ? item.id : 'providerId' in item ? item.providerId : index); return String(index); };
+                        return (result.cursorScope ?? '') + String('id' in item ? item.id : 'providerId' in item ? item.providerId : index);
+                    return String(index);
+                };
                 const cursor = url.searchParams.get('cursor');
                 let offset = 0;
                 if (cursor) {

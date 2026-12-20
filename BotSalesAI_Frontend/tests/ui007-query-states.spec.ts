@@ -79,7 +79,7 @@ test('UI007 order query 503 is isolated from the primary customer query and retr
     await expect(ordersPanel.getByText('Chưa có đơn hoặc chưa đủ quyền.')).toHaveCount(0);
     await expect(page.getByText('Ẩn theo quyền', { exact: true })).toBeVisible();
     const shipmentsPanel = panel(page, 'Vận đơn liên quan');
-    await expect(shipmentsPanel.getByText(/chưa thể đối chiếu vận đơn/i)).toBeVisible();
+    await expect(shipmentsPanel.getByRole('link', { name: 'DH-DEMO-PAID-01', exact: true })).toBeVisible();
     await expect(shipmentsPanel.getByText(/Chưa tìm thấy vận đơn/)).toHaveCount(0);
 
     await setOperationFailure(page, 'listOrders', null);

@@ -41,6 +41,8 @@ const conversationQueryPipe = listPipe([
 const promotionFilter = openapi.paths['/shops/{shopId}/promotions'].get.parameters.find((param: { name?: string }) => param.name === 'effective');
 const promotionsQueryPipe = listPipe([...listParameters, promotionFilter]);
 const pageQueryPipe = listPipe(listParameters.slice(0, 2));
+const customerPageQueryPipe = listPipe([...listParameters.slice(0, 2), openapi.components.parameters.CustomerFilter]);
+const serviceCasesQueryPipe = listPipe([...listParameters, openapi.components.parameters.CustomerFilter]);
 const windowParameters = ['From', 'To', 'Timezone'].map(name => openapi.components.parameters[name]);
 const reportQueryPipe = listPipe(windowParameters);
 const marketingQueryPipe = listPipe(openapi.paths['/shops/{shopId}/marketing-summary'].get.parameters.filter(
@@ -64,7 +66,7 @@ const prepQueryPipe = listPipe([...listParameters.slice(0, 2),
 const listPipes = {
     general: queryPipe, listCommands: commandQueryPipe, listJobs: commandQueryPipe, listProducts: productQueryPipe,
     inventory: inventoryQueryPipe, orders: ordersQueryPipe, promotions: promotionsQueryPipe, conversations: conversationQueryPipe,
-    conversationDrafts: conversationDraftsQueryPipe,
+    conversationDrafts: conversationDraftsQueryPipe, customerPage: customerPageQueryPipe, serviceCases: serviceCasesQueryPipe,
     stocktakes: stocktakeQueryPipe, transfers: transferQueryPipe,
     page: pageQueryPipe, ledger: ledgerQueryPipe, report: reportQueryPipe, marketing: marketingQueryPipe, work: workQueryPipe,
     paymentReviews: paymentReviewQueryPipe, prepJobs: prepQueryPipe,

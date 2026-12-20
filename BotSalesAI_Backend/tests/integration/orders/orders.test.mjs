@@ -879,6 +879,39 @@ async function observePayment(orderId, amount, kind) {
     } });
 }
 
+test('R08 shipments follow same-shop orders and never disclose customer links to warehouse staff', async () => {
+    const client = await customer();
+    const second = await customer();
+    const rows = [];
+    for (const customerId of [client.person.id, client.person.id, second.person.id]) {
+        const order = await admin.salesOrder.create({ data: { shopId, customerId, warehouseId: shopA.defaultWarehouseId,
+            paymentMethod: 'cod', total: '0', currency: shopA.currency, notes: '' } });
+        rows.push(await admin.shipment.create({ data: { shopId, orderId: order.id, warehouseId: order.warehouseId,
+            currency: shopA.currency, createdAt: new Date(Date.now() - 3000 + rows.length * 1000) } }));
+    }
+    const target = 'shipments?limit=1&customerId=' + client.person.id;
+    const response = await request(route(target));
+    const { page } = await response.clone().json();
+    assert.deepEqual((await json(response, 200, 'ShipmentListResponse')).map(row => row.id), [rows[1].id]);
+    assert.ok(page.nextCursor);
+    const next = '&cursor=' + page.nextCursor;
+    assert.deepEqual((await json(await request(route(target + next)), 200, 'ShipmentListResponse')).map(row => row.id), [rows[0].id]);
+    await json(await request(route('shipments?customerId=' + second.person.id + next)), 400, 'Problem');
+    await json(await request(route('shipments?limit=1' + next)), 400, 'Problem');
+    await json(await request(route('shipments?customerId=invalid')), 422, 'Problem');
+    assert.deepEqual(await json(await request(route(target, shopB), other), 200, 'ShipmentListResponse'), []);
+    const where = { shopId_userId: { shopId, userId: viewer.userId } };
+    const previous = await db.membership.findUniqueOrThrow({ where });
+    const setRoles = roles => db.membership.update({ where, data: { roles, permissionVersion: { increment: 1 } } });
+    try {
+        await setRoles(['warehouse']);
+        await json(await request(route('shipments?limit=1'), viewer), 200, 'ShipmentListResponse');
+        await json(await request(route(target), viewer), 403, 'Problem');
+    } finally {
+        await setRoles(previous.roles);
+    }
+});
+
 test('SC2-E02: weighted cost is frozen at handover and recognized only on evidenced delivery', async t => {
     const shopPath = '/shops/' + shopId;
     const shop = await json(await request(shopPath), 200, 'ShopResponse');

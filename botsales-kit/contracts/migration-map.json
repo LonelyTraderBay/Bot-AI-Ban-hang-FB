@@ -181,14 +181,16 @@
       "from": "2.6.0",
       "to": "2.6.1",
       "breaking": false,
-      "operations": ["stepUp", "completeLogin", "approvePrivacyRequest", "listOrders"],
-      "routeIds": ["R35", "R17"],
+      "operations": ["stepUp", "completeLogin", "approvePrivacyRequest", "listOrders", "listShipments", "listServiceCases", "listStockMovements"],
+      "routeIds": ["R35", "R17", "R08", "R16"],
       "rules": [
         "The existing password request and token response remain available to the loopback fixture.",
         "OIDC initiation adds an authorization URL response. Completing an authenticated confirmation returns the existing token response.",
         "Only the current issuer and subject with fresh auth_time can rotate the session. The grant is short-lived, single-use and bound to the shop and privacy request.",
         "OIDC grant hashes are distinct from legacy grants so older API code cannot consume them after rollback. Live privacy processing requires the approved retention policy and environment.",
-        "listOrders may include Order.customerName. R17 uses the provided name or the customer ID for a null name. Only older responses without the field can trigger a separate lookup when the caller can read customers. Hidden or erased names and names without customers.read are null and listed in redactedFields."
+        "listOrders may include Order.customerName. R17 uses the provided name or the customer ID for a null name. Only older responses without the field can trigger a separate lookup when the caller can read customers. Hidden or erased names and names without customers.read are null and listed in redactedFields.",
+        "listShipments and listServiceCases accept an optional customerId. Shipment filtering additionally requires customers.read and orders.read. Unfiltered cursors are unchanged. Deploy the API before enabling filtered previews.",
+        "listStockMovements may include variantName, variantSku, warehouseLabel and actorName. Only missing labels on older responses can trigger authorized lookups. Null or redacted labels fall back to IDs."
       ]
     }
   ]

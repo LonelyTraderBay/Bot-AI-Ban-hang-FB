@@ -166,3 +166,27 @@ test('SC2-G04: service case uses current customer scope and expected version for
     await send(status, ownerA, 200, 'ServiceCaseResponse', 'POST', { expectedVersion: 2, state: 'closed', reason: 'Đã xử lý' });
     assert.equal((await read(route + '/' + created.id, ownerA, 200, 'ServiceCaseResponse')).data.state, 'closed');
 });
+
+test('R08 filters service cases before pagination and scopes each cursor to its customer', async () => {
+    const a = await newCustomer(shopA, ownerA);
+    const b = await newCustomer(shopA, ownerA);
+    const route = path(shopA, 'service-cases');
+    const create = async customerId => (await send(route, ownerA, 201, 'ServiceCaseResponse', 'POST',
+        { customerId, orderId: null, kind: 'question', summary: 'R08' })).data;
+    const first = await create(a.id);
+    const second = await create(a.id);
+    await create(b.id);
+    const filtered = route + '?customerId=' + a.id + '&limit=1';
+    const page = await read(filtered, ownerA, 200, 'ServiceCaseListResponse');
+    assert.deepEqual(page.data.map(row => row.id), [second.id]);
+    assert.ok(page.page.nextCursor);
+    const next = '&cursor=' + page.page.nextCursor;
+    const last = await read(filtered + next, ownerA, 200, 'ServiceCaseListResponse');
+    assert.deepEqual(last.data.map(row => row.id), [first.id]);
+    assert.equal(last.page.nextCursor, null);
+    await read(route + '?customerId=' + b.id + next, ownerA, 400, 'Problem');
+    await read(route + '?limit=1' + next, ownerA, 400, 'Problem');
+    await read(filtered, reader, 403, 'Problem');
+    await read(route + '?customerId=invalid', ownerA, 422, 'Problem');
+    assert.deepEqual((await read(path(shopB, 'service-cases?customerId=' + a.id), ownerB, 200, 'ServiceCaseListResponse')).data, []);
+});

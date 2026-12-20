@@ -175,6 +175,17 @@ test('FE011.AC03 unknown command blocks duplicate submission until shared recove
     console.log(`BROWSER=${test.info().project.name} ROLE_STATE=command_unknown ROLE=owner ROUTE=R15 OPERATION=createInventoryAdjustment RESULT=PASS`);
 });
 
+test('R16 renders movement labels without fetching full product, warehouse and staff lists', async ({ page }) => {
+    const calls = observeShopRequests(page);
+    await gotoDemo(page, '/s/shop-demo/inventory/movements');
+    const row = page.getByRole('row').filter({ hasText: 'DEMO-001' }).first();
+    await expect(row.getByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeVisible();
+    await expect(row.getByText('MAIN · Kho chính · dữ liệu tổng hợp')).toBeVisible();
+    await expect(row.getByText('Mã nhân sự: user-demo')).toBeVisible();
+    const lookups = calls.filter(call => call.method === 'GET' && /\/(products|warehouses|conversations\/metadata)(\?|$)/.test(call.path));
+    expect([...new Set(lookups.map(call => call.path))]).toEqual(['/api/v2/shops/shop-demo/warehouses?limit=20']);
+});
+
 test('FE011.AC04 movement contract filters are URL-backed and history exposes actor and permission-gated source', async ({ page }) => {
     const calls = observeShopRequests(page);
     await gotoDemo(page, '/s/shop-demo/inventory/movements?cursor=stale-movement&preserve=keep');

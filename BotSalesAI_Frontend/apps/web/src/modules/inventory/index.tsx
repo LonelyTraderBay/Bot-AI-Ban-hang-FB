@@ -186,31 +186,53 @@ export function InventoryPage() {
     </>;
 }
 
+// Only older responses omit labels. Null and redacted fields must never trigger a lookup.
+function movementVariant(row: StockMovement) {
+    if (row.redactedFields?.includes('variantName') || row.redactedFields?.includes('variantSku')) return null;
+    if (row.variantName === undefined && row.variantSku === undefined) return undefined;
+    return row.variantName && row.variantSku ? productSkuLabel(row.variantName, row.variantSku) : null;
+}
+
+function movementLabel(row: StockMovement, field: 'warehouseLabel' | 'actorName') {
+    return row.redactedFields?.includes(field) ? null : row[field];
+}
+
 export function MovementsPage() {
     const { shop, session } = useScope();
     const canReadOrders = useCan('orders.read');
     const canReadCatalog = useCan('catalog.read');
     const canReadConversations = useCan('conversations.read');
     const list = useApi('listStockMovements', { query: useListQuery('listStockMovements') });
-    const products = useApi('listProducts', { query: { limit: 100 } }, canReadCatalog);
-    const warehouses = useApi('listWarehouses', { query: { limit: 100 } });
-    const people = useApi('getInboxMetadata', {}, canReadConversations);
-    const variants = new Map((canReadCatalog && !products.isError ? products.data?.data : [])?.flatMap(product => product.variants.map(variant => [variant.id, productSkuLabel(product.name + ' · ' + variant.name, variant.sku)] as const)) || []);
-    const warehouseNames = new Map((!warehouses.isError ? warehouses.data?.data : [])?.map(warehouse => [warehouse.id, `${warehouse.code} · ${warehouse.name}`] as const) || []);
-    const actorNames = new Map((canReadConversations && !people.isError ? people.data?.data.assignees : [])?.map(person => [person.userId, person.displayName] as const) || []);
+    const rows = list.data?.data ?? [];
+    const products = useApi('listProducts', { query: { limit: 100 } }, canReadCatalog && rows.some(row => movementVariant(row) === undefined));
+    const warehouses = useApi('listWarehouses', { query: { limit: 100 } }, rows.some(row => movementLabel(row, 'warehouseLabel') === undefined));
+    const people = useApi('getInboxMetadata', {}, canReadConversations && rows.some(row =>
+        row.actorId !== session.user.id && movementLabel(row, 'actorName') === undefined));
+    const variants = new Map((products.isEnabled && !products.isError ? products.data?.data : [])?.flatMap(product => product.variants.map(variant => [variant.id, productSkuLabel(product.name + ' · ' + variant.name, variant.sku)] as const)) || []);
+    const warehouseNames = new Map((warehouses.isEnabled && !warehouses.isError ? warehouses.data?.data : [])?.map(warehouse => [warehouse.id, `${warehouse.code} · ${warehouse.name}`] as const) || []);
+    const actorNames = new Map((people.isEnabled && !people.isError ? people.data?.data.assignees : [])?.map(person => [person.userId, person.displayName] as const) || []);
     return <>
         <PageHeader title="Lịch sử kho" subtitle="Truy nguyên mỗi thay đổi đến chứng từ và người thực hiện." actions={<RouteLink to={`/s/${shop.id}/inventory`}>Về tồn kho</RouteLink>}/>
         <Panel><Toolbar operation="listStockMovements" placeholder="Tìm SKU, mã biến thể hoặc mã chứng từ…" filters={<InventoryMovementFilters/>}/><QueryState query={list} pendingProfile="section">{list.data && <>
             <DataTable mobile={{ layout: 'cards', titleKey: 'variant', summaryKeys: ['kind', 'quantity', 'date'] }} label="Lịch sử biến động kho" rows={list.data.data} rowKey={row => row.id} columns={[
                 { key: 'date', label: 'Thời gian', render: row => dateTime(row.createdAt, shop.timezone) },
                 { key: 'kind', label: 'Loại', render: row => <Status domain="stockMovement" value={row.kind}/> },
-                { key: 'variant', label: 'Biến thể', render: row => variants.get(row.variantId) || `Mã biến thể: ${row.variantId}` },
-                { key: 'warehouse', label: 'Kho', render: row => warehouseNames.get(row.warehouseId) || `Mã kho: ${row.warehouseId}` },
+                { key: 'variant', label: 'Biến thể', render: row => {
+                    const label = canReadCatalog ? movementVariant(row) : null;
+                    return (label === undefined ? variants.get(row.variantId) : label) || `Mã biến thể: ${row.variantId}`;
+                } },
+                { key: 'warehouse', label: 'Kho', render: row => {
+                    const label = movementLabel(row, 'warehouseLabel');
+                    return (label === undefined ? warehouseNames.get(row.warehouseId) : label) || `Mã kho: ${row.warehouseId}`;
+                } },
                 { key: 'quantity', label: 'Tồn ±', align: 'right', render: row => row.quantityDelta },
                 { key: 'reserved', label: 'Giữ ±', align: 'right', render: row => row.reservedDelta },
                 { key: 'source', label: 'Nguồn', render: row => movementSource(row, shop.id, canReadOrders) },
                 { key: 'actor', label: 'Người thực hiện', render: row => {
-                    const name = row.actorId === session.user.id ? session.user.displayName : actorNames.get(row.actorId);
+                    const label = movementLabel(row, 'actorName');
+                    const name = label === undefined
+                        ? row.actorId === session.user.id ? session.user.displayName : actorNames.get(row.actorId)
+                        : canReadConversations ? label : null;
                     return name && name !== row.actorId ? <Stack><Typography>{name}</Typography><Typography variant="caption" color="text.secondary">Mã nhân sự: {row.actorId}</Typography></Stack> : `Mã nhân sự: ${row.actorId}`;
                 } },
                 { key: 'reason', label: 'Lý do', render: row => row.reason },

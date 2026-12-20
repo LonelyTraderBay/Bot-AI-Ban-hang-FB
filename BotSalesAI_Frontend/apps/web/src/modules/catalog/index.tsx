@@ -107,8 +107,8 @@ export function ProductEditorPage() {
     }, [categorySearch]);
     const categories = usePagedApi('listCategories', { query: { limit: 20, q: categoryQuery || undefined } });
     const create = useCommand('createProduct', ['listProducts']);
-    const update = useCommand('updateProduct', ['getProduct', 'listProducts']);
-    const archive = useCommand('archiveProduct', ['getProduct', 'listProducts']);
+    const update = useCommand('updateProduct', ['getProduct', 'listProducts', 'listStockMovements']);
+    const archive = useCommand('archiveProduct', ['getProduct', 'listProducts', 'listStockMovements']);
     const [confirm, setConfirm] = useState(false);
     const [imageIds, setImageIds] = useState<string[]>([]);
     const [savedImageIds, setSavedImageIds] = useState<string[]>([]);

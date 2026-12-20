@@ -148,3 +148,22 @@ it('refreshes the cached order list on return after editing a customer without a
     render(ordersPage());
     expect(await screen.findAllByText('Tên sau khi lưu')).toHaveLength(3);
 });
+
+it('R08 mock scopes a shipment cursor to shop, customer and current permission version', async () => {
+    const row = first('shipments', shopId);
+    db.shipments.push({ ...row, id: 'second' });
+    db.orders.push({ ...first('orders', shopId), id: row.orderId, customerId: 'c2', shopId: 'other' });
+    const endpoint = '/api/v2/shops/shop-demo/shipments?limit=1';
+    const filtered = endpoint + '&customerId=c1';
+    const firstPage = await (await fetch(filtered)).json();
+    expect(firstPage.data.map((item: { id: string }) => item.id)).toEqual([row.id]);
+    const next = '&cursor=' + firstPage.page.nextCursor;
+    expect((await (await fetch(filtered + next)).json()).data[0].id).toBe('second');
+    expect((await fetch(endpoint + next)).status).toBe(422);
+    expect((await (await fetch(endpoint + '&customerId=c2')).json()).data).toEqual([]);
+    setRole('manager');
+    expect((await fetch(filtered + next)).status).toBe(422);
+    setRole('warehouse');
+    expect((await fetch(filtered)).status).toBe(403);
+    expect((await fetch(endpoint)).status).toBe(200);
+});

@@ -73,9 +73,16 @@ export class ShipmentsService {
     list(headers: IncomingHttpHeaders, shopId: string, query: Record<string, unknown>) {
         return readAsSession(this.db, headers, async (tx, userId) => {
             const scope = await requireShopAccess(tx, userId, shopId, 'fulfillment.read');
-            const page = paging(listQuery(query, 'page'), ['shipments', shopId, userId, String(scope.permissionVersion)]);
+            const filters = listQuery(query, 'customerPage');
+            const { customerId } = filters;
+            if (customerId && (!scope.permissions.includes('customers.read') || !scope.permissions.includes('orders.read'))) {
+                throw new ForbiddenException();
+            }
+            if (customerId && !validUuid(customerId)) throw new UnprocessableEntityException();
+            const page = paging(filters, ['shipments', shopId, userId, String(scope.permissionVersion), ...(customerId ? [customerId] : [])]);
             const result = page.result(await tx.shipment.findMany({
-                where: { shopId, ...page.after }, orderBy: page.orderBy, take: page.limit + 1, include: visible,
+                where: { shopId, order: customerId ? { shopId, customerId } : undefined, ...page.after },
+                orderBy: page.orderBy, take: page.limit + 1, include: visible,
             }));
             return { ...result, data: result.data.map(shipmentView) };
         });
