@@ -1,0 +1,76 @@
+{
+  "taskId": "FE011",
+  "stepId": "S01",
+  "kind": "test_run",
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE011/S01-performance-20261214.json",
+    "sha256": "1416fb82fe9929f444e3dfa79689fa6ce8cb2f40a9de1b8ee1b1bb3f173aff20"
+  },
+  "changedSources": [
+    "botsales-kit/contracts/openapi.json",
+    "packages/contracts/src/operations.json",
+    "apps/web/src/modules/inventory/index.tsx"
+  ],
+  "addedSources": [],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f"
+    },
+    {
+      "path": "apps/web/src/modules/inventory/index.tsx",
+      "sha256": "51c04b3553d896c2d11b78c62032d7265bab7cb23f14dc3fde0feb1afa2ff3f7"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "tests/fe011-source-map.test.mjs",
+      "sha256": "422db817da901192ee2a80924aebef3115ddf7c00b45ae4297e58ce782e9fef9"
+    }
+  ],
+  "sourceSnapshotSha256": "1b17284777ef4158e1b46a17508d44eefa11bb1f98b6cafffebf3887683d0815",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Tồn kho và biến động. Đối chiếu 5 mã route và 16 mã thao tác với nguồn chuẩn. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 12,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

@@ -1,0 +1,58 @@
+{
+  "taskId": "FE007",
+  "stepId": "S04",
+  "kind": "test_run",
+  "expected": "Late response bị loại; route guard/stream cleanup và error boundary hoạt động. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE007/S04-performance-20261214.json",
+    "sha256": "63390fc1581f3c022f9e39866b2df58a1e31f1eddca99ad4b1e96e25c8dcafc7"
+  },
+  "changedSources": [
+    "tests/ui009-scope-regression.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/frontend.spec.ts",
+    "tests/session/session-revocation.spec.ts",
+    "tests/ui009-scope-regression.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/ui009-scope-regression.spec.ts",
+      "sha256": "fc26a672260cb720a3b6f9038c297963288476f98b88023b12827e75c492ba2b"
+    },
+    {
+      "path": "tests/session/session-revocation.spec.ts",
+      "sha256": "50f8a1bd10f7c037c2f839d4cc6eb829d73b2447c27ed45769b66517e9042805"
+    }
+  ],
+  "sourceSnapshotSha256": "69c05d8c2b4854bbbdb72f4603b0116344c02fb74556960be0b8a2415f444e4d",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/frontend.spec.ts": "fe023-focus",
+    "tests/session/session-revocation.spec.ts": "focus",
+    "tests/ui009-scope-regression.spec.ts": "focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Shell, phiên và scope dữ liệu. 3 tệp Playwright liên quan đạt 12 ca Chromium và 12 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 36,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

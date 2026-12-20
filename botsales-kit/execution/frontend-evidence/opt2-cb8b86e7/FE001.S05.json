@@ -1,0 +1,54 @@
+{
+  "taskId": "FE001",
+  "stepId": "S05",
+  "kind": "artifact_review",
+  "expected": "28 task frontend bắt đầu 0%; ledger 84 task giữ nguyên trạng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE001/S05-pr54-revalidation-20261203.json",
+    "sha256": "2fe9cf6296cba3f18d981636ce7305f1b0d2df0f86b47ab6677cbded996bfb55"
+  },
+  "changedSources": [
+    "botsales-kit/scripts/progress.mjs"
+  ],
+  "addedSources": [],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/scripts/progress.mjs",
+      "sha256": "d4a628924ca73d2c699c90438bcb5c30d93b6ed43c39f23cab6b56ffae4b18fa"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    }
+  ],
+  "sourceSnapshotSha256": "e26c17591fc12d34aff6338b109be6d118d226c2a5bd20ebb3ba64f0a8b362af",
+  "carriedPlanningSources": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "migrations": [
+        "FEPLAN-004",
+        "FEPLAN-005"
+      ]
+    }
+  ],
+  "command": "node scripts/progress.mjs validate && node scripts/progress.mjs status && node scripts/progress.mjs next",
+  "cwd": "botsales-kit",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Đối chiếu validate, status, next của ledger Frontend. Trước đăng ký đạt 3/140, bước kế tiếp FE001.S04. Bản sao khởi tạo riêng theo kế hoạch 28 task bắt đầu 0/140. Giữ nguyên ledger toàn sản phẩm 84 task.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 3,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "source-only",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}
