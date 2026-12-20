@@ -62,7 +62,7 @@ export const requiredVietnameseKeys = [
     'customers.detail.email', 'customers.detail.notes', 'customers.detail.hiddenField', 'customers.detail.emptyField', 'customers.detail.redactedNotice',
     'customers.detail.recentOrders', 'customers.detail.orderPermission',
     'customers.detail.noOrders', 'customers.detail.orderPreviewLimit', 'customers.detail.openOrders',
-    'customers.detail.relatedShipments', 'customers.detail.ordersLoading', 'customers.detail.ordersUnavailable', 'customers.detail.noShipments',
+    'customers.detail.relatedShipments', 'customers.detail.noShipments',
     'customers.detail.shipmentPreviewLimit', 'customers.detail.openShipments', 'customers.detail.shipmentPermission', 'customers.detail.supportCases',
     'customers.detail.noSupportCases', 'customers.detail.supportCasesLimit', 'customers.detail.openSupportCases',
     'knowledge.form.title', 'knowledge.form.content',
