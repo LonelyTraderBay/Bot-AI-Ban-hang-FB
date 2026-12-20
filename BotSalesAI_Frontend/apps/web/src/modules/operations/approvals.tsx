@@ -144,16 +144,16 @@ function DelegationFieldStatus({ label, pending, error, children }: {
 function DelegationLookupActions({ label, lookup }: {
     label: string;
     lookup: Pick<ReturnType<typeof usePagedApi>,
-        'error' | 'hasMore' | 'isFetching' | 'isFetchNextPageError' | 'isLoadingMore' | 'loadedCount' | 'loadMore' | 'refetch'>;
+        'error' | 'hasMore' | 'isFetching' | 'isFetchNextPageError' | 'isPaused' | 'loadedCount' | 'loadMore' | 'refetch'>;
 }) {
     if (lookup.error) {
         if (lookup.error instanceof ApiError && [403, 404].includes(lookup.error.status)) return null;
-        return <ActionGroup><Button size="small" disabled={lookup.isFetching} onClick={() => {
+        return <ActionGroup><Button size="small" disabled={lookup.isFetching || lookup.isPaused} onClick={() => {
             void (lookup.isFetchNextPageError ? lookup.loadMore() : lookup.refetch());
         }}>Thử lại {label}</Button></ActionGroup>;
     }
     if (!lookup.hasMore) return null;
-    return <LookupLoadMore label={label} loadedCount={lookup.loadedCount} hasMore busy={lookup.isLoadingMore} onLoadMore={lookup.loadMore} />;
+    return <LookupLoadMore label={label} loadedCount={lookup.loadedCount} hasMore busy={lookup.isFetching || lookup.isPaused} onLoadMore={lookup.loadMore} />;
 }
 
 function PurchaseDelegationsPanel() {
@@ -172,7 +172,7 @@ function PurchaseDelegationsPanel() {
     const [supplierId, setSupplierId] = useState('');
     const [warehouseId, setWarehouseId] = useState('');
     const [offerIds, setOfferIds] = useState<string[]>([]);
-    const [budgetId, setBudgetId] = useState('');
+    const [budgetId, setBudgetId] = useState<string | null>(null);
     const [maxPerOrder, setMaxPerOrder] = useState('');
     const [expiresAt, setExpiresAt] = useState(() => localDateTimeInput(Date.now() + 7 * 24 * 60 * 60 * 1000));
     const [actionGrant, setActionGrant] = useState<PurchaseDelegation | null>(null);
@@ -187,12 +187,15 @@ function PurchaseDelegationsPanel() {
     const offers = usePagedApi('listSupplierOffers', {}, lookupEnabled && !!selectedSupplier);
     const budgets = usePagedApi('listBudgetPolicies', {}, lookupEnabled);
     const budgetApprovals = usePagedApi('listApprovals', { query: { limit: 100 } }, lookupEnabled);
-    const eligibleOffers = offers.data?.data.filter(offer => offer.supplierId === selectedSupplier?.id) || [];
+    const offerPending = offers.isPending || offers.isRefetching || offers.isPaused;
+    const eligibleOffers = offerPending || offers.isRefetchError ? [] : offers.data?.data.filter(offer => offer.supplierId === selectedSupplier?.id) || [];
     const selectedOfferIds = offerIds.filter(id => eligibleOffers.some(offer => offer.id === id));
     const procurementBudgets = budgets.data?.data.filter((budget: BudgetPolicy) => budget.kind === 'procurement' && budget.enabled && !!budget.limitAmount && !!budget.approvalId && !!budgetApprovals.data?.meta.asOf && budgetApprovals.data.data.some(approval => approval.id === budget.approvalId && approval.status === 'approved' && approval.resource.type === 'budget_policy' && approval.resource.id === budget.id && approval.resourceVersion === budget.version && Date.parse(approval.expiresAt) > Date.parse(budgetApprovals.data?.meta.asOf || '')) ) || [];
-    const budgetPending = budgets.isPending || budgetApprovals.isPending;
+    const budgetPending = [budgets, budgetApprovals].some(lookup => lookup.isPending || lookup.isRefetching || lookup.isPaused);
     const budgetError = budgets.error || budgetApprovals.error;
     const availableBudgets = budgetPending || budgetError ? [] : procurementBudgets;
+    // Only choose a default once, after enabling the queries exposes any pending refresh.
+    if (dialogOpen && budgetId === null) setBudgetId(availableBudgets[0]?.id || '');
     const selectedBudget = availableBudgets.find(budget => budget.id === budgetId);
     const validAmount = /^\d+$/.test(maxPerOrder) && Number(maxPerOrder) > 0 && !!selectedBudget?.limitAmount && Number(maxPerOrder) <= Number(selectedBudget.limitAmount.amount);
     const expiryValid = Number.isFinite(Date.parse(expiresAt)) && Date.parse(expiresAt) > Date.now();
@@ -203,7 +206,7 @@ function PurchaseDelegationsPanel() {
         setSupplierId('');
         setWarehouseId(activeWarehouses[0]?.id || '');
         setOfferIds([]);
-        setBudgetId(availableBudgets[0]?.id || '');
+        setBudgetId(null);
         setMaxPerOrder('300000');
         setExpiresAt(localDateTimeInput(Date.now() + 7 * 24 * 60 * 60 * 1000));
         create.clearError();
@@ -215,7 +218,7 @@ function PurchaseDelegationsPanel() {
             await create.execute({ body: {
                 agentId, supplierId, warehouseId, offerIds,
                 maxPerOrder: { amount: maxPerOrder, currency: shop.currency },
-                budgetPolicyId: budgetId, expiresAt: new Date(expiresAt).toISOString(),
+                budgetPolicyId: selectedBudget.id, expiresAt: new Date(expiresAt).toISOString(),
             } });
             setDialogOpen(false);
         }
@@ -282,7 +285,7 @@ function PurchaseDelegationsPanel() {
                     onChange={event => setOfferIds(typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value)}
                     helperText={selectedOfferIds.length === offerIds.length ? undefined : 'Một số báo giá đã thay đổi. Chọn lại báo giá.'}>
                     {eligibleOffers.map(offer => <MenuItem key={offer.id} value={offer.id}>{offer.id} · Mã biến thể: {offer.variantId} · {offer.unitCost.amount} {offer.unitCost.currency} · MOQ {offer.minimumQuantity}/{offer.packSize}</MenuItem>)}
-                </TextField> : <DelegationFieldStatus label={delegationLabels.offers} pending={!!selectedSupplier && offers.isPending} error={selectedSupplier ? offers.error : null}>
+                </TextField> : <DelegationFieldStatus label={delegationLabels.offers} pending={!!selectedSupplier && offerPending} error={selectedSupplier ? offers.error : null}>
                     {!selectedSupplier ? 'Chọn nhà cung cấp để xem báo giá.' : offers.hasMore
                         ? 'Chưa thấy báo giá phù hợp trong phần đã tải.' : 'Nhà cung cấp này chưa có báo giá phù hợp.'}
                 </DelegationFieldStatus>}
