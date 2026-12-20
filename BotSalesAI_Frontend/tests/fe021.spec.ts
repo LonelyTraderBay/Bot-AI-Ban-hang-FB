@@ -1,4 +1,4 @@
-import { createGotoDemo, setDemoControl } from './session/demo-controls';
+import { chooseOption, createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -7,11 +7,6 @@ test.beforeAll(async () => { server = await startDemoServer(); });
 test.afterAll(async () => server?.close());
 
 const gotoDemo = createGotoDemo(() => server.url);
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
-}
 
 async function setDemoRole(page: import('@playwright/test').Page, role: 'owner' | 'viewer' | 'accountant') {
     await setDemoControl(page, 'role', 'viewer');

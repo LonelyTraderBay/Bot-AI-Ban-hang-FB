@@ -4,6 +4,15 @@ export async function expectDocumentFits(page: Page, width: number) {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
 }
 
+export async function expectRouteWidth(page: Page, route: string, width: number) {
+    const geometry = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(geometry.scrollWidth, `${route} document width at ${width}px`).toBeLessThanOrEqual(geometry.clientWidth);
+    return { route, width, ...geometry };
+}
+
 export async function expectDialogFits(page: Page, width: number, height: number) {
     const dialog = page.getByRole('dialog').first();
     await expect(dialog).toBeVisible();

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectDialogWithinViewport } from './design/viewport';
+import { expectDialogWithinViewport, expectRouteWidth } from './design/viewport';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -52,12 +52,7 @@ test('Fulfillment R41/R42 preserve shell gutter and contain responsive route lay
             await expect(page.getByRole('heading', { name: route.heading, exact: true })).toBeVisible({ timeout: 15_000 });
             await expect(page.locator(`main [data-ui-table-layout="${width < 768 ? 'cards' : 'table'}"]`).first()).toBeVisible();
             await expect(page.locator('main#main-content')).toHaveCSS('padding-left', '8px');
-            const geometry = await page.evaluate(() => ({
-                clientWidth: document.documentElement.clientWidth,
-                scrollWidth: document.documentElement.scrollWidth,
-            }));
-            expect(geometry.scrollWidth, `${route.id} document width at ${width}px`).toBeLessThanOrEqual(geometry.clientWidth);
-            observations.push({ route: route.id, width, ...geometry });
+            observations.push(await expectRouteWidth(page, route.id, width));
         }
     }
 

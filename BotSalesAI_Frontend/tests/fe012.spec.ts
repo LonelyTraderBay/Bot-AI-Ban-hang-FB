@@ -1,4 +1,4 @@
-import { createGotoDemo, setDemoControl } from './session/demo-controls';
+import { chooseOption, createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
@@ -8,11 +8,6 @@ test.beforeAll(async () => { server = await startDemoServer(); });
 test.afterAll(async () => server?.close());
 
 const gotoDemo = createGotoDemo(() => server.url);
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
-}
 
 type ObservedRequest = { method: string; path: string; body: string | null; headers: Record<string, string> };
 function observeShopRequests(page: import('@playwright/test').Page) {

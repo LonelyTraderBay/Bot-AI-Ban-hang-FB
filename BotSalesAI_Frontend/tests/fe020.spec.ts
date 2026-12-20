@@ -1,4 +1,4 @@
-import { createGotoDemo, setDemoControl } from './session/demo-controls';
+import { chooseOption, createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { expectCompactTableEmpty } from './session/assert-empty-table';
@@ -129,11 +129,6 @@ test('R38 two empty purchase delegation tables stay compact and the create butto
     await create.click();
     await expect(page.getByRole('dialog', { name: 'Tạo ủy quyền mua hàng' })).toBeVisible();
 });
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
-}
 
 async function createPendingPurchaseApproval(page: import('@playwright/test').Page) {
     await gotoDemo(page, '/s/shop-demo/purchases');
