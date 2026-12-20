@@ -12,15 +12,26 @@ import {
     rememberUnknown, hasUnknownIntent, subscribeIntents, intentSnapshot, intentInScope,
     persistIntent, prepareIntent, resolveObservedIntent, type UnresolvedIntent,
 } from './intents';
-export function useApi<K extends QueryOperationId>(op: K, options: Omit<QueryApiOptions<K>, 'signal'> = {}, enabled = true,
+export function useApi<K extends QueryOperationId>(op: K,
+    options: Omit<QueryApiOptions<K>, 'signal'> & { clearOnDenied?: boolean } = {}, enabled = true,
     refetchInterval?: UseQueryOptions<ResponseOf<K>, Error>['refetchInterval']) {
     const scope = useScope();
     const { user } = scope.session;
-    const path = { shopId: scope.shop.id, ...options.path };
-    const query = options.query || {};
+    const { clearOnDenied, ...params } = options;
+    const path = { shopId: scope.shop.id, ...params.path };
+    const query = params.query || {};
     return useQuery<ResponseOf<K>, Error>({
         queryKey: ['scope', user.id, scope.shop.id, scope.membership.permissionVersion, op, path, query],
-        queryFn: ({ signal }) => request(op, { ...options, path, signal }),
+        queryFn: ({ signal, queryKey, client }) => {
+            const response = request(op, { ...params, path, signal });
+            if (!clearOnDenied) return response;
+            return response.catch(error => {
+                // A later failed refresh or remount must not restore data after access is denied.
+                if (!signal.aborted && error instanceof ApiError && [401, 403, 404].includes(error.status))
+                    client.setQueryData(queryKey, (previous: unknown) => previous === undefined ? undefined : null, { updatedAt: 0 });
+                throw error;
+            });
+        },
         enabled, staleTime: 5000, refetchInterval,
         retry: (count, error) => count < 1 && (!(error instanceof ApiError) || error.status >= 500),
     });

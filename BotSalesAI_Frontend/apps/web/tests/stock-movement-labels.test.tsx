@@ -129,13 +129,19 @@ it('MSW restricts labels to the current shop, non-retired variants and active as
 it.each([403, 404])('R16 drops cached movement labels and stops legacy lookups on %i', async status => {
     const original = first('movements', shopId);
     stub([original, { ...original, id: 'new', actorName: 'Mai Nguyễn', variantName: 'Sản phẩm', variantSku: 'SKU-2', warehouseLabel: 'Kho phụ' }]);
-    render(page());
+    const view = render(page());
     expect(await screen.findByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeInTheDocument();
     expect(screen.getByText('Mai Nguyễn')).toBeInTheDocument();
     server.resetHandlers();
     setOperationFailure('listStockMovements', { status, code: 'REFRESH_FAILED', message: 'Denied ' + status });
     await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === 'listStockMovements' }));
     expect(await screen.findByText('Denied ' + status)).toBeInTheDocument();
+    expect(screen.queryAllByText(/Mai Nguyễn|SKU-2|DEMO-001|Kho phụ/)).toHaveLength(0);
+    view.unmount();
+    setOperationFailure('listStockMovements', { status: 503, code: 'TEMPORARY', message: 'Temporary after denial' });
+    render(page());
+    await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === 'listStockMovements' }));
+    expect(await screen.findByText('Temporary after denial')).toBeInTheDocument();
     expect(screen.queryAllByText(/Mai Nguyễn|SKU-2|DEMO-001|Kho phụ/)).toHaveLength(0);
     const requests = vi.spyOn(globalThis, 'fetch');
     await act(() => cache.invalidateQueries({ predicate: query => query.queryKey[4] === 'listProducts' }));

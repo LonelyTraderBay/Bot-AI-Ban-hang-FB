@@ -12,7 +12,6 @@ import type { StockMovement, StockSnapshot } from '@botsales/contracts';
 export { StocktakesPage } from './stocktakes';
 export { StockTransfersPage } from './stock-transfers';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
-import { withoutDeniedData } from '@/shared/api/errors';
 import { useCan, useScope } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { limitCodePoints, codePointLength, dateTime, productSkuLabel } from '@/shared/model/format';
@@ -203,7 +202,7 @@ export function MovementsPage() {
     const canReadOrders = useCan('orders.read');
     const canReadCatalog = useCan('catalog.read');
     const canReadConversations = useCan('conversations.read');
-    const list = withoutDeniedData(useApi('listStockMovements', { query: useListQuery('listStockMovements') }));
+    const list = useApi('listStockMovements', { clearOnDenied: true, query: useListQuery('listStockMovements') });
     const rows = list.data?.data ?? [];
     const products = useApi('listProducts', { query: { limit: 100 } }, canReadCatalog && rows.some(row => movementVariant(row) === undefined));
     const warehouses = useApi('listWarehouses', { query: { limit: 100 } }, rows.some(row => movementLabel(row, 'warehouseLabel') === undefined));

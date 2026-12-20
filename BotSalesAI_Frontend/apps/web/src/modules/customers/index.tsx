@@ -15,7 +15,6 @@ import type { Customer, ServiceCase, CustomerWritePatch } from '@botsales/contra
 import { useVersionedDraft } from '@/shared/model/versioned-draft';
 import { DraftConflict } from '@/shared/ui/draft-conflict';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
-import { withoutDeniedData } from '@/shared/api/errors';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { useListQuery } from '@/shared/model/filters';
 import { limitCodePoints, codePointLength, dateTime } from '@/shared/model/format';
@@ -89,10 +88,10 @@ export function CustomerPage() {
     const canEdit = useCanWrite('customers.write');
     const canReadOrders = useCan('orders.read');
     const canReadShipments = useCan('fulfillment.read');
-    const customer = withoutDeniedData(useApi('getCustomer', { path: { customerId } }));
-    const orders = withoutDeniedData(useApi('listOrders', { query: { customerId, limit: 10 } }, canReadOrders));
-    const shipments = withoutDeniedData(useApi('listShipments', { query: { customerId, limit: 10 } }, canReadShipments && canReadOrders));
-    const cases = withoutDeniedData(useApi('listServiceCases', { query: { customerId, limit: 10 } }));
+    const customer = useApi('getCustomer', { clearOnDenied: true, path: { customerId } });
+    const orders = useApi('listOrders', { clearOnDenied: true, query: { customerId, limit: 10 } }, canReadOrders);
+    const shipments = useApi('listShipments', { clearOnDenied: true, query: { customerId, limit: 10 } }, canReadShipments && canReadOrders);
+    const cases = useApi('listServiceCases', { clearOnDenied: true, query: { customerId, limit: 10 } });
     const update = useCommand('updateCustomer', ['getCustomer', 'listCustomers', 'listOrders']);
     const form = useForm<CustomerFields>({ defaultValues: { displayName: '', phone: '', email: '', notes: '' }, resolver: zodResolver(schema) });
     useWatch({ control: form.control });
