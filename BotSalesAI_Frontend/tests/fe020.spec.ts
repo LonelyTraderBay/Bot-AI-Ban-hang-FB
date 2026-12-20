@@ -3,18 +3,11 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { expectCompactTableEmpty } from './session/assert-empty-table';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function gotoApprovalsWithList(page: Page, state: 'empty' | 'populated') {
     if (state === 'empty') {

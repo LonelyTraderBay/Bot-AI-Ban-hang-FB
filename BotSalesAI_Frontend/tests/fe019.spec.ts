@@ -4,18 +4,11 @@ import { test, expect } from '@playwright/test';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 test('FE019.S01 maps integrations and notification routes, actions, schemas, and mock boundaries', () => {
     const root = process.cwd();
@@ -184,11 +177,11 @@ test('FE019.AC03/04 device, Telegram, and PWA checks stay synthetic and do not r
     });
     await gotoDemo(page, '/s/shop-demo/notifications/devices');
     await expect(page.getByText('Mô phỏng không yêu cầu quyền hệ điều hành', { exact: false })).toBeVisible();
-    const manifest = await page.request.get(new URL('/manifest.webmanifest', demoUrl).toString());
+    const manifest = await page.request.get(new URL('/manifest.webmanifest', server.url).toString());
     expect(manifest.ok()).toBe(true);
     const manifestJson = await manifest.json();
     expect(manifestJson.icons).toEqual(expect.arrayContaining([expect.objectContaining({ src: '/app-icon.svg' })]));
-    expect((await page.request.get(new URL('/app-icon.svg', demoUrl).toString())).ok()).toBe(true);
+    expect((await page.request.get(new URL('/app-icon.svg', server.url).toString())).ok()).toBe(true);
 
     await page.getByLabel('Tên thiết bị').fill('Thiết bị FE019');
     const deviceRequestWait = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/devices'));

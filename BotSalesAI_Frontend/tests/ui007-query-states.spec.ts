@@ -2,18 +2,11 @@ import { expect, test } from '@playwright/test';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function setOperationFailure(page: import('@playwright/test').Page, op: string, failure: { status: number; code: string; message: string } | null) {
     await page.evaluate(async ({ operation, nextFailure }) => {

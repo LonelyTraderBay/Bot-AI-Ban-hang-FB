@@ -1,16 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 const periods = [
     { fromDate: '2026-09-25', toDate: '2026-10-01', bucket: 'day', start: '25/9/26', end: '1/10/26', rows: 7 },
@@ -24,7 +17,7 @@ for (const width of [320, 390, 1440]) {
         const measurements = [];
         for (const { fromDate, toDate, bucket, start, end, rows } of periods) {
             const query = new URLSearchParams({ fromDate, toDate, bucket });
-            await page.goto(new URL('/s/shop-demo/reports/marketing?' + query.toString(), demoUrl).toString());
+            await page.goto(new URL('/s/shop-demo/reports/marketing?' + query.toString(), server.url).toString());
 
             const chart = page.getByTestId('marketing-trend-chart');
             await expect(chart).toBeVisible();

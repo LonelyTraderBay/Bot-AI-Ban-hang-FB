@@ -41,18 +41,9 @@ async function chooseRole(page: import('@playwright/test').Page, role: string) {
     await setDemoControl(page, 'role', role);
 }
 
-let demoUrl = '';
-let stopDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    stopDemo = server.close;
-});
-
-test.afterAll(async () => {
-    await stopDemo?.();
-});
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test.describe('ready route content renders for every role granted read access by the canonical contract', () => {
     for (const role of roles) {
@@ -76,7 +67,7 @@ test.describe('ready route content renders for every role granted read access by
             const loadedRouteLocations = new Map<string, string>();
             const bootstrap = privateRoutes.find(route => route.id === 'R39');
             if (!bootstrap || !operationPathPatterns[bootstrap.readOperations[0]]) throw new Error('Missing canonical notifications bootstrap.');
-            const bootstrapRead = await navigateDemoAndRead(page, new URL(routePath(bootstrap.path), demoUrl).toString(),
+            const bootstrapRead = await navigateDemoAndRead(page, new URL(routePath(bootstrap.path), server.url).toString(),
                 response => response.request().method() === 'GET'
                     && operationPathPatterns[bootstrap.readOperations[0]].test(new URL(response.url()).pathname));
             expect(bootstrapRead.status()).toBe(200);

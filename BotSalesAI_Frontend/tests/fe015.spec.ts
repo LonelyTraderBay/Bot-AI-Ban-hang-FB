@@ -3,19 +3,12 @@ import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { dateTime, formatMoney } from '../apps/web/src/shared/model/format';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
 async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
+    await page.goto(new URL(path, server.url).toString());
     await page.getByRole('navigation', { name: 'Điều hướng chính' }).waitFor({ state: 'visible' });
 }
 

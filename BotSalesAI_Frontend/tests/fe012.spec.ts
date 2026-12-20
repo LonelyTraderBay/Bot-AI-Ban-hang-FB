@@ -3,18 +3,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function chooseOption(page: import('@playwright/test').Page, label: string, value: string) {
     await page.getByRole('combobox', { name: label }).click();
@@ -34,7 +27,7 @@ function observeShopRequests(page: import('@playwright/test').Page) {
 test('R18 debounces independent lookups, hides old options and clears immediately', async ({ page }) => {
     await page.clock.install();
     const calls = observeShopRequests(page);
-    const searches = () => calls.map(call => new URL(call.path, demoUrl))
+    const searches = () => calls.map(call => new URL(call.path, server.url))
         .filter(url => url.searchParams.has('q')).map(url => [url.pathname.split('/').at(-1), url.searchParams.get('q')]);
     await gotoDemo(page, '/s/shop-demo/orders/new');
     await expect(page.getByText('Chọn khách hàng để lưu đơn nháp.')).toBeVisible();
