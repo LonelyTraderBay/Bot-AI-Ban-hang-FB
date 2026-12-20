@@ -1,6 +1,6 @@
 import { webcrypto } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -10,7 +10,7 @@ import type { Session, Shop } from '@botsales/contracts';
 import { all, db, find, first, now, rows } from '../src/mocks/database';
 import { addressSnapshot } from '../src/mocks/masters';
 import { handlers } from '../src/mocks/handlers';
-import { CSRF, currentSession, handle, resetService, setRole } from '../src/mocks/service';
+import { CSRF, currentSession, handle, resetService, setOperationFailure, setRole } from '../src/mocks/service';
 import { CustomerPage } from '../src/modules/customers';
 import { OrdersPage } from '../src/modules/orders';
 import { setCsrfToken } from '../src/shared/api/client';
@@ -159,11 +159,38 @@ it('R08 mock scopes a shipment cursor to shop, customer and current permission v
     expect(firstPage.data.map((item: { id: string }) => item.id)).toEqual([row.id]);
     const next = '&cursor=' + firstPage.page.nextCursor;
     expect((await (await fetch(filtered + next)).json()).data[0].id).toBe('second');
-    expect((await fetch(endpoint + next)).status).toBe(422);
+    expect((await fetch(endpoint + next)).status).toBe(400);
     expect((await (await fetch(endpoint + '&customerId=c2')).json()).data).toEqual([]);
+    expect((await fetch('/api/v2/shops/shop-demo/service-cases?customerId=c1' + next)).status).toBe(400);
     setRole('manager');
-    expect((await fetch(filtered + next)).status).toBe(422);
+    expect((await fetch(filtered + next)).status).toBe(400);
     setRole('warehouse');
     expect((await fetch(filtered)).status).toBe(403);
     expect((await fetch(endpoint)).status).toBe(200);
+});
+
+it('R08 hides only the denied preview when permission changes without a new session key', async () => {
+    first('serviceCases', shopId).customerId = 'c1';
+    const summary = 'Khách cần tư vấn điều kiện đổi size.';
+    render(ordersPage());
+    fireEvent.click((await screen.findAllByText('Linh (khách mẫu)'))[0]);
+    expect(await screen.findByText('seed-shipment-10021')).toBeInTheDocument();
+    expect(await screen.findByText(summary)).toBeInTheDocument();
+    const fail = async (op: string, status: number) => {
+        setOperationFailure(op, { status, code: 'REFRESH_FAILED', message: op + status });
+        await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === op }));
+        expect(await screen.findByText(op + status)).toBeInTheDocument();
+    };
+    await fail('listShipments', 403);
+    expect(screen.queryByText('seed-shipment-10021')).not.toBeInTheDocument();
+    expect(screen.getByText(summary)).toBeInTheDocument();
+    await fail('listServiceCases', 404);
+    expect(screen.queryByText(summary)).not.toBeInTheDocument();
+    expect(screen.getByText('DH-DEMO-PAID-01')).toBeInTheDocument();
+    await fail('listOrders', 403);
+    expect(screen.queryByText('DH-DEMO-PAID-01')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Linh (khách mẫu)' })).toBeInTheDocument();
+    await fail('getCustomer', 404);
+    expect(screen.queryByText('Linh (khách mẫu)')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hồ sơ khách hàng' })).toBeInTheDocument();
 });

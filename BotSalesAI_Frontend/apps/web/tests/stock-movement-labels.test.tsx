@@ -1,6 +1,6 @@
 import { webcrypto } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
@@ -9,7 +9,7 @@ import { http, HttpResponse } from 'msw';
 import type { Session, Shop } from '@botsales/contracts';
 import { db, first, now, rows } from '../src/mocks/database';
 import { handlers } from '../src/mocks/handlers';
-import { CSRF, currentSession, handle, resetService, setRole } from '../src/mocks/service';
+import { CSRF, currentSession, handle, resetService, setOperationFailure, setRole } from '../src/mocks/service';
 import { MovementsPage, WarehousesPage } from '../src/modules/inventory';
 import { setCsrfToken } from '../src/shared/api/client';
 import { assertSchema } from '../src/shared/api/validation';
@@ -124,4 +124,33 @@ it('MSW restricts labels to the current shop, non-retired variants and active as
     movement.actorId = 'user-demo';
     setRole('warehouse');
     expect(await list()).toMatchObject({ actorName: null });
+});
+
+it.each([403, 404])('R16 drops cached movement labels and stops legacy lookups on %i', async status => {
+    const original = first('movements', shopId);
+    stub([original, { ...original, id: 'new', actorName: 'Mai Nguyễn', variantName: 'Sản phẩm', variantSku: 'SKU-2', warehouseLabel: 'Kho phụ' }]);
+    render(page());
+    expect(await screen.findByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeInTheDocument();
+    expect(screen.getByText('Mai Nguyễn')).toBeInTheDocument();
+    server.resetHandlers();
+    setOperationFailure('listStockMovements', { status, code: 'REFRESH_FAILED', message: 'Denied ' + status });
+    await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === 'listStockMovements' }));
+    expect(await screen.findByText('Denied ' + status)).toBeInTheDocument();
+    expect(screen.queryAllByText(/Mai Nguyễn|SKU-2|DEMO-001|Kho phụ/)).toHaveLength(0);
+    const requests = vi.spyOn(globalThis, 'fetch');
+    await act(() => cache.invalidateQueries({ predicate: query => query.queryKey[4] === 'listProducts' }));
+    expect(requests).not.toHaveBeenCalled();
+    setOperationFailure('listStockMovements', null);
+    await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === 'listStockMovements' }));
+    expect(await screen.findByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeInTheDocument();
+});
+
+it('R16 keeps the last verified page on a transient 503', async () => {
+    render(page());
+    expect(await screen.findByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeInTheDocument();
+    setOperationFailure('listStockMovements', { status: 503, code: 'TEMPORARY', message: 'Tạm thời gián đoạn' });
+    await act(() => cache.refetchQueries({ predicate: query => query.queryKey[4] === 'listStockMovements' }));
+    expect(await screen.findByText('Tạm thời gián đoạn')).toBeInTheDocument();
+    expect(screen.getByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Thử lại' })).toBeInTheDocument();
 });

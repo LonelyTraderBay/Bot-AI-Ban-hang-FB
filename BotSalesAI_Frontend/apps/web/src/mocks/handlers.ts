@@ -58,7 +58,7 @@ export const handlers = Object.entries(operations).filter(([id]) => id !== 'subs
                 if (cursor) {
                     const index = data.findIndex((item, i) => key(item, i) === cursor);
                     if (index < 0)
-                        return failure(op === 'listShops' ? 400 : 422, 'INVALID_CURSOR', 'Cursor không còn phù hợp. Mở lại đầu danh sách.', requestId);
+                        return failure(['listShops', 'listShipments', 'listServiceCases'].includes(op) ? 400 : 422, 'INVALID_CURSOR', 'Cursor không còn phù hợp. Mở lại đầu danh sách.', requestId);
                     offset = index + 1;
                 }
                 const count = data.length;

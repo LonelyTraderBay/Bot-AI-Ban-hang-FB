@@ -19,3 +19,9 @@ export class UnknownResultError extends ApiError {
 export function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : 'Không thể hoàn thành yêu cầu. Hãy thử tải lại dữ liệu.';
 }
+
+/** A denied refresh cannot authorize a cached result. Transient failures keep the stale view. */
+export function withoutDeniedData<T extends { error: Error | null; data: unknown }>(query: T) {
+    return query.error instanceof ApiError && [401, 403, 404].includes(query.error.status)
+        ? { ...query, data: undefined } : query;
+}
