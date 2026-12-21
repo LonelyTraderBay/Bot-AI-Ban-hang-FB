@@ -4,7 +4,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma, PrismaClient, ReorderMode } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -199,8 +199,7 @@ export class ReorderController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reorder.rules(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reorder.rules(request.headers, shopId, query));
     }
 
     @Get('reorder-rules/:resourceId')
@@ -232,8 +231,7 @@ export class ReorderController {
     async listSuggestions(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reorder.listSuggestions(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reorder.listSuggestions(request.headers, shopId, query));
     }
 
     @Get('purchase-suggestions/:resourceId')

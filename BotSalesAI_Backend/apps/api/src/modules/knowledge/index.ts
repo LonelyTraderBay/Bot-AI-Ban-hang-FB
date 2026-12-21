@@ -4,7 +4,7 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import type { KnowledgeWrite } from './data.js';
 import { FeedbackController, FeedbackService } from './feedback.js';
@@ -23,8 +23,7 @@ class KnowledgeController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.knowledge.list(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.knowledge.list(request.headers, shopId, raw));
     }
 
     @Get(':knowledgeId')
@@ -40,8 +39,7 @@ class KnowledgeController {
     async revisions(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string,
         @Query() raw: Record<string, unknown>, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.knowledge.revisions(request.headers, shopId, id, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.knowledge.revisions(request.headers, shopId, id, raw));
     }
 
     @Get(':knowledgeId/revisions/:revisionId')

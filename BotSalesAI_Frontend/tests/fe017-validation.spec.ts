@@ -1,16 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('FE017 synthetic 422 keeps the knowledge draft fields and shows field errors', async ({ page }) => {
     await page.addInitScript(() => {
@@ -35,7 +28,7 @@ test('FE017 synthetic 422 keeps the knowledge draft fields and shows field error
         };
     });
 
-    await page.goto(new URL('/s/shop-demo/knowledge', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/knowledge', server.url).toString());
     await page.getByRole('button', { name: 'Thêm nguồn kiến thức' }).click();
     const dialog = page.getByRole('dialog', { name: 'Nguồn kiến thức mới' });
     const title = 'Quy trình đổi hàng đã rà soát';

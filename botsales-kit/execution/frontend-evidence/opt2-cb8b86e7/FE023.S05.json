@@ -1,0 +1,114 @@
+{
+  "taskId": "FE023",
+  "stepId": "S05",
+  "kind": "test_run",
+  "expected": "Không text chưa dịch được coi đạt i18n hoàn chỉnh; test chưa chạy vẫn NOT_RUN. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE023.S05.json",
+    "sha256": "35d8ecabec2c0354623a6a0589c1ae284424d218e4b1e0151a2049c6a1cfd220"
+  },
+  "changedSources": [
+    "apps/web/src/app/i18n.ts",
+    "tests/route-role-matrix.spec.ts",
+    "tests/states/route-role-state-composition.spec.ts",
+    "tests/states/route-role-ready-composition.spec.ts",
+    "tests/states/fe023.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/route-role-matrix.spec.ts",
+    "tests/states/fe023.spec.ts",
+    "tests/states/route-role-empty-list-composition.spec.ts",
+    "tests/states/route-role-ready-composition.spec.ts",
+    "tests/states/route-role-state-composition.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "dd3d7ccef2f2a6378c24d3cc4ef44eca96601f600c8525f21da235f3da611cc9"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7"
+    },
+    {
+      "path": "tests/states/route-role-state-composition.spec.ts",
+      "sha256": "bd2abb6c2583651fac801cf968b0d8099dfd73f926c27e2fd96bfe8b561a2b71"
+    },
+    {
+      "path": "tests/states/route-role-ready-composition.spec.ts",
+      "sha256": "ca8069a686edf5a733d649f2fd9fdf0c2788ac865482d90d835b612f10da9b76"
+    },
+    {
+      "path": "tests/states/route-role-empty-list-composition.spec.ts",
+      "sha256": "80826c3ae1477c3b93d7ac25ff49a4cea0b08cff071b1253710ce954ae619714"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "38b4764bd58c9ef2a621cf4db18cef2ae7b84f0227934c6fa4ca46f46a6c9e61"
+    }
+  ],
+  "sourceSnapshotSha256": "9bdd7c22b9b7efc75283db5ba53ab786c5a040e917d8594a8077e69855ec1bb5",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/route-role-matrix.spec.ts": "fe023-focus",
+    "tests/states/fe023.spec.ts": "fe023-focus",
+    "tests/states/route-role-empty-list-composition.spec.ts": "fe023-focus",
+    "tests/states/route-role-ready-composition.spec.ts": "fe023-focus",
+    "tests/states/route-role-state-composition.spec.ts": "fe023-focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "States, forms, i18n và khôi phục UI. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. Bỏ đúng hai khóa dịch cũ của R08 trong danh sách bắt buộc. Bộ FE023 đạt 15/15 sau sửa. 5 tệp Playwright liên quan đạt 34 ca Chromium và 34 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 80,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

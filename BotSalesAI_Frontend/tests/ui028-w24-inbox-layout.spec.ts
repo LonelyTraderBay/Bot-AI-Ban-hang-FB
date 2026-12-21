@@ -2,22 +2,15 @@ import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { navigateDemoAndRead } from './session/demo-controls';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 for (const width of [320, 390, 1440]) {
     test(`R05 compact filters reclaim label space and keep 44px targets at ${width}px`, async ({ page }, info) => {
         await page.setViewportSize({ width, height: 844 });
         await page.addInitScript(() => sessionStorage.setItem('botsales:inbox-list-width', '400'));
-        const conversations = await navigateDemoAndRead(page, new URL('/s/shop-demo/inbox', demoUrl).toString(), response =>
+        const conversations = await navigateDemoAndRead(page, new URL('/s/shop-demo/inbox', server.url).toString(), response =>
             response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/conversations');
         expect(conversations.status()).toBe(200);
         await expect(page.getByRole('link', { name: /Linh \(khách mẫu\)/ })).toBeVisible();
@@ -69,7 +62,7 @@ for (const width of [320, 390, 1440]) {
 
 test('UI028.W24 Inbox header and sidebar fit when the shell narrows before the viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 844 });
-    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
     const composer = page.getByRole('textbox', { name: 'Nội dung trả lời khách' });
     await expect(page.getByRole('button', { name: 'Thu gọn menu' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Tìm trong menu' })).toBeVisible();
@@ -104,7 +97,7 @@ test('UI028.W24 Inbox spacing roles remain consistent across breakpoints without
 
     for (const width of [390, 768, 1280]) {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto(new URL('/s/shop-demo/inbox', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/inbox', server.url).toString());
         await expect(page.getByRole('link', { name: /Linh \(khách mẫu\)/ })).toBeVisible();
         if (width !== 768) {
             if (width === 390) await page.getByRole('button', { name: 'Bộ lọc', exact: true }).click();
@@ -134,7 +127,7 @@ test('UI028.W24 Inbox spacing roles remain consistent across breakpoints without
 
     for (const width of [390, 768, 1280]) {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
         const composer = page.getByRole('textbox', { name: 'Nội dung trả lời khách' });
         await expect(composer).toBeVisible();
         await expect(page.getByTestId('inbox-message-bubble').first()).toBeVisible();

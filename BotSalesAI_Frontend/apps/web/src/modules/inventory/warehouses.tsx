@@ -24,7 +24,7 @@ export function WarehousesPage() {
     const list=useApi('listWarehouses',{query:useListQuery('listWarehouses')});
     const [open,setOpen]=useState(false),[selected,setSelected]=useState<Warehouse|null>(null),[archive,setArchive]=useState<Warehouse|null>(null),[success,setSuccess]=useState('');
     const detail=useApi('getWarehouse',{path:{warehouseId:selected?.id||''}},open&&Boolean(selected));
-    const create=useCommand('createWarehouse',['listWarehouses']),update=useCommand('updateWarehouse',['listWarehouses','getWarehouse']),remove=useCommand('archiveWarehouse',['listWarehouses','getWarehouse']);
+    const create=useCommand('createWarehouse',['listWarehouses']),update=useCommand('updateWarehouse',['listWarehouses','getWarehouse','listStockMovements']),remove=useCommand('archiveWarehouse',['listWarehouses','getWarehouse','listStockMovements']);
     const form=useForm<Fields>({defaultValues:empty,resolver:zodResolver(schema)});useWatch({control:form.control});
     const editor=useVersionedDraft({identity:`${shop.id}:warehouse:${selected?.id||'new'}`,source:detail.data?snapshot(detail.data.data):selected?snapshot(selected):undefined,draft:form.getValues(),apply:values=>form.reset(values),refresh:()=>detail.refetch({throwOnError:true})});
     const dirty=open&&(selected?editor.dirty:!draftEqual(empty,form.getValues())),bindDraft=useDraftForm(dirty),formRef=useRef<HTMLFormElement|null>(null);

@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import { CatalogService, type ProductArchive, type ProductWrite } from './catalog-service.js';
 
 const productWrite = schemaPipe('ProductWrite');
@@ -19,8 +19,7 @@ export class CatalogController {
     async categories(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.catalog.listCategories(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.catalog.listCategories(request.headers, shopId, query));
     }
 
     @Get('products')
@@ -28,8 +27,7 @@ export class CatalogController {
     async products(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.catalog.listProducts(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.catalog.listProducts(request.headers, shopId, query));
     }
 
     @Get('products/:productId')

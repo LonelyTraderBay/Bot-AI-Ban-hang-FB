@@ -4,18 +4,11 @@ import { test, expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function expectComposerActionBesideSubmit(action: Locator, width: number) {
     // Read both positions in one layout snapshot while the inbox reflows after a resize.

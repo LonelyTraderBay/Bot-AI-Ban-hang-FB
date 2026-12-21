@@ -5,7 +5,7 @@ import type { Prisma, PrismaClient, StatementKind } from '../../generated/prisma
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging } from '../../http/query.js';
-import { envelope, noStore, requestId } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { scheduleJob, type JobHandler } from '../../platform/jobs/index.js';
 import { jobDetails, jobDto } from '../../platform/jobs/view.js';
@@ -192,8 +192,7 @@ export class StatementsController {
     async formats(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.statements.formats(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.statements.formats(request.headers, shopId, query));
     }
 
     @Post('finance/statement-import-preview')

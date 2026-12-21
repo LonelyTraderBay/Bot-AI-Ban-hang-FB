@@ -105,6 +105,7 @@ export type MockResult = {
     data: unknown;
     commandId?: string;
     dropResponse?: boolean;
+    cursorScope?: string;
 };
 async function read(op: string, input: Input): Promise<unknown> {
     const { shopId } = input;
@@ -220,6 +221,16 @@ async function read(op: string, input: Input): Promise<unknown> {
             data = data.filter(r => r.documentId === input.path.knowledgeId);
         for (const filter of ['status', 'state', 'orderId', 'customerId', 'variantId', 'warehouseId', 'supplierId', 'purchaseOrderId', 'kind', 'mode', 'channelId', 'assignedUserId']) {
             const value = input.query.get(filter);
+            if (filter === 'customerId' && value !== null && (op === 'listShipments' || op === 'listServiceCases')) {
+                ensure(/^[A-Za-z0-9_-]{1,128}$/.test(value) && input.query.getAll(filter).length === 1, 'Mã khách hàng không hợp lệ.', 400, 'INVALID_REQUEST');
+                if (op === 'listShipments') {
+                    ensure(input.permissions?.includes('customers.read') && input.permissions.includes('orders.read'),
+                        'Bạn không có quyền xem vận đơn theo khách hàng.', 403, 'FORBIDDEN');
+                    const orders = new Set(all('orders', shopId).filter(order => order.customerId === value).map(order => order.id));
+                    data = data.filter(row => orders.has(row.orderId));
+                    continue;
+                }
+            }
             if (value)
                 data = data.filter(r => (r[filter] ?? r.orderState) === value);
         }
@@ -239,6 +250,26 @@ async function read(op: string, input: Input): Promise<unknown> {
         if (collection === 'consentChallenges') {
             const { safeConsentChallenge } = await import('./privacy');
             data = data.map(safeConsentChallenge);
+        }
+        if (op === 'listStockMovements') {
+            const products = input.permissions?.includes('catalog.read') ? all('products', shopId) : [];
+            const variants = new Map(products.flatMap(product => rows(product.variants)
+                .filter(variant => variant.shopId === shopId && !variant.archivedAt)
+                .map(variant => [variant.id, { name: product.name + ' · ' + variant.name, sku: variant.sku }] as const)));
+            const warehouses = new Map(all('warehouses', shopId).map(row => [row.id, row.code + ' · ' + row.name]));
+            const members = input.permissions?.includes('conversations.read') ? all('members', shopId) : [];
+            const actors = new Map(members.filter(member => member.status === 'active'
+                && strings(member.roles).some(role => grantedPermissions(role).includes('conversations.reply')))
+                .map(member => [member.userId, member.userId === input.userId ? record(currentSession().user).displayName : member.userId]));
+            return data.map(row => {
+                const variant = variants.get(row.variantId);
+                const actorName = actors.get(row.actorId) ?? null;
+                return {
+                    ...row, variantName: variant?.name ?? null, variantSku: variant?.sku ?? null,
+                    warehouseLabel: warehouses.get(row.warehouseId) ?? null, actorName,
+                    redactedFields: [...(variant ? [] : ['variantName', 'variantSku']), ...(actorName === null ? ['actorName'] : [])],
+                };
+            });
         }
         if (op !== 'listOrders') return data;
         const customers = new Map(all('customers', shopId).map(customer => [customer.id, customer]));
@@ -510,6 +541,9 @@ async function execute(request: MockRequest): Promise<MockResult> {
                 digest: await sha256Text(headers['idempotency-key']!) });
         }
         const result: MockResult = { status: meta.status, data: meta.status === 204 ? undefined : data };
+        if ((request.op === 'listShipments' || request.op === 'listServiceCases') && input.query.has('customerId')) {
+            result.cursorScope = [request.op, shopId, input.userId, permissionVersion, input.query.get('customerId')].join(':') + ':';
+        }
         if (fault === 'unknown' && mutating && meta.responseSchema === 'CommandResponse') {
             fault = 'none';
             record(data).status = 'unknown';

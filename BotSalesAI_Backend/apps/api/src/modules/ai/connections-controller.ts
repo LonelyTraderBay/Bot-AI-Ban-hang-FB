@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import { AiConnections, type ConnectionPatch, type ConnectionWrite } from './connections.js';
 
 @Controller('shops/:shopId/integrations/ai')
@@ -15,8 +15,7 @@ export class AiConnectionsController {
     async catalog(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.connections.catalog(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.connections.catalog(request.headers, shopId, query));
     }
 
     @Get()
@@ -24,8 +23,7 @@ export class AiConnectionsController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.connections.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.connections.list(request.headers, shopId, query));
     }
 
     @Get(':connectionId')

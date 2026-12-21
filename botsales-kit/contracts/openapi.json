@@ -19196,9 +19196,12 @@
           },
           {
             "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/CustomerFilter"
           }
         ],
-        "description": "Scope from authenticated principal + current resource policy. Mutation idempotency binds body hash. expectedVersion/If-Match required where applicable. No client-supplied totals/approval can override authoritative calculation.",
+        "description": "Scope from authenticated principal + current resource policy. Mutation idempotency binds body hash. expectedVersion/If-Match required where applicable. No client-supplied totals/approval can override authoritative calculation. Filter by customerId before pagination. Cursors are bound to the filter. Filtering also requires customers.read and orders.read in this shop.",
         "responses": {
           "200": {
             "description": "Success",
@@ -26250,9 +26253,12 @@
           },
           {
             "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/CustomerFilter"
           }
         ],
-        "description": "Scope from authenticated principal + current resource policy. Mutation idempotency binds body hash. expectedVersion/If-Match required where applicable. No client-supplied totals/approval can override authoritative calculation.",
+        "description": "Scope from authenticated principal + current resource policy. Mutation idempotency binds body hash. expectedVersion/If-Match required where applicable. No client-supplied totals/approval can override authoritative calculation. Filter by customerId before pagination. Cursors are bound to the filter.",
         "responses": {
           "200": {
             "description": "Success",
@@ -42828,6 +42834,57 @@
           },
           "actorId": {
             "$ref": "#/components/schemas/Id"
+          },
+          "variantName": {
+            "description": "Current product and variant names. Requires catalog.read and a visible variant.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variantSku": {
+            "description": "Current SKU for the same visible variant, independent of the recorded movement SKU.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warehouseLabel": {
+            "description": "Current warehouse code and name in this shop. Requires inventory.read.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actorName": {
+            "description": "Current display name of an active reply-capable shop member. Requires conversations.read.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "redactedFields": {
+            "description": "Hidden labels are null. Clients must not look them up.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [

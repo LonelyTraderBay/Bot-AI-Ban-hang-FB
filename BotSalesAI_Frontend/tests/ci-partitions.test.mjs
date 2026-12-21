@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { collectedTests, independentTestFiles, partitionTests, requireExactTests, testList } from '../scripts/ci-partitions.mjs';
 import { frontendTestOutput } from '../scripts/test-output.mjs';
 
@@ -154,34 +155,36 @@ test('multi-project discovery keeps both built engines and rejects any unlisted 
     assert.throws(() => collectedTests({ suites: [{ specs: [spec('a', projects[0]), spec('a', projects[1])] }] }, projects), /duplicate/);
 });
 
-test('real Playwright selectors cover the current Chrome/Firefox inventories exactly once', { timeout: 60_000 }, () => {
+test('real Playwright selectors cover the current Chrome/Firefox inventories exactly once', { timeout: 60_000 }, async ({ signal }) => {
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const outputRoot = frontendTestOutput(root);
     fs.mkdirSync(outputRoot, { recursive: true });
     const output = fs.mkdtempSync(path.join(outputRoot, 'ci-discovery-'));
     const timings = JSON.parse(fs.readFileSync(new URL('../scripts/ci-timings.json', import.meta.url), 'utf8'));
-    function collect(project, extra = []) {
-        const result = spawnSync(process.execPath, [path.join(root, 'node_modules/@playwright/test/cli.js'),
+    const run = promisify(execFile);
+    async function collect(project, extra = []) {
+        const { stdout } = await run(process.execPath, [path.join(root, 'node_modules/@playwright/test/cli.js'),
             'test', `--project=${project}`, '--list', '--reporter=json', ...extra],
-        { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 15_000, maxBuffer: 32 * 1024 * 1024 });
-        assert.equal(result.status, 0, result.error?.message ?? result.stderr);
-        return collectedTests(JSON.parse(result.stdout), project);
+        { cwd: root, encoding: 'utf8', windowsHide: true, signal, timeout: 15_000, maxBuffer: 32 * 1024 * 1024 });
+        return collectedTests(JSON.parse(stdout), project);
     }
     try {
-        for (const project of ['chromium', 'firefox']) {
-            const inventory = collect(project);
+        const results = await Promise.allSettled(['chromium', 'firefox'].map(async project => {
+            const inventory = await collect(project);
             const partitions = partitionTests(inventory, timings.projects[project], 9, 3, false);
             const executed = [];
             for (const [index, partition] of partitions.entries()) {
                 const list = path.join(output, `${project}-${index}.txt`);
                 fs.writeFileSync(list, testList(partition, project));
-                const selected = collect(project, ['--test-list', list]);
+                const selected = await collect(project, ['--test-list', list]);
                 requireExactTests(partition.tests, selected);
                 executed.push(...selected);
             }
             requireExactTests(inventory, executed);
             console.log(`${project}: ${inventory.length}/${executed.length} tests, partitions ${partitions.map(p => p.tests.length).join('/')}`);
-        }
+        }));
+        const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
+        if (errors.length) throw new AggregateError(errors, 'Playwright selector checks failed.');
     } finally {
         fs.rmSync(output, { recursive: true });
     }

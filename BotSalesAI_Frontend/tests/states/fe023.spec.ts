@@ -3,21 +3,12 @@ import { test, expect } from '@playwright/test';
 import { startDemoServer } from '../session/demo-server.mjs';
 import { holdRouteReads } from '../session/read-barrier';
 
-let demoUrl = '';
-let stopDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    stopDemo = server.close;
-});
-
-test.afterAll(async () => {
-    await stopDemo?.();
-});
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('FE023.S04 a dirty dialog keeps the form value until the user confirms discard', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/customers', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/customers', server.url).toString());
     await page.getByRole('button', { name: 'Thêm khách hàng', exact: true }).click();
     const editor = page.getByRole('dialog', { name: 'Thêm khách hàng' });
     const name = editor.getByRole('textbox', { name: 'Tên khách hàng' });
@@ -35,7 +26,7 @@ test('FE023.S04 a dirty dialog keeps the form value until the user confirms disc
 });
 
 test('FE023.S03 a customer lookup loads the next cursor page without dropping earlier choices', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/orders', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/orders', server.url).toString());
     await page.getByRole('button', { name: 'Tạo đơn hàng', exact: true }).waitFor();
     const setup = await page.evaluate(async () => {
         const statuses: number[] = [];
@@ -78,7 +69,7 @@ test('FE023.S03 a customer lookup loads the next cursor page without dropping ea
 test('FE023.S04 delayed requests show loading and failed refresh keeps a retry path', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.stack || error.message));
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Tổng quan', exact: true })).toBeVisible();
     const main = page.getByRole('main');
     const loading = main.getByRole('progressbar', { name: 'Đang tải dữ liệu', exact: true });
@@ -109,7 +100,7 @@ test('FE023.S04 delayed requests show loading and failed refresh keeps a retry p
 });
 
 test('FE023 unsaved shop settings are preserved when navigation switches shop scope', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/settings/shop', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/settings/shop', server.url).toString());
     const name = page.getByRole('textbox', { name: 'Tên cửa hàng' });
     await name.fill('Joker Studio chưa lưu');
     await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: /Joker Studio/ }).click();
@@ -127,7 +118,7 @@ test('FE023 unsaved shop settings are preserved when navigation switches shop sc
 });
 
 test('FE023 a saved shop form resets its dirty baseline and reports success', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/settings/shop', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/settings/shop', server.url).toString());
     const savedName = 'Joker Studio FE023 đã lưu';
     const name = page.getByRole('textbox', { name: 'Tên cửa hàng' });
     await name.fill(savedName);

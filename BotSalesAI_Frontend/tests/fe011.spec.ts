@@ -1,25 +1,13 @@
-import { createGotoDemo, setDemoControl } from './session/demo-controls';
+import { chooseOption, createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
-}
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function openStockDetails(page: import('@playwright/test').Page, sku: string) {
     await page.getByRole('button', { name: `Xem chi tiết SKU ${sku}`, exact: true }).first().click();
@@ -173,6 +161,17 @@ test('FE011.AC03 unknown command blocks duplicate submission until shared recove
     expect(calls.filter(call => call.method === 'POST' && call.path.endsWith('/inventory/adjustments'))).toHaveLength(1);
     await expect(page.getByRole('status').filter({ hasText: 'Điều chỉnh đã được xác nhận' })).toHaveCount(0);
     console.log(`BROWSER=${test.info().project.name} ROLE_STATE=command_unknown ROLE=owner ROUTE=R15 OPERATION=createInventoryAdjustment RESULT=PASS`);
+});
+
+test('R16 renders movement labels without fetching full product, warehouse and staff lists', async ({ page }) => {
+    const calls = observeShopRequests(page);
+    await gotoDemo(page, '/s/shop-demo/inventory/movements');
+    const row = page.getByRole('row').filter({ hasText: 'DEMO-001' }).first();
+    await expect(row.getByText('Áo mẫu A · M · Xanh · DEMO-001')).toBeVisible();
+    await expect(row.getByText('MAIN · Kho chính · dữ liệu tổng hợp')).toBeVisible();
+    await expect(row.getByText('Mã nhân sự: user-demo')).toBeVisible();
+    const lookups = calls.filter(call => call.method === 'GET' && /\/(products|warehouses|conversations\/metadata)(\?|$)/.test(call.path));
+    expect([...new Set(lookups.map(call => call.path))]).toEqual(['/api/v2/shops/shop-demo/warehouses?limit=20']);
 });
 
 test('FE011.AC04 movement contract filters are URL-backed and history exposes actor and permission-gated source', async ({ page }) => {

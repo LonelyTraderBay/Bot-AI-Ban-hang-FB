@@ -27,9 +27,9 @@ function CurrentCatalogSources() {
     const { shop } = useScope();
     const canReadCatalog = useCan('catalog.read');
     const canReadInventory = useCan('inventory.read');
-    const products = useApi('listProducts', { query: { limit: 100 } }, canReadCatalog);
-    const snapshots = useApi('listStockSnapshots', { query: { limit: 100 } }, canReadInventory);
     const canViewSources = canReadCatalog && canReadInventory;
+    const products = useApi('listProducts', { query: { limit: 100 } }, canViewSources);
+    const snapshots = useApi('listStockSnapshots', { query: { limit: 100 } }, canViewSources);
     const rows = (products.data?.data || [])
         .filter(product => product.status === 'active')
         .flatMap<CurrentSourceRow>(product => product.variants.filter(variant => variant.active).flatMap<CurrentSourceRow>(variant => {

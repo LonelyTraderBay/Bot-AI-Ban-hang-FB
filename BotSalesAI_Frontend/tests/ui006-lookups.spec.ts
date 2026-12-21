@@ -2,18 +2,11 @@ import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function clickNavigation(page: import('@playwright/test').Page, label: string) {
     await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: label, exact: true }).click();
@@ -198,6 +191,35 @@ test('UI006.C05 lookup and table cursors reach records after 150 synthetic suppl
     expect(seeded.targetOrderId).toBeTruthy();
 });
 
+test('R08 filters both previews before paging and includes shipments outside the ten recent orders', async ({ page }) => {
+    await gotoDemo(page, '/s/shop-demo/customers');
+    await expect(page.getByRole('heading', { name: 'Khách hàng', exact: true })).toBeVisible();
+    await page.evaluate(async () => {
+        const { db } = await import('/src/mocks/database.ts');
+        const target = db.shipments[0];
+        const other = { ...db.orders[0], customerId: 'c2', id: 'other-order' };
+        db.orders.unshift(other, ...Array.from({ length: 11 }, (_, i) => ({ ...db.orders[0], id: 'recent-' + i, customerId: 'c1' })));
+        db.shipments = [...Array.from({ length: 101 }, (_, i) => ({ ...target, id: 'other-' + i, orderId: other.id })),
+            { ...target, trackingCode: 'R08-target' }];
+        db.serviceCases = [...Array.from({ length: 11 }, (_, i) => ({ ...db.serviceCases[0], id: 'case-other-' + i, customerId: 'c2' })),
+            { ...db.serviceCases[0], customerId: 'c1', summary: 'R08-old-case' }];
+    });
+    const seen: URL[] = [];
+    page.on('request', request => {
+        const url = new URL(request.url());
+        if (request.method() === 'GET' && /\/(shipments|service-cases)$/.test(url.pathname)) seen.push(url);
+    });
+    await page.getByRole('row').filter({ hasText: 'Linh (khách mẫu)' }).getByRole('link', { name: 'Hồ sơ', exact: true }).click();
+    await expect(page.getByText('R08-target', { exact: true })).toBeVisible();
+    await expect(page.getByText('R08-old-case', { exact: true })).toBeVisible();
+    await expect(page.getByText('other-order', { exact: true })).toHaveCount(0);
+    expect([...new Set(seen.map(url => url.pathname.split('/').at(-1)))].sort()).toEqual(['service-cases', 'shipments']);
+    for (const url of seen) {
+        expect(url.searchParams.get('customerId')).toBe('c1');
+        expect(url.searchParams.get('limit')).toBe('10');
+    }
+});
+
 test('UI006.C04 bounded previews disclose their sample and link to full collections', async ({ page }) => {
     await gotoDemo(page, '/s/shop-demo/inbox/cv1');
     await page.getByRole('button', { name: 'Thông tin khách' }).click();
@@ -213,7 +235,9 @@ test('UI006.C04 bounded previews disclose their sample and link to full collecti
     await expect(page.getByRole('link', { name: 'Mở danh sách tồn kho' })).toHaveAttribute('href', '/s/shop-demo/inventory');
 
     await gotoDemo(page, '/s/shop-demo/customers/c1');
-    await expect(page.getByText(/Đang đối chiếu tối đa 10 đơn hàng với 100 vận đơn đã tải/)).toBeVisible();
+    await expect(page.getByText('Tối đa 10 vận đơn gần đây của khách hàng này.')).toBeVisible();
+    await expect(page.getByText('Tối đa 10 yêu cầu hỗ trợ gần đây của khách hàng này.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Xem danh sách yêu cầu hỗ trợ' })).toHaveAttribute('href', '/s/shop-demo/service-cases');
     await expect(page.getByRole('link', { name: 'Mở danh sách vận đơn' })).toHaveAttribute('href', '/s/shop-demo/shipments');
 });
 

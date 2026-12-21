@@ -1,6 +1,23 @@
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { operations } from '@botsales/contracts';
 import type { QueryApiOptions, QueryOperationId } from '../api/client';
+
+/** Switch query keys immediately so the previous term's choices disappear while requests wait. */
+export function useLookupSearch() {
+    const [value, setValue] = useState('');
+    const [ready, setReady] = useState(true);
+    useEffect(() => {
+        if (ready) return;
+        const timer = window.setTimeout(() => setReady(true), 250);
+        return () => window.clearTimeout(timer);
+    }, [value, ready]);
+    const change = (next: string) => {
+        setValue(next);
+        setReady(!next.trim());
+    };
+    return { value, change, q: value.trim() || undefined, ready };
+}
 
 export type ListFilter = {
     name: string;

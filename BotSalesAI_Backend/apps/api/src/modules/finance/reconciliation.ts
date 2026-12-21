@@ -4,7 +4,7 @@ import type { Prisma } from '../../generated/prisma/client.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { allocateAmountByValue, ExactDecimal } from '../../platform/money/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -215,8 +215,7 @@ export class ReconciliationController {
     async banks(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reconciliation.banks(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reconciliation.banks(request.headers, shopId, raw));
     }
 
     @Get('bank-transactions/:resourceId')
@@ -232,8 +231,7 @@ export class ReconciliationController {
     async cases(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reconciliation.cases(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reconciliation.cases(request.headers, shopId, raw));
     }
 
     @Get('reconciliation-cases/:resourceId')
@@ -249,8 +247,7 @@ export class ReconciliationController {
     async settlements(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reconciliation.settlements(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reconciliation.settlements(request.headers, shopId, raw));
     }
 
     @Get('cod-settlements/:resourceId')
@@ -266,8 +263,7 @@ export class ReconciliationController {
     async debts(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reconciliation.debts(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reconciliation.debts(request.headers, shopId, raw));
     }
 
     @Get('debts/:resourceId')

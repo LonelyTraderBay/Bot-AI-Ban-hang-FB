@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { BudgetReservationStatus, Prisma, PurchaseDelegation, PurchaseDelegationReservation, SupplierOffer } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
 import { financeMoney, financeShop, parseMoney, type Money } from '../finance/index.js';
@@ -196,8 +196,7 @@ export class DelegationController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.delegations.list(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.delegations.list(request.headers, shopId, raw));
     }
 
     @Get('purchase-delegation-reservations')
@@ -205,8 +204,7 @@ export class DelegationController {
     async reservations(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.delegations.reservations(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.delegations.reservations(request.headers, shopId, raw));
     }
 
     @Post('purchase-delegations')

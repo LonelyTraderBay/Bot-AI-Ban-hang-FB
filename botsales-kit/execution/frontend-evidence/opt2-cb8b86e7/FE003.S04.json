@@ -1,0 +1,64 @@
+{
+  "taskId": "FE003",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "expected": "Evidence sai scope/thiếu log/hash bị từ chối; cấu trúc đúng không thay review coverage. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE003/S04-pr54-revalidation-20261203.json",
+    "sha256": "6317bfc319e5acb742dc1693578011bfa7b2c0e506318e8ba725a721a66dbf74"
+  },
+  "changedSources": [
+    "botsales-kit/scripts/progress.mjs"
+  ],
+  "addedSources": [
+    "botsales-kit/scripts/planning-fingerprints.mjs",
+    "botsales-kit/scripts/test_progress.py"
+  ],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "scripts/validate-ui-evidence.mjs",
+      "sha256": "48f9bc2187d4ec07eb651bf622621e476f3afddb5c26cd4c4f65f2b01a505d91"
+    },
+    {
+      "path": "tests/ui-evidence-validator.test.mjs",
+      "sha256": "af7ffc03ec97691f04a634f4b53a815d12509f272389252e9152ba4ded4530df"
+    },
+    {
+      "path": "botsales-kit/scripts/progress.mjs",
+      "sha256": "d4a628924ca73d2c699c90438bcb5c30d93b6ed43c39f23cab6b56ffae4b18fa"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-evidence/README.md",
+      "sha256": "e49e39b5c988291470f65054de96d9150437fe496076d8d1929187dbea749cad"
+    },
+    {
+      "path": "botsales-kit/scripts/planning-fingerprints.mjs",
+      "sha256": "eda7226501cddd2ec76e5e68067e9b6fcde2abbf367db1b7bb1961c55fe02c91"
+    },
+    {
+      "path": "botsales-kit/scripts/test_progress.py",
+      "sha256": "d6a1e3454c691711073fc4f539a743abd1aa025ec590f0aec77a358d2026adc3"
+    }
+  ],
+  "sourceSnapshotSha256": "a8675559fa39f0d29afb3f268d1dc62ddc1159f2b2405fb12552a34494d8e3b5",
+  "command": "node scripts/progress.mjs validate && node scripts/progress.mjs status && node scripts/progress.mjs next",
+  "cwd": "botsales-kit",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Rà lệnh validate, status, next và kiểm thử tracker 29/29. Bản sao riêng từ chối cả năm trường hợp sai phạm vi, thiếu log, thiếu hash nguồn, sai hash log và sai hash tập nguồn. Không tăng điểm sau các lần từ chối.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 3,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "source-only",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

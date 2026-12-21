@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Role } from '../../../generated/prisma/client.js';
 import { ContractOperation } from '../../../http/operations.js';
-import { envelope, noStore, requestId, versionETag, versionedEnvelope } from '../../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionETag, versionedEnvelope } from '../../../http/response.js';
 import { schemaPipe } from '../../../http/contract-source.js';
 import { idPipe } from '../../../http/query.js';
 import { ShopsService, type ShopPatch, type ShopWrite } from './shops-service.js';
@@ -21,8 +21,7 @@ export class ShopsController {
     async list(@Query() query: Record<string, unknown>, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.shops.list(request.headers, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.shops.list(request.headers, query));
     }
 
     @Get(':shopId')
@@ -71,8 +70,7 @@ export class ShopsController {
     async listMembers(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.shops.listMembers(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.shops.listMembers(request.headers, shopId, query));
     }
 
     @Post(':shopId/members')

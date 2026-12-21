@@ -49,6 +49,35 @@ with tempfile.TemporaryDirectory(prefix='botsales-tracker-test-') as tmp:
  def tamper():
   a=json.loads(plan);a['tasks'][0]['title']='Changed denominator plan';(kit/'execution/plan.json').write_text(json.dumps(a));cmd('validate',ok=False)
  test('Plan hash change rejected',tamper)
+ def status_reads():
+  cmd('start','T001','agent')
+  for step in ['S01','S02']:cmd('checkpoint','T001',step,evidence(step))
+  probe=base/'count-reads.cjs'
+  probe.write_text('''const fs=require('node:fs'),path=require('node:path'),read=fs.readFileSync;
+const counts={'actual.txt':0,'selftest.log':0,'S01.json':0,'S02.json':0};
+fs.readFileSync=(file,...args)=>{
+ const name=path.basename(String(file));
+ if(Object.hasOwn(counts,name))counts[name]++;
+ return read(file,...args);
+};
+process.on('exit',()=>fs.writeFileSync(path.join(__dirname,'counts.json'),JSON.stringify(counts)));
+''')
+  p=subprocess.run(['node','--require',str(probe),str(kit/'scripts/progress.mjs'),'status'],capture_output=True)
+  assert p.returncode==0,p.stderr
+  status=json.loads(p.stdout)
+  assert status['verifiedSteps']==2 and status['next'][0]['nextStep']['id']=='S03',status
+  counts=json.loads((base/'counts.json').read_bytes())
+  assert all(n==1 for n in counts.values()),counts
+ test('Status reads each receipt, shared source and log once',status_reads)
+ def stale_after_write():
+  cmd('bind',str(base));cmd('start','T001','agent')
+  # The checkpoint itself changes this source before the report runs in the same process.
+  name='kit/execution/progress.json';digest=sha((base/name).read_bytes())
+  receipt=evidence(sourceFiles=[{'path':name,'sha256':digest}],sourceSnapshotSha256=sha(f'{name}:{digest}'.encode()))
+  cmd('checkpoint','T001','S01',receipt)
+  report=json.loads((kit/'execution/progress-report.json').read_bytes())
+  assert report['verifiedSteps']==0 and report['tasks'][0]['steps'][0]['note']=='Changed source '+name,report['tasks'][0]
+ test('Checkpoint report detects source changes after the ledger write',stale_after_write)
  def stale():
   cmd('start','T001','agent');cmd('checkpoint','T001','S01',evidence());cmd('checkpoint','T001','S02',evidence('S02'));(src/'actual.txt').write_text('Changed source');s=json.loads(cmd('status').stdout);assert s['verifiedSteps']==0 and 'T001'in s['stale'];(src/'actual.txt').write_text('Fixture only; no product execution')
  test('Changed source invalidates evidence and subsequent steps',stale)

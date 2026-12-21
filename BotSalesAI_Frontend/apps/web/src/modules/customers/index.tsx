@@ -88,13 +88,10 @@ export function CustomerPage() {
     const canEdit = useCanWrite('customers.write');
     const canReadOrders = useCan('orders.read');
     const canReadShipments = useCan('fulfillment.read');
-    const customer = useApi('getCustomer', { path: { customerId } });
-    const orders = useApi('listOrders', { query: { customerId, limit: 10 } }, canReadOrders);
-    const shipments = useApi('listShipments', { query: { limit: 100 } }, canReadShipments && canReadOrders);
-    const cases = useApi('listServiceCases', { query: { limit: 10 } });
-    const customerCases = cases.data?.data.filter(item => item.customerId === customerId) ?? [];
-    const customerOrderIds = new Set((orders.data?.data ?? []).map(order => order.id));
-    const customerShipments = (shipments.data?.data ?? []).filter(shipment => customerOrderIds.has(shipment.orderId));
+    const customer = useApi('getCustomer', { clearOnDenied: true, path: { customerId } });
+    const orders = useApi('listOrders', { clearOnDenied: true, query: { customerId, limit: 10 } }, canReadOrders);
+    const shipments = useApi('listShipments', { clearOnDenied: true, query: { customerId, limit: 10 } }, canReadShipments && canReadOrders);
+    const cases = useApi('listServiceCases', { clearOnDenied: true, query: { customerId, limit: 10 } });
     const update = useCommand('updateCustomer', ['getCustomer', 'listCustomers', 'listOrders']);
     const form = useForm<CustomerFields>({ defaultValues: { displayName: '', phone: '', email: '', notes: '' }, resolver: zodResolver(schema) });
     useWatch({ control: form.control });
@@ -182,19 +179,15 @@ export function CustomerPage() {
                             {canReadOrders && canReadShipments
                                 ? <QueryState query={shipments}>
                                     {shipments.data && <Stack sx={layoutSx.detail.relatedItemGap}>
-                                        {orders.isPending && !orders.data && <Typography role="status">{t('customers.detail.ordersLoading')}</Typography>}
-                                        {orders.isError && !orders.data && <Alert severity="info" role="status">{t('customers.detail.ordersUnavailable')}</Alert>}
-                                        {orders.data && <>
-                                            {customerShipments.map(item => <Box key={item.id} sx={[layoutSx.detail.relatedItemInset, { border: 1, borderColor: 'divider', borderRadius: visualSx.radius.control }]}>
-                                                <ActionGroup direction="row" justifyContent="space-between" alignItems="center" ><Typography fontWeight={visualSx.typography.fontWeight.strong}>{item.trackingCode || item.id}</Typography><Status value={item.state}/></ActionGroup>
-                                                <DetailLine label="Đơn hàng"><RouteLink to={'/s/' + shop.id + '/orders/' + item.orderId}>{item.orderId}</RouteLink></DetailLine>
-                                                <DetailLine label="Phí dự kiến"><Amount wrap value={item.shippingFeeQuote}/></DetailLine>
-                                                <DetailLine label="Phí thực tế"><Amount wrap value={item.shippingFeeActual}/></DetailLine>
-                                                {item.events.at(-1) && <DetailLine label="Cập nhật gần nhất">{item.events.at(-1)?.type} · {dateTime(item.events.at(-1)!.occurredAt, shop.timezone)}</DetailLine>}
-                                            </Box>)}
-                                            {customerShipments.length === 0 && <Typography color="text.secondary">{t('customers.detail.noShipments')}</Typography>}
-                                            <Typography variant="caption" color="text.secondary">{t('customers.detail.shipmentPreviewLimit')}</Typography>
-                                        </>}
+                                        {shipments.data.data.map(item => <Box key={item.id} sx={[layoutSx.detail.relatedItemInset, { border: 1, borderColor: 'divider', borderRadius: visualSx.radius.control }]}>
+                                            <ActionGroup direction="row" justifyContent="space-between" alignItems="center" ><Typography fontWeight={visualSx.typography.fontWeight.strong}>{item.trackingCode || item.id}</Typography><Status value={item.state}/></ActionGroup>
+                                            <DetailLine label="Đơn hàng"><RouteLink to={'/s/' + shop.id + '/orders/' + item.orderId}>{item.orderId}</RouteLink></DetailLine>
+                                            <DetailLine label="Phí dự kiến"><Amount wrap value={item.shippingFeeQuote}/></DetailLine>
+                                            <DetailLine label="Phí thực tế"><Amount wrap value={item.shippingFeeActual}/></DetailLine>
+                                            {item.events.at(-1) && <DetailLine label="Cập nhật gần nhất">{item.events.at(-1)?.type} · {dateTime(item.events.at(-1)!.occurredAt, shop.timezone)}</DetailLine>}
+                                        </Box>)}
+                                        {shipments.data.data.length === 0 && <Typography color="text.secondary">{t('customers.detail.noShipments')}</Typography>}
+                                        <Typography variant="caption" color="text.secondary">{t('customers.detail.shipmentPreviewLimit')}</Typography>
                                         <RouteLink to={'/s/' + shop.id + '/shipments'}>{t('customers.detail.openShipments')}</RouteLink>
                                     </Stack>}
                                 </QueryState>
@@ -203,8 +196,8 @@ export function CustomerPage() {
                         <Panel title={t('customers.detail.supportCases')} bodyMode="inset">
                             <QueryState query={cases}>
                                 {cases.data && <Stack>
-                                    {customerCases.map(item => <DetailLine key={item.id} label={item.summary}><Status value={item.state}/></DetailLine>)}
-                                    {customerCases.length === 0 && <Typography color="text.secondary">{t('customers.detail.noSupportCases')}</Typography>}
+                                    {cases.data.data.map(item => <DetailLine key={item.id} label={item.summary}><Status value={item.state}/></DetailLine>)}
+                                    {cases.data.data.length === 0 && <Typography color="text.secondary">{t('customers.detail.noSupportCases')}</Typography>}
                                     <Typography variant="caption" color="text.secondary" sx={layoutSx.detail.relatedContentGap}>{t('customers.detail.supportCasesLimit')}</Typography>
                                     <RouteLink to={'/s/' + shop.id + '/service-cases'}>{t('customers.detail.openSupportCases')}</RouteLink>
                                 </Stack>}

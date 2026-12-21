@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectDialogWithinViewport } from './design/viewport';
+import { expectDialogWithinViewport, expectRouteWidth } from './design/viewport';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -32,12 +32,7 @@ test('Customers R07/R08/R54 layouts fit the shell at every responsive boundary',
             await gotoDemo(page, route.path);
             await expect(page.getByRole('heading', { name: route.heading, exact: true })).toBeVisible();
             await expect(page.locator('main#main-content')).toHaveCSS('padding-left', '8px');
-            const geometry = await page.evaluate(() => ({
-                clientWidth: document.documentElement.clientWidth,
-                scrollWidth: document.documentElement.scrollWidth,
-            }));
-            expect(geometry.scrollWidth, `${route.id} document width at ${width}px`).toBeLessThanOrEqual(geometry.clientWidth);
-            observations.push({ route: route.id, width, ...geometry });
+            observations.push(await expectRouteWidth(page, route.id, width));
         }
     }
 

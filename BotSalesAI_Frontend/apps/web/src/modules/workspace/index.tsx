@@ -147,8 +147,8 @@ export function TeamPage() {
     const [memberId, setMemberId] = useState('');
     const detail = useApi('getMember', { path: { memberId } }, Boolean(memberId));
     const invite = useCommand('inviteMember', ['listMembers']);
-    const update = useCommand('updateMemberRoles', ['listMembers', 'getMember']);
-    const revoke = useCommand('revokeMembership', ['listMembers', 'getMember']);
+    const update = useCommand('updateMemberRoles', ['listMembers', 'getMember', 'getInboxMetadata', 'listStockMovements']);
+    const revoke = useCommand('revokeMembership', ['listMembers', 'getMember', 'getInboxMetadata', 'listStockMovements']);
     const [edit, setEdit] = useState<Membership | null | undefined>(), [email, setEmail] = useState(''), [roles, setRoles] = useState<Role[]>(['viewer']), [remove, setRemove] = useState<Membership | null>(null), [savedMessage, setSavedMessage] = useState('');
     const open = (m: Membership | null) => { setSavedMessage(''); setEdit(m); setEmail(''); setRoles(m?.roles || ['viewer']); };
     return <><PageHeader title="Nhân sự & quyền" subtitle="Vai trò là bộ quyền mặc định; API quyết định quyền hiệu lực ở từng thao tác." actions={<MutationButton permission="members.manage" variant="contained" onClick={() => open(null)}>Mời nhân viên</MutationButton>}/>{savedMessage && <Alert severity="success" role="status" sx={layoutSx.notice.afterGap}>{savedMessage}</Alert>}<Panel><Toolbar operation="listMembers" /><QueryState query={list} pendingProfile="section">{list.data && <><DataTable mobile={{ layout: 'cards', titleKey: 'user', summaryKeys: ['status', 'perms'], actionKey: 'actions' }} label="Nhân sự và quyền truy cập" rows={list.data.data} rowKey={m => m.id} columns={[

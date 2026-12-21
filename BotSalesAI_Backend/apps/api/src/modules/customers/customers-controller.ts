@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, ServerResponse } from 'node:http';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AddressInput, CustomerInput } from './customer-data.js';
 import { CustomersService, type CaseChange, type CaseInput } from './customers-service.js';
 
@@ -24,8 +24,7 @@ export class CustomersController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.customers.list(headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.customers.list(headers, shopId, query));
     }
 
     @Get(':customerId')
@@ -63,8 +62,7 @@ export class AddressController {
     async list(@Param('shopId', idPipe) shopId: string, @Param('customerId', idPipe) customerId: string,
         @Query() query: Record<string, unknown>, @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.customers.listAddresses(headers, shopId, customerId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.customers.listAddresses(headers, shopId, customerId, query));
     }
 
     @Get(':addressId')
@@ -112,8 +110,7 @@ export class ServiceCaseController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.customers.listCases(headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.customers.listCases(headers, shopId, query));
     }
 
     @Get(':resourceId')

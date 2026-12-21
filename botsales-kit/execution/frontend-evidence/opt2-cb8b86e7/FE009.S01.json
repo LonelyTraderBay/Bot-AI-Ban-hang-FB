@@ -1,0 +1,99 @@
+{
+  "taskId": "FE009",
+  "stepId": "S01",
+  "kind": "test_run",
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/r17-vitest-c8ee15a7/FE009.S01.json",
+    "sha256": "d03e19bc4718c3daf5f499f8c4bb0448d47e4238230dcfe67e986f0a9ca8b3bc"
+  },
+  "changedSources": [
+    "botsales-kit/contracts/openapi.json",
+    "packages/contracts/src/operations.json",
+    "apps/web/src/modules/workspace/index.tsx",
+    "apps/web/src/modules/customers/index.tsx",
+    "apps/web/tests/order-customer-name.test.tsx",
+    "tests/design/viewport.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/index.tsx",
+      "sha256": "819f1e570d05a2dd4bdc4281c78a21b794248caff3acd4f4b552c848919edc49"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/privacy.tsx",
+      "sha256": "362ebe9c7d04e7f59e9d0868436fa9a8b2c227f708583eb3211cb88abd63716f"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/shop-settings.tsx",
+      "sha256": "578f0f2fd2ff71cfc2826560d5adda76b0746f25e842221fec26bdf2b018a330"
+    },
+    {
+      "path": "apps/web/src/modules/customers/index.tsx",
+      "sha256": "9028f09993fc2ee48405f62d0964004f0907101821652047aada0fed8adc36a3"
+    },
+    {
+      "path": "apps/web/src/modules/customers/addresses.tsx",
+      "sha256": "6d086ac1384cf0594ad577edab64c0c7a3c07e8ac232cef22a3cabb19caf06ff"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "2715d5de32a64c59f71a410f8d709445038fc44a7391643a00dc4398478abba6"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "0b7808cc8af6eb7e27c2109585bec7f0500dfbbd32576d7211b17c836d0f6346"
+    }
+  ],
+  "sourceSnapshotSha256": "7972e172556ca54a8545e4e4debb7f28b260c184b641d1d6bc487899c3bd605a",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Workspace, membership và khách hàng. Đối chiếu 12 mã route và 31 mã thao tác với nguồn chuẩn. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 12,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

@@ -1,0 +1,519 @@
+{
+  "baseline": "cb8b86e7",
+  "app": "37aceb36",
+  "worker": "4b6846f2",
+  "runtimeScope": "Demo MSW at 1440x900, real local Nest API and PostgreSQL synthetic fixture measured separately",
+  "artifacts": {
+    "before.json": "fb6205d8472dd9f8d032958cb9ab4eebc05915f325f19ad41de91bbd9af61d55",
+    "after2fix.json": "a652fa5614119a27cb964d170a9856427027db30c3e075ea85eaaa0e0302f46f",
+    "before23.json": "41b61f479e0e79487ce037cdddba2649cd9a26c3e9ea185decec5f9d84045126",
+    "after2.json": "ff15acabdcab1a4d62e422bbed03f10962132519fcf72d83e9e615408f08c031",
+    "search-before.json": "090862c1a26a88f0d803910f22bf520d058fd2bd34d31fd9d32254cd72c723d6",
+    "search-after2.json": "ca64d3069fb7a573fb5384126ca06c37b70be9ed9eb338a4d72a8389c9259687",
+    "after3c.json": "c11cd89b7980831778383ebb6a4e6bec711773ac237575d3daada828ac9c67b2",
+    "routes-before.json": "75910ed0a880f9ddce67bd856483ae0064d84dcd28688a92094d2b7d1ea98d90",
+    "routes-done.json": "ed98b12804bf3f43ca7e25d6e9c63e9792f7b5ce8b4ac2ff0ffa8621b5688f5f",
+    "be-before3.json": "494d265287e4a12f776358eed79755474ca974026ec50789ea09b53b710a3fb5",
+    "be-after3.json": "24733b5866114f4811e91fe7b4df8057f524003ff1806bef74da23bf202540ba",
+    "be-before4.json": "d7ef93d1626ca9881cd05f376fc706ced3854916d5b428073913d957f4eb6bfc",
+    "be-after4.json": "b2e97e26d0ea0c4a55a01a40f5fa9dcbd07599f48c7b1f5a8c572819d9da12e2",
+    "be-after4quiet.json": "8298209473a0177e242bd1e20890467c1e23b99084e4655278cee45fe8ed9c9e",
+    "be-after3pre6.json": "aa9b5b5a71ae54316ad8ffa813fcdb079a887d9ca9381083f4ba824d3f3cd942",
+    "be-after6.json": "4f86493e0c64e5b71e926e9ef00c4b09dfea9490d8c6a36f2325cb291fbe07a0",
+    "be-after6repeat.json": "7d5e1b598237112938cb795493024a0298c6828e08878421d93d5d8ef49e4c34",
+    "measure-tracker.log": "686adf52ca4fe9245790e9bd78b55aaf3d0e29f114eee03e2803fcb0ade9e3bf",
+    "tracker.mjs": "1dfdc439602ec0a43f4f5877b750fe8d3f3973fbda5b1637dd3c32640ebdf5be",
+    "probe.mjs": "d7e2213ad8a44f7f0454c3cc211e1c2cfe8887c75c3e4d3a6e2b5061bbbfadba",
+    "worker.mjs": "7c81f41e4e40b6915581818ab14884792894784de7e490354e8f6e94eb84c6d7",
+    "be.mjs": "fbd930395cb4f8ce72dcccb0e328f2674166f0d1500eb3de51cdac723a9f6c4b",
+    "search.mjs": "bcbaecc05fcea82b8a6866ab76459737a9aa80466f552a5fdb14cc74f9f18852",
+    "pre7-ci.log": "0bd767bc46d57904f4917e7678e9c523cce964e17f9fd0f208d70cd731268f46",
+    "post7-ci.log": "48f5b8d92eba19efed7729f76d9b56c225adafef6843e250193d1b1bcd3f02db",
+    "task7-browsers.json": "c18372621351427ea2172b3235863ecad722c199254f66af17143fe502ee0e37",
+    "built.json": "af0853e21c5f9c3d78f68fcb66972b1712711ed54638e4844ebcc55929df7be7",
+    "task6-verify.log": "e87bc4b30ab3aef6e3c1adf3dcbce0c15753e3bb421038eed6fec90a3070946b",
+    "be-check3fix.log": "c99811807e1d9c6caf59d65e32676e6b8d22b561a6a334204e6438be220b9d52",
+    "task4-test-operations.log": "bf81c1e964b21a159ff3c486454666eed019143268eea07d5dd935d7f84ce671",
+    "task7-ci.log": "d4293af2c8e14f464c65652777d6636da7b87f27651232c3f9ec189f67741d66",
+    "t3-fix2-browser.log": "d8ecf7f97b50517909c7d7179bcf11e222c72d4378579da6fcfd034d1cd9d82e",
+    "t2-fix-check.log": "dbfee6f7cfcbd3c06d35a290a569e1fe8cc9b0ba81e4bf5e261ecba5e98ef606"
+  },
+  "routes": {
+    "chromium": {
+      "before": {
+        "version": "159.0.8154.108",
+        "reads": 1199,
+        "samples": 201,
+        "median": 483,
+        "p95": 601
+      },
+      "done": {
+        "version": "159.0.8154.108",
+        "reads": 1182,
+        "samples": 201,
+        "median": 483,
+        "p95": 583
+      }
+    },
+    "firefox": {
+      "before": {
+        "version": "155.0",
+        "reads": 1200,
+        "samples": 201,
+        "median": 567,
+        "p95": 934
+      },
+      "done": {
+        "version": "155.0",
+        "reads": 1182,
+        "samples": 201,
+        "median": 583,
+        "p95": 950
+      }
+    }
+  },
+  "api": {
+    "before3": [
+      {
+        "name": "R08",
+        "ms": 8.974,
+        "calls": 39,
+        "http": 4,
+        "bytes": 46988,
+        "hit": [
+          0,
+          0
+        ],
+        "p95": 14.4569
+      },
+      {
+        "name": "R16",
+        "ms": 5.3916,
+        "calls": 28,
+        "http": 4,
+        "bytes": 12415,
+        "hit": [
+          20,
+          []
+        ],
+        "p95": 7.464
+      }
+    ],
+    "after3": [
+      {
+        "name": "R08",
+        "ms": 9.493,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4393,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 11.2459
+      },
+      {
+        "name": "R08",
+        "ms": 7.6968,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4394,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 9.9684
+      },
+      {
+        "name": "R16",
+        "ms": 3.8267,
+        "calls": 11,
+        "http": 1,
+        "bytes": 13358,
+        "hit": [
+          20,
+          [
+            "variantName",
+            "warehouseLabel",
+            "actorName"
+          ]
+        ],
+        "p95": 4.6645
+      }
+    ],
+    "before4": [
+      {
+        "n": 10,
+        "calls": 49,
+        "ms": 23.467,
+        "p95": 26.3787,
+        "notices": 40
+      },
+      {
+        "n": 1,
+        "calls": 13,
+        "ms": 4.8963,
+        "p95": 5.488,
+        "notices": 40
+      },
+      {
+        "n": 5,
+        "calls": 29,
+        "ms": 12.7698,
+        "p95": 13.7371,
+        "notices": 40
+      },
+      {
+        "n": 10,
+        "calls": 49,
+        "ms": 21.4238,
+        "p95": 22.6429,
+        "notices": 40
+      }
+    ],
+    "after4": [
+      {
+        "n": 10,
+        "calls": 13,
+        "ms": 7.1132,
+        "p95": 7.5329,
+        "notices": 40
+      },
+      {
+        "n": 1,
+        "calls": 13,
+        "ms": 6.2394,
+        "p95": 6.7315,
+        "notices": 40
+      },
+      {
+        "n": 5,
+        "calls": 13,
+        "ms": 6.4146,
+        "p95": 6.8839,
+        "notices": 40
+      },
+      {
+        "n": 10,
+        "calls": 13,
+        "ms": 5.836,
+        "p95": 6.1301,
+        "notices": 40
+      }
+    ],
+    "after4quiet": [
+      {
+        "n": 10,
+        "calls": 13,
+        "ms": 6.7292,
+        "p95": 7.5894,
+        "notices": 40
+      },
+      {
+        "n": 1,
+        "calls": 13,
+        "ms": 5.862,
+        "p95": 6.9804,
+        "notices": 40
+      },
+      {
+        "n": 5,
+        "calls": 13,
+        "ms": 5.7188,
+        "p95": 6.2636,
+        "notices": 40
+      },
+      {
+        "n": 10,
+        "calls": 13,
+        "ms": 5.2287,
+        "p95": 5.7716,
+        "notices": 40
+      }
+    ],
+    "after3pre6": [
+      {
+        "name": "R08",
+        "ms": 7.8778,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4393,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 11.5417
+      },
+      {
+        "name": "R08",
+        "ms": 7.0955,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4394,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 9.1253
+      },
+      {
+        "name": "R16",
+        "ms": 3.4552,
+        "calls": 11,
+        "http": 1,
+        "bytes": 13358,
+        "hit": [
+          20,
+          [
+            "variantName",
+            "warehouseLabel",
+            "actorName"
+          ]
+        ],
+        "p95": 4.6737
+      }
+    ],
+    "after6": [
+      {
+        "name": "R08",
+        "ms": 8.7071,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4393,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 10.1611
+      },
+      {
+        "name": "R08",
+        "ms": 7.5977,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4394,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 8.5567
+      },
+      {
+        "name": "R16",
+        "ms": 4.0879,
+        "calls": 11,
+        "http": 1,
+        "bytes": 13358,
+        "hit": [
+          20,
+          [
+            "variantName",
+            "warehouseLabel",
+            "actorName"
+          ]
+        ],
+        "p95": 4.6022
+      }
+    ],
+    "after6repeat": [
+      {
+        "name": "R08",
+        "ms": 8.4425,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4393,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 18.5889
+      },
+      {
+        "name": "R08",
+        "ms": 7.7907,
+        "calls": 39,
+        "http": 4,
+        "bytes": 4394,
+        "hit": [
+          2,
+          2
+        ],
+        "p95": 8.7066
+      },
+      {
+        "name": "R16",
+        "ms": 3.9217,
+        "calls": 11,
+        "http": 1,
+        "bytes": 13358,
+        "hit": [
+          20,
+          [
+            "variantName",
+            "warehouseLabel",
+            "actorName"
+          ]
+        ],
+        "p95": 4.3353
+      }
+    ]
+  },
+  "browser": {
+    "R38": {
+      "before": {
+        "get": 13,
+        "samples": 6
+      },
+      "after": {
+        "get": 10,
+        "samples": 6
+      }
+    },
+    "R23 (bot_admin)": {
+      "before": {
+        "get": 5,
+        "samples": 6
+      },
+      "after": {
+        "get": 4,
+        "samples": 6
+      }
+    },
+    "R08": {
+      "before": {
+        "get": 9,
+        "samples": 6
+      },
+      "after": {
+        "get": 9,
+        "samples": 6
+      }
+    },
+    "R16": {
+      "before": {
+        "get": 9,
+        "samples": 6
+      },
+      "after": {
+        "get": 6,
+        "samples": 6
+      }
+    },
+    "IPHONE": {
+      "interval": 45,
+      "fields": [
+        "R06",
+        "R18 products",
+        "R18 customers",
+        "R64",
+        "R66"
+      ],
+      "pairedSamples": 30,
+      "before": 180,
+      "after": 30
+    }
+  },
+  "discovery": {
+    "pre5": {
+      "inventory": 460,
+      "identitySha256": "61db872b43fad8388258f28c9a8bbd95246d5d3916c34359170a5a06798ef425",
+      "wallMs": [
+        1094.38,
+        1080.25,
+        1071.24
+      ],
+      "median": 1080.25,
+      "innerMs": [
+        693.769,
+        683.969,
+        680.9879999999999
+      ]
+    },
+    "post5": {
+      "inventory": 460,
+      "identitySha256": "61db872b43fad8388258f28c9a8bbd95246d5d3916c34359170a5a06798ef425",
+      "wallMs": [
+        1124.2,
+        1096.83,
+        1097.82
+      ],
+      "median": 1097.82,
+      "innerMs": [
+        704.7099999999999,
+        704.1980000000001,
+        703.9749999999999
+      ]
+    },
+    "pre7": {
+      "inventory": 154,
+      "identitySha256": "92798c61c7dbb769d3a9a62bda4b5e934f6b531e764b322664c42466caa88b37",
+      "wallMs": [
+        745.29,
+        729.72,
+        743.83
+      ],
+      "median": 743.83,
+      "innerMs": [
+        349.484,
+        351.845,
+        352.45799999999997
+      ]
+    },
+    "post7": {
+      "inventory": 154,
+      "identitySha256": "92798c61c7dbb769d3a9a62bda4b5e934f6b531e764b322664c42466caa88b37",
+      "wallMs": [
+        715.54,
+        726.27,
+        745.06
+      ],
+      "median": 726.27,
+      "innerMs": [
+        335.05000000000007,
+        350.70300000000003,
+        360.30100000000004
+      ]
+    },
+    "partitionCheck": {
+      "beforeMs": 21839.4722,
+      "afterMs": 11084.6699,
+      "duringParallelRunMs": 12979.8274,
+      "inventoryPerEngine": 802,
+      "partitionsPerEngine": 9,
+      "launchedCommands": 20
+    }
+  },
+  "tracker": {
+    "revision": "1d97d8ac",
+    "sameInputs": "cb8b86e7 140/140",
+    "rounds": 6,
+    "medianMs": [
+      1981.65,
+      487.95
+    ],
+    "reads": [
+      4280,
+      518
+    ],
+    "bytes": [
+      420117333,
+      24409896
+    ]
+  },
+  "built": {
+    "startTime": "2026-12-20T16:47:41.345Z",
+    "duration": 125130.167,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "task7-browsers": {
+    "startTime": "2026-12-20T17:03:03.208Z",
+    "duration": 220073.86500000002,
+    "expected": 154,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "taskId": "FE023",
+  "stepId": "S04",
+  "kind": "test_run",
+  "expected": "Route/shop/dialog transitions không mất input âm thầm; text/labels nhất quán tiếng Việt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE023.S04.json",
+    "sha256": "b4ba76de11006baf4d6288c2169b11fd643f5d9f7b231751723bcf0a9ccdb49a"
+  },
+  "changedSources": [
+    "apps/web/src/app/i18n.ts",
+    "tests/states/fe023.spec.ts",
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/states/fe023.spec.ts",
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "dd3d7ccef2f2a6378c24d3cc4ef44eca96601f600c8525f21da235f3da611cc9"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "38b4764bd58c9ef2a621cf4db18cef2ae7b84f0227934c6fa4ca46f46a6c9e61"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe"
+    }
+  ],
+  "sourceSnapshotSha256": "3fc6cc1eafdeb40cc8e5a7b9fb1664f9ced06b8b0008b6620609564b3e9d4346",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/states/fe023.spec.ts": "fe023-focus",
+    "tests/ui012-keyboard.spec.ts": "fe023-focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "States, forms, i18n và khôi phục UI. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. Bỏ đúng hai khóa dịch cũ của R08 trong danh sách bắt buộc. Bộ FE023 đạt 15/15 sau sửa. 2 tệp Playwright liên quan đạt 17 ca Chromium và 17 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 46,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

@@ -1,16 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
 async function tabUntilFocused(page: import('@playwright/test').Page, target: import('@playwright/test').Locator, limit = 100) {
     for (let index = 0; index < limit; index += 1) {
@@ -45,7 +38,7 @@ test('UI012 keyboard-only finance edit handles select, discard warning and focus
         if (request.method() === 'POST') writes.push(new URL(request.url()).pathname);
     });
 
-    await page.goto(new URL('/s/shop-demo/finance/entries', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/finance/entries', server.url).toString());
     const main = page.locator('main#main-content');
     const skipLink = page.getByRole('link', { name: 'Đến nội dung chính', exact: true });
     await expect(page.locator('#root')).not.toBeEmpty();
@@ -102,7 +95,7 @@ test('UI012 keyboard-only finance edit handles select, discard warning and focus
 
 test('UIC08 reconciliation tabs expose their name and keep keyboard focus visible at 320px', async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 480 });
-    await page.goto(new URL('/s/shop-demo/finance/reconciliation', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/finance/reconciliation', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Đối soát', exact: true })).toBeVisible();
 
     const tablist = page.getByRole('tablist', { name: 'Nhóm đối soát ngân hàng và COD', exact: true });
@@ -136,7 +129,7 @@ test('UIC08 reconciliation tabs expose their name and keep keyboard focus visibl
 
 test('UIC08 inbox message auto-scroll stays inside the list on a compact viewport', async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 480 });
-    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
     const takeover = page.getByRole('button', { name: 'Tiếp quản', exact: true });
     await expect(takeover).toBeVisible();
 
@@ -168,7 +161,7 @@ test('UIC08 inbox message auto-scroll stays inside the list on a compact viewpor
 
 test('UIC08 inbox scroll reaches the latest message when messages resolve before conversation', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 480 });
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.locator('main h1')).toBeVisible();
     await page.evaluate(async () => {
         const mock = await import('/src/mocks/service.ts');
@@ -229,7 +222,7 @@ test('UI012 keyboard validation focuses the field named by a synthetic 422 respo
         };
     });
 
-    await page.goto(new URL('/s/shop-demo/knowledge', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/knowledge', server.url).toString());
     const main = page.locator('main#main-content');
     await expect(page.getByRole('heading', { name: 'Kiến thức cửa hàng', exact: true })).toBeVisible();
     const skipLink = page.getByRole('link', { name: 'Đến nội dung chính', exact: true });
@@ -268,7 +261,7 @@ test('UI012 keyboard activates the CSV chooser and discards its selected file wi
     page.on('request', request => {
         if (request.method() === 'POST') writes.push(new URL(request.url()).pathname);
     });
-    await page.goto(new URL('/s/shop-demo/finance/reconciliation', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/finance/reconciliation', server.url).toString());
     const main = page.locator('main#main-content');
     await expect(page.getByRole('heading', { name: 'Đối soát', exact: true })).toBeVisible();
     const skipLink = page.getByRole('link', { name: 'Đến nội dung chính', exact: true });
@@ -305,7 +298,7 @@ test('UI012 keyboard activates the CSV chooser and discards its selected file wi
 
 test('UI012 keyboard can reach the marketing chart data alternative without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
-    await page.goto(new URL('/s/shop-demo/reports/marketing', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/reports/marketing', server.url).toString());
     const main = page.locator('main#main-content');
     await expect(page.getByRole('heading', { name: 'Thông tin marketing', exact: true })).toBeVisible();
     const chart = page.getByRole('img', { name: /Biểu đồ lý do không chốt đơn/ });
@@ -339,7 +332,7 @@ test('UI012 marketing chart keeps every category label visible beside its data t
             return response.request().method() === 'GET' && url.pathname === '/api/v2/shops/shop-demo/marketing-summary'
                 && ['fromDate', 'toDate', 'bucket'].every(key => url.searchParams.has(key));
         });
-        await page.goto(new URL('/s/shop-demo/reports/marketing', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/reports/marketing', server.url).toString());
         expect((await canonicalResponse).status()).toBe(200);
         const chart = page.getByRole('img', { name: 'Biểu đồ lý do không chốt đơn, 3 nhóm' });
         const region = page.getByRole('region', { name: 'Lý do không chốt đơn' });
@@ -381,7 +374,7 @@ test('UI012 inbox feedback actions identify their message and return focus after
         if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method())) mutationRequests.push(`${request.method()} ${new URL(request.url()).pathname}`);
     });
 
-    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
     const messageList = page.getByTestId('inbox-message-list');
     const actions = messageList.getByRole('button', { name: /^Đánh giá/ });
     await expect(actions).toHaveCount(2);
@@ -409,7 +402,7 @@ test('UI012 inbox feedback actions identify their message and return focus after
 });
 
 test('UI012 order draft does not announce an untouched required customer as invalid', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/orders/new', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/orders/new', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Tạo đơn hàng', exact: true })).toBeVisible();
 
     const customer = page.getByRole('combobox', { name: 'Khách hàng' });
@@ -423,7 +416,7 @@ test('UI012 order draft does not announce an untouched required customer as inva
 
 test('UI012 human-confirmation policy copy wraps inside its alert at a 320 CSS-pixel viewport', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
-    await page.goto(new URL('/s/shop-demo/bot', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/bot', server.url).toString());
 
     const alert = page.getByRole('alert').filter({ hasText: 'Đơn do AI đề xuất vẫn cần người có quyền kiểm tra và xác nhận.' });
     await expect(alert).toBeVisible();
@@ -456,7 +449,7 @@ test('UI012 human-confirmation policy copy wraps inside its alert at a 320 CSS-p
 });
 
 test('UI012 dashboard CTA separates hover and pressed feedback while keeping keyboard focus visible', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Tổng quan', exact: true })).toBeVisible({ timeout: 15_000 });
     const action = page.getByRole('link', { name: 'Xem việc cần làm', exact: true });
     await expect(action).toBeVisible();
@@ -478,7 +471,7 @@ test('UI012 dashboard CTA separates hover and pressed feedback while keeping key
     expect(hoverContrast).toBeGreaterThanOrEqual(4.5);
     expect(pressedContrast).toBeGreaterThanOrEqual(4.5);
 
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     const skipLink = page.getByRole('link', { name: 'Đến nội dung chính', exact: true });
     await page.keyboard.press('Tab');
     await expect(skipLink).toBeFocused();
