@@ -1,0 +1,83 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-21T02:57:56.537Z",
+  "sourceRevision": "c613e3daa84daa53439fddff1689aa9d8db6732d",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/opt2-cb8b86e7/FE001.S04.json",
+    "sha256": "2925dac1ee444ab537c1c1092423ac9900de85b17763052afcecc2cb96d47490"
+  },
+  "changedSources": [
+    "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json"
+  ],
+  "addedSources": [
+    "tests/ui-remaining-tables.spec.ts"
+  ],
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "R16 kiểm tên và mã người thực hiện theo quyền trên Chromium và Firefox. Cả 10 ca Playwright và 8 ca Vitest liên quan đều đạt. Verify đạt 12/12 bước, gồm 11 ca kiểm bộ xác thực S17. S17 giữ IN_PROGRESS.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, npm 11.17.0",
+    "dataSource": "synthetic-msw",
+    "details": "sourceRevision là commit gốc. dirtyInputs trong verification.json ghi SHA-256 trước và sau thay đổi cục bộ. checksTotal chỉ đếm các bước của lệnh verify."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Kiểm thử Frontend cục bộ với API mô phỏng. Chưa xác minh API thật, CI trên GitHub hay nghiệm thu của người dùng.",
+  "logFile": "execution/frontend-evidence/pr68-r16-c613e3da/verification.json",
+  "logSha256": "4b2af07bff57e69b5d3e3bb99398d5aa4ca6e858089c03893e037d3590f84ad9",
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "8496fa1eae330c5d25b43aab622ce0a0bd557c28e0198cbe0c733a6721b0f7c3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/measure-routes.mjs",
+      "sha256": "27919cb768d66159b06e7961511430327edbdfe85b403677b3abbeede6c8949e"
+    },
+    {
+      "path": "tests/ui-remaining-tables.spec.ts",
+      "sha256": "9f27cd756bc47dfaa865351808891689ebf4387cf1593f0b459c1243d781e291"
+    }
+  ],
+  "sourceSnapshotSha256": "c0ccfa7d82828bea5e7489ccaf6ad42ab16e1bccf5f7b63b7926cc3edfd7e0ee"
+}

@@ -1,0 +1,79 @@
+{
+  "baseCommit": "c613e3daa84daa53439fddff1689aa9d8db6732d",
+  "dirtyInputs": [
+    {
+      "path": "tests/ui-remaining-tables.spec.ts",
+      "baseSha256": "d5d9131f2440cee8fff8e26a866c18ce78eb9d7525613a0e7fbdacd3fa692c3b",
+      "sha256": "9f27cd756bc47dfaa865351808891689ebf4387cf1593f0b459c1243d781e291"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "baseSha256": "b2ad041b058802d45e092a9373573e18a8c88b902c5246decc7e6e13473fa023",
+      "sha256": "8496fa1eae330c5d25b43aab622ce0a0bd557c28e0198cbe0c733a6721b0f7c3"
+    }
+  ],
+  "cwd": "BotSalesAI_Frontend",
+  "scope": "R16, listStockMovements, React và MSW. Chỉ sửa kỳ vọng sau khi đổi vai trò và cập nhật mã băm S17. Các bản ghi cũ và trạng thái S17 giữ nguyên.",
+  "review": "V0 đối chiếu kế hoạch, vai trò và nguồn S17. V1–V2 kiểm mã, nhãn và quyền trong React/MSW. V3 chạy bản demo trên hai trình duyệt. V4 chỉ kiểm rủi ro lộ tên khi đổi vai trò trong demo, không cần API thật.",
+  "before": {
+    "startedAt": "2026-12-21T02:51:37.798Z",
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-remaining-tables.spec.ts -g \"stock history displays\" --workers=2 --forbid-only --retries=0 --reporter=line,json",
+    "failed": 2,
+    "reportSha256": "736b09d2ae0a871ca094342141b264d4f165525d327dbd9273a68d91e77531ca",
+    "observed": "Cả Chromium và Firefox đều thất bại ở kỳ vọng tên người thực hiện sau khi chuyển sang vai trò kho."
+  },
+  "playwright": {
+    "command": "node node_modules/@playwright/test/cli.js test tests/ui-remaining-tables.spec.ts --project=chromium --project=firefox --workers=2 --forbid-only --retries=0 --reporter=line,json",
+    "runtime": "preview",
+    "VITE_E2E_MOCK_CONTROL": "1",
+    "startedAt": "2026-12-21T02:54:04.6632405Z",
+    "endedAt": "2026-12-21T02:54:45.2726706Z",
+    "exitCode": 0,
+    "sha256": "bf29e6e1f0b9f67af9e7e69497a438a84b3c7f6a4bebfaf296dcc40400d779af",
+    "chromiumPassed": 5,
+    "firefoxPassed": 5,
+    "retries": 0,
+    "skipped": 0,
+    "failed": 0,
+    "reportSha256": "1b47f2d569322081459044f869963418bddf0a46448d51af74394510863e163c",
+    "observed": "Chủ cửa hàng thấy tên. Khi chuyển sang vai trò kho, thông tin chi tiết hiển thị chính xác mã nhân sự và không chứa tên, kể cả văn bản ẩn."
+  },
+  "focusedVitest": {
+    "command": "npm test -- apps/web/tests/stock-movement-labels.test.tsx",
+    "exitCode": 0,
+    "endedAt": "2026-12-21T02:54:39.1960971Z",
+    "startedAt": "2026-12-21T02:54:21.7085845Z",
+    "sha256": "b80b9e17de23adb4103b2ed9946bf1359815f3cabaf2c11ebf87dc4b1c9c395d",
+    "passed": 8,
+    "failed": 0
+  },
+  "verify": {
+    "command": "npm.cmd --script-shell=cmd.exe run verify",
+    "exitCode": 0,
+    "startedAt": "2026-12-21T02:53:56.8307583Z",
+    "endedAt": "2026-12-21T02:57:25.7333685Z",
+    "sha256": "0537225637543d999995357f892b184495bd8cec3b4dc172569ee0dec9e58b71",
+    "passedSteps": [
+      "generate:check",
+      "test:visual-tokens",
+      "test:source",
+      "boundaries",
+      "lint",
+      "typecheck",
+      "test:domain",
+      "test",
+      "build",
+      "test:ui-composition",
+      "test:layout",
+      "test:evidence"
+    ],
+    "vitestPassed": 317,
+    "s17": {
+      "testsPassed": 11,
+      "checks": 286,
+      "coverage": 182,
+      "fingerprints": 463,
+      "status": "IN_PROGRESS"
+    }
+  }
+}
