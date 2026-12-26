@@ -9,6 +9,7 @@ concurrency:
   group: repository-hygiene-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Kiểm tra trên cả Ubuntu và Windows để phát hiện khác biệt về đường dẫn và trạng thái checkout.
   check:
     name: repository-hygiene (${{ matrix.os }})
     strategy:
@@ -46,6 +47,7 @@ jobs:
       - name: Check tracked paths and checkout cleanliness
         run: node .github/scripts/check-repository-hygiene.mjs --require-clean
 
+  # Đối chiếu riêng kết quả của từng hệ điều hành, kể cả khi một job bị bỏ qua.
   success-gate:
     name: gate repository hygiene (success only)
     needs: [check]
