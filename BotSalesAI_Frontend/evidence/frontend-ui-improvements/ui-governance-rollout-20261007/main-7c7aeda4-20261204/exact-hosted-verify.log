@@ -1,0 +1,648 @@
+2026-12-04T05:32:38.2825421Z ##[group]Run npm run verify
+2026-12-04T05:32:38.2825681Z npm run verify
+2026-12-04T05:32:38.2853713Z shell: /usr/bin/bash -e {0}
+2026-12-04T05:32:38.2853866Z ##[endgroup]
+2026-12-04T05:32:38.4569042Z
+2026-12-04T05:32:38.4569622Z > botsales-frontend@0.1.0 verify
+2026-12-04T05:32:38.4569955Z > node scripts/run-verify.mjs
+2026-12-04T05:32:38.4570066Z
+2026-12-04T05:32:38.4782218Z VERIFY_STEP_STARTED=generate:check
+2026-12-04T05:32:38.6827650Z
+2026-12-04T05:32:38.6828312Z > botsales-frontend@0.1.0 generate:check
+2026-12-04T05:32:38.6828711Z > node scripts/generate.mjs --check
+2026-12-04T05:32:38.6828868Z
+2026-12-04T05:32:38.6829052Z {"status":"PASS","outputs":15,"schemas":398,"operations":270,"routes":67}
+2026-12-04T05:32:38.6829401Z VERIFY_STEP_FINISHED={"script":"generate:check","exitCode":0,"seconds":0.205193213}
+2026-12-04T05:32:38.6830196Z VERIFY_STEP_STARTED=test:source
+2026-12-04T05:32:38.6843042Z VERIFY_STEP_STARTED=test:layout
+2026-12-04T05:32:38.6867512Z VERIFY_STEP_STARTED=test:visual-tokens
+2026-12-04T05:33:00.6617126Z
+2026-12-04T05:33:00.6707669Z > botsales-frontend@0.1.0 test:visual-tokens
+2026-12-04T05:33:00.6797799Z > node --test tests/visual-token-checker.test.mjs && node scripts/check-visual-tokens.mjs
+2026-12-04T05:33:00.6877368Z
+2026-12-04T05:33:00.6978235Z ✔ visual checker accepts canonical theme roles, token references, geometry and semantic responsive props (1922.6267ms)
+2026-12-04T05:33:00.6979228Z ✔ visual checker rejects raw literals across sx, JSX system props and CSS declarations (1018.032321ms)
+2026-12-04T05:33:00.7007628Z ✔ visual checker follows local style aliases and callback themes, but fails raw nested values (1294.061251ms)
+2026-12-04T05:33:00.7008398Z ✔ visual checker requires canonical z-index references in TSX and CSS (2095.164939ms)
+2026-12-04T05:33:00.7009175Z ✔ visual checker reports unresolved spreads and malformed style sources as UNKNOWN or parse errors (865.908396ms)
+2026-12-04T05:33:00.7009959Z ✔ visual checker includes newly added TSX files under the source root (1011.487554ms)
+2026-12-04T05:33:00.7010340Z ℹ tests 6
+2026-12-04T05:33:00.7010538Z ℹ suites 0
+2026-12-04T05:33:00.7010729Z ℹ pass 6
+2026-12-04T05:33:00.7010915Z ℹ fail 0
+2026-12-04T05:33:00.7011119Z ℹ cancelled 0
+2026-12-04T05:33:00.7011320Z ℹ skipped 0
+2026-12-04T05:33:00.7011513Z ℹ todo 0
+2026-12-04T05:33:00.7011733Z ℹ duration_ms 9024.985325
+2026-12-04T05:33:00.7012078Z visual-token-check PASS: 132 source files, 0 finding(s)
+2026-12-04T05:33:00.7012596Z VERIFY_STEP_FINISHED={"script":"test:visual-tokens","exitCode":0,"seconds":21.967934415}
+2026-12-04T05:33:00.7013060Z VERIFY_STEP_STARTED=test:ui-composition
+2026-12-04T05:33:27.0527359Z
+2026-12-04T05:33:27.0557595Z > botsales-frontend@0.1.0 test:source
+2026-12-04T05:33:27.0575115Z > node scripts/check-source.mjs && node --test tests/source-checker.test.mjs tests/session/demo-server-cache-lifecycle.test.mjs tests/session/playwright-run-isolation.test.mjs tests/session/preview-runtime-policy.test.mjs tests/ci-partitions.test.mjs tests/verify-runner.test.mjs
+2026-12-04T05:33:27.0587005Z
+2026-12-04T05:33:27.0592323Z {
+2026-12-04T05:33:27.0592909Z   "checkedAt": "2026-12-04T05:32:39.748Z",
+2026-12-04T05:33:27.0593680Z   "scope": "Syntax, operation identifiers, route-source mapping, permissions and token adoption. NOT React typecheck, build or browser test.",
+2026-12-04T05:33:27.0594396Z   "compiler": "5.9.2",
+2026-12-04T05:33:27.0594785Z   "compilerSource": "project dependency",
+2026-12-04T05:33:27.0595188Z   "files": 124,
+2026-12-04T05:33:27.0595528Z   "operationCalls": 321,
+2026-12-04T05:33:27.0595877Z   "routes": 67,
+2026-12-04T05:33:27.0596203Z   "issues": [],
+2026-12-04T05:33:27.0596649Z   "status": "PASS"
+2026-12-04T05:33:27.0596980Z }
+2026-12-04T05:33:27.0597438Z chromium: 785/785 tests, partitions 20/18/140/99/103/106/100/97/102
+2026-12-04T05:33:27.0598012Z firefox: 785/785 tests, partitions 20/18/63/118/182/70/78/103/133
+2026-12-04T05:33:27.0599569Z ✔ every test-level partition owner explicitly declares parallel mode and is split by case (28.493266ms)
+2026-12-04T05:33:27.0600475Z ✔ duration partitions cover every discovered test once, keeping ordinary files together (2.804959ms)
+2026-12-04T05:33:27.0601342Z ✔ missing, duplicate, skipped and retried results cannot masquerade as complete coverage (0.773546ms)
+2026-12-04T05:33:27.0602238Z ✔ the serial built-demo wall budget follows the native worker queue without dropping coverage (0.322436ms)
+2026-12-04T05:33:27.0603111Z ✔ invalid built-demo measurements fail closed instead of changing the selected coverage (0.452883ms)
+2026-12-04T05:33:27.0604074Z ✔ a separate built-demo owner removes the native reserve without editing historical measurements or losing IDs (1.022041ms)
+2026-12-04T05:33:27.0605004Z ✔ invalid demo ownership and invalid historical timing remain errors for separate jobs (0.230077ms)
+2026-12-04T05:33:27.0605864Z ✔ four-worker scheduling reserves the serial demo wall time without losing native cases (4.729031ms)
+2026-12-04T05:33:27.0607044Z ✔ an ordinary file stays one worker group even when its summed duration could fill two workers (0.204679ms)
+2026-12-04T05:33:27.0607900Z ✔ parallel hook chunks retain native discovery order after longest-first selection (0.387634ms)
+2026-12-04T05:33:27.0608752Z ✔ native file-order tails are modeled instead of dividing total duration by worker count (0.204959ms)
+2026-12-04T05:33:27.0609605Z ✔ discovery errors, wrong projects, duplicate IDs and empty inventories fail closed (0.414084ms)
+2026-12-04T05:33:27.0610443Z ✔ multi-project discovery keeps both built engines and rejects any unlisted project (0.285591ms)
+2026-12-04T05:33:27.0611380Z ✔ real Playwright selectors cover the current Chrome/Firefox inventories exactly once (46889.345521ms)
+2026-12-04T05:33:27.0612187Z ✔ run cache closes once after success and preserves sibling run caches (33.371731ms)
+2026-12-04T05:33:27.0612830Z ✔ early nonzero exit cleans only its run cache (8.148778ms)
+2026-12-04T05:33:27.0613383Z ✔ signal exit cleans its run cache (6.27384ms)
+2026-12-04T05:33:27.0614026Z ✔ spawn failure without a child process cleans the unique run cache (12.213747ms)
+2026-12-04T05:33:27.0614772Z ✔ timeout keeps cache while child is alive and later exit triggers cleanup (37.457252ms)
+2026-12-04T05:33:27.0615598Z ✔ Playwright API server teardown removes its run cache and preserves sibling cache (21.716046ms)
+2026-12-04T05:33:27.0616410Z ✔ Playwright setup failure before server creation removes its run cache (21.053617ms)
+2026-12-04T05:33:27.0617248Z ✔ Playwright server close failure preserves its run cache (5.684772ms)
+2026-12-04T05:33:27.0617893Z ✔ cache paths reject dot-segment traversal (4.166062ms)
+2026-12-04T05:33:27.0618725Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.built-demo.config.ts:13
+2026-12-04T05:33:27.0619652Z if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(runId)) throw new Error('Invalid built-demo run ID.');
+2026-12-04T05:33:27.0620351Z                                                        ^
+2026-12-04T05:33:27.0620707Z
+2026-12-04T05:33:27.0620999Z Error: Invalid built-demo run ID.
+2026-12-04T05:33:27.0621750Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.built-demo.config.ts:13:56
+2026-12-04T05:33:27.0622554Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0623078Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0623741Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0624221Z
+2026-12-04T05:33:27.0624446Z Node.js v24.22.3
+2026-12-04T05:33:27.0625055Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0625853Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0626422Z                                     ^
+2026-12-04T05:33:27.0626983Z
+2026-12-04T05:33:27.0627531Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0628243Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0629007Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0629507Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0630144Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0639765Z
+2026-12-04T05:33:27.0640070Z Node.js v24.22.3
+2026-12-04T05:33:27.0640744Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0641590Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0642155Z                                     ^
+2026-12-04T05:33:27.0642650Z
+2026-12-04T05:33:27.0643002Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0643710Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0644395Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0644902Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0645537Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0646022Z
+2026-12-04T05:33:27.0646351Z Node.js v24.22.3
+2026-12-04T05:33:27.0647440Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0648435Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0649115Z                                     ^
+2026-12-04T05:33:27.0649688Z
+2026-12-04T05:33:27.0650093Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0650979Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0651896Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0652563Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0653423Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0654009Z
+2026-12-04T05:33:27.0654293Z Node.js v24.22.3
+2026-12-04T05:33:27.0654989Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0666380Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0671014Z                                     ^
+2026-12-04T05:33:27.0671345Z
+2026-12-04T05:33:27.0671688Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0672412Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0673109Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0673649Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0674292Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0674779Z
+2026-12-04T05:33:27.0675005Z Node.js v24.22.3
+2026-12-04T05:33:27.0675619Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0676424Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0677155Z                                     ^
+2026-12-04T05:33:27.0677465Z
+2026-12-04T05:33:27.0677832Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0678794Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0679528Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0680025Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0680656Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0681132Z
+2026-12-04T05:33:27.0681363Z Node.js v24.22.3
+2026-12-04T05:33:27.0681993Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0682796Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0683387Z                                     ^
+2026-12-04T05:33:27.0683698Z
+2026-12-04T05:33:27.0684045Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0684906Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0685592Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0686103Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0686944Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0687426Z
+2026-12-04T05:33:27.0687649Z Node.js v24.22.3
+2026-12-04T05:33:27.0688255Z file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14
+2026-12-04T05:33:27.0689058Z if (!/^[1-4]$/.test(workers)) throw new Error('BOTSALES_E2E_WORKERS must be an integer from 1 to 4.');
+2026-12-04T05:33:27.0689605Z                                     ^
+2026-12-04T05:33:27.0689898Z
+2026-12-04T05:33:27.0690237Z Error: BOTSALES_E2E_WORKERS must be an integer from 1 to 4.
+2026-12-04T05:33:27.0690937Z     at file://<ci-checkout>/BotSalesAI_Frontend/playwright.config.ts:14:37
+2026-12-04T05:33:27.0691639Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T05:33:27.0692231Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T05:33:27.0692856Z     at async file://<ci-checkout>/BotSalesAI_Frontend/[eval1]:1:24
+2026-12-04T05:33:27.0694613Z
+2026-12-04T05:33:27.0694864Z Node.js v24.22.3
+2026-12-04T05:33:27.0695718Z ✔ Playwright workers reuse their parent output/cache ID while independent runs remain isolated (3322.32625ms)
+2026-12-04T05:33:27.0696851Z ✔ built-demo artifacts use a stable private run directory instead of cleaning the parent test-results (2267.172984ms)
+2026-12-04T05:33:27.0697769Z ✔ built-demo rejects an inherited output ID that could escape the artifact root (1030.555494ms)
+2026-12-04T05:33:27.0698576Z ✔ both configurations direct new output to the configured artifact root (1430.998049ms)
+2026-12-04T05:33:27.0699423Z ✔ worker overrides stay bounded while local runs keep one worker and complete traces (10529.144875ms)
+2026-12-04T05:33:27.0700269Z ✔ CI rejects focused tests in both browser configs and keeps full failure traces (1705.838238ms)
+2026-12-04T05:33:27.0700823Z DEV_RUNTIME_SPECS=25
+2026-12-04T05:33:27.0701525Z ✔ browser specs with absolute dev source URLs explicitly keep every demo server in dev mode (12.97164ms)
+2026-12-04T05:33:27.0702435Z ✔ runtime selection rejects invalid values and explicit source mode overrides the CI default (0.709559ms)
+2026-12-04T05:33:27.0703366Z ✔ both shared runtimes reject non-loopback, non-origin and non-HTTP URLs (0.337128ms)
+2026-12-04T05:33:27.0704239Z ✔ module path classification accepts Windows and POSIX spellings, but excludes app files (5.320823ms)
+2026-12-04T05:33:27.0705034Z ✔ the source-checker CLI rejects a prohibited color literal in a module (758.574078ms)
+2026-12-04T05:33:27.0706233Z ✔ the source-checker CLI accepts a token-based module and leaves app-level colors outside the rule (549.872024ms)
+2026-12-04T05:33:27.0707568Z ✔ verification overlaps independent lanes but keeps generation, lane order and final evidence barriers (8.314686ms)
+2026-12-04T05:33:27.0708357Z ✔ failed generation starts no lane or evidence gate (0.205299ms)
+2026-12-04T05:33:27.0709097Z ✔ source failure stops its lane, finishes UI diagnostics and rejects evidence (0.242396ms)
+2026-12-04T05:33:27.0709874Z ✔ layout failure still finishes other diagnostics and rejects evidence (0.226161ms)
+2026-12-04T05:33:27.0710631Z ✔ layout and composition audits overlap behind the generation barrier (0.274443ms)
+2026-12-04T05:33:27.0711434Z ✔ third-lane failure stops composition but finishes source/layout and rejects evidence (0.31804ms)
+2026-12-04T05:33:27.0712187Z ✔ final evidence failure cannot become successful verification (0.217187ms)
+2026-12-04T05:33:27.0713006Z ✔ the real CLI through a directory alias preserves child failure and rejects final evidence (707.547003ms)
+2026-12-04T05:33:27.0713708Z ℹ tests 43
+2026-12-04T05:33:27.0714044Z ℹ suites 0
+2026-12-04T05:33:27.0714390Z ℹ pass 43
+2026-12-04T05:33:27.0714735Z ℹ fail 0
+2026-12-04T05:33:27.0715071Z ℹ cancelled 0
+2026-12-04T05:33:27.0715415Z ℹ skipped 0
+2026-12-04T05:33:27.0715744Z ℹ todo 0
+2026-12-04T05:33:27.0716104Z ℹ duration_ms 47107.960894
+2026-12-04T05:33:27.0716765Z VERIFY_STEP_FINISHED={"script":"test:source","exitCode":0,"seconds":48.36839466799999}
+2026-12-04T05:33:27.0717317Z VERIFY_STEP_STARTED=boundaries
+2026-12-04T05:33:31.2990525Z
+2026-12-04T05:33:31.3021858Z > botsales-frontend@0.1.0 boundaries
+2026-12-04T05:33:31.3022516Z > node scripts/check-boundaries.mjs
+2026-12-04T05:33:31.3022832Z
+2026-12-04T05:33:31.3023041Z {
+2026-12-04T05:33:31.3023384Z   "checkedAt": "2026-12-04T05:33:31.210Z",
+2026-12-04T05:33:31.3024080Z   "scope": "AST imports resolve aliases/relative paths, module boundaries and cycles; parser diagnostics are errors",
+2026-12-04T05:33:31.3024664Z   "files": 124,
+2026-12-04T05:33:31.3025069Z   "imports": 1075,
+2026-12-04T05:33:31.3025883Z   "negativeFixtures": "Boundary fixtures: PASS 10/10 scenarios (allowed shared/public imports, alias, relative, app deep import, type-only, dynamic, unresolved, cycle, parser error).",
+2026-12-04T05:33:31.3057442Z   "status": "PASS",
+2026-12-04T05:33:31.3057858Z   "issues": []
+2026-12-04T05:33:31.3061687Z }
+2026-12-04T05:33:31.3062253Z VERIFY_STEP_FINISHED={"script":"boundaries","exitCode":0,"seconds":4.247775571000005}
+2026-12-04T05:33:31.3062717Z VERIFY_STEP_STARTED=lint
+2026-12-04T05:33:38.4132897Z
+2026-12-04T05:33:38.4152148Z > botsales-frontend@0.1.0 lint
+2026-12-04T05:33:38.4167467Z > eslint apps/web/src --max-warnings 0
+2026-12-04T05:33:38.4201685Z
+2026-12-04T05:33:38.4227582Z VERIFY_STEP_FINISHED={"script":"lint","exitCode":0,"seconds":7.111682382000006}
+2026-12-04T05:33:38.4255789Z VERIFY_STEP_STARTED=typecheck
+2026-12-04T05:33:48.4489823Z
+2026-12-04T05:33:48.4506888Z > botsales-frontend@0.1.0 typecheck
+2026-12-04T05:33:48.4507686Z > tsc -p apps/web/tsconfig.json --noEmit
+2026-12-04T05:33:48.4508006Z
+2026-12-04T05:33:48.4508475Z VERIFY_STEP_FINISHED={"script":"typecheck","exitCode":0,"seconds":10.038105858000003}
+2026-12-04T05:33:48.4508997Z VERIFY_STEP_STARTED=test:domain
+2026-12-04T05:33:57.5263514Z
+2026-12-04T05:33:57.5264435Z > botsales-frontend@0.1.0 test:domain
+2026-12-04T05:33:57.5265278Z > node scripts/test-domain.mjs
+2026-12-04T05:33:57.5265641Z
+2026-12-04T05:33:57.5266350Z {"status":"PASS","simulatorChecks":92,"networkChecks":31,"networkHandlers":270,"passed":123,"operations":106,"node":"v24.22.3","typescript":"5.9.2"}
+2026-12-04T05:33:57.5267852Z VERIFY_STEP_FINISHED={"script":"test:domain","exitCode":0,"seconds":9.077158974999998}
+2026-12-04T05:33:57.5268415Z VERIFY_STEP_STARTED=test
+2026-12-04T05:34:25.1578535Z
+2026-12-04T05:34:25.1583059Z > botsales-frontend@0.1.0 test
+2026-12-04T05:34:25.1583630Z > vitest run --config apps/web/vitest.config.ts
+2026-12-04T05:34:25.1583966Z
+2026-12-04T05:34:25.1584111Z
+2026-12-04T05:34:25.1585535Z  RUN  v5.0.3 <ci-checkout>/BotSalesAI_Frontend
+2026-12-04T05:34:25.1586088Z
+2026-12-04T05:34:25.1586799Z  ✓ apps/web/tests/api-client.test.tsx (26 tests) 918ms
+2026-12-04T05:34:25.1587470Z    ✓ typed HTTP boundary (26)
+2026-12-04T05:34:25.1588239Z      ✓ waits for command completion after HTTP 202 before resolving useCommand 421ms
+2026-12-04T05:34:25.1594210Z      ✓ keeps an accepted command unresolved when command status polling fails 410ms
+2026-12-04T05:34:25.1595747Z stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the Escape close path for dirty and busy states
+2026-12-04T05:34:25.1597115Z An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+2026-12-04T05:34:25.1597878Z
+2026-12-04T05:34:25.1598300Z When testing, code that causes React state updates should be wrapped into act(...):
+2026-12-04T05:34:25.1598717Z
+2026-12-04T05:34:25.1598925Z act(() => {
+2026-12-04T05:34:25.1599278Z   /* fire events that update state */
+2026-12-04T05:34:25.1599648Z });
+2026-12-04T05:34:25.1599967Z /* assert on the output */
+2026-12-04T05:34:25.1600233Z
+2026-12-04T05:34:25.1600862Z This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+2026-12-04T05:34:25.1601709Z An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+2026-12-04T05:34:25.1602110Z
+2026-12-04T05:34:25.1602518Z When testing, code that causes React state updates should be wrapped into act(...):
+2026-12-04T05:34:25.1602934Z
+2026-12-04T05:34:25.1603138Z act(() => {
+2026-12-04T05:34:25.1603474Z   /* fire events that update state */
+2026-12-04T05:34:25.1603834Z });
+2026-12-04T05:34:25.1604152Z /* assert on the output */
+2026-12-04T05:34:25.1604407Z
+2026-12-04T05:34:25.1605025Z This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+2026-12-04T05:34:25.1605585Z
+2026-12-04T05:34:25.1606848Z stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the Escape close path for dirty and busy states
+2026-12-04T05:34:25.1608425Z A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+2026-12-04T05:34:25.1609104Z
+2026-12-04T05:34:25.1609322Z await act(() => ...)
+2026-12-04T05:34:25.1609563Z
+2026-12-04T05:34:25.1610645Z stderr | apps/web/tests/shared-ui-render-contract.test.tsx > S10 shared component rendered-slot contract > EditDialog guards custom actions and the backdrop close path for dirty and busy states
+2026-12-04T05:34:25.1611823Z An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+2026-12-04T05:34:25.1612257Z
+2026-12-04T05:34:25.1612666Z When testing, code that causes React state updates should be wrapped into act(...):
+2026-12-04T05:34:25.1613082Z
+2026-12-04T05:34:25.1613275Z act(() => {
+2026-12-04T05:34:25.1613621Z   /* fire events that update state */
+2026-12-04T05:34:25.1613975Z });
+2026-12-04T05:34:25.1614288Z /* assert on the output */
+2026-12-04T05:34:25.1614548Z
+2026-12-04T05:34:25.1615438Z This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+2026-12-04T05:34:25.1616275Z An update to ForwardRef(FormControl) inside a test was not wrapped in act(...).
+2026-12-04T05:34:25.1616777Z
+2026-12-04T05:34:25.1617182Z When testing, code that causes React state updates should be wrapped into act(...):
+2026-12-04T05:34:25.1617595Z
+2026-12-04T05:34:25.1617801Z act(() => {
+2026-12-04T05:34:25.1618318Z   /* fire events that update state */
+2026-12-04T05:34:25.1618682Z });
+2026-12-04T05:34:25.1618988Z /* assert on the output */
+2026-12-04T05:34:25.1619247Z
+2026-12-04T05:34:25.1619826Z This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+2026-12-04T05:34:25.1620376Z
+2026-12-04T05:34:25.1620932Z  ✓ apps/web/tests/p1-commerce-inventory.test.ts (7 tests) 590ms
+2026-12-04T05:34:25.1621832Z  ✓ apps/web/tests/purchase-delegation.test.ts (7 tests) 208ms
+2026-12-04T05:34:25.1622707Z  ✓ apps/web/tests/scope-events.test.tsx (24 tests) 88ms
+2026-12-04T05:34:25.1623621Z  ✓ apps/web/tests/shared-ui-render-contract.test.tsx (59 tests) 8339ms
+2026-12-04T05:34:25.1624531Z    ✓ S10 shared component rendered-slot contract (35)
+2026-12-04T05:34:25.1625471Z      ✓ DraftConflict requires a two-sided choice, excludes hidden data, and applies only to the draft 873ms
+2026-12-04T05:34:25.1627545Z      ✓ EditDialog guards custom actions and the footer close path for dirty and busy states 722ms
+2026-12-04T05:34:25.1628559Z      ✓ EditDialog guards custom actions and the icon close path for dirty and busy states 547ms
+2026-12-04T05:34:25.1629633Z      ✓ EditDialog guards custom actions and the Escape close path for dirty and busy states 428ms
+2026-12-04T05:34:25.1630644Z      ✓ EditDialog guards custom actions and the backdrop close path for dirty and busy states 486ms
+2026-12-04T05:34:25.1631765Z      ✓ EditDialog clears stale controls from its baseline after a successful save removes the form 360ms
+2026-12-04T05:34:25.1644989Z      ✓ EditDialog treats controls loaded by a read action as clean until edited 558ms
+2026-12-04T05:34:25.1646004Z      ✓ EditDialog tracks buttons that explicitly add or remove draft fields 691ms
+2026-12-04T05:34:25.1647306Z      ✓ ConfirmDialog validates the reason and keeps a rejected action visible 1747ms
+2026-12-04T05:34:25.1648467Z  ✓ apps/web/tests/privacy-consent.test.ts (6 tests) 100ms
+2026-12-04T05:34:25.1649354Z  ✓ apps/web/tests/command-lifetime.test.tsx (11 tests) 52ms
+2026-12-04T05:34:25.1650213Z  ✓ apps/web/tests/media-inbox.test.ts (6 tests) 208ms
+2026-12-04T05:34:25.1651121Z  ✓ apps/web/tests/pilot-shipping-exceptions.test.ts (3 tests) 95ms
+2026-12-04T05:34:25.1652039Z  ✓ apps/web/tests/states/fe023-state.test.tsx (15 tests) 1979ms
+2026-12-04T05:34:25.1652744Z    ✓ FE023 shared state and form behavior (15)
+2026-12-04T05:34:25.1653597Z      ✓ asks before closing a dialog with a dirty field and keeps the field until discard is chosen 1295ms
+2026-12-04T05:34:25.1654912Z [BABEL] Note: The code generator has deoptimised the styling of /tmp/botsales-vite-cache/2fbc71299afedf720605/direct-vite/mode-demo/deps/react-dom_client.js?v=a4b5da16 as it exceeds the max of 500KB.
+2026-12-04T05:34:25.1656082Z  ✓ apps/web/tests/components.test.tsx (25 tests) 12049ms
+2026-12-04T05:34:25.1656891Z    ✓ Accessible shared presentation (19)
+2026-12-04T05:34:25.1657973Z      ✓ clears search, cursor, and returns focus while preserving other filters 301ms
+2026-12-04T05:34:25.1658934Z      ✓ reflows the real mock application from 320px to 1440px and passes browser axe 10293ms
+2026-12-04T05:34:25.1659837Z  ✓ apps/web/tests/fe021-source-map.test.ts (3 tests) 18ms
+2026-12-04T05:34:25.1660716Z  ✓ apps/web/tests/versioned-draft.test.tsx (7 tests) 45ms
+2026-12-04T05:34:25.1661698Z  ✓ apps/web/tests/pager-retention.test.tsx (3 tests) 1814ms
+2026-12-04T05:34:25.1662699Z    ✓ bounds one long list to 100 recent cursors and keeps an honest first-page fallback with its filters 1722ms
+2026-12-04T05:34:25.1663659Z  ✓ apps/web/tests/shop-closure.test.ts (7 tests) 149ms
+2026-12-04T05:34:25.1664774Z  ✓ apps/web/tests/marketing-report.test.ts (11 tests) 82ms
+2026-12-04T05:34:25.1673781Z  ✓ apps/web/tests/format.test.ts (14 tests) 23ms
+2026-12-04T05:34:25.1674630Z  ✓ apps/web/tests/timezone.test.ts (10 tests) 22ms
+2026-12-04T05:34:25.1675471Z  ✓ apps/web/tests/confirmation.test.tsx (4 tests) 741ms
+2026-12-04T05:34:25.1676125Z    ✓ UX03 shared confirmation (4)
+2026-12-04T05:34:25.1677005Z      ✓ keeps compatible default and supports an explicit business verb 363ms
+2026-12-04T05:34:25.1678265Z stderr | apps/web/tests/report-location-focus.test.tsx > getReportSummary defaults preserve a newly focused live fragment before router state catches up
+2026-12-04T05:34:25.1679321Z MUI: You have provided an out-of-range value `orders` for the select component.
+2026-12-04T05:34:25.1680032Z Consider providing a value that matches one of the available options or ''.
+2026-12-04T05:34:25.1732589Z The available values are "".
+2026-12-04T05:34:25.1740330Z flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+2026-12-04T05:34:25.1741318Z MUI: You have provided an out-of-range value `orders` for the select component.
+2026-12-04T05:34:25.1742071Z Consider providing a value that matches one of the available options or ''.
+2026-12-04T05:34:25.1742584Z The available values are "".
+2026-12-04T05:34:25.1742864Z
+2026-12-04T05:34:25.1743468Z  ✓ apps/web/tests/composition.test.tsx (3 tests) 370ms
+2026-12-04T05:34:25.1744718Z stderr | apps/web/tests/report-location-focus.test.tsx > getMarketingSummary defaults preserve a newly focused live fragment before router state catches up
+2026-12-04T05:34:25.1745983Z The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+2026-12-04T05:34:25.1747129Z The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+2026-12-04T05:34:25.1748121Z The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+2026-12-04T05:34:25.1749091Z The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+2026-12-04T05:34:25.1750023Z The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+2026-12-04T05:34:25.1751001Z The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+2026-12-04T05:34:25.1752169Z The pseudo class ":nth-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-of-type".
+2026-12-04T05:34:25.1753148Z The pseudo class ":nth-last-child" is potentially unsafe when doing server-side rendering. Try changing it to ":nth-last-of-type".
+2026-12-04T05:34:25.1754321Z flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+2026-12-04T05:34:25.1754983Z
+2026-12-04T05:34:25.1755557Z  ✓ apps/web/tests/report-location-focus.test.tsx (2 tests) 575ms
+2026-12-04T05:34:25.1756680Z    ✓ getReportSummary defaults preserve a newly focused live fragment before router state catches up 433ms
+2026-12-04T05:34:25.1757631Z  ✓ apps/web/tests/report-utils.test.ts (6 tests) 35ms
+2026-12-04T05:34:25.1758639Z  ✓ apps/web/tests/push-capabilities.test.ts (3 tests) 11ms
+2026-12-04T05:34:25.1759517Z  ✓ apps/web/tests/command-read-scope.test.ts (3 tests) 45ms
+2026-12-04T05:34:25.1760400Z  ✓ apps/web/tests/team-display-name.test.tsx (3 tests) 576ms
+2026-12-04T05:34:25.1761027Z    ✓ staff names (3)
+2026-12-04T05:34:25.1761606Z      ✓ uses an authorized directory name 482ms
+2026-12-04T05:34:25.1762401Z  ✓ apps/web/tests/contract-validation.test.ts (2 tests) 1426ms
+2026-12-04T05:34:25.1763103Z    ✓ precompiled OpenAPI validators (2)
+2026-12-04T05:34:25.1763820Z      ✓ matches the previous validator across all named schemas 1360ms
+2026-12-04T05:34:25.1764653Z  ✓ apps/web/tests/domain-labels.test.ts (3 tests) 23ms
+2026-12-04T05:34:25.1787427Z  ✓ apps/web/tests/ui-audit-fixes.test.tsx (2 tests) 596ms
+2026-12-04T05:34:25.1805729Z    ✓ UI audit regressions (2)
+2026-12-04T05:34:25.1806695Z      ✓ shows the empty filter option and retains normal selection 531ms
+2026-12-04T05:34:25.1807627Z  ✓ apps/web/tests/catalog-import-file.test.ts (6 tests) 7ms
+2026-12-04T05:34:25.1808633Z  ✓ apps/web/tests/service-worker-update-recovery.test.ts (7 tests) 9ms
+2026-12-04T05:34:25.1809562Z  ✓ apps/web/tests/navigation.test.ts (2 tests) 11ms
+2026-12-04T05:34:25.1810395Z  ✓ apps/web/tests/list-return.test.ts (3 tests) 4ms
+2026-12-04T05:34:25.1811252Z  ✓ apps/web/tests/route-metadata.test.ts (2 tests) 77ms
+2026-12-04T05:34:25.1812120Z  ✓ apps/web/tests/report-warnings.test.tsx (4 tests) 187ms
+2026-12-04T05:34:25.1812977Z  ✓ apps/web/tests/dashboard-labels.test.ts (1 test) 3ms
+2026-12-04T05:34:25.1813455Z
+2026-12-04T05:34:25.1813850Z  Test Files  35 passed (35)
+2026-12-04T05:34:25.1816118Z       Tests  300 passed (300)
+2026-12-04T05:34:25.1816753Z    Start at  05:33:57
+2026-12-04T05:34:25.1817501Z    Duration  27.04s (tests 43%, environment 22%, import 20%, transform 11%, setup 4%)
+2026-12-04T05:34:25.1817939Z
+2026-12-04T05:34:25.1818542Z     Isolate  35 workers spawned · ~628ms startup each (spawn + environment, per file)
+2026-12-04T05:34:25.1819784Z              at least ~6.70s faster with isolate: false — reuses workers across files instead of one per file
+2026-12-04T05:34:25.1820331Z
+2026-12-04T05:34:25.1820713Z VERIFY_STEP_FINISHED={"script":"test","exitCode":0,"seconds":27.630618653}
+2026-12-04T05:34:25.1877101Z VERIFY_STEP_STARTED=build
+2026-12-04T05:34:46.1015526Z
+2026-12-04T05:34:46.1016189Z > botsales-frontend@0.1.0 build
+2026-12-04T05:34:46.1016916Z > npm run generate:check && npm run typecheck && npm run build --workspace @botsales/web
+2026-12-04T05:34:46.1017236Z
+2026-12-04T05:34:46.1017253Z
+2026-12-04T05:34:46.1017397Z > botsales-frontend@0.1.0 generate:check
+2026-12-04T05:34:46.1017703Z > node scripts/generate.mjs --check
+2026-12-04T05:34:46.1017876Z
+2026-12-04T05:34:46.1018131Z {"status":"PASS","outputs":15,"schemas":398,"operations":270,"routes":67}
+2026-12-04T05:34:46.1018391Z
+2026-12-04T05:34:46.1018519Z > botsales-frontend@0.1.0 typecheck
+2026-12-04T05:34:46.1018830Z > tsc -p apps/web/tsconfig.json --noEmit
+2026-12-04T05:34:46.1019493Z
+2026-12-04T05:34:46.1019499Z
+2026-12-04T05:34:46.1019627Z > @botsales/web@0.1.0 build
+2026-12-04T05:34:46.1019894Z > vite build --mode production
+2026-12-04T05:34:46.1020050Z
+2026-12-04T05:34:46.1020601Z vite v7.3.7 building client environment for production...
+2026-12-04T05:34:46.1020963Z transforming...
+2026-12-04T05:34:46.1021351Z ../../node_modules/zod/v4/core/util.js (400:0): A comment
+2026-12-04T05:34:46.1021576Z
+2026-12-04T05:34:46.1022238Z "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+2026-12-04T05:34:46.1022792Z
+2026-12-04T05:34:46.1023584Z in "../../node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+2026-12-04T05:34:46.1024430Z ../../node_modules/zod/v4/core/regexes.js (74:0): A comment
+2026-12-04T05:34:46.1024659Z
+2026-12-04T05:34:46.1025001Z "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+2026-12-04T05:34:46.1025609Z  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+2026-12-04T05:34:46.1026183Z  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+2026-12-04T05:34:46.1026484Z
+2026-12-04T05:34:46.1027379Z in "../../node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+2026-12-04T05:34:46.1028143Z ✓ 1987 modules transformed.
+2026-12-04T05:34:46.1028411Z rendering chunks...
+2026-12-04T05:34:46.1028630Z computing gzip size...
+2026-12-04T05:34:46.1029218Z dist/index.html                                       1.23 kB │ gzip:   0.61 kB
+2026-12-04T05:34:46.1030073Z dist/assets/index-C2GYUbqw.css                        3.90 kB │ gzip:   1.43 kB
+2026-12-04T05:34:46.1030953Z dist/assets/download-8lJFmiSZ.js                      0.23 kB │ gzip:   0.17 kB
+2026-12-04T05:34:46.1031850Z dist/assets/reference-label-BTJCXd3_.js               0.31 kB │ gzip:   0.24 kB
+2026-12-04T05:34:46.1032787Z dist/assets/compact-filter-select-BYL-W20T.js         0.78 kB │ gzip:   0.50 kB
+2026-12-04T05:34:46.1033710Z dist/assets/table-cards-B13IoJcd.js                   2.22 kB │ gzip:   1.11 kB
+2026-12-04T05:34:46.1034624Z dist/assets/compact-toolbar-Bw8HFwiG.js               3.83 kB │ gzip:   1.84 kB
+2026-12-04T05:34:46.1035518Z dist/assets/hooks-Sm3EiyVa.js                         5.22 kB │ gzip:   2.43 kB
+2026-12-04T05:34:46.1036682Z dist/assets/draft-conflict-BaQY9Lvr.js                5.39 kB │ gzip:   2.49 kB
+2026-12-04T05:34:46.1037533Z dist/assets/index-D9EeUh77.js                         9.39 kB │ gzip:   3.60 kB
+2026-12-04T05:34:46.1038383Z dist/assets/index-CZaXsbS1.js                        10.81 kB │ gzip:   3.76 kB
+2026-12-04T05:34:46.1039255Z dist/assets/index-C10G2Pp2.js                        18.50 kB │ gzip:   6.88 kB
+2026-12-04T05:34:46.1040203Z dist/assets/conversation-draft-panel-3TeAB-2P.js     20.45 kB │ gzip:   7.26 kB
+2026-12-04T05:34:46.1041116Z dist/assets/index-C9Q33kgW.js                        21.69 kB │ gzip:   7.08 kB
+2026-12-04T05:34:46.1042117Z dist/assets/index-DavgSUyY.js                        22.96 kB │ gzip:   7.49 kB
+2026-12-04T05:34:46.1043030Z dist/assets/index-D5EcwBVJ.js                        25.22 kB │ gzip:   8.67 kB
+2026-12-04T05:34:46.1043900Z dist/assets/index-BttPABqY.js                        25.88 kB │ gzip:   8.86 kB
+2026-12-04T05:34:46.1044765Z dist/assets/index-BBv-JMXk.js                        26.27 kB │ gzip:   8.26 kB
+2026-12-04T05:34:46.1045615Z dist/assets/index-CnnvLpXN.js                        31.90 kB │ gzip:  10.02 kB
+2026-12-04T05:34:46.1046479Z dist/assets/query-BnWVOjdi.js                        35.03 kB │ gzip:  10.33 kB
+2026-12-04T05:34:46.1047531Z dist/assets/index-Di68piPn.js                        35.42 kB │ gzip:  11.95 kB
+2026-12-04T05:34:46.1048386Z dist/assets/index-BEfJdxZA.js                        35.57 kB │ gzip:  12.48 kB
+2026-12-04T05:34:46.1049246Z dist/assets/index-YDJGk_lr.js                        41.62 kB │ gzip:  12.97 kB
+2026-12-04T05:34:46.1050097Z dist/assets/index-CHhAbMzD.js                        41.68 kB │ gzip:  13.49 kB
+2026-12-04T05:34:46.1050962Z dist/assets/index-ogTkrHdO.js                        43.87 kB │ gzip:  12.08 kB
+2026-12-04T05:34:46.1051816Z dist/assets/i18n-CadqNIP3.js                         47.13 kB │ gzip:  15.53 kB
+2026-12-04T05:34:46.1052676Z dist/assets/index-O_1H050Z.js                        47.13 kB │ gzip:  14.67 kB
+2026-12-04T05:34:46.1053537Z dist/assets/index-BZjVSqKH.js                        84.92 kB │ gzip:  24.02 kB
+2026-12-04T05:34:46.1054405Z dist/assets/schemas-C3CzbVoq.js                     114.74 kB │ gzip:  34.86 kB
+2026-12-04T05:34:46.1055269Z dist/assets/index-OM6ape4b.js                       132.84 kB │ gzip:  42.48 kB
+2026-12-04T05:34:46.1056149Z dist/assets/react-runtime-CBb3Hdxg.js               279.79 kB │ gzip:  90.28 kB
+2026-12-04T05:34:46.1057128Z dist/assets/charts-apfCELMP.js                      320.23 kB │ gzip:  96.79 kB
+2026-12-04T05:34:46.1058126Z dist/assets/mui-CyCaOuWI.js                         341.26 kB │ gzip: 104.23 kB
+2026-12-04T05:34:46.1059002Z dist/assets/contract-data-CrvdcsSW.js               428.37 kB │ gzip:  51.86 kB
+2026-12-04T05:34:46.1059916Z dist/assets/schema-validation-D0D3gv0C.js         1,519.72 kB │ gzip: 117.49 kB
+2026-12-04T05:34:46.1060457Z ✓ built in 10.93s
+2026-12-04T05:34:46.1060684Z
+2026-12-04T05:34:46.1061011Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-04T05:34:46.1061449Z - Using dynamic import() to code-split the application
+2026-12-04T05:34:46.1062170Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-04T05:34:46.1063075Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+2026-12-04T05:34:46.1063632Z VERIFY_STEP_FINISHED={"script":"build","exitCode":0,"seconds":20.944377544}
+2026-12-04T05:35:48.4879221Z
+2026-12-04T05:35:48.4879867Z > botsales-frontend@0.1.0 test:layout
+2026-12-04T05:35:48.4880639Z > node --test tests/layout-checker.test.mjs tests/ui-layout-binding-gates.test.mjs && node scripts/check-layout.mjs
+2026-12-04T05:35:48.4881082Z
+2026-12-04T05:35:48.4881842Z ✔ CSS label gap accepts the canonical direct pixel constructor and its exact owner/property (3347.707194ms)
+2026-12-04T05:35:48.4882568Z ✔ CSS label gap cannot be used as an unrelated spacing property (3085.800462ms)
+2026-12-04T05:35:48.4883170Z ✔ CSS label gap rejects a raw pixel constructor argument (2435.443185ms)
+2026-12-04T05:35:48.4883755Z ✔ CSS label gap cannot impersonate a role from another owner (2970.562975ms)
+2026-12-04T05:35:48.4884527Z ✔ accepts semantic bridge roles, the closed token-derived factor map, geometry, and reset values (2868.238584ms)
+2026-12-04T05:35:48.4885301Z ✔ rejects a CSS spacing role without a declared shared owner (3281.205531ms)
+2026-12-04T05:35:48.4886141Z ✔ rejects scale-conforming and off-scale literals in sx, responsive leaves, named and namespace MUI System props (3124.780253ms)
+2026-12-04T05:35:48.4887192Z ✔ follows local aliases and style callbacks; rejects theme spacing helpers and preset overrides (2988.317428ms)
+2026-12-04T05:35:48.4888080Z ✔ scans nested slotProps but does not confuse event handlers or geometric dimensions with spacing (3509.800195ms)
+2026-12-04T05:35:48.4888906Z ✔ keeps Panel geometry inspectable and rejects spacing hidden in its geometry prop (11646.133621ms)
+2026-12-04T05:35:48.4889693Z ✔ accepts only an exact CSS exception and reports stale or mismatched exception scope (6766.998927ms)
+2026-12-04T05:35:48.4890546Z ✔ rejects malformed TypeScript, malformed CSS, bad exception schema, and raw values in the bridge (8882.453764ms)
+2026-12-04T05:35:48.4891388Z ✔ rejects canonical pixel tokens used as MUI factors and an altered bridge factor table (5056.961006ms)
+2026-12-04T05:35:48.4892153Z ✔ report mode inventories migration debt without turning findings into PASS (2610.872338ms)
+2026-12-04T05:35:48.4892922Z ✔ canonical writes through casts and aliases fail outside style expressions (3406.234557ms)
+2026-12-04T05:35:48.4893631Z ✔ Object.assign cannot mutate canonical data but can copy to a fresh object (5844.951314ms)
+2026-12-04T05:35:48.4894306Z ✔ layout gate rejects raw spacing on const alias of MUI component (3138.280297ms)
+2026-12-04T05:35:48.4894974Z ✔ canonical mutation gate follows global mutator aliases and reflection (2705.825359ms)
+2026-12-04T05:35:48.4895617Z ✔ local mutator names do not acquire global mutation identity (3052.352082ms)
+2026-12-04T05:35:48.4896277Z ✔ destructured mutators and call/apply retain canonical mutation checks (3126.122838ms)
+2026-12-04T05:35:48.4897357Z ✔ global mutator call/apply can copy canonical values into fresh objects (3391.356339ms)
+2026-12-04T05:35:48.4898036Z ✔ mutable aliases with possible canonical destinations fail closed (2708.802635ms)
+2026-12-04T05:35:48.4899121Z ✔ opaque apply arguments fail closed while unrelated mutable data stays valid (5957.81861ms)
+2026-12-04T05:35:48.4899887Z ✔ canonical references inside containers and destructured aliases cannot be mutated (3286.540304ms)
+2026-12-04T05:35:48.4900621Z ✔ independent shallow copies of scalar canonical fields remain mutable (2691.538144ms)
+2026-12-04T05:35:48.4901350Z ✔ array references and nested destructuring preserve canonical write provenance (2480.54867ms)
+2026-12-04T05:35:48.4902111Z ✔ array destinations distinguish independent elements from canonical references (2239.279615ms)
+2026-12-04T05:35:48.4902891Z ✔ array destructuring, dynamic indices and spread cannot hide canonical references (2308.601118ms)
+2026-12-04T05:35:48.4903614Z ✔ dynamic indices and destructuring of independent arrays stay mutable (2287.536863ms)
+2026-12-04T05:35:48.4904312Z ✔ function parameters cannot hide canonical mutation across source files (2266.148848ms)
+2026-12-04T05:35:48.4905190Z ✔ read-only helpers and mutations of unrelated arguments remain valid (2216.654901ms)
+2026-12-04T05:35:48.4905880Z ✔ returned canonical references remain protected across helper boundaries (2480.332822ms)
+2026-12-04T05:35:48.4906783Z ✔ helper returns of fresh scalar copies do not retain canonical destination identity (2780.452899ms)
+2026-12-04T05:35:48.4907491Z ✔ destructured object parameters cannot mutate canonical arguments (2349.038494ms)
+2026-12-04T05:35:48.4908176Z ✔ destructured object parameters retain independent argument mutability (2295.324686ms)
+2026-12-04T05:35:48.4908902Z ✔ default parameter and binding initializers cannot hide canonical mutations (1828.054355ms)
+2026-12-04T05:35:48.4909563Z ✔ fresh default parameter and binding copies remain mutable (1853.940504ms)
+2026-12-04T05:35:48.4910174Z ✔ rest parameters retain canonical argument write provenance (1748.932555ms)
+2026-12-04T05:35:48.4910871Z ✔ rest parameters distinguish independent positions from canonical siblings (1682.152983ms)
+2026-12-04T05:35:48.4911621Z ✔ finite spread arguments preserve shifted positional and rest destinations (1729.860613ms)
+2026-12-04T05:35:48.4912332Z ✔ finite spread expansion keeps independent argument positions mutable (2051.140182ms)
+2026-12-04T05:35:48.4912991Z ✔ opaque spreads keep positional mutation destinations unknown (1711.510266ms)
+2026-12-04T05:35:48.4913656Z ✔ opaque spreads into read-only helpers do not invent mutation findings (1546.192527ms)
+2026-12-04T05:35:48.4914419Z ✔ array parameter patterns retain canonical positions including nested object arrays (1179.068256ms)
+2026-12-04T05:35:48.4915151Z ✔ array parameter patterns retain independent bound element mutability (2024.46168ms)
+2026-12-04T05:35:48.4915810Z ✔ layout gate rejects parameter shadow of canonical layout name (2133.403399ms)
+2026-12-04T05:35:48.4916392Z ✔ layout gate follows genuine renamed styled factory (2101.008108ms)
+2026-12-04T05:35:48.4918065Z ✔ layout gate accepts canonical namespace, element access and barrel alias (2952.100884ms)
+2026-12-04T05:35:48.4918757Z ✔ layout gate does not mistake local component named Stack for MUI (3159.948695ms)
+2026-12-04T05:35:48.4919354Z ✔ layout gate inspects renamed installed Emotion css tag (2682.12194ms)
+2026-12-04T05:35:48.4919979Z ✔ layout gate preserves genuine aliased Controller field forwarding (2840.347106ms)
+2026-12-04T05:35:48.4920651Z ✔ a same-named local Controller cannot exempt an unknown prop spread (2768.465385ms)
+2026-12-04T05:35:48.4921348Z ✔ genuine useForm registration survives property and destructured aliases (2590.757692ms)
+2026-12-04T05:35:48.4922010Z ✔ a function named register cannot exempt injected style props (3155.697445ms)
+2026-12-04T05:35:48.4922697Z ✔ a bridge callback parameter cannot impersonate its private factor binding (1797.326433ms)
+2026-12-04T05:35:48.4923406Z ✔ opaque namespace component selection remains a strict binding failure (1729.473284ms)
+2026-12-04T05:35:48.4924246Z ✔ opaque namespace factory cannot hide style arguments (1916.266124ms)
+2026-12-04T05:35:48.4924987Z ✔ MUI re-export cannot hide raw spacing behind a first-party barrel (1842.042107ms)
+2026-12-04T05:35:48.4925623Z ✔ destructuring assignments cannot hide canonical write targets (1791.438539ms)
+2026-12-04T05:35:48.4926292Z ✔ destructuring assignments can update independent copied destinations (1792.618856ms)
+2026-12-04T05:35:48.4927136Z ✔ object rest retains nested canonical references while copying the outer object (2095.634208ms)
+2026-12-04T05:35:48.4927862Z ✔ rest scalar copies and replacement of container references stay mutable (2100.179028ms)
+2026-12-04T05:35:48.4928607Z ✔ shallow object spread preserves canonical child references and last-writer order (1803.162767ms)
+2026-12-04T05:35:48.4929310Z ✔ shallow spread with a later independent override stays mutable (1761.468433ms)
+2026-12-04T05:35:48.4929972Z ✔ exported mutable aliases retain assignments from their declaring file (1518.517196ms)
+2026-12-04T05:35:48.4930682Z ✔ exported independent mutable data does not acquire canonical provenance (1729.898667ms)
+2026-12-04T05:35:48.4931422Z ✔ literal computed keys retain canonical container and parameter provenance (1467.816048ms)
+2026-12-04T05:35:48.4932109Z ✔ literal computed keys do not taint independent selected properties (1185.497066ms)
+2026-12-04T05:35:48.4932809Z ✔ Object.assign shallow copies retain canonical nested reference provenance (1214.721177ms)
+2026-12-04T05:35:48.4933533Z ✔ Object.assign later independent overrides and scalar copies stay mutable (1217.881865ms)
+2026-12-04T05:35:48.4934265Z ✔ union and dynamic property selections retain possible canonical destinations (1245.56249ms)
+2026-12-04T05:35:48.4935019Z ✔ finite union property selections exclude canonical siblings not in the key set (1226.84256ms)
+2026-12-04T05:35:48.4935777Z ✔ union selection over Object.assign output retains canonical child provenance (1226.06858ms)
+2026-12-04T05:35:48.4936589Z ✔ union selection over independent Object.assign output remains mutable (1183.784629ms)
+2026-12-04T05:35:48.4937349Z ✔ Reflect.set call/apply checks the target argument rather than the assigned value (3689.100168ms)
+2026-12-04T05:35:48.4938065Z ✔ aliased React createElement checks MUI and native style objects (1175.739846ms)
+2026-12-04T05:35:48.4938758Z ✔ GlobalStyles.styles is checked and local createElement names stay local (2451.332992ms)
+2026-12-04T05:35:48.4939459Z ✔ React JSX runtime factories cannot bypass MUI or native style checks (1253.457347ms)
+2026-12-04T05:35:48.4940171Z ✔ React cloneElement checks the cloned MUI element and preserves native props (4892.201433ms)
+2026-12-04T05:35:48.4940919Z ✔ Emotion css props and object factories are inspected with native CSS semantics (3660.484668ms)
+2026-12-04T05:35:48.4941681Z ✔ Inline style elements in JSX, React factories, DOM and the HTML entry fail closed (9877.747817ms)
+2026-12-04T05:35:48.4942421Z ✔ DOM CSSOM spacing writes use semantic roles and reject opaque style strings (2390.314488ms)
+2026-12-04T05:35:48.4943216Z ✔ HTML parsing and runtime stylesheet mutation cannot bypass the imported CSS boundary (2447.108307ms)
+2026-12-04T05:35:48.4944054Z ✔ spacing shorthand values and responsive breakpoints preserve token and unit provenance (12228.420562ms)
+2026-12-04T05:35:48.4944815Z ✔ function return producers cannot hide canonical children behind spreads (1255.713244ms)
+2026-12-04T05:35:48.4945490Z ✔ producer spreads keep later independent child overrides writable (1215.638023ms)
+2026-12-04T05:35:48.4945908Z ℹ tests 86
+2026-12-04T05:35:48.4946115Z ℹ suites 0
+2026-12-04T05:35:48.4946314Z ℹ pass 86
+2026-12-04T05:35:48.4946604Z ℹ fail 0
+2026-12-04T05:35:48.4946814Z ℹ cancelled 0
+2026-12-04T05:35:48.4947028Z ℹ skipped 0
+2026-12-04T05:35:48.4947229Z ℹ todo 0
+2026-12-04T05:35:48.4947477Z ℹ duration_ms 183225.136087
+2026-12-04T05:35:48.4947890Z layout-check PASS: 133 source files, 0 finding(s), 1 exception(s) used
+2026-12-04T05:35:48.4948456Z VERIFY_STEP_FINISHED={"script":"test:layout","exitCode":0,"seconds":189.803648651}
+2026-12-04T05:36:05.1766874Z
+2026-12-04T05:36:05.1767848Z > botsales-frontend@0.1.0 test:ui-composition
+2026-12-04T05:36:05.1768679Z > node --test tests/ui-composition-checker.test.mjs tests/ui-composition-ancestry.test.mjs tests/ui-shared-api-contract.test.mjs && node scripts/check-ui-composition.mjs
+2026-12-04T05:36:05.1769023Z
+2026-12-04T05:36:05.1769495Z ✔ rejects a sibling gap on the first rendered block of an untitled Panel (2253.236775ms)
+2026-12-04T05:36:05.1769891Z ✔ requires explicit alignment for peer panel columns or panel flows (1336.303571ms)
+2026-12-04T05:36:05.1770250Z ✔ rejects duplicate spacing after a Toolbar in the same Panel (1092.972793ms)
+2026-12-04T05:36:05.1770589Z ✔ allows one owner after Toolbar and independent surface insets (806.354954ms)
+2026-12-04T05:36:05.1770966Z ✔ gives a titled header and a Pager sole ownership of their content boundaries (1352.961968ms)
+2026-12-04T05:36:05.1771358Z ✔ an ErrorNotice that can render null cannot hide a duplicate header inset (999.174425ms)
+2026-12-04T05:36:05.1771823Z ✔ P10/P15 catch alias and neutral-wrapper duplicate insets through fragments and conditionals (1029.954634ms)
+2026-12-04T05:36:05.1772292Z ✔ P20 resolves shared composition identities through a barrel and const component aliases (1219.775079ms)
+2026-12-04T05:36:05.1772729Z ✔ P11/P13 catch static element access roles on every MUI surface, including Paper (1103.525966ms)
+2026-12-04T05:36:05.1773119Z ✔ P12 checks React createElement and JSX-runtime element factories (1308.743021ms)
+2026-12-04T05:36:05.1773543Z ✔ P14 resolves bodyMode literal aliases and fails closed when ownership is unknown (3397.277113ms)
+2026-12-04T05:36:05.1774029Z ✔ checks Panel ancestry when React elements are created natively (748.937436ms)
+2026-12-04T05:36:05.1774402Z ✔ keeps independent nested surfaces and portaled dialogs as separate owners (1754.311069ms)
+2026-12-04T05:36:05.1774816Z ✔ accepts finite bodyMode branches and every mode in the public component contracts (2523.680333ms)
+2026-12-04T05:36:05.1775229Z ✔ stops inherited gap ownership at Panels and independent bordered surfaces (1865.278764ms)
+2026-12-04T05:36:05.1775668Z ✔ tracks gaps through fragments, conditions and ready QueryState, but not inside DOM wrappers (660.399662ms)
+2026-12-04T05:36:05.1776102Z ✔ applies the same finite modes and wrapper boundaries to native React factories (1757.170893ms)
+2026-12-04T05:36:05.1776621Z ✔ recognizes native outlined Paper and nested Box surface inset boundaries (1717.30357ms)
+2026-12-04T05:36:05.1777078Z ✔ fails closed when an unresolved custom wrapper obscures a semantic gap owner (871.066642ms)
+2026-12-04T05:36:05.1777520Z ✔ rejects unsupported placement and rhythm values while accepting finite aliases and branches (1510.513354ms)
+2026-12-04T05:36:05.1777920Z ✔ rejects unsupported finite values through React element factories (1719.605207ms)
+2026-12-04T05:36:05.1778256Z ✔ Stats exposes only its standalone or nested end boundary (22.32425ms)
+2026-12-04T05:36:05.1778669Z ✔ accepts semantic composition, closed geometry and business-specific MUI primitives (9.861172ms)
+2026-12-04T05:36:05.1779042Z ✔ rejects rebuilding each shared spacing owner at a consumer (10.742209ms)
+2026-12-04T05:36:05.1779410Z ✔ follows aliases, local style variables, object spreads and namespace imports (1.249179ms)
+2026-12-04T05:36:05.1779784Z ✔ rejects direct and spread spacing overrides on semantic components (10.930927ms)
+2026-12-04T05:36:05.1780105Z ✔ rejects spacing or opaque spreads hidden in geometry (0.511992ms)
+2026-12-04T05:36:05.1780465Z ✔ allows the canonical owner implementation and fails closed on malformed source (5.223794ms)
+2026-12-04T05:36:05.1780826Z ✔ rejects duplicated parent boundary and duplicated Panel inset (8.65544ms)
+2026-12-04T05:36:05.1781159Z ✔ checks default MUI imports and fails closed for opaque geometry (0.897782ms)
+2026-12-04T05:36:05.1781527Z ✔ distinguishes content grids from flex flows when reporting the shared owner (0.676414ms)
+2026-12-04T05:36:05.1781928Z ✔ rejects page spacing for paired fields and peer Panels without a section gap owner (8.381661ms)
+2026-12-04T05:36:05.1782593Z ✔ related sibling gaps belong to ActionGroup comfortable density, not consumer Stack styles (0.832622ms)
+2026-12-04T05:36:05.1782996Z ✔ density profiles are finite and new spacing paths retain the shared owner (3.69625ms)
+2026-12-04T05:36:05.1783420Z ✔ Amount consumers declare wrapping outside DataTable columns and keep table money unbroken (281.842637ms)
+2026-12-04T05:36:05.1783852Z ✔ the shared catalog covers every public React component and supporting Column type (168.799936ms)
+2026-12-04T05:36:05.1784256Z ✔ SPC-067 covers discovered public Shared APIs without a fixed export count (1.204631ms)
+2026-12-04T05:36:05.1784603Z ✔ every public React API has a direct rendered contract test (2.141303ms)
+2026-12-04T05:36:05.1784972Z ✔ catalog declaration lines and stated JSX counts match resolved source symbols (419.044961ms)
+2026-12-04T05:36:05.1785443Z ✔ every shared React export has a resolved production consumer or an explicit zero-use lifecycle decision (437.222404ms)
+2026-12-04T05:36:05.1785946Z ✔ required UI evidence and regression gates remain wired to root verify and the active parent workflow (4.364737ms)
+2026-12-04T05:36:05.1786345Z ✔ composition prop allowlists match the TypeScript owners exactly (6.383559ms)
+2026-12-04T05:36:05.1787114Z ✔ QueryState uses only the approved inline and section pending profiles (4.921766ms)
+2026-12-04T05:36:05.1787582Z ✔ QueryState consumers reserve section loading for primary content and keep every other state inline by default (321.157211ms)
+2026-12-04T05:36:05.1788033Z ✔ body modes, placement roles and geometry keys match the TypeScript contracts (9.526305ms)
+2026-12-04T05:36:05.1788408Z ✔ Panel geometry and DataTable columns remain closed public contracts (17.975807ms)
+2026-12-04T05:36:05.1788807Z ✔ shared component and composition props expose no arbitrary layout/style escape hatch (1.704429ms)
+2026-12-04T05:36:05.1789247Z ✔ layout role types, runtime values, consumers and ownership documentation stay closed (11715.725799ms)
+2026-12-04T05:36:05.1789522Z ℹ tests 48
+2026-12-04T05:36:05.1789653Z ℹ suites 0
+2026-12-04T05:36:05.1789773Z ℹ pass 48
+2026-12-04T05:36:05.1789896Z ℹ fail 0
+2026-12-04T05:36:05.1790016Z ℹ cancelled 0
+2026-12-04T05:36:05.1790142Z ℹ skipped 0
+2026-12-04T05:36:05.1790261Z ℹ todo 0
+2026-12-04T05:36:05.1790408Z ℹ duration_ms 32401.973869
+2026-12-04T05:36:05.1790605Z ui-composition PASS: 131 source files, 0 finding(s)
+2026-12-04T05:36:05.1790732Z
+2026-12-04T05:36:05.1790925Z VERIFY_STEP_FINISHED={"script":"test:ui-composition","exitCode":0,"seconds":184.52304918299998}
+2026-12-04T05:36:05.1791193Z VERIFY_STEP_STARTED=test:evidence
+2026-12-04T05:36:05.3979622Z
+2026-12-04T05:36:05.3980251Z > botsales-frontend@0.1.0 test:evidence
+2026-12-04T05:36:05.3980880Z > node --test tests/ui-evidence-validator.test.mjs && node scripts/validate-ui-evidence.mjs evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json
+2026-12-04T05:36:05.3981290Z
+2026-12-04T05:36:05.3981779Z ✔ accepts current fingerprints, honest open coverage, and explained N/A (2.992873ms)
+2026-12-04T05:36:05.3982121Z ✔ rejects a stale source fingerprint (0.677712ms)
+2026-12-04T05:36:05.3982349Z ✔ rejects a stale command log (0.652214ms)
+2026-12-04T05:36:05.3982634Z ✔ rejects missing, absolute, and escaping source paths (0.539223ms)
+2026-12-04T05:36:05.3983015Z ✔ rejects unrun, missing, duplicate, and nonzero command results marked PASS (0.635058ms)
+2026-12-04T05:36:05.3983374Z ✔ rejects PASS when expected and observed results differ (0.508597ms)
+2026-12-04T05:36:05.3983680Z ✔ rejects inconsistent coverage and N/A without a reason (0.461055ms)
+2026-12-04T05:36:05.3984136Z ✔ rejects a baseline falsely dated after implementation started and detects changed baseline artifacts (0.758474ms)
+2026-12-04T05:36:05.3984561Z ✔ COMPLETE cannot contain open coverage or failed commands (0.67038ms)
+2026-12-04T05:36:05.3984982Z ✔ S19 must explicitly reconcile files, APIs, routes, rendered routes, slots, and states (0.720356ms)
+2026-12-04T05:36:05.3985824Z ✔ rejects malformed top-level evidence instead of treating missing fields as success (0.393253ms)
+2026-12-04T05:36:05.3986115Z ℹ tests 11
+2026-12-04T05:36:05.3986244Z ℹ suites 0
+2026-12-04T05:36:05.3986389Z ℹ pass 11
+2026-12-04T05:36:05.3986657Z ℹ fail 0
+2026-12-04T05:36:05.3986792Z ℹ cancelled 0
+2026-12-04T05:36:05.3986936Z ℹ skipped 0
+2026-12-04T05:36:05.3987066Z ℹ todo 0
+2026-12-04T05:36:05.3987220Z ℹ duration_ms 53.709256
+2026-12-04T05:36:05.3987560Z ui-evidence PASS: S17; 275 command/log record(s), 178 coverage row(s), 458 current fingerprint(s); status=IN_PROGRESS
+2026-12-04T05:36:05.3988002Z VERIFY_STEP_FINISHED={"script":"test:evidence","exitCode":0,"seconds":0.22114071700000204}
