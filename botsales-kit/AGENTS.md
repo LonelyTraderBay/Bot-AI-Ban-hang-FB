@@ -1,13 +1,22 @@
-# BotSales AI project kit
+# BotSales AI kit
 
-This file governs this kit folder only; do not assume it is automatically loaded for the whole target repo. Respect target root instructions and Universal AI_RULES.md unchanged. Read START_HERE.md, AI_RULES_PROJECT.md and IMPLEMENTATION_PLAN.md before code. Runtime policy is docs/27_RUNTIME_POLICY.md, separate from coding rules.
+## Scope
 
-Canonical contracts: contracts/*.json (except generated operation-index). Active frontend tasks/ledger: execution/frontend-plan.json and execution/frontend-progress.json. IMPLEMENTATION_PLAN.md is generated from those and execution/FRONTEND_PLAN_GUIDE.md. Original execution/plan.json, progress.json and tasks/T*.md remain read-only full-product references; --full-product reads them. Never modify generated reports/DTO/YAML to override source. prototype/ is a UI review artifact, not production architecture. Mock acceptance requires the actual React application and tests; it does not verify backend/provider integration. Keep one writer for shared contracts/router/tokens/lockfiles/CI/ledger. Do not touch reference historical ZIP unless comparing migration sources.
+These rules apply only inside the kit. Follow the [host repository rules](../AGENTS.md) and apply [Universal AI_RULES.md](AI_RULES.md) unchanged. Before coding, read [START_HERE.md](START_HERE.md), [AI_RULES_PROJECT.md](AI_RULES_PROJECT.md) and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). [Runtime policy](docs/27_RUNTIME_POLICY.md) governs product behavior separately.
 
-Approved visual policy: `design/decision.json` (ADR-VIS-021, Graphite Gold dark-only). Exact colors come only from `design/tokens.json`; never reopen palette choice or introduce a second app theme. Paths are kit-relative. See `release.json` and `UPGRADE.md` before adopting a newer kit into an active repository.
+## Sources and outputs
 
-For this checkout, the 2026-10-04 autonomous frontend delivery policy is in `../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md` and the UI follow-up plan. Implement, verify and prepare handoff without intermediate owner, manual-device or hosted-CI prerequisites. User acceptance occurs once at final delivery. Keep real test failures and unobserved evidence visible; do not fabricate acceptance or alter the full-product references.
+- Use `contracts/*.json` as canonical inputs except generated `operation-index.json`. Regenerate DTOs, YAML and reports from source.
+- Keep Graphite Gold dark-only under [ADR-VIS-021](design/decision.json). Take exact colors only from [tokens](design/tokens.json). Never reopen palette selection or add another theme.
+- Use the [frontend plan](execution/frontend-plan.json) and [ledger](execution/frontend-progress.json). Run `node scripts/progress.mjs` here with `validate`, `status` or `next`. Use `report` to regenerate `IMPLEMENTATION_PLAN.md` and task sheets from these sources and the [guide](execution/FRONTEND_PLAN_GUIDE.md).
+- Keep full-product `execution/plan.json`, `execution/progress.json`, `execution/tasks/T*.md` and `execution/PROGRESS.*` read-only. Use `--full-product` only for `validate`, `status` or `next`.
 
-For every frontend UI change, use the sole [UI workflow](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), v1.29 SPC-001–075, and [shared catalog CURRENT/TARGET](../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md). The [plan §16](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan) owns priorities, dependencies and current status; the [historical specification audit](../BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-unified-20261006/REPORT.md) and [current rollout evidence](../BotSalesAI_Frontend/evidence/REPORT.md) own measured results/limits. Do not copy a parallel UI checklist here. The pre-source review is recorded in [§16.17](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#preimplementation-review-20261007); scoped completion and open work are recorded only in §16.6. `npm run verify` includes layout-binding, shared API consumer, composition, and evidence-provenance checks; these local gates do not certify whole-app acceptance, hosted CI, or branch protection.
+## Frontend impact in this repository
 
-The user has closed the policy review and instructed continued source rollout through completion. Resume from the current S-step in §16.6 and proceed by dependency; preserve dirty changes and keep evidence current. S03–S08 remain closed only to their scoped evidence. Do not create a parallel tracker or make broad conformance claims from scoped tooling checks.
+Follow the [frontend rules](../BotSalesAI_Frontend/AGENTS.md) and [scope](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md). For UI changes, use the [UI standard](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), [catalog](../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md), [§16 dependencies](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan), [§16.6 status](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) and [current evidence](../BotSalesAI_Frontend/evidence/REPORT.md). The [audit](../BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-unified-20261006/REPORT.md) and [preimplementation review](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#preimplementation-review-20261007) are historical.
+
+Use `prototype/` only for UI review. Mock acceptance requires the React app and tests. It cannot verify backend or provider integration.
+
+## Packaging
+
+Before upgrading, read [release.json](release.json) and [UPGRADE.md](UPGRADE.md) for adoption and validation. Run `node scripts/validate-kit.mjs` only on a separate copy because it rewrites evidence. Leave the historical ZIP untouched except for migration comparisons.
