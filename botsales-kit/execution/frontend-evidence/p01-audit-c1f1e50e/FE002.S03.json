@@ -1,0 +1,54 @@
+{
+  "taskId": "FE002",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T13:19:53.6926219Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE002.S03.json",
+    "sha256": "8d65efe2111813d8c3a07722634111952413de1bfda4802830c95f8b7b9802a2"
+  },
+  "changedSources": [
+    "package-lock.json",
+    "apps/web/package.json"
+  ],
+  "expected": "Install thành công, manifest/lock khớp; không lockfile tự viết hoặc stub thư viện. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "npm install thành công với manifest và tệp khóa đã cập nhật. Mã băm của hai tệp khớp cây đầu vào sau khi cài. npm ls --all hoàn tất với mã 0.",
+  "command": "npm.cmd --script-shell=powershell.exe install",
+  "commandId": "install",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Kiểm tại BotSalesAI_Frontend. Số kiểm tra và số lỗi tính theo lệnh chính. Xem verification.json cho kết quả bổ sung và giới hạn.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "scopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+  "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+  "evidenceSections": [
+    "staticReview.checks.FE002.S03",
+    "local.commands.install",
+    "local.kept",
+    "supplemental.ls-fe"
+  ],
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    }
+  ],
+  "sourceSnapshotSha256": "7c750a10930ce3f1a12bb1c8d50755dab10955deed2c173c2e005e57925215c2"
+}

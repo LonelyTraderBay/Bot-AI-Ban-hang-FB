@@ -4,6 +4,8 @@ Repository tổng hợp cho đặc tả sản phẩm, Frontend React/TypeScript 
 
 ## Tìm tài liệu và kế hoạch
 
+- [Làm việc với Codex](docs/QUY_TRINH_CODEX.md) hướng dẫn chọn đúng workspace, xác định phạm vi và kiểm tra trước khi bàn giao.
+- [Kế hoạch tối ưu CI](docs/superpowers/plans/2026-12-26-toi-uu-ci.md) xếp thứ tự thử nghiệm và nêu cách đo hiệu quả trên GitHub Actions.
 - [Danh mục tài liệu và trạng thái kiểm chứng](docs/DANH_MUC_TAI_LIEU.md) dẫn đến nguồn chuẩn, báo cáo sinh và các mốc lịch sử.
 - [Kế hoạch Frontend sinh từ tracker](botsales-kit/IMPLEMENTATION_PLAN.md) và [kế hoạch cải tiến UI](BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) theo dõi hai phạm vi FE và UI riêng.
 - [Kế hoạch Backend](BotSalesAI_Backend/BACKEND_PLAN.md#bảng-theo-dõi) ghi tiến độ theo mã BE, kiểm local và điều kiện staging.

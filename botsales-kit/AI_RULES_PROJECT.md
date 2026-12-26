@@ -1,8 +1,8 @@
 # BotSales AI — policy frontend với mock API
 
-Scope hiện hành theo yêu cầu người dùng 30/09/2026: apps/web, frontend tests/config/tooling và mock API tổng hợp đủ nghiệm thu frontend. Áp dụng root AGENTS.md/AI_RULES.md Universal3.1 nguyên bản. Backend/worker/provider/staging trong docs kit chỉ là đặc tả tham chiếu trong repo này.
+Phạm vi FE theo yêu cầu ngày 30/09/2026 gồm `apps/web`, kiểm thử, cấu hình, công cụ Frontend và mock API tổng hợp. Áp dụng [AGENTS cấp repo](../AGENTS.md) và hướng dẫn của [Kit](AGENTS.md), [Frontend](../BotSalesAI_Frontend/AGENTS.md). Giữ nguyên Universal 3.1 ở [Kit](AI_RULES.md) và [Frontend](../BotSalesAI_Frontend/AI_RULES.md). Backend có [kế hoạch riêng](../BotSalesAI_Backend/BACKEND_PLAN.md).
 
-Đọc START_HERE.md, IMPLEMENTATION_PLAN.md, execution/SESSION_HANDOFF.md và nguồn task. Task chuẩn: execution/frontend-plan.json; ledger: frontend-progress.json; dùng FE001–FE028. Không nhận T001–T084 hoặc thay execution/progress.json toàn sản phẩm. Kế hoạch/phiếu là đầu ra sinh, không sửa tay.
+Đọc [START_HERE](START_HERE.md), [kế hoạch sinh](IMPLEMENTATION_PLAN.md) và nguồn task. [SESSION_HANDOFF](execution/SESSION_HANDOFF.md) là bản lưu tháng 10/2026. Dùng `execution/frontend-plan.json` và `execution/frontend-progress.json` cho FE001–FE028. Không nhận T001–T084 hoặc thay `execution/progress.json` toàn sản phẩm. Không sửa tay kế hoạch và phiếu sinh tự động.
 
 Quy tắc quyết định chung theo original `AI_RULES.md`; AI tự tìm dữ kiện trong repo và chỉ hỏi quyết định chưa thể xác minh. Với UI Frontend, áp dụng [workflow duy nhất](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), v1.29 SPC-001–075; không tạo quy trình/checklist cạnh tranh trong kit. Không được skip required `npm run verify`, che stale/failing evidence hoặc đánh dấu task hoàn thành thiếu coverage.
 

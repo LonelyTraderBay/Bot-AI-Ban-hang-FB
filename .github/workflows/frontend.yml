@@ -40,6 +40,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - run: npm run verify
 
+  # Chuẩn bị bản dựng cho trình duyệt song song với verify. Hai job đều phải đạt.
   build-artifacts:
     name: build (browser artifacts)
     runs-on: ubuntu-latest
@@ -83,6 +84,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # Các phần E2E có thể cài trình duyệt sớm. Trước khi tải bản dựng, wait-for-build kiểm tra đúng lần chạy và lần thử.
   e2e:
     name: e2e (${{ matrix.browser }} ${{ matrix.shard_id }})
     runs-on: ubuntu-latest
@@ -249,6 +251,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # Một job chạy cả hai trình duyệt. Mỗi trình duyệt giữ ba ca tuần tự trên một worker.
   built-demo:
     name: built demo (both engines)
     needs: build-artifacts
@@ -336,6 +339,7 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: node .github/scripts/require-success.mjs chromium
 
+  # Đối chiếu lại từng job và kết quả tổng hợp với danh sách của cùng lần thử trên GitHub.
   success-gate:
     name: gate frontend (success only)
     needs: [verify, build-artifacts, e2e, built-demo, chromium-gate]

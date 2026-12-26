@@ -50,7 +50,7 @@ npm run dev
 
 Địa chỉ phát triển được cấu hình là `http://127.0.0.1:5173`. Đừng mở `apps/web/index.html` bằng cách nhấp đúp hoặc VS Code Live Server: đây là ứng dụng Vite cần tiến trình phát triển.
 
-Repo hiện có `package-lock.json`; `npm ci` cài đúng lockfile. Không chạy `npm audit fix --force`, bỏ strict hoặc tắt test để ép build xanh.
+[STACK_LOCK](STACK_LOCK.md) ghi mốc tháng 10/2026. Xem phiên bản khai báo trong [package.json](package.json) và phiên bản mà `npm ci` cài theo [package-lock.json](package-lock.json). Không chạy `npm audit fix --force`, bỏ strict hoặc tắt test để ép build xanh.
 
 Trên Windows có `START_WINDOWS.cmd` hỗ trợ cùng quy trình và dừng khi gặp lỗi. Cấu hình VS Code tại `.vscode/tasks.json`; có thể dùng **Terminal → Run Task**. Playwright Chromium/Firefox và Chrome cài máy đã có bằng chứng tự động; riêng `START_WINDOWS.cmd` và thao tác trình duyệt thủ công chưa được kiểm tra.
 
@@ -65,7 +65,9 @@ Trên Windows có `START_WINDOWS.cmd` hỗ trợ cùng quy trình và dừng khi
 | `npm run build` | Build không chứa nhánh MSW của demo; cần backend phù hợp để dùng nghiệp vụ. |
 | `npm run doctor` | Kiểm Node, dependencies, worker file và lockfile. |
 | `npm run verify` | Generator, nguồn, boundaries, lint, typecheck, mock-domain, Vitest, build và strict layout/visual-token/composition gates. |
-| `npm run test:e2e` | Chạy các ca Playwright đã viết; cần Chromium (`npx playwright install chromium firefox`). |
+| `npm run test:e2e` | [Lệnh chạy](scripts/run-e2e.mjs) thực hiện setup, build, build demo rồi chạy [Playwright](playwright.config.ts). Dự án `chromium` dùng Google Chrome qua kênh `chrome`, dự án `firefox` dùng Firefox của Playwright. |
+
+Nếu thiếu cả hai trình duyệt, chạy `npx playwright install chrome firefox`. Nếu đã có Google Chrome, chỉ cần `npx playwright install firefox`. Bộ kiểm hồi quy bản demo đã dựng chạy riêng theo [cấu hình built-demo](playwright.built-demo.config.ts).
 
 `npm run setup` sinh lại hợp đồng/màu và tạo `mockServiceWorker.js` từ MSW đã cài, không tự viết bản worker giả. Nó chỉ copy `.env.example` thành `.env.local` khi chưa có file đích.
 
@@ -118,8 +120,10 @@ Backend phải đáp ứng `../botsales-kit/contracts/openapi.json`. Đăng nh�
 
 Quyền trên UI chỉ phục vụ trải nghiệm. Backend phải xác thực tenant, đối tượng, trường, phiên bản và chính sách ở từng request. Gói này không có server, cơ sở dữ liệu, worker 24/7 hoặc xác nhận an toàn tiền/kho thật.
 
-## 7. Tiếp tục với AI trong VS Code
+## 7. Tiếp tục với Codex trong VS Code
 
-Đọc `AGENTS.md`, original `AI_RULES.md`, `docs/PROJECT_CONTEXT.md` và `evidence/REPORT.md`; mọi UI đi qua [workflow duy nhất](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow). [CONTINUE_FRONTEND](docs/CONTINUE_FRONTEND.md) chỉ dẫn việc hiện hành và nguồn evidence, không một pipeline song song. Không sửa canonical schema/đổi stack hoặc bỏ kiểm tra để xử lý lỗi dependency.
+Trong repo BotSales AI, xem [quy trình Codex](../docs/QUY_TRINH_CODEX.md) và đọc [AGENTS cấp repo](../AGENTS.md). Tại Frontend, đọc [AGENTS](AGENTS.md), [AI_RULES nguyên bản](AI_RULES.md) và [phạm vi](docs/FRONTEND_SCOPE.md).
+
+Chạy `node ../botsales-kit/scripts/progress.mjs status` từ `BotSalesAI_Frontend/` để xem tiến độ FE. Với UI, xem [§16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status), [bằng chứng](evidence/REPORT.md) và áp dụng [quy trình UI duy nhất](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow). [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) và [CONTINUE_FRONTEND](docs/CONTINUE_FRONTEND.md) là bản lưu tháng 10/2026. Không đổi schema chuẩn, đổi stack hay bỏ kiểm tra để xử lý lỗi phụ thuộc.
 
 **HISTORICAL_SNAPSHOT — tracker full-product của gói ban đầu:** 84 việc/420 bước, 0%. Nó theo dõi toàn sản phẩm, không phải số file frontend đã sinh. Bằng chứng ở `evidence/` của repo này không được dùng để tự đánh dấu xong backend/staging/production.

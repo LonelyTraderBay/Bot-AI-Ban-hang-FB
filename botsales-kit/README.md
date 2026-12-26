@@ -1,8 +1,8 @@
 # BotSales AI — bộ tài liệu Kit 2.1.1
 
-Bắt đầu bằng **START_HERE.md**, sau đó **IMPLEMENTATION_PLAN.md**. Không chạy code production từ prototype.
+Bắt đầu bằng [START_HERE](START_HERE.md), [quy tắc dự án](AI_RULES_PROJECT.md) và [kế hoạch Frontend](IMPLEMENTATION_PLAN.md). Khi dùng Codex trong repo BotSales AI, xem [quy trình cấp repo](../docs/QUY_TRINH_CODEX.md). Không chạy code production từ prototype.
 
-**Phạm vi tracker FE theo quyết định 04/10/2026 là Frontend React/TypeScript và API mock tổng hợp.** Đọc [scope/tự thực hiện](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md), [kế hoạch UI + kiến trúc](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md) và [tiếp tục](../BotSalesAI_Frontend/docs/CONTINUE_FRONTEND.md). AI làm code/checks/evidence/handoff trước, người dùng nghiệm thu cuối. Backend trong repo có [workspace và kế hoạch BE riêng](../BotSalesAI_Backend/BACKEND_PLAN.md). Tracker toàn sản phẩm trong Kit là hồ sơ truy vết chỉ đọc. Hosted CI/manual/owner không là prerequisite để chuẩn bị bàn giao local; bằng chứng chưa có giữ NOT_RUN, không giả PASS.
+**Phạm vi tracker FE theo quyết định 04/10/2026 là Frontend React/TypeScript và API mock tổng hợp.** Đọc [scope/tự thực hiện](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md), [kế hoạch UI + kiến trúc](../BotSalesAI_Frontend/docs/FRONTEND_UI_IMPROVEMENT_PLAN.md) và [bản lưu bàn giao tháng 10/2026](../BotSalesAI_Frontend/docs/CONTINUE_FRONTEND.md). AI làm code/checks/evidence/handoff trước, người dùng nghiệm thu cuối. Backend trong repo có [workspace và kế hoạch BE riêng](../BotSalesAI_Backend/BACKEND_PLAN.md). Tracker toàn sản phẩm trong Kit là hồ sơ truy vết chỉ đọc. Hosted CI/manual/owner không là prerequisite để chuẩn bị bàn giao local; bằng chứng chưa có giữ NOT_RUN, không giả PASS.
 
 Mốc phát hành Kit 2.1.1 ghi 64 yêu cầu A–H, 54 route đặc tả và kế hoạch tham chiếu 84 task/420 checkpoint. Hợp đồng trong repo hiện có 67 route theo [route manifest](contracts/route-manifest.json) và 64 tính năng theo [catalog](contracts/feature-catalog.json). Ngày quyết định/phạm vi tại docs/00. AI_RULES.md Universal 3.1 giữ nguyên; bản riêng ở AI_RULES_PROJECT.md.
 
