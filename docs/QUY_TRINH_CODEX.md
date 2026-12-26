@@ -12,17 +12,18 @@ Hai bản Universal `AI_RULES.md` nằm ở [Frontend](../BotSalesAI_Frontend/AI
 
 ## Trước khi sửa hoặc giao triển khai
 
-1. Kiểm quyền và công cụ thực sự gọi được trong phiên. Xác định checkout, commit và thay đổi cần giữ bằng các lệnh sau.
+1. Kiểm quyền và công cụ thực sự gọi được trong phiên. Chọn worktree của PR khi xử lý PR và checkout `main` khi yêu cầu áp dụng cho `main`. Tại checkout đã chọn, xác nhận thư mục gốc, nhánh, commit và các thay đổi cần giữ.
 
    ```sh
    git rev-parse --show-toplevel
+   git branch --show-current
    git rev-parse HEAD
    git status --short --branch --untracked-files=all
    git diff --cached
    git diff
    ```
 
-2. Mọi lệnh Graphify MCP dùng `project_path` là đường dẫn tuyệt đối từ lệnh đầu. Gọi `graph_stats`, so commit của chỉ mục với `HEAD` nếu có. Kiểm lại khi đổi worktree.
+2. Mọi lệnh Graphify MCP dùng `project_path` là đường dẫn tuyệt đối từ `git rev-parse --show-toplevel` của checkout đã chọn. Dùng `graph_stats` để đối chiếu commit của chỉ mục với `HEAD` tại cùng worktree. Khi đổi worktree, kiểm lại thư mục gốc, nhánh, `HEAD`, trạng thái Git và `graph_stats`. Nếu chỉ mục lệch `HEAD`, xác nhận lại đúng đích và kiểm `graph_stats` sau khi cập nhật trong phạm vi được phép.
 3. Dùng `get_node` hoặc `query_graph` tìm tệp hay symbol, `get_neighbors` xem phụ thuộc, `affected` lần ngược nơi gọi. Tăng độ sâu khi cần. Đối chiếu mã, hợp đồng, test và workflow với Git và `rg`, kể cả phần thay đổi từ khi lập chỉ mục, đã stage, chưa stage và tệp chưa được theo dõi. Kiểm lại quan hệ suy đoán, kết quả bị cắt hoặc thiếu dữ liệu. Chỉ mục chỉ chứa mã có thể bỏ sót Markdown.
 4. Dùng Karpathy (`karpathy-guidelines`) nêu yêu cầu hoặc nguyên nhân đã xác minh, giả định, tệp, luồng ảnh hưởng và tiêu chí đo được. Dùng Ponytail (`full`) sửa nguyên nhân, ưu tiên mã dự án, thư viện chuẩn, tính năng nền tảng rồi thư viện đã cài. Giải thích phần bổ sung, giữ kiểm tra dữ liệu, xử lý lỗi và khả năng truy cập.
 
@@ -37,7 +38,8 @@ Chỉ trưởng phiên phân việc. Mỗi lúc chỉ một người hoặc agen
 
 ## Đọc kết quả trên máy
 
-- Chạy Git, tìm kiếm, lint và test bình thường. RTK tự lọc đầu ra được hỗ trợ khi đã bật. Dùng `rtk bypass` cho lệnh đọc an toàn khi cần diff gốc, dữ liệu cho máy đọc hoặc lỗi đầy đủ.
+- Chạy Git, tìm kiếm, đọc mã và test bằng lệnh thông thường. RTK lọc đầu ra được hỗ trợ khi bật. Khi chạy riêng lint hoặc gate, dùng lệnh chính thức của workspace hoặc repo. Giữ `npm run lint` và `npm run-script lint` trong danh sách loại trừ RTK của người dùng. Dùng `rtk bypass` khi cần diff gốc, dữ liệu cho máy đọc hoặc lỗi đầy đủ.
+- Trong PowerShell mới, chạy `node --version`, `npm --version`, `npx --version` và `python --version`. Đối chiếu `.node-version` và các trường `engines`, `packageManager` trong `package.json` của workspace. Frontend hỗ trợ Node 24, Backend ghim Node 24.22.3 và cả hai ghim npm 11.17.0. Kiểm tra Python trong phiên Codex đang sử dụng công cụ. Nếu lệnh `python` trỏ tới lối tắt Microsoft Store, dùng Python do uv quản lý. GitHub Actions lấy phiên bản và lệnh kiểm tra từ workflow của commit cần xác minh.
 - Với log lớn hoặc nhiều tệp, dùng trực tiếp Context Mode. `ctx_execute` lọc dữ kiện, `ctx_batch` gom lượt đọc độc lập. Để tra nhiều lần, dùng `ctx_index` một lần rồi `ctx_search`. Khi cần, dùng `ctx_resume` sau khi rút gọn ngữ cảnh và kiểm lại nguồn đã đổi. Không lồng RTK, không lập chỉ mục bí mật hoặc vượt quyền.
 - `ctx-doctor` chẩn đoán lỗi, `ctx-stats` báo số liệu sử dụng. `ctx-upgrade` nâng cấp công cụ. `ctx_purge` xóa dữ liệu đã lập chỉ mục. Chỉ nâng cấp hoặc xóa khi người dùng yêu cầu rõ.
 
