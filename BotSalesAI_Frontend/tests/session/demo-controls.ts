@@ -1,6 +1,13 @@
 import {expect} from '@playwright/test';
 import type {Page,Response} from '@playwright/test';
 
+/** Read the URL after each spec has started its own demo server. */
+export function createGotoDemo(getDemoUrl: () => string) {
+    return async (page: Page, path: string) => {
+        await page.goto(new URL(path, getDemoUrl()).toString());
+    };
+}
+
 type MockControlWindow = Window & {
     __setMockControl?: (key: string, value: string) => Promise<void>;
 };

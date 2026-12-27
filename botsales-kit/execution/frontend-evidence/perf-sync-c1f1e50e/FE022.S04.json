@@ -1,0 +1,91 @@
+{
+  "taskId": "FE022",
+  "stepId": "S04",
+  "kind": "test_run",
+  "expected": "Các bước/expected state hợp lệ được chứng minh bằng browser và requests thật tới MSW. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE022.S04.json",
+    "sha256": "1b78f5ff9458ee9075fa4682af6395863b0e6bf291d60eb999e01b72fc38df94"
+  },
+  "supplementalEvidence": {
+    "path": "execution/frontend-evidence/FE022/S04-performance-20261214.json",
+    "sha256": "7cc7dcfe2617cca42aa9cbdf82138c26e05125d76a827898c783cbb0909da414"
+  },
+  "changedSources": [
+    "tests/vertical-slices/fe022-flows.spec.ts",
+    "tests/fe018.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/fe015.spec.ts",
+    "tests/fe018.spec.ts",
+    "tests/states/route-role-command-unknown-master-actions.spec.ts",
+    "tests/vertical-slices/fe022-flows.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "97ae6f42c9d158c84fdf4d5e9b8b6ce7756d592c39cf9d554bad5b00b8d77dd3"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "21e216bdffdce5debebd66ea431c8a489148f48bd5e3f5ba8073f01341a8f522"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/states/route-role-command-unknown-master-actions.spec.ts",
+      "sha256": "2917e736833b3e0493b68978a8f4de4c6cb899c7f352e6adcafae34b9ab6b436"
+    }
+  ],
+  "sourceSnapshotSha256": "ebaa25180c0a89fd29b9898e80bdc3dad91bb3073fc9ecf37e5cf2070263040b",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-18T16:18:46.988+00:00",
+  "sourceRevision": "4292eab0240f14ec82a4efbec50df98d8aafe2b1b61332ff8c70094e887c4e78",
+  "observed": "Luồng xuyên module qua app composition. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. 4 tệp Playwright liên quan đạt 78 ca trên Chromium và 78 ca trên Firefox, không thử lại. Verify đạt 12/12 bước, gồm 307 ca Vitest.",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Xem verification.json để đối chiếu lệnh, thời gian, phiên bản trình duyệt và SHA-256."
+  },
+  "checksTotal": 168,
+  "failed": 0,
+  "scopeLimits": "Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành.",
+  "logFile": "execution/frontend-evidence/perf-sync-c1f1e50e/verification.json",
+  "logSha256": "e6082d89f0ba7e7549d8309f688ee670db5ea345c24e2879e874d31a4db6e397"
+}

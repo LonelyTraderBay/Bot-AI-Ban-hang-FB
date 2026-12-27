@@ -1,22 +1,19 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
 import type { IncomingHttpHeaders, ServerResponse } from 'node:http';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AddressInput, CustomerInput } from './customer-data.js';
 import { CustomersService, type CaseChange, type CaseInput } from './customers-service.js';
 
-const pipe = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
-const customerWrite = pipe('CustomerWrite');
-const customerPatch = pipe('CustomerWritePatch');
-const addressWrite = pipe('CustomerAddressWrite');
-const addressPatch = pipe('CustomerAddressWritePatch');
-const archiveWrite = pipe('VersionedReason');
-const caseWrite = pipe('ServiceCaseWrite');
-const caseStatus = pipe('CaseStatusWrite');
-const trace = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
+const customerWrite = schemaPipe('CustomerWrite');
+const customerPatch = schemaPipe('CustomerWritePatch');
+const addressWrite = schemaPipe('CustomerAddressWrite');
+const addressPatch = schemaPipe('CustomerAddressWritePatch');
+const archiveWrite = schemaPipe('VersionedReason');
+const caseWrite = schemaPipe('ServiceCaseWrite');
+const caseStatus = schemaPipe('CaseStatusWrite');
 
 @Controller('shops/:shopId/customers')
 export class CustomersController {
@@ -44,7 +41,7 @@ export class CustomersController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(customerWrite) input: CustomerInput,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.create(headers, shopId, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.create(headers, shopId, input, requestId(response)));
     }
 
     @Patch(':customerId')
@@ -53,7 +50,7 @@ export class CustomersController {
         @Body(customerPatch) input: Partial<CustomerInput>, @Headers() headers: IncomingHttpHeaders,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.update(headers, shopId, customerId, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.update(headers, shopId, customerId, input, requestId(response)));
     }
 }
 
@@ -83,7 +80,7 @@ export class AddressController {
     async create(@Param('shopId', idPipe) shopId: string, @Param('customerId', idPipe) customerId: string, @Body(addressWrite) input: AddressInput,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.createAddress(headers, shopId, customerId, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.createAddress(headers, shopId, customerId, input, requestId(response)));
     }
 
     @Patch(':addressId')
@@ -92,7 +89,7 @@ export class AddressController {
         @Body(addressPatch) input: Partial<AddressInput>, @Headers() headers: IncomingHttpHeaders,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.updateAddress(headers, shopId, customerId, addressId, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.updateAddress(headers, shopId, customerId, addressId, input, requestId(response)));
     }
 
     @Post(':addressId/archive')
@@ -102,7 +99,7 @@ export class AddressController {
         @Body(archiveWrite) input: { expectedVersion: number; reason: string }, @Headers() headers: IncomingHttpHeaders,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.customers.archiveAddress(headers, shopId, customerId, addressId, input, trace(response)));
+        return envelope(response, await this.customers.archiveAddress(headers, shopId, customerId, addressId, input, requestId(response)));
     }
 }
 
@@ -132,7 +129,7 @@ export class ServiceCaseController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(caseWrite) input: CaseInput,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.createCase(headers, shopId, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.createCase(headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/status')
@@ -141,6 +138,6 @@ export class ServiceCaseController {
     async status(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(caseStatus) input: CaseChange,
         @Headers() headers: IncomingHttpHeaders, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.customers.changeCase(headers, shopId, id, input, trace(response)));
+        return versionedEnvelope(response, await this.customers.changeCase(headers, shopId, id, input, requestId(response)));
     }
 }

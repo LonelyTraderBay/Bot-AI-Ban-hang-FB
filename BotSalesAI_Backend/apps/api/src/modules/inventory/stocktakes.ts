@@ -4,7 +4,7 @@ import type { Prisma, PrismaClient, StocktakeStatus } from '../../generated/pris
 import { StocktakeStatus as States } from '../../generated/prisma/enums.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { ExactDecimal, proportionalAmount } from '../../platform/money/index.js';
 import { bookBusinessPairs, financeShop, localAccountingDate, lockOpenPeriod } from '../finance/index.js';
 import { readAsSession, requireShopAccess, type AuthConfig } from '../workspace/index.js';
@@ -194,7 +194,7 @@ export class StocktakeController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(stockInput('StocktakeDraft')) input: Draft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.stocktakes.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.stocktakes.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch(':resourceId')
@@ -202,7 +202,7 @@ export class StocktakeController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(stockInput('StocktakeUpdate')) input: Update,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.stocktakes.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.stocktakes.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Patch(':resourceId/posting')
@@ -210,6 +210,6 @@ export class StocktakeController {
     async post(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(stockInput('StocktakePost')) input: Review,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.stocktakes.post(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.stocktakes.post(request.headers, shopId, id, input, requestId(response)));
     }
 }

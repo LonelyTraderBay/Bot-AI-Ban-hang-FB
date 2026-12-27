@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma, SupplierOffer, SupplierSendMethod, SupplierStatus } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { financeMoney, parseMoney, type Money } from '../finance/index.js';
 import { ProcurementAccess, procurementInput, procurementKey, procurementText, quantity, requireResourceId } from './access.js';
 
@@ -139,7 +139,7 @@ export class SupplierController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('SupplierWrite')) input: SupplierWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.suppliers.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.suppliers.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch('suppliers/:resourceId')
@@ -147,7 +147,7 @@ export class SupplierController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('SupplierPatch')) input: SupplierPatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.suppliers.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.suppliers.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post('suppliers/:resourceId/status')
@@ -156,7 +156,7 @@ export class SupplierController {
     async change(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('SupplierStatusRequest')) input: StatusChange,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.suppliers.status(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.suppliers.status(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Get('supplier-offers')
@@ -181,6 +181,6 @@ export class SupplierController {
     async createOffer(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('SupplierOfferWrite')) input: OfferWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.suppliers.createOffer(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.suppliers.createOffer(request.headers, shopId, input, requestId(response)));
     }
 }

@@ -752,8 +752,8 @@
       "module": "orders",
       "name": "Vòng đời v2 tách ba trục",
       "given": "Draft từ 2 áo, tồn hợp lệ, quote chưa hết hạn.",
-      "when": "Confirm → claim/pick/pack → handover → delivery event → COD settlement.",
-      "then": "Reservation once; warehouse→transit at handover; sale/COGS only according to approved control-transfer policy; cash only verified settlement.",
+      "when": "Confirm → claim/pick/pack → handover → delivery event → COD settlement. Mở danh sách đơn R17 trước và sau khi thu hồi customers.read.",
+      "then": "Reservation once; warehouse→transit at handover; sale/COGS only according to approved control-transfer policy; cash only verified settlement. R17 chỉ hiện tên khách được phép đọc, dùng mã khách khi thiếu tên hoặc bị che và không gọi getCustomer theo từng dòng.",
       "testLayer": "e2e",
       "severity": "critical",
       "operationIds": [
@@ -763,7 +763,8 @@
         "handoverShipment",
         "recordShipmentEvent",
         "matchCODSettlement",
-        "getOrder"
+        "getOrder",
+        "listOrders"
       ],
       "executionStatus": "NOT_RUN_PRODUCT_TEST",
       "requirementIds": [

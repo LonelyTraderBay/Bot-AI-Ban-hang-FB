@@ -1,4 +1,4 @@
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import {dateTime,formatDateOnly,formatMoney,safeInternalPath,csvCell,codePointLength,limitCodePoints,productNameWithoutSku,productSkuLabel} from '../src/shared/model/format';
 import {assertSchema} from '../src/shared/api/validation';
 import {operationUrl} from '../src/shared/api/client';
@@ -38,6 +38,18 @@ describe('Frontend boundary helpers',()=>{
   expect(dateTime(instant,'UTC')).toBe('20:30 29/9/26');
   expect(dateTime(instant,'Asia/Vientiane')).toBe('03:30 30/9/26');
   expect(dateTime(instant,'America/Los_Angeles')).toBe('13:30 29/9/26');
+ });
+ it('reuses the formatter within a shop and handles timezone changes and invalid dates',()=>{
+  const instant='2026-09-29T20:30:00.000Z';
+  dateTime(instant,'UTC');
+  const create=vi.spyOn(Intl,'DateTimeFormat');
+  expect(dateTime(null,'UTC')).toBe('Chưa ghi nhận');
+  expect(dateTime('invalid','UTC')).toBe('Thời gian không hợp lệ');
+  for(let row=0;row<20;row++) expect(dateTime(instant,'Asia/Vientiane')).toBe('03:30 30/9/26');
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(dateTime(instant,'UTC')).toBe('20:30 29/9/26');
+  expect(()=>dateTime(instant,'Invalid/Zone')).toThrow(RangeError);
+  expect(dateTime(instant,'UTC')).toBe('20:30 29/9/26');
  });
  it('formats date-only values as calendar dates without timezone shifting',()=>{
   expect(formatDateOnly('2026-09-29')).toBe('29/9/26');

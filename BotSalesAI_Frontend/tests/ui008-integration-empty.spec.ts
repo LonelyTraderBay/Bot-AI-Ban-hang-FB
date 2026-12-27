@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import { expect, test } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { evidenceRunId } from './evidence-run-id.mjs';
@@ -14,9 +14,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function setFault(page: import('@playwright/test').Page, fault: string) {
     await page.evaluate(async value => {

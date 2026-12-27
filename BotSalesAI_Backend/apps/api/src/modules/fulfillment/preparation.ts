@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, ForbiddenException, Get, HttpCode,
     UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type PreparationState, type PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { approvedPreparationImages } from '../knowledge/index.js';
@@ -16,8 +15,8 @@ import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig, ty
 
 type PickInput = { expectedVersion: number; orderLineId: string; scannedSku: string; pickedQuantity: number;
     issueReason: string | null; issueEvidenceFileId?: string | null };
-const pickBody = new SchemaPipe(validator.compile(schemaFromContract('PickLineRequest')));
-const versionBody = new SchemaPipe(validator.compile(schemaFromContract('VersionRequest')));
+const pickBody = schemaPipe('PickLineRequest');
+const versionBody = schemaPipe('VersionRequest');
 export const preparationCommands = ['pickPrepLine', 'packPrepJob'].map(operationId => ({ operationId, resourceType: 'prep_job' }));
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
 
@@ -208,7 +207,7 @@ export class PreparationController {
     async pick(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(pickBody) input: PickInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.preparation.pick(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.preparation.pick(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/pack')
@@ -217,6 +216,6 @@ export class PreparationController {
     async pack(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(versionBody) input: { expectedVersion: number },
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.preparation.pack(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.preparation.pack(request.headers, shopId, id, input, requestId(response)));
     }
 }

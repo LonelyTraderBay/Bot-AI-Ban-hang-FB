@@ -1,11 +1,10 @@
 import { Body, Controller, ForbiddenException, Get, Param, Put, Req, Res, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type NotificationPolicy, type PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
 import { availableRecipients, notificationFixture } from './deliveries.js';
@@ -19,7 +18,7 @@ type Policy = {
     fallbackChannel: 'none' | 'telegram'; urgentMayBypassQuietHours: boolean; expectedVersion: number;
     eventPriorities?: EventPriorities;
 };
-const policyBody = new SchemaPipe(validator.compile(schemaFromContract('NotificationPolicyWrite')));
+const policyBody = schemaPipe('NotificationPolicyWrite');
 export const notificationPolicyCommand = { operationId: 'updateNotificationPolicy', resourceType: 'notification_policy' };
 
 function policyView(shop: { id: string; timezone: string; createdAt: Date }, policy: NotificationPolicy | null) {
@@ -111,6 +110,6 @@ export class NotificationPolicyController {
     async update(@Param('shopId', idPipe) shopId: string, @Body(policyBody) input: Policy, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.policy.update(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.policy.update(request.headers, shopId, input, requestId(response)));
     }
 }

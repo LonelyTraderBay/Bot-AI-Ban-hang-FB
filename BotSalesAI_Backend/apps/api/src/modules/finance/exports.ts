@@ -1,11 +1,10 @@
 import { Body, Controller, ForbiddenException, HttpCode, Param, Post, Req, Res, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore } from '../../http/response.js';
+import { envelope, noStore, requestId } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { scheduleJob, type JobHandler } from '../../platform/jobs/index.js';
 import { reportSourcePermissions } from '../../platform/jobs/sources.js';
@@ -20,7 +19,7 @@ type ReportType = keyof typeof reportSourcePermissions;
 type SnapshotRequest = { reportType: ReportType; format: 'csv'; from: string; to: string; timezone: string; snapshotAsOf: string };
 type Cells = Array<string | number>;
 type Rows = { headers: string[]; rows: Cells[] };
-const input = new SchemaPipe(validator.compile(schemaFromContract('ExportRequest')));
+const input = schemaPipe('ExportRequest');
 export const reportExportCommand = { operationId: 'createExport', resourceType: 'job' };
 const maxRows = 5000;
 
@@ -126,7 +125,7 @@ export class ReportExportsController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(input) body: SnapshotRequest,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { job, reportSnapshot } = await this.reports.create(request.headers, shopId, body, String(response.getHeader('X-Request-Id')));
+        const { job, reportSnapshot } = await this.reports.create(request.headers, shopId, body, requestId(response));
         const result = envelope(response, job);
         return { ...result, meta: { ...result.meta, reportSnapshot, warnings: [reportExportSnapshotNotice] } };
     }

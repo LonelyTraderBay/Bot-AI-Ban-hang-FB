@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, NotFoundException, 
     UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type PrismaClient, type ReturnDisposition } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { ExactDecimal, proportionalAmount } from '../../platform/money/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -19,7 +18,6 @@ type Selection = { orderLineId: string; quantity: number };
 type ReturnInput = { orderId: string; reason: string; lines: Selection[] };
 type Inspection = { expectedVersion: number; lines: { orderLineId: string; acceptedQuantity: number;
     disposition: Exclude<ReturnDisposition, 'pending'>; reason: string }[] };
-const inbound = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
 const resourceType = 'return_case';
 export const returnCommands = ['createReturnCase', 'inspectReturn'].map(operationId => ({ operationId, resourceType }));
 const returnLine = { orderBy: { orderLine: { position: 'asc' } } } satisfies Prisma.OrderReturn$linesArgs;
@@ -221,19 +219,19 @@ export class ReturnsController {
 
     @Post()
     @ContractOperation('createReturnCase')
-    async create(@Param('shopId', idPipe) shopId: string, @Body(inbound('ReturnCaseCreate')) input: ReturnInput,
+    async create(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('ReturnCaseCreate')) input: ReturnInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.returns.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.returns.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/inspect')
     @HttpCode(200)
     @ContractOperation('inspectReturn')
     async inspect(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string,
-        @Body(inbound('ReturnInspection')) input: Inspection,
+        @Body(schemaPipe('ReturnInspection')) input: Inspection,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.returns.inspect(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.returns.inspect(request.headers, shopId, id, input, requestId(response)));
     }
 }

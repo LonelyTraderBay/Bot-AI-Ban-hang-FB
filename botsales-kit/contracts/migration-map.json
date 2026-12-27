@@ -181,13 +181,14 @@
       "from": "2.6.0",
       "to": "2.6.1",
       "breaking": false,
-      "operations": ["stepUp", "completeLogin", "approvePrivacyRequest"],
-      "routeIds": ["R35"],
+      "operations": ["stepUp", "completeLogin", "approvePrivacyRequest", "listOrders"],
+      "routeIds": ["R35", "R17"],
       "rules": [
         "The existing password request and token response remain available to the loopback fixture.",
         "OIDC initiation adds an authorization URL response. Completing an authenticated confirmation returns the existing token response.",
         "Only the current issuer and subject with fresh auth_time can rotate the session. The grant is short-lived, single-use and bound to the shop and privacy request.",
-        "OIDC grant hashes are distinct from legacy grants so older API code cannot consume them after rollback. Live privacy processing requires the approved retention policy and environment."
+        "OIDC grant hashes are distinct from legacy grants so older API code cannot consume them after rollback. Live privacy processing requires the approved retention policy and environment.",
+        "listOrders may include Order.customerName. R17 uses the provided name or the customer ID for a null name. Only older responses without the field can trigger a separate lookup when the caller can read customers. Hidden or erased names and names without customers.read are null and listed in redactedFields."
       ]
     }
   ]

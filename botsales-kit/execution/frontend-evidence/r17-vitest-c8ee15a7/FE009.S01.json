@@ -1,0 +1,91 @@
+{
+  "taskId": "FE009",
+  "stepId": "S01",
+  "kind": "test_run",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE009/S01-performance-20261214.json",
+    "sha256": "536aedefef6ccf37e0af2c3bac7e2d2de670715d0486faf48dcdc4d01b362931"
+  },
+  "changedSources": [
+    "apps/web/tests/order-customer-name.test.tsx"
+  ],
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/index.tsx",
+      "sha256": "9eb204e8cd171108f04533235729af5b06b1ba73fd9078384aa933d015ace75b"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/privacy.tsx",
+      "sha256": "362ebe9c7d04e7f59e9d0868436fa9a8b2c227f708583eb3211cb88abd63716f"
+    },
+    {
+      "path": "apps/web/src/modules/workspace/shop-settings.tsx",
+      "sha256": "578f0f2fd2ff71cfc2826560d5adda76b0746f25e842221fec26bdf2b018a330"
+    },
+    {
+      "path": "apps/web/src/modules/customers/index.tsx",
+      "sha256": "3e3f6104e21a76c200510bad2cb5c172539ab664ee2bd3a979a59406c3a3789f"
+    },
+    {
+      "path": "apps/web/src/modules/customers/addresses.tsx",
+      "sha256": "6d086ac1384cf0594ad577edab64c0c7a3c07e8ac232cef22a3cabb19caf06ff"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "0efe84e01547913b4aa6fdd813913c0d6cf723f99e1ccbda5eeb4c55fa36d7d8"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "25d3c46c5ece27fb18b0b6d2e02db0e00d7cac5ffe7616f5298c5b2be8ab46f9"
+    }
+  ],
+  "sourceSnapshotSha256": "da8315722a18be551a37d504457a1f7e1289f46cbc486813903cf23b7c531399",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Chỉ thay bài Vitest R17 và dấu vân tay tương ứng trong S17. Mã chạy ứng dụng và các bài E2E giữ nguyên. Giữ kết quả E2E trước qua previousEvidence, không chạy lại trình duyệt trong lần xác minh này. S17 vẫn IN_PROGRESS. Không xác nhận CI từ xa, API thật, nghiệm thu hay phát hành.",
+  "executedAt": "2026-12-18T17:07:11.1672915+00:00",
+  "sourceRevision": "dbe6e3c57f02904602a15f7149c662a1516b6ecff5de3707e554ea03e3283265",
+  "observed": "Vitest R17 đạt 5/5 ca. Sau khi lưu tên khách hàng, bài kiểm tra chờ hộp thoại đóng và xác nhận tên mới trước khi mở lại danh sách đơn. Verify đạt 12/12 bước, Vitest đạt 307/307 ca.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows",
+    "dataSource": "synthetic-msw",
+    "details": "Vitest cục bộ với React và dữ liệu tổng hợp."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "logFile": "execution/frontend-evidence/r17-vitest-c8ee15a7/verification.json",
+  "logSha256": "ba1dcf96ffb969a5db682ab81bf2c219fdc8b2c72542e55884f7a96adf5d87bd"
+}

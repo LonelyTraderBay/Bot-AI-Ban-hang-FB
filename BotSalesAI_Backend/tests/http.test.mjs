@@ -55,6 +55,13 @@ test('schema rejects unknown query input in HTTP and matches the canonical Probl
     assert.doesNotMatch(JSON.stringify(problem), /unknown=value/);
 });
 
+test('login rejects an invalid body field with its contract path and request ID', async () => {
+    const problem = await readProblem('/api/v2/auth/start', 400, 'VALIDATION_FAILED', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ returnTo: 123 }),
+    });
+    assert.deepEqual(problem.errors.map(({ path, code }) => [path, code]), [['/returnTo', 'type']]);
+});
+
 test('oversized JSON returns the canonical 413 Problem envelope', async () => {
     await readProblem('/api/v2/health/live', 413, 'PAYLOAD_TOO_LARGE', {
         method: 'POST',

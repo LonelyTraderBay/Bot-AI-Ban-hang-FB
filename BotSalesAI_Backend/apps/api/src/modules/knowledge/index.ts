@@ -1,11 +1,10 @@
 import { Body, Controller, Get, HttpCode, Module, Param, Patch, Post, Query, Req, Res, type DynamicModule } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import type { KnowledgeWrite } from './data.js';
 import { FeedbackController, FeedbackService } from './feedback.js';
@@ -14,9 +13,6 @@ import { KnowledgeService, type Publish, type VersionReason } from './service.js
 export { approvedPreparationImages, assignedKnowledge, assignedSalesScripts, publishedKnowledge } from './data.js';
 export { feedbackCommands } from './feedback.js';
 export { knowledgeCommands, knowledgeIndexHandler } from './service.js';
-
-const body = (schema: string) => new SchemaPipe(validator.compile(schemaFromContract(schema)));
-const trace = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
 
 @Controller('shops/:shopId/knowledge')
 class KnowledgeController {
@@ -58,63 +54,63 @@ class KnowledgeController {
 
     @Post()
     @ContractOperation('createKnowledge')
-    async create(@Param('shopId', idPipe) shopId: string, @Body(body('KnowledgeWrite')) input: KnowledgeWrite,
+    async create(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('KnowledgeWrite')) input: KnowledgeWrite,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.knowledge.create(request.headers, shopId, input, trace(response)));
+        return versionedEnvelope(response, await this.knowledge.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch(':knowledgeId')
     @ContractOperation('updateKnowledge')
     async update(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string,
-        @Body(body('KnowledgeWritePatch')) input: Partial<KnowledgeWrite>, @Req() request: IncomingMessage,
+        @Body(schemaPipe('KnowledgeWritePatch')) input: Partial<KnowledgeWrite>, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.knowledge.update(request.headers, shopId, id, input, trace(response)));
+        return versionedEnvelope(response, await this.knowledge.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':knowledgeId/revisions')
     @ContractOperation('createKnowledgeRevision')
     async createRevision(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string,
-        @Body(body('KnowledgeWrite')) input: KnowledgeWrite, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
+        @Body(schemaPipe('KnowledgeWrite')) input: KnowledgeWrite, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.knowledge.addRevision(request.headers, shopId, id, input, trace(response)));
+        return versionedEnvelope(response, await this.knowledge.addRevision(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':knowledgeId/revisions/:revisionId/restore')
     @ContractOperation('restoreKnowledgeRevision')
     async restore(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Param('revisionId', idPipe) revisionId: string,
-        @Body(body('VersionedReason')) input: VersionReason, @Req() request: IncomingMessage,
+        @Body(schemaPipe('VersionedReason')) input: VersionReason, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.knowledge.restore(request.headers, shopId, id, revisionId, input, trace(response)));
+        return versionedEnvelope(response, await this.knowledge.restore(request.headers, shopId, id, revisionId, input, requestId(response)));
     }
 
     @Post(':knowledgeId/submit-review')
     @HttpCode(202)
     @ContractOperation('submitKnowledgeReview')
-    async submit(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(body('VersionedReason')) input: VersionReason,
+    async submit(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: VersionReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.knowledge.submit(request.headers, shopId, id, input, trace(response)));
+        return envelope(response, await this.knowledge.submit(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':knowledgeId/publish')
     @HttpCode(202)
     @ContractOperation('publishKnowledge')
-    async publish(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(body('KnowledgePublishRequest')) input: Publish,
+    async publish(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(schemaPipe('KnowledgePublishRequest')) input: Publish,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.knowledge.publish(request.headers, shopId, id, input, trace(response)));
+        return envelope(response, await this.knowledge.publish(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':knowledgeId/retire')
     @HttpCode(202)
     @ContractOperation('retireKnowledge')
-    async retire(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(body('VersionedReason')) input: VersionReason,
+    async retire(@Param('shopId', idPipe) shopId: string, @Param('knowledgeId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: VersionReason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.knowledge.retire(request.headers, shopId, id, input, trace(response)));
+        return envelope(response, await this.knowledge.retire(request.headers, shopId, id, input, requestId(response)));
     }
 }
 

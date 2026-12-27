@@ -1,0 +1,74 @@
+{
+  "taskId": "FE024",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE024/S01-pr54-revalidation-20261203.json",
+    "sha256": "0269c4e1a86caba4a422e2d15db5523d8e69d3b75b8489f51f2433872972b1d5"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "tests/security.spec.ts",
+    "tests/fe019.spec.ts"
+  ],
+  "expected": "Scope XSS/secret/tenant cache/client actions rõ; server enforcement ngoài phạm vi. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu An toàn và phân quyền frontend với danh mục hiện hành. 224 mã thao tác và 67 mã màn hình trong phạm vi đều tồn tại. Kiểm các tệp Playwright liên quan, 15/15 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 42,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe019.spec.ts",
+    "tests/route-role-matrix.spec.ts",
+    "tests/security.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.ts",
+      "sha256": "7b354da2d3c1434410a25a89f1e1fae695acb3342f1ba89a03c3cadca5cc9384"
+    },
+    {
+      "path": "tests/security.spec.ts",
+      "sha256": "99189eb3d385ff60860dd3bc869a0a23125fe502b25d1202a18526edd95f05d1"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "d672bd98896e0fa8f6b3b32c5eeff293600bf2852b02102e8f8cb7f08389d824"
+    }
+  ],
+  "sourceSnapshotSha256": "efa37d4fa149e5617ecdae2d055c6ec4ae5b82c02468af1d0c146d5db1a68f59",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

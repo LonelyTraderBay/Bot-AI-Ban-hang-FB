@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { navigateDemoAndRead } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 let demoUrl = '';
 let closeDemo: (() => Promise<void>) | undefined;
@@ -106,7 +107,11 @@ test('F06 detects an order draft and blocks navigation until explicit discard', 
 });
 
 test('F02 retains an unsaved product image through an unrelated refetch', async ({ page }) => {
-    await visit(page, 'products/p1');
+    const product = await navigateDemoAndRead(page, demoUrl + '/s/shop-demo/products/p1', response =>
+        response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/products/p1');
+    expect(product.status()).toBe(200);
+    expect(await product.finished()).toBeNull();
+    await expect(page.locator('main')).toBeVisible();
     await expect(page.getByLabel('Tên sản phẩm')).toHaveValue('Áo mẫu A');
     await page.locator('input[type="file"]').setInputFiles({ name: 'regression.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/pWQAAAAASUVORK5CYII=', 'base64') });
     await expect(page.getByText('1 tệp được gắn với sản phẩm', { exact: true })).toBeVisible();

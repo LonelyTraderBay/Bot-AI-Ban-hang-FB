@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, Post, Query, Redirect, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { ContractOperation } from '../../../http/operations.js';
-import { envelope, noStore } from '../../../http/response.js';
+import { envelope, noStore, requestId } from '../../../http/response.js';
 import { AuthService } from './auth-service.js';
 import { authStartPipe, callbackPipe, stepUpPipe } from './contract.js';
 import { loginCookie, loginLifetime, secureCookie, sessionCookie, stepUpCookie } from './session-tokens.js';
@@ -37,7 +37,7 @@ export class AuthController {
         noStore(response);
         if (request.method !== 'GET') throw new BadRequestException();
         const callback = new URL(request.url ?? '', 'https://callback.invalid');
-        const result = await this.auth.complete(request.headers, query.state, callback.search, String(response.getHeader('X-Request-Id')));
+        const result = await this.auth.complete(request.headers, query.state, callback.search, requestId(response));
         response.setHeader('Set-Cookie', [
             secureCookie(sessionCookie, result.token, result.sessionSeconds),
             secureCookie(loginCookie, '', 0),

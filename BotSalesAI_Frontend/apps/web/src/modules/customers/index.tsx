@@ -95,7 +95,7 @@ export function CustomerPage() {
     const customerCases = cases.data?.data.filter(item => item.customerId === customerId) ?? [];
     const customerOrderIds = new Set((orders.data?.data ?? []).map(order => order.id));
     const customerShipments = (shipments.data?.data ?? []).filter(shipment => customerOrderIds.has(shipment.orderId));
-    const update = useCommand('updateCustomer', ['getCustomer', 'listCustomers']);
+    const update = useCommand('updateCustomer', ['getCustomer', 'listCustomers', 'listOrders']);
     const form = useForm<CustomerFields>({ defaultValues: { displayName: '', phone: '', email: '', notes: '' }, resolver: zodResolver(schema) });
     useWatch({ control: form.control });
     const editor = useVersionedDraft({

@@ -1,0 +1,672 @@
+{
+  "baseCommit": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "scope": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "verification": {
+    "id": "verify-current-20261002",
+    "command": "npm.cmd --script-shell=cmd.exe run verify",
+    "cwd": "BotSalesAI_Frontend",
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.4648259
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 16.4057847
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 33.3296561
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 3.7769401
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 4.7412963999999995
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 9.8673059
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 22.502858000000007
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 16.158594299999997
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 14.9699562
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 141.6536201
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 185.966989
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.9669961000000185
+      }
+    ],
+    "exitCode": 0,
+    "sha256": "b9f7316c42977a7157e94dbf1d87c6fd898ffc7ffc267cd6101584b301167d48",
+    "recordedAt": "2026-12-13T20:22:44.987Z"
+  },
+  "setup": {
+    "id": "setup",
+    "command": "npm.cmd --script-shell=powershell.exe run setup",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "doctor": 9,
+    "sha256": "ef5b80306ee10546aaa3cff06a4293cf5309c8fcaa3a5dd1357ea3702eae1145",
+    "recordedAt": "2026-12-13T20:11:01.242Z"
+  },
+  "install": {
+    "cwd": "BotSalesAI_Frontend",
+    "packages": 412,
+    "sha256": "b38d0a445c3b535a95169fb66d9a04c87a1a933684580866de710e8795438335",
+    "recordedAt": "2026-12-13T20:03:24.692Z"
+  },
+  "audit": {
+    "id": "npm-audit-20261002",
+    "command": "npm.cmd --script-shell=cmd.exe audit --json",
+    "cwd": "BotSalesAI_Frontend",
+    "exitCode": 0,
+    "vulnerabilities": 0,
+    "sha256": "9bb7c57802a65905cc6d00d1d4edc4be132b2769dc708ff4a2db57abdcbc6e9a",
+    "recordedAt": "2026-12-13T20:16:11.040Z"
+  },
+  "contract": {
+    "newOptionalField": "Order.customerName",
+    "unchangedPaths": true,
+    "unchangedOtherSchemas": true,
+    "operations": 270,
+    "routes": 67,
+    "domainResponsesCompared": 106,
+    "domainChanges": [
+      "listOrders.customerName"
+    ]
+  },
+  "s17": {
+    "path": "BotSalesAI_Frontend/evidence/performance-20261214/results.json",
+    "sha256": "3e7e2d74b6d8baf950d9ddb3e6e6e79ea821b722bd3783781ec94c8cfe514dc4"
+  },
+  "browser": {
+    "runtime": "preview, VITE_E2E_MOCK_CONTROL=1 (some specs explicitly use dev)",
+    "selected": {
+      "command": "node node_modules/@playwright/test/cli.js test <specs below, excluding built-demo> --workers=4 --retries=0 --reporter=line,json",
+      "stats": {
+        "startTime": "2026-12-13T20:18:38.805Z",
+        "duration": 1488441.2589999998,
+        "expected": 1002,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "sha256": "415ab60604767dfe1b09c0a54a8a495669e787825d7b322958ef36935aef01d3",
+      "recordedAt": "2026-12-13T20:43:27.281Z"
+    },
+    "builtDemo": {
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --workers=2 --retries=0 --reporter=line,json",
+      "stats": {
+        "startTime": "2026-12-13T20:18:42.248Z",
+        "duration": 139252.49099999998,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "sha256": "86ace4dd39c54ac18037e743b2bc52222d29d3815204b0c1bc01d8cd0cec7cee",
+      "recordedAt": "2026-12-13T20:21:01.503Z"
+    },
+    "results": {
+      "tests/accessibility/routes.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      },
+      "tests/artifacts/demo-preview.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/browser-runtime-identity.spec.ts": {
+        "chromium": 1,
+        "firefox": 1
+      },
+      "tests/built-demo-regression.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/data-sync-cross-page.spec.ts": {
+        "chromium": 10,
+        "firefox": 10
+      },
+      "tests/fe009.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/fe010.spec.ts": {
+        "chromium": 12,
+        "firefox": 12
+      },
+      "tests/fe011.spec.ts": {
+        "chromium": 8,
+        "firefox": 8
+      },
+      "tests/fe012.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/fe013.spec.ts": {
+        "chromium": 4,
+        "firefox": 4
+      },
+      "tests/fe014.spec.ts": {
+        "chromium": 8,
+        "firefox": 8
+      },
+      "tests/fe015.spec.ts": {
+        "chromium": 15,
+        "firefox": 15
+      },
+      "tests/fe016.spec.ts": {
+        "chromium": 28,
+        "firefox": 28
+      },
+      "tests/fe017.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/fe018.spec.ts": {
+        "chromium": 16,
+        "firefox": 16
+      },
+      "tests/fe019.spec.ts": {
+        "chromium": 10,
+        "firefox": 10
+      },
+      "tests/fe020.spec.ts": {
+        "chromium": 19,
+        "firefox": 19
+      },
+      "tests/fe021.spec.ts": {
+        "chromium": 14,
+        "firefox": 14
+      },
+      "tests/frontend-completeness.spec.ts": {
+        "chromium": 35,
+        "firefox": 35
+      },
+      "tests/frontend.spec.ts": {
+        "chromium": 10,
+        "firefox": 10
+      },
+      "tests/p1-commerce-inventory.spec.ts": {
+        "chromium": 6,
+        "firefox": 6
+      },
+      "tests/pilot-shipping-exceptions.spec.ts": {
+        "chromium": 2,
+        "firefox": 2
+      },
+      "tests/route-role-matrix.spec.ts": {
+        "chromium": 1,
+        "firefox": 1
+      },
+      "tests/security.spec.ts": {
+        "chromium": 4,
+        "firefox": 4
+      },
+      "tests/session/session-revocation.spec.ts": {
+        "chromium": 1,
+        "firefox": 1
+      },
+      "tests/states/route-role-command-unknown-master-actions.spec.ts": {
+        "chromium": 42,
+        "firefox": 42
+      },
+      "tests/states/route-role-empty-list-composition.spec.ts": {
+        "chromium": 7,
+        "firefox": 7
+      },
+      "tests/states/route-role-ready-composition.spec.ts": {
+        "chromium": 7,
+        "firefox": 7
+      },
+      "tests/states/route-role-state-composition.spec.ts": {
+        "chromium": 14,
+        "firefox": 14
+      },
+      "tests/ui-bot-layout.spec.ts": {
+        "chromium": 2,
+        "firefox": 2
+      },
+      "tests/ui-component-layout.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/ui-customers-layout.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-finance-layout.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      },
+      "tests/ui-finance-management.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      },
+      "tests/ui-fulfillment-layout.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-inbox-parity.spec.ts": {
+        "chromium": 10,
+        "firefox": 10
+      },
+      "tests/ui-integrations-layout.spec.ts": {
+        "chromium": 2,
+        "firefox": 2
+      },
+      "tests/ui-inventory-layout.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-marketing-chart-ticks.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-master-resources.spec.ts": {
+        "chromium": 7,
+        "firefox": 7
+      },
+      "tests/ui-notifications-layout.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-operations-layout.spec.ts": {
+        "chromium": 4,
+        "firefox": 4
+      },
+      "tests/ui-order-parity.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/ui-order-permission-followup.spec.ts": {
+        "chromium": 1,
+        "firefox": 1
+      },
+      "tests/ui-popup-spacing.spec.ts": {
+        "chromium": 21,
+        "firefox": 21
+      },
+      "tests/ui-procurement-layout.spec.ts": {
+        "chromium": 7,
+        "firefox": 7
+      },
+      "tests/ui-query-state-layout.spec.ts": {
+        "chromium": 2,
+        "firefox": 2
+      },
+      "tests/ui-team-mobile-dialog.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui-workspace-layout.spec.ts": {
+        "chromium": 9,
+        "firefox": 9
+      },
+      "tests/ui006-lookups.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui007-query-states.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      },
+      "tests/ui008-integration-empty.spec.ts": {
+        "chromium": 7,
+        "firefox": 7
+      },
+      "tests/ui009-scope-regression.spec.ts": {
+        "chromium": 1,
+        "firefox": 1
+      },
+      "tests/ui010-dialog-draft.spec.ts": {
+        "chromium": 6,
+        "firefox": 6
+      },
+      "tests/ui011-date-time.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui012-keyboard.spec.ts": {
+        "chromium": 12,
+        "firefox": 12
+      },
+      "tests/ui013-url-state.spec.ts": {
+        "chromium": 3,
+        "firefox": 3
+      },
+      "tests/ui028-w29-reflow.spec.ts": {
+        "chromium": 10,
+        "firefox": 10
+      },
+      "tests/ui028-w30-stress.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      },
+      "tests/ui61-consistency.spec.ts": {
+        "chromium": 11,
+        "firefox": 11
+      },
+      "tests/vertical-slices/fe022-flows.spec.ts": {
+        "chromium": 5,
+        "firefox": 5
+      }
+    }
+  },
+  "tasks": {
+    "FE001": {
+      "title": "Tiếp nhận source và khóa phạm vi frontend",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": []
+    },
+    "FE002": {
+      "title": "Toolchain và dependencies tái lập",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": []
+    },
+    "FE005": {
+      "title": "Contracts và HTTP transport có kiểu",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": [
+        "tests/fe018.spec.ts"
+      ]
+    },
+    "FE006": {
+      "title": "Design system Graphite Gold và UI nền",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": [
+        "tests/built-demo-regression.spec.ts",
+        "tests/fe013.spec.ts",
+        "tests/ui-component-layout.spec.ts",
+        "tests/ui-finance-layout.spec.ts",
+        "tests/ui-query-state-layout.spec.ts",
+        "tests/ui010-dialog-draft.spec.ts",
+        "tests/ui012-keyboard.spec.ts",
+        "tests/ui028-w29-reflow.spec.ts",
+        "tests/ui028-w30-stress.spec.ts",
+        "tests/ui61-consistency.spec.ts"
+      ]
+    },
+    "FE007": {
+      "title": "Shell, phiên và scope dữ liệu",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": [
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/session/session-revocation.spec.ts",
+        "tests/ui009-scope-regression.spec.ts"
+      ]
+    },
+    "FE008": {
+      "title": "Mock API và bộ dữ liệu nghiệm thu",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": []
+    },
+    "FE009": {
+      "title": "Workspace, membership và khách hàng",
+      "routesChecked": 12,
+      "operationsChecked": 31,
+      "specs": [
+        "tests/fe009.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/session/session-revocation.spec.ts",
+        "tests/ui-customers-layout.spec.ts",
+        "tests/ui-team-mobile-dialog.spec.ts"
+      ]
+    },
+    "FE010": {
+      "title": "Catalog, biến thể và import",
+      "routesChecked": 7,
+      "operationsChecked": 20,
+      "specs": [
+        "tests/fe010.spec.ts",
+        "tests/ui-master-resources.spec.ts"
+      ]
+    },
+    "FE011": {
+      "title": "Tồn kho và biến động",
+      "routesChecked": 5,
+      "operationsChecked": 16,
+      "specs": [
+        "tests/fe011.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/ui-inventory-layout.spec.ts"
+      ]
+    },
+    "FE012": {
+      "title": "Báo giá, xác nhận và đơn hàng",
+      "routesChecked": 4,
+      "operationsChecked": 18,
+      "specs": [
+        "tests/data-sync-cross-page.spec.ts",
+        "tests/fe012.spec.ts",
+        "tests/ui-order-parity.spec.ts",
+        "tests/ui-order-permission-followup.spec.ts"
+      ]
+    },
+    "FE013": {
+      "title": "Chuẩn bị, giao và trả hàng",
+      "routesChecked": 3,
+      "operationsChecked": 11,
+      "specs": [
+        "tests/fe012.spec.ts",
+        "tests/fe013.spec.ts",
+        "tests/ui-fulfillment-layout.spec.ts",
+        "tests/ui-popup-spacing.spec.ts",
+        "tests/ui011-date-time.spec.ts"
+      ]
+    },
+    "FE014": {
+      "title": "Mua hàng, phê duyệt và nhận hàng",
+      "routesChecked": 4,
+      "operationsChecked": 22,
+      "specs": [
+        "tests/fe014.spec.ts",
+        "tests/fe020.spec.ts",
+        "tests/ui-procurement-layout.spec.ts"
+      ]
+    },
+    "FE015": {
+      "title": "Finance, COD và đối soát",
+      "routesChecked": 12,
+      "operationsChecked": 43,
+      "specs": [
+        "tests/fe015.spec.ts",
+        "tests/ui-finance-management.spec.ts",
+        "tests/ui-master-resources.spec.ts"
+      ]
+    },
+    "FE016": {
+      "title": "Inbox và takeover",
+      "routesChecked": 2,
+      "operationsChecked": 12,
+      "specs": [
+        "tests/fe016.spec.ts",
+        "tests/ui-inbox-parity.spec.ts"
+      ]
+    },
+    "FE017": {
+      "title": "Tri thức và vòng duyệt",
+      "routesChecked": 3,
+      "operationsChecked": 15,
+      "specs": [
+        "tests/fe017.spec.ts"
+      ]
+    },
+    "FE018": {
+      "title": "Cấu hình bot, phòng thử và evals",
+      "routesChecked": 4,
+      "operationsChecked": 18,
+      "specs": [
+        "tests/fe018.spec.ts"
+      ]
+    },
+    "FE019": {
+      "title": "Kết nối và thông báo mô phỏng",
+      "routesChecked": 4,
+      "operationsChecked": 24,
+      "specs": [
+        "tests/fe019.spec.ts",
+        "tests/ui-notifications-layout.spec.ts"
+      ]
+    },
+    "FE020": {
+      "title": "Operations, phê duyệt và điều phối",
+      "routesChecked": 4,
+      "operationsChecked": 13,
+      "specs": [
+        "tests/fe018.spec.ts",
+        "tests/fe020.spec.ts",
+        "tests/frontend-completeness.spec.ts",
+        "tests/ui-popup-spacing.spec.ts"
+      ]
+    },
+    "FE021": {
+      "title": "Dashboard, báo cáo và xuất dữ liệu",
+      "routesChecked": 3,
+      "operationsChecked": 7,
+      "specs": [
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/fe021.spec.ts",
+        "tests/ui-marketing-chart-ticks.spec.ts",
+        "tests/ui012-keyboard.spec.ts"
+      ]
+    },
+    "FE022": {
+      "title": "Luồng xuyên module qua app composition",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/data-sync-cross-page.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/fe018.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/p1-commerce-inventory.spec.ts",
+        "tests/pilot-shipping-exceptions.spec.ts",
+        "tests/states/route-role-command-unknown-master-actions.spec.ts",
+        "tests/vertical-slices/fe022-flows.spec.ts"
+      ]
+    },
+    "FE023": {
+      "title": "States, forms, i18n và khôi phục UI",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/frontend.spec.ts",
+        "tests/route-role-matrix.spec.ts",
+        "tests/states/route-role-empty-list-composition.spec.ts",
+        "tests/states/route-role-ready-composition.spec.ts",
+        "tests/states/route-role-state-composition.spec.ts"
+      ]
+    },
+    "FE024": {
+      "title": "An toàn và phân quyền frontend",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/fe018.spec.ts",
+        "tests/fe019.spec.ts",
+        "tests/fe021.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/route-role-matrix.spec.ts",
+        "tests/security.spec.ts",
+        "tests/session/session-revocation.spec.ts",
+        "tests/states/route-role-command-unknown-master-actions.spec.ts"
+      ]
+    },
+    "FE025": {
+      "title": "Responsive, accessibility và hiệu năng frontend",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/accessibility/routes.spec.ts",
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/browser-runtime-identity.spec.ts",
+        "tests/built-demo-regression.spec.ts",
+        "tests/fe013.spec.ts",
+        "tests/ui-finance-layout.spec.ts",
+        "tests/ui012-keyboard.spec.ts",
+        "tests/ui61-consistency.spec.ts"
+      ]
+    },
+    "FE026": {
+      "title": "Artifact demo/production và kiểm tái lập",
+      "routesChecked": 0,
+      "operationsChecked": 0,
+      "specs": [
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/frontend.spec.ts"
+      ]
+    },
+    "FE027": {
+      "title": "Nghiệm thu frontend với mock data",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/browser-runtime-identity.spec.ts",
+        "tests/built-demo-regression.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/fe018.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/p1-commerce-inventory.spec.ts",
+        "tests/pilot-shipping-exceptions.spec.ts",
+        "tests/route-role-matrix.spec.ts",
+        "tests/states/route-role-command-unknown-master-actions.spec.ts",
+        "tests/vertical-slices/fe022-flows.spec.ts"
+      ]
+    },
+    "FE028": {
+      "title": "Cổng chất lượng frontend và bàn giao mở rộng",
+      "routesChecked": 67,
+      "operationsChecked": 224,
+      "specs": [
+        "tests/artifacts/demo-preview.spec.ts",
+        "tests/built-demo-regression.spec.ts",
+        "tests/frontend.spec.ts",
+        "tests/vertical-slices/fe022-flows.spec.ts"
+      ]
+    }
+  }
+}

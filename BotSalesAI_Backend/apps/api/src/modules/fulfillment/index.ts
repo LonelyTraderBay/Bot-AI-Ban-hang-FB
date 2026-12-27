@@ -1,11 +1,10 @@
 import { Body, ConflictException, Controller, Get, Module, Param, Put, Req, Res, UnprocessableEntityException, type DynamicModule } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { SchemaPipe, schemaFromContract } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
@@ -19,7 +18,7 @@ import { ShipmentsController, ShipmentsService } from './shipments.js';
 type ShippingRule = { countryCode: string; province: string; serviceName: string; amount: string };
 type ShippingPolicy = { shopId: string; version: number; rules: ShippingRule[] };
 type Region = { countryCode: string | null; province: string | null };
-const policyInput = new SchemaPipe(validator.compile(schemaFromContract('ShippingPolicyUpdate')));
+const policyInput = schemaPipe('ShippingPolicyUpdate');
 export const shippingPolicyCommand = { operationId: 'updateShippingPolicy', resourceType: 'shipping_policy' };
 
 const normalize = (value: string) => value.trim().normalize('NFC').replace(/\s+/g, ' ');
@@ -110,7 +109,7 @@ class ShippingController {
     async put(@Param('shopId', idPipe) shopId: string, @Body(policyInput) input: { rules: ShippingRule[] },
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shipping.update(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shipping.update(request.headers, shopId, input, requestId(response)));
     }
 }
 

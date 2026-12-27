@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createGotoDemo } from '../session/demo-controls';
 import { startDemoServer } from '../session/demo-server.mjs';
 
 let demoUrl = '';
@@ -14,9 +15,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp, within?: import('@playwright/test').Locator) {
     const scope = within || page;

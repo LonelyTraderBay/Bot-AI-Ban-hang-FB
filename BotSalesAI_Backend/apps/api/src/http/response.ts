@@ -6,8 +6,12 @@ export function noStore(response: ServerResponse): void {
     response.setHeader('Referrer-Policy', 'no-referrer');
 }
 
+export function requestId(response: ServerResponse): string {
+    return String(response.getHeader('X-Request-Id'));
+}
+
 export function envelope<T>(response: ServerResponse, data: T) {
-    return { data, meta: { requestId: String(response.getHeader('X-Request-Id')), asOf: new Date().toISOString() } };
+    return { data, meta: { requestId: requestId(response), asOf: new Date().toISOString() } };
 }
 
 export function versionETag(version: number): string {

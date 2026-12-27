@@ -1,11 +1,10 @@
 import { Body, Controller, Get, HttpCode, Module, Param, Patch, Post, Query, Req, Res, type DynamicModule } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import { ConsentService, type Confirmation, type ConsentRequest } from './consent.js';
 import { PrivacyService, type PolicyPatch, type PrivacyRequestInput, type ReauthApproval } from './requests.js';
@@ -16,13 +15,12 @@ export { erasedIdentityKey } from './identity.js';
 export { applyPrivacyRecovery, capturePrivacyRecovery } from './recovery.js';
 export { privacyCommands } from './requests.js';
 
-const policyPatch = new SchemaPipe(validator.compile(schemaFromContract('PrivacyPolicyWritePatch')));
-const requestInput = new SchemaPipe(validator.compile(schemaFromContract('PrivacyRequestWrite')));
-const approvalInput = new SchemaPipe(validator.compile(schemaFromContract('ReauthApproval')));
-const challengeInput = new SchemaPipe(validator.compile(schemaFromContract('ConsentChallengeWrite')));
-const exchangeInput = new SchemaPipe(validator.compile(schemaFromContract('ConsentChallengeExchangeRequest')));
-const confirmationInput = new SchemaPipe(validator.compile(schemaFromContract('ConsentConfirmationRequest')));
-const trace = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
+const policyPatch = schemaPipe('PrivacyPolicyWritePatch');
+const requestInput = schemaPipe('PrivacyRequestWrite');
+const approvalInput = schemaPipe('ReauthApproval');
+const challengeInput = schemaPipe('ConsentChallengeWrite');
+const exchangeInput = schemaPipe('ConsentChallengeExchangeRequest');
+const confirmationInput = schemaPipe('ConsentConfirmationRequest');
 
 @Controller('shops/:shopId/privacy')
 class PrivacyController {
@@ -40,7 +38,7 @@ class PrivacyController {
     async update(@Param('shopId', idPipe) shopId: string, @Body(policyPatch) body: PolicyPatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.service.updatePolicy(request.headers, shopId, body, trace(response)));
+        return versionedEnvelope(response, await this.service.updatePolicy(request.headers, shopId, body, requestId(response)));
     }
 
     @Get('requests')
@@ -57,7 +55,7 @@ class PrivacyController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(requestInput) body: PrivacyRequestInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.service.create(request.headers, shopId, body, trace(response)));
+        return versionedEnvelope(response, await this.service.create(request.headers, shopId, body, requestId(response)));
     }
 
     @Post('requests/:privacyRequestId/approve')
@@ -66,7 +64,7 @@ class PrivacyController {
     async approve(@Param('shopId', idPipe) shopId: string, @Param('privacyRequestId', idPipe) id: string, @Body(approvalInput) body: ReauthApproval,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.service.approve(request.headers, shopId, id, body, trace(response)));
+        return envelope(response, await this.service.approve(request.headers, shopId, id, body, requestId(response)));
     }
 }
 
@@ -97,7 +95,7 @@ class ConsentController {
     async create(@Param('shopId', idPipe) shopId: string, @Param('customerId', idPipe) customerId: string, @Body(challengeInput) body: ConsentRequest,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.service.create(request.headers, shopId, customerId, body, trace(response)));
+        return versionedEnvelope(response, await this.service.create(request.headers, shopId, customerId, body, requestId(response)));
     }
 }
 
@@ -118,7 +116,7 @@ class PublicConsentController {
     @ContractOperation('confirmConsentChallenge')
     async confirm(@Body(confirmationInput) body: Confirmation, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.service.confirm(request.headers, body, trace(response)));
+        return envelope(response, await this.service.confirm(request.headers, body, requestId(response)));
     }
 }
 

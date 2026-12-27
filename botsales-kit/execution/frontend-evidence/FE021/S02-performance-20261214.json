@@ -1,0 +1,76 @@
+{
+  "taskId": "FE021",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE021/S02-r53-pr59-20261206.json",
+    "sha256": "833c88fbdd7c695ca377d645984652bc96e396929675c38582d1fd6b4e886054"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "tests/fe021.spec.ts"
+  ],
+  "expected": "Luồng happy path có payload/request và thay đổi state mock quan sát được; dữ liệu trả đúng schema và totals từ API. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu Dashboard, báo cáo và xuất dữ liệu với danh mục hiện hành. 7 mã thao tác và 3 mã màn hình trong phạm vi đều tồn tại. Kiểm các tệp Playwright liên quan, 26/26 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 64,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe021.spec.ts",
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0edeff73ff36e196260b2c560bb173f269b9908ab27a413a41bb9d3a3f655a64"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "0dfb5ab0a99aa32d37c70a512aa13995bcc5680bbc89e37a9169eabaa3ea6e3b"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "20b1ab5d8ff801bd5892fadb13e4bfd46e90ca94b96ef5a1013c521bcaeaf999"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "743e4b959ddfc95b579c53db1d1ded7bde677a62aae2299e0477c35e5915fe94"
+    }
+  ],
+  "sourceSnapshotSha256": "1214db03105f2cdc223906f84b667a3f7303ede8f942548cf47075761b549a3a",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

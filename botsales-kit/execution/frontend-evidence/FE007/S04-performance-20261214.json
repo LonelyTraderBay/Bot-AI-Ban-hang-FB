@@ -1,0 +1,53 @@
+{
+  "taskId": "FE007",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE007/S04-pr54-revalidation-20261203.json",
+    "sha256": "c51e5ab1fae12a725f9f2072efaa00700a57e6317ba0740b0ca0d786da8f7b06"
+  },
+  "changedSources": [
+    "tests/frontend.spec.ts",
+    "tests/ui009-scope-regression.spec.ts"
+  ],
+  "expected": "Late response bị loại; route guard/stream cleanup và error boundary hoạt động. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu Shell, phiên và scope dữ liệu với danh mục hiện hành. 0 mã thao tác và 0 mã màn hình trong phạm vi đều tồn tại. Kiểm các tệp Playwright liên quan, 12/12 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 36,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/frontend.spec.ts",
+    "tests/session/session-revocation.spec.ts",
+    "tests/ui009-scope-regression.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/ui009-scope-regression.spec.ts",
+      "sha256": "7da4c899e4284e51dc69b2a7d2a1cc85208ad6cefd827aac27ab30a3db703c63"
+    },
+    {
+      "path": "tests/session/session-revocation.spec.ts",
+      "sha256": "50f8a1bd10f7c037c2f839d4cc6eb829d73b2447c27ed45769b66517e9042805"
+    }
+  ],
+  "sourceSnapshotSha256": "ee4d5f75422c2a922b18d606a5c6cf46bb7bdf07a719232474b0ea596a2f8b6c",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

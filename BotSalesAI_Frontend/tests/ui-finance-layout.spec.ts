@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectDialogWithinViewport } from './design/viewport';
 import { startDemoServer } from './session/demo-server.mjs';
 import { ownedLabelGeometry } from './design/owned-label-geometry.mjs';
 
@@ -19,17 +20,6 @@ async function gotoDemo(page: import('@playwright/test').Page, route: string) {
     await page.getByRole('progressbar', { name: 'Đang tải màn hình', exact: true }).waitFor({ state: 'hidden', timeout: 30_000 });
     await expect(page.locator('main h1')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('main .MuiCircularProgress-root, main .MuiLinearProgress-root')).toHaveCount(0, { timeout: 30_000 });
-}
-
-async function expectDialogWithinViewport(page: import('@playwright/test').Page, dialog: import('@playwright/test').Locator, width: number, height: number) {
-    await expect(dialog).toBeVisible();
-    const bounds = await dialog.boundingBox();
-    expect(bounds).not.toBeNull();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
-    expect(bounds!.y).toBeGreaterThanOrEqual(0);
-    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(height);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 }
 
 test('R20/R22 report dates keep their own height with a wrapped label', async ({ page }) => {

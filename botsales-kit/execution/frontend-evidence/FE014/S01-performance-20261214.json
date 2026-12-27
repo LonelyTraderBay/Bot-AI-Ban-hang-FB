@@ -1,0 +1,77 @@
+{
+  "taskId": "FE014",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE014/S01-pr54-revalidation-20261203.json",
+    "sha256": "fb4ceae2b93f34d996882073cc5816f3d14041b59fba320d3b238f7044914353"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "botsales-kit/contracts/openapi.json"
+  ],
+  "expected": "Mọi action có operation/capability rõ, DTO dùng source chuẩn; không sửa module ngoài mục tiêu. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu Mua hàng, phê duyệt và nhận hàng với danh mục hiện hành. 22 mã thao tác và 4 mã màn hình trong phạm vi đều tồn tại. Đối chiếu OpenAPI với a88104ea, chỉ thêm Order.customerName tùy chọn, giữ nguyên đường dẫn và quyền. Kiểm các tệp Playwright liên quan, 34/34 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 80,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe014.spec.ts",
+    "tests/fe020.spec.ts",
+    "tests/ui-procurement-layout.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/procurement/index.tsx",
+      "sha256": "399722cba4dc5a0d69ced941ed81dd045b26d3e049d86d1ef155c22eb5bbe4fe"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "tests/fe014-source-map.test.mjs",
+      "sha256": "415a5941ecd15bfaf9e124279540a86d8efd9f02ffd1e37d80f000f29e8d5bcf"
+    }
+  ],
+  "sourceSnapshotSha256": "bad3f8246a600a1552627b7477eb52584d0049278279ec22bf35dd5644882674",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

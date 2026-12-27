@@ -1,12 +1,12 @@
 import { ConflictException, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders } from 'node:http';
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
 import { validUuid } from '../../http/query.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { writeShopCommand, type AuthConfig, type ShopScope } from '../workspace/index.js';
 import { lockWarehouse } from './stock.js';
+
+export { schemaPipe as stockInput } from '../../http/contract-source.js';
 
 const sources = {
     createStocktake: ['stocktake', 'inventory.adjust'],
@@ -16,7 +16,6 @@ const sources = {
     updateStockTransfer: ['stock_transfer', 'inventory.adjust'],
 } as const;
 export const stockCommands = Object.entries(sources).map(([operationId, [resourceType]]) => ({ operationId, resourceType }));
-export const stockInput = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
 export const stockKey = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
 
 export function stockReason(value: string | undefined) {

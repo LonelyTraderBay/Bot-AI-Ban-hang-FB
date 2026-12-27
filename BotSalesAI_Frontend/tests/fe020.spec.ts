@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 import { expectCompactTableEmpty } from './session/assert-empty-table';
@@ -14,9 +14,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function gotoApprovalsWithList(page: Page, state: 'empty' | 'populated') {
     if (state === 'empty') {

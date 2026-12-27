@@ -1,0 +1,51 @@
+FE001.S04 — Rà soát độc lập tiêu chí tiếp nhận
+Thời điểm UTC  2026-12-27T05:21:14.0641226Z
+Người rà soát  Codex, độc lập với người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src
+HEAD  6ee7a76c026790b798f1c486419fc8f2ecd1fb50
+Tree  a2a5006673b038489954b0ffef550efaace33cff
+
+KẾT LUẬN
+ĐẠT về nội dung FE001.S04. Đã xác định được nhiệm vụ khởi đầu sau tiếp nhận, người phụ trách, giới hạn thay đổi, tiêu chí, kiểm tra và phần loại trừ. Có thể lập biên nhận artifact_review mới theo snapshot này. Biên nhận cũ đã STALE. Báo cáo này không tự cập nhật ledger hoặc xác nhận hoàn thành FE002.
+
+Căn cứ và kết luận từng tiêu chí
+1. Mục tiêu và phụ thuộc — ĐẠT. botsales-kit/execution/frontend-plan.json dòng 40–58, 110–114, 139–157, FRONTEND_PLAN_GUIDE.md dòng 27, 33–40 và SESSION_HANDOFF.md dòng 43–51 trong cùng thư mục xác định FE001 tiếp nhận source trước FE002. FE002 phụ thuộc duy nhất FE001, nhằm tái lập toolchain và dependencies. Đây là thứ tự của kế hoạch, không suy diễn thành việc FE002 đang được phép bắt đầu trong ledger hiện tại. Ledger ghi owner Codex ở frontend-progress.json dòng 11 và 58.
+2. Phạm vi và Change Budget — ĐẠT. FE001 giới hạn ghi ở bốn tài liệu trong frontend-plan.json dòng 71–76. Nhiệm vụ FE002 chỉ có một mục tiêu và bảy đường dẫn được kế hoạch và bàn giao nêu nhất quán. Tất cả tồn tại và khớp HEAD dưới BotSalesAI_Frontend/.
+   package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md.
+   Một người ghi lockfile. Kiểm mã băm trước và sau lệnh cài, tách cài sạch sang bản sao, giữ thay đổi sẵn có. scripts/setup.mjs dòng 2–9 gọi generator, khởi tạo worker từ MSW và chỉ tạo .env.local nếu chưa có. Các đầu ra của lệnh phải được kiểm soát, không mở rộng quyền sửa thủ công. scripts/doctor.mjs dòng 3–7 kiểm Node 24, thư viện cục bộ, worker và lockfile. Hai lệnh có trong package.json dòng 34–35. Không cần thay API, giao diện, database hoặc nâng toàn bộ stack. Đối chiếu AI_RULES.md của Frontend dòng 132.
+3. Giao tiếp, ca kiểm và Definition of Ready — ĐẠT. Cả hai nhiệm vụ có routeIds và operationIds rỗng. FE002.AC01–03 (frontend-plan.json dòng 228–230) yêu cầu lockfile và cài sạch tái lập, doctor đạt hoặc ghi lý do bị chặn, bảo vệ bí mật trong môi trường, mẫu và log. Nguồn của công việc là Frontend. Không có API thật, credentials hay gate Backend bắt buộc. FE001.AC01 và ranh giới AC03 phù hợp. Độ phủ toàn bộ bản đồ source ở AC02 thuộc các bước tiếp nhận riêng, ngoài kết luận S04.
+4. Mức kiểm cần chọn — ĐẠT về xác định phép kiểm. V0 xác nhận Git, quyền, baseline, công cụ và phiên bản. V1 kiểm manifest, peer, setup và doctor. V2 kiểm lockfile, ranh giới import, contract, worker MSW và quyền ghi. V3 tái lập npm ci riêng, build và kiểm luồng React với API mô phỏng khi thay đổi ảnh hưởng ứng dụng. V4 theo rủi ro Frontend gồm rò bí mật qua biến môi trường, log hoặc gói phát hành và rủi ro phụ thuộc. Căn cứ frontend-plan.json dòng 157–230 và FRONTEND_PLAN_GUIDE.md dòng 33–40. Đây là các mức cần chạy cho công việc tương ứng. Lượt rà soát này chỉ đọc, không chạy lại các ca FE002, build hay trình duyệt.
+5. Giới hạn nghiệm thu — ĐẠT về phân định phạm vi. BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md dòng 3–17, 35–43, 47–53 và 59 quy định React/TypeScript, API tổng hợp, MSW cho demo/test và tracker FE riêng. Người dùng quyết định nghiệm thu cuối. Xem thêm docs/FRONTEND_UI_IMPROVEMENT_PLAN.md §16.6 và trường knownLimits của S17. Không dùng prototype, nhận kết quả Backend thật, API/provider thật, CI GitHub, screen reader, nghiệm thu, quyền phát hành, bảo chứng production hay toàn bộ UI từ rà soát này.
+6. Tính cập nhật — BIÊN NHẬN CŨ KHÔNG CÒN HIỆU LỰC. Đối chiếu botsales-kit/execution/frontend-progress.json dòng 38–44 với botsales-kit/execution/frontend-evidence/w02-playwright-e8e2c245/FE001.S04.json. SHA-256 biên nhận đúng 2f66ae0c27f704757258298defdd9845ce855acd6f327090cdf50fb76fe53673 và verification.json cùng thư mục khớp logSha256. Trong 10 đường dẫn nguồn, 8 còn khớp, hai tệp sau thay đổi. SHA-256 hiện có dưới BotSalesAI_Frontend/ là
+   docs/FRONTEND_SCOPE.md  e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa
+   evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json  498e80f0a5a61218116dbfa34b4101e5b35e95df9351c10e0bb052550966293a
+   S17 vẫn IN_PROGRESS với 287 bản ghi, 182 dòng coverage và 463/463 mã băm nguồn khớp. Hai log gần nhất khớp SHA-256. Runtime dev chỉ được suy ra, không có dữ liệu môi trường tiến trình test trong log. Đối chiếu hash không xác nhận lại kết quả trình duyệt lịch sử.
+   Bản gốc lưu trữ botsales-kit/execution/frontend-evidence/FE001/S04.json ghi cùng mục tiêu FE002. S04.log lịch sử lưu LF có SHA-256 khác biên nhận, trùng khi đối chiếu nội dung với kết thúc dòng CRLF trong bộ nhớ. Không sửa hoặc dùng log cũ làm bằng chứng đạt hiện hành.
+
+Dấu vết kiểm tra
+git rev-parse HEAD 'HEAD^{tree}' và git status --short trả mã 0. Snapshot có ba đầu ra kiểm tra đang đổi dưới BotSalesAI_Frontend/evidence/ gồm boundaries.json, domain-tests.json và source-check.json. Không dùng ba tệp đó để xác nhận S04. Các nguồn S04 đã so riêng với HEAD.
+node botsales-kit/scripts/progress.mjs status trả mã 0. Tại thời điểm rà soát có 3/140 bước hiệu lực, 28 nhiệm vụ STALE và 0 BLOCKED. Mã 0 chỉ xác nhận lệnh chạy thành công.
+node - đọc đoạn kiểm bên dưới từ stdin, trả mã 0. Kỳ vọng kế hoạch và người phụ trách rõ, bảy đường dẫn có thật, biên nhận và log đang được ledger trỏ đến còn nguyên, phát hiện đúng hai đầu vào cũ, nguồn và hai log S17 mới khớp. Các kết quả đo ghi ở trên. Lệnh này chỉ kiểm dữ liệu, đánh giá nội dung thực hiện riêng qua đọc tài liệu và mã nguồn.
+
+const fs=require("node:fs"), assert=require("node:assert/strict"), cp=require("node:child_process");
+const git=(...args)=>cp.execFileSync("git",args,{maxBuffer:100000000}), sha=b=>require("node:crypto").createHash("sha256").update(b).digest("hex");
+const src=f=>git("show","HEAD:"+f), json=f=>JSON.parse(src(f)), fe="BotSalesAI_Frontend/", kit="botsales-kit/", ex=kit+"execution/";
+assert.equal(git("rev-parse","HEAD").toString().trim(),"6ee7a76c026790b798f1c486419fc8f2ecd1fb50");
+const ledger=json(ex+"frontend-progress.json"), plan=json(ex+"frontend-plan.json");
+assert.equal(ledger.planSha256,sha(src(ex+"frontend-plan.json")));
+const [a,b]=plan.tasks;assert.equal(a.id,"FE001");assert.equal(a.implementationSteps[3].requiredEvidenceKind,"artifact_review");assert.deepEqual(b.dependsOn,["FE001"]);assert.equal(b.id,"FE002");assert.deepEqual(b.routeIds,[]);assert.deepEqual(b.operationIds,[]);
+assert.equal(b.writeScope.length,7); for(const key of b.writeScope) assert.equal(sha(src(fe+key)),sha(fs.readFileSync(fe+key)));
+const slot=ledger.tasks.FE001.steps.S04.evidence, rec=json(kit+slot.path);
+assert.equal(sha(src(kit+slot.path)),slot.sha256);assert.equal(sha(src(kit+rec.logFile)),rec.logSha256);
+const changed=[];for(const f of rec.sourceFiles){let name=f.path.startsWith(kit)?f.path:fe+f.path;let sum=sha(src(name));assert.equal(sum,sha(fs.readFileSync(name)));if(sum!==f.sha256)changed.push(f.path)}
+const s17="evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json";
+assert.deepEqual(changed,["docs/FRONTEND_SCOPE.md",s17]);console.log("10 inputs, 8 unchanged, stale:",changed);
+const s=json(fe+s17);assert.equal(s.status,"IN_PROGRESS");assert.equal(s.checks.length,287);assert.equal(s.coverage.length,182);
+assert.equal(Object.keys(s.sourceFingerprints).length,463);
+for(const [k,v] of Object.entries(s.sourceFingerprints))assert.equal(sha(fs.readFileSync(k)),v,k);
+for(const check of s.checks.slice(-2)) assert.equal(sha(src(check.log.path)),check.log.sha256);
+assert.equal(git("diff","--name-only","HEAD","--",...Object.keys(s.sourceFingerprints)).toString().trim(),"");
+console.log("463/463 source fingerprints, 2/2 newest logs, status",s.status,"checks",s.checks.length,"coverage",s.coverage.length);
+const old=json(ex+"frontend-evidence/FE001/S04.json");console.log("Archive only: raw bytes match",sha(src(kit+old.logFile))===old.logSha256,"CRLF matches",sha(src(kit+old.logFile).toString().replaceAll(/\r?\n/g,"\r\n"))===old.logSha256);

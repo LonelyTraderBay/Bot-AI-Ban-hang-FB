@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -12,9 +13,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function setOperationFailure(page: import('@playwright/test').Page, op: string, failure: { status: number; code: string; message: string } | null) {
     await page.evaluate(async ({ operation, nextFailure }) => {

@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded technical DELTA revalidation; VERIFIED is evidence bookkeeping and not general security, accessibility, UAT or release acceptance.",
+  "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+  "sourceTree": "a2a5006673b038489954b0ffef550efaace33cff",
+  "createdAtUtc": "2026-12-27T07:15:28.269170+00:00",
+  "initialLedgerSha256": "035f0be201cc4cfe38366d44f5c384c04c040faf4c70ed9938adcb8db03a5ced",
+  "currentLedgerSha256": "f3e5d8f12c32b0ee9a5858c89e19547ef73e1d3045f7a24307037fbb4a57e637",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/verification.json",
+    "sha256": "8e3057d77d0ba46d055dc163aa1cc4dc9171c9ea52e5a0f080582cb4c494676a"
+  },
+  "secretAudit": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/secret-audit-verification.json",
+    "sha256": "bd740d1cc9baa7501ee7ffd56ff843b62842f09bbc72c3dde07069297a1d323e"
+  },
+  "summary": {
+    "newReceipts": 37,
+    "testRun": 33,
+    "artifactReview": 4,
+    "currentLedgerReceiptsHashChecked": 140,
+    "originalReceiptFilesPreserved": 140,
+    "parentReceiptsHashChecked": 74,
+    "parentHistoryBlobsChecked": 223,
+    "playwrightCaseIds": 520,
+    "s17Status": "IN_PROGRESS"
+  },
+  "limitations": [
+    "FE-G05 human/speech NOT_RUN; TalkBack and Vietnamese pronunciation excluded by user scope.",
+    "No comprehensive secret/PII, URL, storage, log or header audit; scanner reported zero findings in bounded files and rules only.",
+    "Production network proof covers local synthetic 503 scenario only; sample CSV is present and build-time entire-dist hash was not recorded.",
+    "No full 796-case suite, complete 67 route-role matrix, real API/provider, local PostgreSQL, hosted CI, UAT, owner acceptance, or release is asserted.",
+    "Large raw logs and reports remain at local validation paths and require separate transfer to share."
+  ],
+  "entries": [
+    {
+      "id": "FE001.S04",
+      "kind": "artifact_review",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE001.S04.json",
+      "receiptSha256": "09a81211dba971a34956af9480f28706df69f155c7818fd7492a38d3dc372fed",
+      "commandId": null,
+      "command": "Rà soát source/tài liệu độc lập bằng git rev-parse, git status và node đọc dữ liệu; lệnh và script đầy đủ được lưu trong review-FE001-S04.txt",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4563eb67c30373a3b78d2baf32fe0b180aa6920940e28225dd6bbe02739f1e5a",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE001-S04.txt",
+      "logSha256": "6a92f6cda69efd9c4e0fcb37f1b020dfbf3c8d14817bbfc98fec9d75275b51cd",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/w02-playwright-e8e2c245/FE001.S04.json",
+        "sha256": "2f66ae0c27f704757258298defdd9845ce855acd6f327090cdf50fb76fe53673"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE001.S04.json",
+        "sha256": "c94a7bc988f8923aa3c56d6a6da4a297f35aaaeae954c80f08ab87d1407b5973"
+      },
+      "checksTotal": 1,
+      "scopeLimits": "Chỉ rà soát tài liệu và mã nguồn được nêu; không xác nhận backend/provider thật, CI hosted, screen-reader, nghiệm thu người dùng hay phát hành. S17 giữ IN_PROGRESS. Raw logs lớn chỉ lưu tại các đường dẫn cục bộ trong verification.json."
+    },
+    {
+      "id": "FE002.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE002.S04.json",
+      "receiptSha256": "b8ff37ba954185e64756613502a6c5cac358aa71276e251d4ea64d05a34baf7a",
+      "commandId": "setup",
+      "command": "npm.cmd --script-shell=powershell.exe run setup",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "006f0bccb8f0881b7cb290326a3e43a894eb7d967ef84b4691cb7e714ab33239",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-setup.stdout.log",
+      "logSha256": "2361f083c6a6ef185d36f70c626735d3c8d3661006cf9410395781f8079e9855",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE002.S04.json",
+        "sha256": "5ffb36e48d5ca5e08ae8605af3d448ce22fe839f084d1bc431129080ee1f1a96"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE002.S04.json",
+        "sha256": "fd4fea7e2e950982cb2aad25556547dcc6a11e4e9dde52be81b30a105a299627"
+      },
+      "checksTotal": 4,
+      "scopeLimits": "Một fixture .env.local tổng hợp được kiểm; không suy ra mọi cấu hình hoặc secrets thực đã được kiểm. Không xác nhận backend, provider, CI hosted, thiết bị hay nghiệm thu. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở đường dẫn validation cục bộ."
+    },
+    {
+      "id": "FE016.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE016.S02.json",
+      "receiptSha256": "649268967db0369c56a0200c6e2b289e32e470a0c7de1ecf7502008039c9aafa",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "7bd7164ac31ac4ab5064e442718c07bdb0ba4bc7249a3d56c9503ea91aad0455",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE016/S02-performance-20261214.json",
+        "sha256": "3df6d0ea115fd2b2321bbdb81d2476e3a16c6864df34102708a32fb2d05fc681"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE016/S02-pr58-inbox-cancel-20261204.json",
+        "sha256": "1b91290be4951b7c4804eba0ab76acce4f0dcd19d0370274f0344aa346a9ef96"
+      },
+      "checksTotal": 68,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE016.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE016.S03.json",
+      "receiptSha256": "53541de371efe1f431b2681caa50575b9da7adff57153561ff517737edab6d52",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "fb585c90e3bfa17b7569760eb636ef07ffcc7f3e17b189c26cf122116248c7bc",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE016/S03-performance-20261214.json",
+        "sha256": "71bd9bec66a764ecaecb226837f9ea82f352842885f0187faaed10a66c2f1288"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE016/S03-pr58-inbox-cancel-20261204.json",
+        "sha256": "9d53f3483da252d8f43afc9ed7264f3151d65f9bed8ed5bd18d0aa7873bff360"
+      },
+      "checksTotal": 68,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE016.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE016.S04.json",
+      "receiptSha256": "8024b92639dbbc531cf337028f70f726a835c4b88a2375b926fbbea081788a96",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "7bd7164ac31ac4ab5064e442718c07bdb0ba4bc7249a3d56c9503ea91aad0455",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE016/S04-performance-20261214.json",
+        "sha256": "8c0ffcbcb75b761ad1674a6ca747595f6eb66e6a44e8916c40834703be398e74"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE016/S04-pr58-inbox-cancel-20261204.json",
+        "sha256": "be0ac3a0fb4baa4e95cc5e2801dcb462c6b0957a1d08a7b1e106e798d797e8b3"
+      },
+      "checksTotal": 68,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE016.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE016.S05.json",
+      "receiptSha256": "0e88628275f4896a1bf6e28c3725cfb8ad9a5fdf1911b38877356c43d8de8b4c",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "6b879db6b7eb5846194e7352ca764c3e4331a4a523e88d4848dcc55cf61f5472",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE016/S05-performance-20261214.json",
+        "sha256": "4c069ae9f7c09969439db85dcddbd8a0dff8bf4d56bf22e6a98eac2d3f1d7da6"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE016/S05-pr58-inbox-cancel-20261204.json",
+        "sha256": "e3df5b63c07f1b8f24f7c671da15917bc23cbf8090e00584244eda16397d79d4"
+      },
+      "checksTotal": 88,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE017.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE017.S02.json",
+      "receiptSha256": "528737bcfda63178d843c7aa5731b303168e318565aa16b0056aff70e1998dc7",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "fe4354cc42facb206b576f4cdb41274f0166f89b9bccb89588ec1db5526e4fd7",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE017/S02-performance-20261214.json",
+        "sha256": "4acee68e6edf9e825670f4fe5411ff4b1de1bd2f6d0ffd70c64d2d82ffafed9f"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE017/S02-pr54-revalidation-20261203.json",
+        "sha256": "10b390652cced4739eeaa68e36ee8f09951dcb719566bc6394d2f0ab912e4bdb"
+      },
+      "checksTotal": 34,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE017.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE017.S03.json",
+      "receiptSha256": "38cd7b8008cc5f73ec1e02a3156001854bb4d315cdfc3c9d58cdf9c0e93555db",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "f31ea548b0325be1bc4cd7738d64e25ad80dc15035357116f1ae431091597783",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE017/S03-performance-20261214.json",
+        "sha256": "7ca7023415b5b0416edbc00726479d8ded79e10954748dd575a0752cc1b1203f"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE017/S03-pr54-revalidation-20261203.json",
+        "sha256": "340fc1d61956368d44738d833df27e88449e50b7374e9b91edfe060ada22fee7"
+      },
+      "checksTotal": 34,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE017.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE017.S04.json",
+      "receiptSha256": "5107cb6f6182759b5dde05a76a5b2adb244578cfa75cc2cc11cdf524c907cbb3",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "fe4354cc42facb206b576f4cdb41274f0166f89b9bccb89588ec1db5526e4fd7",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE017/S04-performance-20261214.json",
+        "sha256": "c00a9c3fc405eed1542b51a47940cdf329e35cdf30577ca457286edb0aca802f"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE017/S04-pr54-revalidation-20261203.json",
+        "sha256": "ad81981e50e64e96a7c59d646b50fabf1ebc924ecdba6c5e297401e32456d775"
+      },
+      "checksTotal": 34,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE017.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE017.S05.json",
+      "receiptSha256": "c41a271e9bbafd1e9048904ef141a01f5ff683b9ba1621723003b3130d2b9046",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "fe4354cc42facb206b576f4cdb41274f0166f89b9bccb89588ec1db5526e4fd7",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/FE017/S05-performance-20261214.json",
+        "sha256": "0a85ea61463b5d0ee984d4430e8925ee85c14c0c59b7e89f79450ed793fde18b"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/FE017/S05-pr54-revalidation-20261203.json",
+        "sha256": "bfb10bc67e8007be1c91b82ac64d844033a4cf401c4330067085d40d0e9294c5"
+      },
+      "checksTotal": 34,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE021.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE021.S02.json",
+      "receiptSha256": "d53c5c57ade30fc28b9e2b5a9366a488930564437dff80adfdae12a07061ab30",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "99bfaabbf21a918e25b292fea86005139d22c758fd2d8c5c211d03482d195655",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE021.S02.json",
+        "sha256": "9b3a75099a098e75eb7726db818f194998585567756f3f2aeecd2a8126aedec5"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE021.S02.json",
+        "sha256": "e07fc64143fe5340f16c6385101d671d12a6251af9c27a6a9ba72360ec418017"
+      },
+      "checksTotal": 64,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE021.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE021.S03.json",
+      "receiptSha256": "eee00d37d5eee018305fbb6371de5867efd6fbbf59efc433cc6171f82ff48a86",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "87b72a6defcff1c78387c51e1b3f8e45530cbb236414900e48edddc181d6b273",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE021.S03.json",
+        "sha256": "e2c24b1e1fa1795d6cd1f4b7d2c3b87d343291c00356f86e6edd2cb41157e592"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE021.S03.json",
+        "sha256": "2219054dd2bd51ae636f77f31237ef61f5491e300043aecec9aaf3464e7a0267"
+      },
+      "checksTotal": 76,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE021.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE021.S04.json",
+      "receiptSha256": "251f004a5fa6c5b2a7667583e7e365772202a4b20bd33e4d5e8249ef0bbf9d57",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "93a74bdea16c2aad7000a4aa3dcbef7bef85b50a37b0c1b7dfdd6474903a17aa",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE021.S04.json",
+        "sha256": "781c7c401bd98e9a7eeb1441cb28e2af881cfd97285ea89af6790766c2c2afc5"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE021.S04.json",
+        "sha256": "22fe8032b525189848a6f948414d39f0460d5e0713a9d65ce99841fa1e4c56bf"
+      },
+      "checksTotal": 40,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE021.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE021.S05.json",
+      "receiptSha256": "e62fb2c3f8e59bcbac55a2e6d76143d32e42196a7c4226161843f9d527abd5ff",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "6cef3f567ab9896ce596adcf3f2dfd3247675796f027decce533f0aa6b71b947",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE021.S05.json",
+        "sha256": "c56a601db83fb87fb822a2a4a7151fd258ccc5af8c985357adcf48b36d7ce9c6"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE021.S05.json",
+        "sha256": "73d6fbb1bd33bf30b6ff235ce910f31ad943ce2da833c19b51c3efd35e1ade46"
+      },
+      "checksTotal": 100,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE022.S01",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S01.json",
+      "receiptSha256": "cfd9840e54771cdd2ce4fbee35abd245a390c9dde1ffd612e4833fd6435db80a",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4b6cd190735499f60399875c525451d0fd8a83e2115bb7bb8e5d2851b4ccc109",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S01.json",
+        "sha256": "30ca26c8598bed49f733abb0ac82081e68c16ae8fc233e1af17ddf89f4c1b813"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE022.S01.json",
+        "sha256": "aed5d27c9549bdfccd03d9c2e8272fa79541756fe1618db00d377f1ff8bafe1c"
+      },
+      "checksTotal": 42,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE022.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S02.json",
+      "receiptSha256": "944f322431b0ce7d305aa05b5b3d0d56754ae2c816ca8be9a5cc3c9c60f1988c",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "e054025ae02432025c04b5f94acb6f6696ce07d54360122ce5c7d51914e4ac6e",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S02.json",
+        "sha256": "f5681cf30293501a68e362b62df3f22680747349d2c3275a7de7465f9e069074"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE022.S02.json",
+        "sha256": "767b39441c7e8b899ec87589e8b6e06b235f5ec98d584f4503b987b3645f4323"
+      },
+      "checksTotal": 22,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE022.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S03.json",
+      "receiptSha256": "59c4a2d6a4175318c59641e1167a5eb62c368dbd70bb3efd8e78703f8c447464",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "b320cd46dd0e7e5a2bf7d01f5fed74b67af830cc268eeeab25639428b3ddd49b",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S03.json",
+        "sha256": "605b9ba1be0e75c5e8d28930117ebc0208d12d2d955c14797da5009fc7761d1a"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE022.S03.json",
+        "sha256": "88b2080bc48aa403f1ccddaae966baf0330268cf6ab3be58c849ce3341c2fd73"
+      },
+      "checksTotal": 208,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE022.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S04.json",
+      "receiptSha256": "cb09ffd58968f6bf7972c79c9419764382cbe777e3d118a1346057676162b046",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "8dad9203a4a74157f1713137c96cde2f0a0b111eea52479b754b68002b42a9c6",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S04.json",
+        "sha256": "4d0a108ef3321c7d9c3f5c8c8ee1cd83b28aebe28565fda60f032f1315ce1f41"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE022.S04.json",
+        "sha256": "f74a50d52b0212a7df14f44e9dd85808dcf11dfbb17666c600c1be3d4f026448"
+      },
+      "checksTotal": 168,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE022.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S05.json",
+      "receiptSha256": "3d69171047c514d8d957406ef7c2fa2ed0808958edaeead0dad3e4a9ea6a3394",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4916731a6017cca8f23410ce44ab7d09f7c612668ccb1d966cdf65692dcfa549",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S05.json",
+        "sha256": "84543581c2e72fcc948f43822e30d4ce19e8db97c924a1622fc0be27e7637e00"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE022.S05.json",
+        "sha256": "9e1ca4981e6176ee7fe793c9f1a1091a3f98053735adfef8325af86a4ba7a6f4"
+      },
+      "checksTotal": 58,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE023.S01",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE023.S01.json",
+      "receiptSha256": "aaf132cfcc4780fe21ba1c46b764c5f3881c8b62d2f5bb378b4ee793fe46353e",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4c2cc5e1862a17b5da43d0d3dacdd5a28bc39be2aaa8dd750584250136176f09",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE023.S01.json",
+        "sha256": "437a18649084b8afff41457333169edb9d5203f2acbabfe3d8c17990dfe80562"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE023.S01.json",
+        "sha256": "38fe4bf73ce695560e80df5cb9bf591cc073d559442ec29fec1188680915aa14"
+      },
+      "checksTotal": 90,
+      "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+    },
+    {
+      "id": "FE024.S01",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S01.json",
+      "receiptSha256": "8eed2fef169741307a16a08c1feca6154a42681712d91a18d50098bc4b2b0666",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "bb94afa2c3331540deedbefe10246bb43e5ce46654b267525020c84ad661e858",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE024.S01.json",
+        "sha256": "d09c557854a888ac5cfac463ded74cca24d524064e05f1b0c267b6a49c4a969d"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE024.S01.json",
+        "sha256": "83a86f26b781995d6a10be42c3da6eec5e989b278ee99b5512f310841569ba7c"
+      },
+      "checksTotal": 42,
+      "scopeLimits": "Chỉ xác định và kiểm các threat cases theo spec được ghi; không khẳng định server enforcement, toàn bộ secret/PII, API thật, CI hosted, thiết bị hay nghiệm thu. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE024.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S02.json",
+      "receiptSha256": "cc9e069378369ac5e15e723a136ce2f7079791213da54f0ad70148bd0142826a",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "3025e21f57dde7b8443f80a265c3dd095074509c8cab4e742a9abdac61c184f2",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE024.S02.json",
+        "sha256": "fe036a616ca88936dec8ac07c2ae0da048f7728e87553d0e7a5ecee53fd7b1a3"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE024.S02.json",
+        "sha256": "9e5f4a94aaf8f0bb9e7766240c773cb00b039fc5badde9365ac36d64741f3999"
+      },
+      "checksTotal": 70,
+      "scopeLimits": "Đây là tái xác minh DELTA theo phạm vi mock của hai receipt parent, không phải chứng nhận toàn bộ tiêu chí bảo mật tuyệt đối. Chưa kiểm toàn diện secret, SDK, PII, URL, key storage, log hoặc header; không xác nhận server enforcement, API/provider thật, CI hosted hay UAT/nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE024.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S03.json",
+      "receiptSha256": "05293e419f96ebc2c156709f301ccf46e88763523c0ef0cf049bd5fa55c6a2bc",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "c12af4221abea5170d0418a5804a6330fd9665451689e7873c26f4e1dd542a79",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE024.S03.json",
+        "sha256": "37c9bc539ab7372456e9dc60a77e51122d74549f0255ed54206467b87d3f04f9"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE024.S03.json",
+        "sha256": "01450a7c2734b9b4bf88c82a4e4f6faf8b2459e1e47b88a2cc844116f65e5e8e"
+      },
+      "checksTotal": 180,
+      "scopeLimits": "Đây là tái xác minh DELTA theo phạm vi mock của hai receipt parent, không phải chứng nhận toàn bộ tiêu chí bảo mật tuyệt đối. Chưa kiểm toàn diện secret, SDK, PII, URL, key storage, log hoặc header; không xác nhận server enforcement, API/provider thật, CI hosted hay UAT/nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE024.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S04.json",
+      "receiptSha256": "fb6cec68fbaaadfc99ba7447d01f71213149d9cc74ec39c739d715e19d92f128",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "c0ca9437a2571372121b1a97f34e9e356a5791f5b9ccd192572b08263631669c",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE024.S04.json",
+        "sha256": "f611bec638f2e5fad012137300374685ff06fc0c558880c6810e91942f333948"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE024.S04.json",
+        "sha256": "8b10ecf13e1d2969d3efe684855bc521767c0f462daaea808ab961460dccefe4"
+      },
+      "checksTotal": 88,
+      "scopeLimits": "Đây là tái xác minh DELTA theo phạm vi mock của hai receipt parent, không phải chứng nhận toàn bộ tiêu chí bảo mật tuyệt đối. Chưa kiểm toàn diện secret, SDK, PII, URL, key storage, log hoặc header; không xác nhận server enforcement, API/provider thật, CI hosted hay UAT/nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE024.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S05.json",
+      "receiptSha256": "c8690e847da4d631b285f7bc9a461fcee54ac1d0819279241cae0adc29fea261",
+      "commandId": "npm-audit-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe audit --json",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "5675c8265aae842bc0f667a76f5dfdbeec8c3f77dee98cc14403aad81b09f6b4",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-audit.stdout.json",
+      "logSha256": "b4f43556ce8d70db6adc9415be958acec1e88f2b7999e596a7f73bef3e9c3c89",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE024.S05.json",
+        "sha256": "1718d29afbaa8d2c0500afd6e03488586212a98803d83f2ac66edcbeb2fdd66a"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE024.S05.json",
+        "sha256": "30e122915ab9c48d730ed389963a4851551858c584d6dba1fd35826f8f5b1b99"
+      },
+      "checksTotal": 39,
+      "scopeLimits": "Đây là tái xác minh DELTA theo phạm vi mock của hai receipt parent, không phải chứng nhận toàn bộ tiêu chí bảo mật tuyệt đối. Chưa kiểm toàn diện secret, SDK, PII, URL, key storage, log hoặc header; không xác nhận server enforcement, API/provider thật, CI hosted hay UAT/nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE025.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE025.S04.json",
+      "receiptSha256": "2736f0e0b60cb18dc58a182a627abc106cc5ba583e1c5868253be69f8f0e61ed",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "2fb94f7a7aec54132bafb21bb502527adcdcefab3bf3f7804e77275d246c4fd0",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE025.S04.json",
+        "sha256": "b103aad7626b9458e41582dceb4d308ceb3a2544437869e387f675afe4d4480a"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE025.S04.json",
+        "sha256": "5c85d35fa88bf90b4bcad0841f8ceb04bdc262e7a18762dbe06d04d8a67a06d5"
+      },
+      "checksTotal": 94,
+      "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. FE-G05 kiểm người/speech chưa hoàn tất (NOT_RUN); TalkBack và phát âm vi-VN đã được loại khỏi phạm vi. Không kết luận toàn bộ accessibility hoặc WCAG."
+    },
+    {
+      "id": "FE025.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE025.S05.json",
+      "receiptSha256": "04fe9387ba851d2cd725ae86699f79a7b34bf52fb9458ce1540518b2382ab001",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "c0794b0177f69eb11a8cdcad5e8d460a6e17c6d33e53a017b339d3b8ee97a0f7",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE025.S05.json",
+        "sha256": "508fc96a172692a461ddd14ca66201b4f670c23e1b1d41086403c31328dde546"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE025.S05.json",
+        "sha256": "24c1ba842c8ebc95f1d81cc11d57fad3769f0f7cc780d451ceb64192671529e2"
+      },
+      "checksTotal": 90,
+      "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. FE-G05 kiểm người/speech chưa hoàn tất (NOT_RUN); TalkBack và phát âm vi-VN đã được loại khỏi phạm vi. Không kết luận toàn bộ accessibility hoặc WCAG."
+    },
+    {
+      "id": "FE026.S01",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE026.S01.json",
+      "receiptSha256": "8dee8b96c1c733439f11091c76e3bec2fe05691590ca54cdf3f07e7189dd4bad",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "5675c8265aae842bc0f667a76f5dfdbeec8c3f77dee98cc14403aad81b09f6b4",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE026.S01.json",
+        "sha256": "ca30b65c0785f89b6bc89d19f9ed7ec62c66623e69ade4e2fd818dbc2af2433e"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE026.S01.json",
+        "sha256": "38e8c0ae6a5713608ff6dc29425f6c9e4046089370c1ab3bcc59eb2d48cdb6e8"
+      },
+      "checksTotal": 38,
+      "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. Log build không có hash toàn dist tại lúc dựng; v5 chỉ kiểm ca 503 mô phỏng, không chứng minh cô lập mạng cấp OS hay vắng mọi secret/PII. SVG stdin thiếu ngữ cảnh đường dẫn; CSV mẫu có trong dist."
+    },
+    {
+      "id": "FE026.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE026.S02.json",
+      "receiptSha256": "30a8e6d46a0db3c036255b113ccc69f2dba3e1f6b596db31746bbadeccc3d4e5",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4b3ac12388b07bef2dfc03ec5e1ff3280468581f7b76770e0e868b928d0568e0",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE026.S02.json",
+        "sha256": "8f06225f5043523a2e6b0e0e9024cb62b2bedcc19e95079caee3e4790935c5be"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE026.S02.json",
+        "sha256": "6000446e9c01bf2949018dd9c9b935a3126351160c9b5873b077e960c1cdc00f"
+      },
+      "checksTotal": 73,
+      "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. Log build không có hash toàn dist tại lúc dựng; v5 chỉ kiểm ca 503 mô phỏng, không chứng minh cô lập mạng cấp OS hay vắng mọi secret/PII. SVG stdin thiếu ngữ cảnh đường dẫn; CSV mẫu có trong dist."
+    },
+    {
+      "id": "FE026.S03",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE026.S03.json",
+      "receiptSha256": "fed0e6ad245b4612f0239834bd31c3572c6e0d108788a52b6999d0640faf8d7a",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4b3ac12388b07bef2dfc03ec5e1ff3280468581f7b76770e0e868b928d0568e0",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE026.S03.json",
+        "sha256": "6cb9fb137509ba68f1b0bdf3d96817075fee73bc6b8b7e4962918a1e91d854fb"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE026.S03.json",
+        "sha256": "b64990b7508b890c3ae054939bf261d6d47fc9982aaa102e54501a00ecaea4cf"
+      },
+      "checksTotal": 77,
+      "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. Log build không có hash toàn dist tại lúc dựng; v5 chỉ kiểm ca 503 mô phỏng, không chứng minh cô lập mạng cấp OS hay vắng mọi secret/PII. SVG stdin thiếu ngữ cảnh đường dẫn; CSV mẫu có trong dist. Chưa kiểm toàn diện secret/PII, URL, key storage, log hoặc header."
+    },
+    {
+      "id": "FE027.S01",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE027.S01.json",
+      "receiptSha256": "792e9fc7f6877a09b32028fe3f228a0a657ff1ae30b3ceeb3fc9a0b1b2fa2b1a",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "3182fb0860c066dfb7aec81f7fede6c50951cf85263753f82d68b19c6879baad",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE027.S01.json",
+        "sha256": "96d1631ec3ce653c7e1fd3a1e1dbfebf5a79906c70a775b895913f0c855b6bcb"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE027.S01.json",
+        "sha256": "8116039e9b7c7b7142b43a7dae9c8a7cce8d8b8b3fac094522d86cc92cfc88f5"
+      },
+      "checksTotal": 60,
+      "scopeLimits": "Chỉ tái xác minh DELTA kỹ thuật theo spec/source và receipt parent; không tuyên bố đủ 796 ca, toàn bộ ma trận 67 route-role/state, UAT hay owner acceptance. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, thiết bị, screen-reader hoặc release. FE-G05 human/speech NOT_RUN, S17 IN_PROGRESS. Runtime theo source/config và group receipt, không phải telemetry mọi request; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE027.S02",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE027.S02.json",
+      "receiptSha256": "d76a6eb205297d726b39de7de76f2c6f1ce8e4ad56f85810eb2f1c76ab0d3753",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "18abac8c1044e2e75d1b36bc9d5f40423ed58c0617315f664f66abb0fa448e2a",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE027.S02.json",
+        "sha256": "ca3c02e855f201bef2519907bb146c5f7ddb890db4965c3beeb0717cbaab60f6"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE027.S02.json",
+        "sha256": "ad86202a0aacaaa7c4cac9008db8e179f125f1e9965b9b33d5aee98a646d5371"
+      },
+      "checksTotal": 206,
+      "scopeLimits": "Chỉ tái xác minh DELTA kỹ thuật theo spec/source và receipt parent; không tuyên bố đủ 796 ca, toàn bộ ma trận 67 route-role/state, UAT hay owner acceptance. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, thiết bị, screen-reader hoặc release. FE-G05 human/speech NOT_RUN, S17 IN_PROGRESS. Runtime theo source/config và group receipt, không phải telemetry mọi request; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE027.S04",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE027.S04.json",
+      "receiptSha256": "efcbd22906dae2947bc1cc803799366a0d44ebab87dc0b9c908efcf930a07cb2",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "4b7b3aaec87ed50268d9d84b81ca909d306220f3a603a96af46db8653c20b479",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE027.S04.json",
+        "sha256": "28ae5f5fa70a17a1e89403da37374aa0cf066d9f2970c60ff4514a8d86d3ca97"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE027.S04.json",
+        "sha256": "09f154efc6eca5204cfca636217c94b5b7e9977973c2f8803081004a9a551225"
+      },
+      "checksTotal": 68,
+      "scopeLimits": "Chỉ tái xác minh DELTA kỹ thuật theo spec/source và receipt parent; không tuyên bố đủ 796 ca, toàn bộ ma trận 67 route-role/state, UAT hay owner acceptance. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, thiết bị, screen-reader hoặc release. FE-G05 human/speech NOT_RUN, S17 IN_PROGRESS. Runtime theo source/config và group receipt, không phải telemetry mọi request; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE027.S05",
+      "kind": "test_run",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE027.S05.json",
+      "receiptSha256": "f8b1f8c8bb708e7aba5312304c5c0bbcb57456778b0a671ef4106a7d5445e6db",
+      "commandId": "verify-current-20261002",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "9138cb68806798c4d1bf9165daf775afb9d029d5ba44e814adc7c1ea438f63b0",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+      "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE027.S05.json",
+        "sha256": "97ce2a85d2f3cbab3ef2d4648f4952b506227999f0823a910f72da0123493a27"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE027.S05.json",
+        "sha256": "a8662ab3b2c3edf314e524f49ce7e25ed987a8b518d4a8ac47afdc5f233dada9"
+      },
+      "checksTotal": 40,
+      "scopeLimits": "Chỉ tái xác minh DELTA kỹ thuật theo spec/source và receipt parent; không tuyên bố đủ 796 ca, toàn bộ ma trận 67 route-role/state, UAT hay owner acceptance. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, thiết bị, screen-reader hoặc release. FE-G05 human/speech NOT_RUN, S17 IN_PROGRESS. Runtime theo source/config và group receipt, không phải telemetry mọi request; raw logs lớn ở validation cục bộ."
+    },
+    {
+      "id": "FE028.S02",
+      "kind": "artifact_review",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE028.S02.json",
+      "receiptSha256": "21add19add2a8a439282bcfd0fe36c2b8f69608ca622493c28cf2c1bb8bb8382",
+      "commandId": null,
+      "command": "Rà soát độc lập bằng git rev-parse HEAD 'HEAD^{tree}', git status --short và node - đọc Git HEAD/tệp/log theo báo cáo review đính kèm",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "f36d2ac08dbad17ee397e7a0a964a029d417039c3ad24c8a82602f75055454c9",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE028-S02.txt",
+      "logSha256": "4a879d0002ea419b152f53e24e1a5260f00ab69eddd230ca4b9ee25c9734073c",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S02.json",
+        "sha256": "92aedbce4b154e0cf5195906e43674b4a9f48aeed0bc74f9d2141f1570aece37"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S02.json",
+        "sha256": "35981d97f7f6a88f14e4e9203a56b994b82b0c3d0bdb0fbc2d4a2a9d6dcd3e7b"
+      },
+      "checksTotal": 1,
+      "scopeLimits": "Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ."
+    },
+    {
+      "id": "FE028.S03",
+      "kind": "artifact_review",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE028.S03.json",
+      "receiptSha256": "4f530883ecd68089c10c911890bcf601d7bae130bb3bb985aa0a85f5bf222ef5",
+      "commandId": null,
+      "command": "Rà soát độc lập bằng git rev-parse HEAD 'HEAD^{tree}', git status --short và node - đọc Git HEAD/tệp/log theo báo cáo review đính kèm",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "fa2f6b567802bf0c3f947aae0b75e4845eeb1f3d5d07bbe43de37fbce42ae73f",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE028-S03.txt",
+      "logSha256": "67f8186bccf44e87b144c00b7027792cffec778a80da4eb225b13ed80e08e2b4",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S03.json",
+        "sha256": "3f602770a6a110d52f903c7d16e4e9d86c1278d33e760a5d1bf77cd66075d861"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S03.json",
+        "sha256": "dfbf303f338134445185336597b2df08a650c8b89d358a00b1f9c4cc8d1936a6"
+      },
+      "checksTotal": 1,
+      "scopeLimits": "Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ."
+    },
+    {
+      "id": "FE028.S05",
+      "kind": "artifact_review",
+      "receiptPath": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE028.S05.json",
+      "receiptSha256": "5807dea0cccdeac521003d4812b69ccab91a621a4b6e61c5a350893b34275738",
+      "commandId": null,
+      "command": "Rà soát source/tài liệu độc lập bằng git rev-parse, git status, git diff và node đọc dữ liệu theo báo cáo review đính kèm",
+      "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+      "exitCode": 0,
+      "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+      "sourceSnapshotSha256": "d495b06452cb26b10590ba0de64d7a0afa2a36592571d1a7e3beae99397eccad",
+      "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE028-S05.txt",
+      "logSha256": "794b27742bb8edab564d41dd3d8700cbc2e0370d888162097115eaa7659b657b",
+      "previousEvidence": {
+        "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S05.json",
+        "sha256": "c0c0964ce33f7087a1e4ba7bb3b99003881af2e6e448dbbe0a78adfbceff2c5c"
+      },
+      "otherParentEvidence": {
+        "commit": "ad1b9f78911ec5544b0aad8199de8f8ab54887c1",
+        "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S05.json",
+        "sha256": "dc802f4ec27d932d11ec4d0a1140802046d6ed85f3bccc0d6d97f58c57ca825c"
+      },
+      "checksTotal": 1,
+      "scopeLimits": "Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ."
+    }
+  ],
+  "supportingRuns": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/supporting-runs.json",
+    "sha256": "d72321d9d6ee0b9ce2bb5f0535f65a8778d48f0fd23670516785a6bc35e16ae0"
+  }
+}

@@ -9,11 +9,10 @@ import { extname } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import sharp from 'sharp';
 import type { FileObject, FilePurpose, FileRejectionReason, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { API_PREFIX, ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore } from '../../http/response.js';
+import { envelope, noStore, requestId } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { reportSourcePermissions } from '../../platform/jobs/sources.js';
 import { channelMediaPolicy, messengerFixtureEnabled } from '../channels/index.js';
@@ -27,7 +26,7 @@ const maxBytes = maxUploadBytes;
 export { readFileScannerTarget, UploadScanner, type FileScannerTarget } from './upload-scanner.js';
 export { configuredFileStore, configuredFixtureFileStore, readFileTransfersEnabled, readObjectStorageConfig } from './object-storage.js';
 export { fileContents, fileStorageBacklog, purgeRecoveredFiles, readReadyFileBytes, transferFileObjects } from './storage-transfer.js';
-const uploadInput = new SchemaPipe(validator.compile(schemaFromContract('FileUpload')));
+const uploadInput = schemaPipe('FileUpload');
 const permissionByPurpose: Readonly<Record<FilePurpose, string>> = {
     product_image: 'catalog.write', product_import: 'catalog.import', knowledge_source: 'knowledge.write',
     bank_statement: 'finance.reconcile', cod_statement: 'finance.reconcile', conversation_media: 'conversations.reply',
@@ -334,7 +333,7 @@ class FilesController {
     async upload(@Param('shopId', idPipe) shopId: string, @Body() fields: Record<string, unknown>, @UploadedFile() file: UploadPart | undefined,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.files.upload(request.headers, shopId, fields, file, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.files.upload(request.headers, shopId, fields, file, requestId(response)));
     }
 
     @Get(':fileId')

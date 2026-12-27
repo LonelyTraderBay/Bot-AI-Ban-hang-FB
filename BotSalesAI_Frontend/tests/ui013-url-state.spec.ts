@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -12,9 +13,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 test('UI013 reconciliation tab deep links and survives refresh; malformed tab safely falls back', async ({ page }) => {
     await gotoDemo(page, '/s/shop-demo/finance/reconciliation?tab=cod&keep=filter');

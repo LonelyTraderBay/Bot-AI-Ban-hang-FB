@@ -1,11 +1,10 @@
 import { Body, ConflictException, Controller, Get, HttpCode, Param, Patch, Post, Query, Req, Res, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Prisma } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { allocateAmountByValue, ExactDecimal } from '../../platform/money/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
@@ -20,9 +19,9 @@ import { observedBankReceipt } from './statements.js';
 type BankMatch = { expectedVersion: number; transactionId: string; allocations: { resource: { type: string; id: string }; amount: Money }[]; reason: string };
 type CodMatch = { expectedVersion: number; bankTransactionId: string; feeEvidenceRef: string; actualFees: Money; reason: string };
 type DebtTermsUpdate = { expectedVersion: number; dueDate: string | null; disputeHold: boolean; reason: string };
-const termsInput = new SchemaPipe(validator.compile(schemaFromContract('DebtTermsUpdate')));
-const bankInput = new SchemaPipe(validator.compile(schemaFromContract('MatchSettlement')));
-const codInput = new SchemaPipe(validator.compile(schemaFromContract('CODMatch')));
+const termsInput = schemaPipe('DebtTermsUpdate');
+const bankInput = schemaPipe('MatchSettlement');
+const codInput = schemaPipe('CODMatch');
 const rulesDate = (bank: BankView, timezone: string) => localAccountingDate(bank.occurredAt, timezone);
 const getPage = (raw: Record<string, unknown>, scope: { shopId: string; userId: string; permissionVersion: number }, resource: string) =>
     paging(listQuery(raw, 'page'), [resource, scope.shopId, scope.userId, String(scope.permissionVersion)]);
@@ -285,7 +284,7 @@ export class ReconciliationController {
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
         return versionedEnvelope(response, await this.reconciliation.updateTerms(request.headers, shopId, id, input,
-            String(response.getHeader('X-Request-Id'))));
+            requestId(response)));
     }
 
     @Post('reconciliation-cases/:resourceId/match')
@@ -294,7 +293,7 @@ export class ReconciliationController {
     async matchBank(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(bankInput) input: BankMatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.reconciliation.matchBank(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.reconciliation.matchBank(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post('cod-settlements/:resourceId/match')
@@ -303,6 +302,6 @@ export class ReconciliationController {
     async matchCod(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(codInput) input: CodMatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.reconciliation.matchCod(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.reconciliation.matchCod(request.headers, shopId, id, input, requestId(response)));
     }
 }

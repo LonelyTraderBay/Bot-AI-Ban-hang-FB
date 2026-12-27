@@ -1,0 +1,54 @@
+{
+  "taskId": "FE005",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE005/S04-pr54-revalidation-20261203.json",
+    "sha256": "13499b426ff73a994ec71ab5e35599092b8703313f40ecb355c56f37358a14d2"
+  },
+  "changedSources": [
+    "tests/fe018.spec.ts"
+  ],
+  "expected": "Field errors giữ form; 202 chưa success; unsupported enum không map thành trạng thái tốt. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Kiểm tra 398 schema và 23 tham số cho 7.157 đầu vào cho cùng kết quả và lỗi. Trường Order.customerName là string hoặc null và có thể thiếu. Kiểm các tệp Playwright liên quan, 16/16 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 44,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe018.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/api-client.test.tsx",
+      "sha256": "1117ba4bcd53b38f79e3f5a472550820c20b13d78ff4c2d5be761716df7e6568"
+    },
+    {
+      "path": "apps/web/tests/contract-validation.test.ts",
+      "sha256": "bc8ab9ebe319689521eec47f39f346b65fa44705fef964e23091fd315242fea4"
+    },
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "21e216bdffdce5debebd66ea431c8a489148f48bd5e3f5ba8073f01341a8f522"
+    }
+  ],
+  "sourceSnapshotSha256": "333f12a7480ca3b5fcafcc9afc7b31287c81bbf44b224bfb032433ad2564a3a1",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

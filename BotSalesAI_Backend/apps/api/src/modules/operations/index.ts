@@ -3,11 +3,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, Module, NotFoundExc
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { type Prisma, type PrismaClient, type WorkItem, type WorkItemState } from '../../generated/prisma/client.js';
 import { WorkItemKind } from '../../generated/prisma/enums.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import type { ApprovedEvaluationConfig } from '../ai/index.js';
@@ -24,8 +23,8 @@ export { controlCommand, lockAutomationFence, readAutomationFence, roleCommand, 
 export { applicableAiBudget, budgetCommand, budgetInShop, budgetPeriodKey, notificationBudgetAvailable } from './budgets.js';
 export { publishOwnerDigests } from './overview.js';
 
-const claimBody = new SchemaPipe(validator.compile(schemaFromContract('ClaimWorkRequest')));
-const updateBody = new SchemaPipe(validator.compile(schemaFromContract('UpdateWorkRequest')));
+const claimBody = schemaPipe('ClaimWorkRequest');
+const updateBody = schemaPipe('UpdateWorkRequest');
 const active: WorkItemState[] = ['queued', 'claimed', 'working', 'blocked'];
 export const claimCommand = { operationId: 'claimWorkItem', resourceType: 'work_item' };
 export const updateWorkCommand = { operationId: 'updateWorkItem', resourceType: 'work_item' };
@@ -223,7 +222,7 @@ class OperationsController {
     async claim(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(claimBody) input: { expectedVersion: number },
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.operations.claim(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.operations.claim(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/actions')
@@ -232,7 +231,7 @@ class OperationsController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(updateBody) input: WorkRequest,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.operations.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.operations.update(request.headers, shopId, id, input, requestId(response)));
     }
 }
 

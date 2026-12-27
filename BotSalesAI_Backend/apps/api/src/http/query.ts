@@ -1,6 +1,6 @@
 import { BadRequestException, UnprocessableEntityException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
-import { openapi, validator } from './contract-source.js';
+import { openapi, schemaPipe, validator } from './contract-source.js';
 import { schemaFromContract, SchemaPipe } from './contracts.js';
 
 type Position = { id: string; createdAt: Date };
@@ -69,7 +69,7 @@ const listPipes = {
     page: pageQueryPipe, ledger: ledgerQueryPipe, report: reportQueryPipe, marketing: marketingQueryPipe, work: workQueryPipe,
     paymentReviews: paymentReviewQueryPipe, prepJobs: prepQueryPipe,
 };
-export const idPipe = new SchemaPipe(validator.compile(schemaFromContract('Id')));
+export const idPipe = schemaPipe('Id');
 export const validUuid = (id: string) => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
 
 export function listQuery(raw: Record<string, unknown>, operation: keyof typeof listPipes = 'general'): ListQuery {

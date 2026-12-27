@@ -1,20 +1,19 @@
 import { Body, ConflictException, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Req, Res, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type Category, type Command, type PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto, type ResourceRef } from '../../platform/commands/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
 
 type CategoryInput = { name: string; parentId: string | null };
 type Archive = { expectedVersion: number; reason: string };
-const categoryWrite = new SchemaPipe(validator.compile(schemaFromContract('CategoryWrite')));
-const categoryPatch = new SchemaPipe(validator.compile(schemaFromContract('CategoryWritePatch')));
-const archiveWrite = new SchemaPipe(validator.compile(schemaFromContract('VersionedReason')));
+const categoryWrite = schemaPipe('CategoryWrite');
+const categoryPatch = schemaPipe('CategoryWritePatch');
+const archiveWrite = schemaPipe('VersionedReason');
 export const categoryCommands = ['createCategory', 'updateCategory', 'archiveCategory'].map(operationId => ({ operationId, resourceType: 'category' }));
 
 export async function categoryInShop(tx: Prisma.TransactionClient, shopId: string, id: string) {
@@ -130,7 +129,7 @@ export class CategoryController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(categoryWrite) input: CategoryInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.categories.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.categories.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Patch(':categoryId')
@@ -138,7 +137,7 @@ export class CategoryController {
     async update(@Param('shopId', idPipe) shopId: string, @Param('categoryId', idPipe) id: string, @Body(categoryPatch) input: Partial<CategoryInput>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.categories.update(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.categories.update(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':categoryId/archive')
@@ -147,6 +146,6 @@ export class CategoryController {
     async archive(@Param('shopId', idPipe) shopId: string, @Param('categoryId', idPipe) id: string, @Body(archiveWrite) input: Archive,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.categories.archive(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.categories.archive(request.headers, shopId, id, input, requestId(response)));
     }
 }

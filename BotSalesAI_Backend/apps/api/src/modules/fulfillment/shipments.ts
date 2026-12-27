@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, ForbiddenException, Get, HttpCode,
     Param, Post, Query, Req, Res, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import { Prisma, type PrismaClient, type ShipmentState } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
@@ -20,7 +19,6 @@ type ShipmentInput = { orderId: string; warehouseId: string; carrierId: string |
 type Version = { expectedVersion: number };
 type Observation = Version & { externalEventId: string; eventType: ShipmentState; occurredAt: string; evidenceRef: string };
 type Action = 'createShipment' | 'handoverShipment' | 'recordShipmentEvent';
-const inbound = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
 const resourceType = 'shipment';
 export const shipmentCommands = ['createShipment', 'handoverShipment', 'recordShipmentEvent'].map(operationId => ({ operationId, resourceType }));
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
@@ -261,27 +259,27 @@ export class ShipmentsController {
 
     @Post()
     @ContractOperation('createShipment')
-    async create(@Param('shopId', idPipe) shopId: string, @Body(inbound('ShipmentCreate')) input: ShipmentInput,
+    async create(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('ShipmentCreate')) input: ShipmentInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shipments.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shipments.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/handover')
     @HttpCode(202)
     @ContractOperation('handoverShipment')
-    async handover(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(inbound('VersionRequest')) input: Version,
+    async handover(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('VersionRequest')) input: Version,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.shipments.handover(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.shipments.handover(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/events')
     @HttpCode(200)
     @ContractOperation('recordShipmentEvent')
-    async record(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(inbound('ShipmentEventWrite')) input: Observation,
+    async record(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('ShipmentEventWrite')) input: Observation,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shipments.record(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shipments.record(request.headers, shopId, id, input, requestId(response)));
     }
 }

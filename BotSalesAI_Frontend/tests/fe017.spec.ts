@@ -1,4 +1,4 @@
-import { setDemoControl } from './session/demo-controls';
+import { createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
@@ -13,9 +13,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 test('FE017.AC01 demo publishing uses the approved permission and lifecycle substitute without an API allowedActions field', async ({ page }) => {
     const initialResponseWait = page.waitForResponse(response => response.request().method() === 'GET' && new URL(response.url()).pathname.startsWith('/api/v2/') && new URL(response.url()).pathname.endsWith('/knowledge/k3'));
@@ -353,11 +351,21 @@ test('G02 opens the product knowledge form from shop settings and saves a linked
     await page.getByRole('textbox', { name: 'Tiêu đề bản nháp' }).fill(title);
     const save = page.getByRole('button', { name: 'Lưu nháp kiến thức' });
     await expect(save).toBeDisabled();
-    await page.getByRole('combobox', { name: 'Sản phẩm nguồn' }).click();
-    const product = page.getByRole('listbox').getByRole('option').filter({ hasNotText: 'Chọn sản phẩm' }).first();
+    const productSelect = page.getByRole('combobox', { name: 'Sản phẩm nguồn' });
+    await productSelect.click();
+    const productList = page.getByRole('listbox');
+    const product = productList.getByRole('option').filter({ hasNotText: 'Chọn sản phẩm' }).first();
+    await expect(product).toBeVisible();
+    const selectedProduct = (await product.innerText()).trim();
+    const selectedProductId = await product.getAttribute('data-value');
+    expect(selectedProductId).toBeTruthy();
+    await product.evaluate(async node => { const paper = node.closest('.MuiPaper-root')!; await Promise.allSettled(paper.getAnimations().map(animation => animation.finished)); });
     await product.click();
+    await expect(productList).toHaveCount(0);
+    await expect(productSelect).toHaveAttribute('aria-expanded', 'false');
+    await expect(productSelect).toHaveText(selectedProduct);
     const source = page.getByRole('link', { name: 'Xem ảnh và thông tin sản phẩm nguồn' });
-    await expect(source).toHaveAttribute('href', /^\/s\/shop-demo\/products\/[^/]+$/);
+    await expect(source).toHaveAttribute('href', `/s/shop-demo/products/${encodeURIComponent(selectedProductId!)}`);
     const productId = (await source.getAttribute('href'))?.split('/').at(-1);
     await page.getByRole('textbox', { name: 'Chủ nguồn nội dung' }).fill('Nhóm sản phẩm');
     const saved = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/knowledge'));

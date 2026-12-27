@@ -5,7 +5,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
@@ -274,7 +274,7 @@ export class PurchaseController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(procurementInput('PurchaseCreate')) input: Draft,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.purchases.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.purchases.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/request-approval')
@@ -283,7 +283,7 @@ export class PurchaseController {
     async approval(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('VersionRequest')) input: Version,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.purchases.requestApproval(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.purchases.requestApproval(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/send')
@@ -292,7 +292,7 @@ export class PurchaseController {
     async send(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('PurchaseSend')) input: Send,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.purchases.send(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.purchases.send(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/confirm')
@@ -301,7 +301,7 @@ export class PurchaseController {
     async confirm(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('PurchaseConfirm')) input: Confirm,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.purchases.confirm(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.purchases.confirm(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post(':resourceId/cancel')
@@ -310,6 +310,6 @@ export class PurchaseController {
     async cancel(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(procurementInput('VersionedReason')) input: Cancel,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.purchases.cancel(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.purchases.cancel(request.headers, shopId, id, input, requestId(response)));
     }
 }

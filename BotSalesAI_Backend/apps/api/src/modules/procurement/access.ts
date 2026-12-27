@@ -1,12 +1,12 @@
 import { NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders } from 'node:http';
 import type { Command, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
 import { listQuery, paging, validUuid } from '../../http/query.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import type { CommandRef } from '../../platform/commands/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig, type ShopScope } from '../workspace/index.js';
+
+export { schemaPipe as procurementInput } from '../../http/contract-source.js';
 
 const actions = {
     createSupplier: ['supplier', 'procurement.write'],
@@ -28,7 +28,6 @@ const actions = {
 } as const;
 export type ProcurementAction = keyof typeof actions;
 export const procurementCommands = Object.entries(actions).map(([operationId, [resourceType]]) => ({ operationId, resourceType }));
-export const procurementInput = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
 export const procurementKey = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
 
 export function requireResourceId(id: string) {

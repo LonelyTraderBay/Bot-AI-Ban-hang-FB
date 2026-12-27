@@ -1,11 +1,10 @@
 import { Body, Controller, Get, HttpCode, Module, Param, Patch, Post, Query, Req, Res, type DynamicModule } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import type { ApprovedEvaluationConfig } from './approved-evaluation.js';
 import type { ConfigDraft } from './bot-data.js';
@@ -23,9 +22,6 @@ export { readOpenAiConnectionConfig, type OpenAiConnectionConfig } from './opena
 export { readAiEvaluationApproval, type AiEvaluationApproval, type ApprovedEvaluationConfig } from './approved-evaluation.js';
 export { evaluateStagingDraft, stagingDraftCase, stagingDraftIntent, StagingAiError } from './staging-evaluation.js';
 
-const body = (schema: string) => new SchemaPipe(validator.compile(schemaFromContract(schema)));
-const trace = (response: ServerResponse) => String(response.getHeader('X-Request-Id'));
-
 @Controller('shops/:shopId/bot')
 class BotController {
     constructor(private readonly bot: BotService) {}
@@ -40,37 +36,37 @@ class BotController {
 
     @Patch('config')
     @ContractOperation('updateBotDraft')
-    async update(@Param('shopId', idPipe) shopId: string, @Body(body('BotConfigWritePatch')) input: Partial<ConfigDraft>,
+    async update(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('BotConfigWritePatch')) input: Partial<ConfigDraft>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.bot.update(request.headers, shopId, input, trace(response)));
+        return versionedEnvelope(response, await this.bot.update(request.headers, shopId, input, requestId(response)));
     }
 
     @Post('config/publish')
     @HttpCode(202)
     @ContractOperation('publishBotConfig')
-    async publish(@Param('shopId', idPipe) shopId: string, @Body(body('BotPublishRequest')) input: PublishBot,
+    async publish(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('BotPublishRequest')) input: PublishBot,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.bot.publish(request.headers, shopId, input, trace(response)));
+        return envelope(response, await this.bot.publish(request.headers, shopId, input, requestId(response)));
     }
 
     @Post('playground')
     @HttpCode(200)
     @ContractOperation('runPlayground')
-    async playground(@Param('shopId', idPipe) shopId: string, @Body(body('PlaygroundRequest')) input: Playground,
+    async playground(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('PlaygroundRequest')) input: Playground,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.bot.playground(request.headers, shopId, input, trace(response)));
+        return envelope(response, await this.bot.playground(request.headers, shopId, input, requestId(response)));
     }
 
     @Post('pause')
     @HttpCode(202)
     @ContractOperation('pauseBot')
-    async pause(@Param('shopId', idPipe) shopId: string, @Body(body('VersionedReason')) input: Reason,
+    async pause(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('VersionedReason')) input: Reason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.bot.pause(request.headers, shopId, input, trace(response)));
+        return envelope(response, await this.bot.pause(request.headers, shopId, input, requestId(response)));
     }
 
     @Get('revisions')
@@ -92,10 +88,10 @@ class BotController {
 
     @Post('revisions/:revisionId/restore')
     @ContractOperation('restoreBotRevision')
-    async restore(@Param('shopId', idPipe) shopId: string, @Param('revisionId', idPipe) id: string, @Body(body('VersionedReason')) input: Reason,
+    async restore(@Param('shopId', idPipe) shopId: string, @Param('revisionId', idPipe) id: string, @Body(schemaPipe('VersionedReason')) input: Reason,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.bot.restore(request.headers, shopId, id, input, trace(response)));
+        return versionedEnvelope(response, await this.bot.restore(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Get('evaluations')
@@ -118,10 +114,10 @@ class BotController {
     @Post('evaluations')
     @HttpCode(202)
     @ContractOperation('createEvaluation')
-    async evaluate(@Param('shopId', idPipe) shopId: string, @Body(body('EvaluationRequest')) input: EvaluationInput,
+    async evaluate(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('EvaluationRequest')) input: EvaluationInput,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.bot.evaluate(request.headers, shopId, input, trace(response)));
+        return envelope(response, await this.bot.evaluate(request.headers, shopId, input, requestId(response)));
     }
 }
 

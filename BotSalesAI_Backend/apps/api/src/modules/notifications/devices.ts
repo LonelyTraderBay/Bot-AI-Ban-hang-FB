@@ -3,11 +3,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, HttpException, NotF
 import { timingSafeEqual } from 'node:crypto';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Job, NotificationDevice, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
@@ -20,7 +19,6 @@ import { telegramApproved, telegramPairingCode, type TelegramConfig } from './te
 
 type Registration = { deviceName: string; endpoint: string; p256dh: string; auth: string };
 type Version = { expectedVersion: number };
-const inbound = (name: string) => new SchemaPipe(validator.compile(schemaFromContract(name)));
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
 const botUsername = 'BotSalesFixtureBot';
 const testOperation = 'testDevice';
@@ -293,28 +291,28 @@ export class DeviceController {
 
     @Post('devices')
     @ContractOperation('createDevice')
-    async create(@Param('shopId', idPipe) shopId: string, @Body(inbound('DeviceRegister')) input: Registration,
+    async create(@Param('shopId', idPipe) shopId: string, @Body(schemaPipe('DeviceRegister')) input: Registration,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.devices.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.devices.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post('devices/:resourceId/revoke')
     @HttpCode(200)
     @ContractOperation('revokeDevice')
-    async revoke(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(inbound('VersionRequest')) input: Version,
+    async revoke(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('VersionRequest')) input: Version,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.devices.revoke(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.devices.revoke(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post('devices/:resourceId/test')
     @HttpCode(202)
     @ContractOperation('testDevice')
-    async test(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(inbound('VersionRequest')) input: Version,
+    async test(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(schemaPipe('VersionRequest')) input: Version,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.devices.test(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.devices.test(request.headers, shopId, id, input, requestId(response)));
     }
 
     @Post('telegram-pairing')
@@ -323,6 +321,6 @@ export class DeviceController {
     async pair(@Param('shopId', idPipe) shopId: string,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return envelope(response, await this.devices.pair(request.headers, shopId, String(response.getHeader('X-Request-Id'))));
+        return envelope(response, await this.devices.pair(request.headers, shopId, requestId(response)));
     }
 }

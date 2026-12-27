@@ -1,0 +1,68 @@
+FE001.S04 — Rà soát độc lập sau thay đổi đồng hồ R19
+Thời điểm UTC  2026-12-27T08:33:20.6425838Z
+Người rà soát  Codex, độc lập với người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src
+HEAD  6392603330544007503641a82a6575965d3a3f4c
+Tree  decbe6048b2a20dd0649024cf51d6dfce1d49bb8
+Parent  8ad80ad1d190b247d2c2c21cf1777aa60ffd6fbf
+
+KẾT LUẬN
+ĐẠT về nội dung FE001.S04 trên snapshot nêu trên. Có đủ cơ sở để người phụ trách lập biên nhận mới, giữ liên kết đến lịch sử. Biên nhận cũ đang mất hiệu lực do S17 đổi mã băm. Tôi không cập nhật tracker, nguồn hay bằng chứng trong kho.
+
+1. Mục tiêu, người phụ trách và điều kiện sẵn sàng
+Theo botsales-kit/execution/frontend-plan.json dòng 40–58, 71–76, 110–114 và 139–157, FE001 tiếp nhận mã nguồn trước khi FE002 tái lập môi trường và các gói phụ thuộc. FE002 chỉ phụ thuộc FE001. Ledger frontend-progress.json dòng 11 và 58 ghi Codex phụ trách cả hai. Cả hai danh sách routeIds và operationIds đều rỗng. Thứ tự này là kế hoạch công việc, chưa xác nhận hiệu lực hiện tại của FE002.
+Đối chiếu FRONTEND_PLAN_GUIDE.md dòng 27 và 33–40, SESSION_HANDOFF.md dòng 43–51, cùng thư mục execution. FE002.AC01–03 tại frontend-plan.json dòng 228–230 xác định yêu cầu cài sạch từ lockfile, chạy doctor hoặc ghi rõ nguyên nhân bị chặn và bảo vệ bí mật trong môi trường, mẫu và nhật ký. FE001.AC01–03 giữ phạm vi mock, đối chiếu nguồn và bảo toàn thay đổi. Không cần API, thông tin đăng nhập hay gate Backend thật để chuẩn bị phần Frontend.
+
+2. Giới hạn thay đổi và phép kiểm
+Phạm vi FE001 gồm docs/PROJECT_CONTEXT.md, docs/FRONTEND_SCOPE.md, docs/KNOWN_GAPS.md trong BotSalesAI_Frontend và botsales-kit/execution/SESSION_HANDOFF.md. Phạm vi này mô tả kế hoạch. Lần rà soát hiện tại chỉ đọc các tệp trong kho.
+FE002 có một mục tiêu với bảy đường dẫn tại BotSalesAI_Frontend theo frontend-plan.json dòng 167–175 và SESSION_HANDOFF.md dòng 50. Cả bảy đều khớp HEAD và bản kiểm tra độc lập. Đó là package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs và docs/PROJECT_CONTEXT.md. Chỉ một người ghi lockfile, ghi SHA trước và sau lệnh cài, cài sạch trong bản sao cô lập, giữ thay đổi ngoài phạm vi. scripts/setup.mjs dòng 2–9 kiểm Node 24, chạy generator, chuẩn bị worker MSW và chỉ tạo .env.local nếu chưa có. scripts/doctor.mjs dòng 3–7 kiểm môi trường, worker và lockfile.
+Theo AI_RULES.md dòng 132 và 148–152 trong Frontend, V0 đối chiếu nguồn, Git, quyền và công cụ. V1 kiểm manifest, phiên bản, setup và doctor. V2 kiểm contract, import, lockfile, phạm vi ghi và MSW. V3 kiểm cài sạch, build và luồng React với API tổng hợp khi có ảnh hưởng. V4 tập trung vào rủi ro như bí mật trong gói, biến môi trường và log. Đây là lựa chọn phép kiểm theo FE001.S04. Lần này không chạy riêng doctor hay đánh giá bảo mật toàn diện.
+
+3. Tình trạng biên nhận và lịch sử
+Đã kiểm SHA của biên nhận được đăng ký tại frontend-progress.json dòng 41, 542 và 566 cùng các log liên kết. Git status ban đầu sạch. So sánh tất cả sourceFiles cho ba biên nhận cho kết quả sau.
+- FE001.S04 khớp 16/17 tệp. Tệp thay đổi duy nhất là BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json. SHA cũ 498e80f0a5a61218116dbfa34b4101e5b35e95df9351c10e0bb052550966293a, SHA hiện tại 2f13559740729ca8578b5bfcfcfcca190eb4fe11fa1d8d84f8f449192ea97b18.
+- FE012.S02 và FE012.S05 đều khớp 19/20 tệp. Chỉ tests/ui-order-parity.spec.ts khác, từ f913105be5a7ae194f884880fd858ac17bd012ff8e4cd605fc9b15416aef5c15 sang c3bf06780529e000b166d91966acc4da719c0b6d911b99c75b73704fe239abe7. Hai biên nhận này cần tái xác minh riêng.
+- Đã đọc báo cáo pr67-merge-ad1b9f78/review-FE001-S04.txt trong botsales-kit/execution/frontend-evidence. Báo cáo cho snapshot 6ee7a76c có SHA 6a92f6cda69efd9c4e0fcb37f1b020dfbf3c8d14817bbfc98fec9d75275b51cd. Biên nhận tương ứng FE001.S04.json có SHA 09a81211dba971a34956af9480f28706df69f155c7818fd7492a38d3dc372fed. Liên kết previousEvidence tới w02-playwright-e8e2c245/FE001.S04.json và log verification.json đều khớp SHA.
+- S17 giữ IN_PROGRESS, 182 dòng coverage, 73 giới hạn. Khớp 291/291 log và 463/463 mã băm nguồn. Bốn log mới ghi đối chứng đồng hồ, R19 chạy lặp, toàn tệp kiểm thử đơn hàng và Firefox 4/9.
+
+4. Kiểm tra kỹ thuật bổ trợ
+Tôi đối chiếu log gốc của lần chạy tại D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/r19-verify-src/BotSalesAI_Frontend. HEAD và tree trùng bản rà soát. Biên nhận và log đặt tại ../r19-verify tính từ thư mục gốc r19-verify-src. Đã xác nhận 20/20 SHA trong SHA256SUMS.txt, SHA của manifest là 94a63bfc7877387cd982815420195165c330232ba381a252193f8406ebadf470. Báo cáo này được lập riêng sau manifest.
+- npm.cmd --script-shell=cmd.exe ci, npm.cmd --script-shell=cmd.exe run setup và npm.cmd --script-shell=cmd.exe run verify đều có mã thoát 0 theo biên nhận. Node v24.22.3, npm 11.17.0. Log verify.stdout.log có SHA d877464be21ad5d4ab0ff98131bb5ef8c5a4d74dd761cd37869efbe80f591439.
+- 12/12 bước verify đạt. Vitest đạt 307 ca trong 36 tệp. Năm nhóm Node đạt 6 + 43 + 48 + 86 + 11 = 194 ca, không bỏ qua. Kiểm tra domain đạt 123 mục, gồm 92 simulator và 31 network. Các nhóm được báo cáo riêng.
+- Trong 366 tệp theo dõi, verify chỉ làm đổi checkedAt của evidence/boundaries.json, evidence/domain-tests.json và evidence/source-check.json ở bản cô lập. Không có tệp staged tại đó.
+- scripts/run-verify.mjs dòng 6–10 và 34–40, package.json dòng 22, 33 cùng apps/web/vitest.config.ts dòng 5 cho thấy verify không chạy Playwright tests/ui-order-parity.spec.ts. Đã đối chiếu riêng ../validation/r19-clock-942c8f77/run-summary.json tính từ CWD và các JSON, log, plan liên kết. Các lần chạy dùng 942c8f77 cộng hai dòng sửa, tệp test khớp nguyên byte với 8ad80ad1 và HEAD đang rà soát.
+- R19 đạt 6/6 trên Chromium và Firefox, toàn spec đạt 22/22. Firefox 4/9 đạt 132/132 với ba worker, không retry, cùng kế hoạch 132 ID của CI. Shard mặc định preview, R19 dùng dev/MSW. Lần chạy đầu thiếu VITE_E2E_MOCK_CONTROL=1 khi build demo đã lỗi FE017.AC05. Sau khi dựng lại, ca này đạt riêng và nằm ngoài nhóm 132. Hai lượt R19 trước sửa tại máy cũng đạt. Đối chứng timer không xác định chắc chắn nguyên nhân hủy yêu cầu trên CI.
+
+5. Giới hạn
+BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md dòng 5, 43 và 53 cùng docs/PROJECT_CONTEXT.md dòng 27 giới hạn nhiệm vụ ở React/TypeScript và API tổng hợp. Báo cáo không xác nhận Backend, API/provider thật, CI GitHub sau sửa, thiết bị, phát âm/trình đọc màn hình, UAT, chấp thuận của chủ sở hữu hay quyền phát hành. Dữ liệu gốc ngoài kho cần chuyển riêng nếu rà soát trên máy khác.
+
+6. Đối chiếu có thể lặp tại CWD nêu trên, đúng HEAD và ledger trước khi cập nhật
+git rev-parse HEAD 'HEAD^{tree}' và git status --short đều trả mã 0. Lệnh thứ hai không có đầu ra. Đã chạy python -B - với đoạn sau, mã thoát 0. Đoạn này kiểm lại phạm vi, ba nguồn mất hiệu lực và 20 SHA. Các nhận định về nội dung ở trên dựa thêm vào việc đọc kế hoạch, mã và báo cáo gốc.
+
+from pathlib import Path
+import hashlib,json,subprocess
+P=Path.cwd()
+F=P/"BotSalesAI_Frontend"
+K=P/"botsales-kit"
+D=P.parent/"validation"/"r19-verify"
+read=lambda f:json.loads(f.read_text(encoding="utf-8-sig"))
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+rows=list(read(K/"execution/frontend-plan.json")["tasks"])
+assert [t["id"] for t in rows[:2]]==["FE001","FE002"]
+assert rows[1]["dependsOn"]==["FE001"] and len(rows[1]["writeScope"])==7
+assert all(not t["routeIds"] and not t["operationIds"] for t in rows[:2])
+assert all((F/x).is_file() for x in rows[1]["writeScope"])
+L=read(K/"execution/frontend-progress.json")["tasks"]
+for t,s in (("FE001","S04"),("FE012","S02"),("FE012","S05")):
+ ref=L[t]["steps"][s]["evidence"]
+ assert sha(K/ref["path"])==ref["sha256"]
+ rec=read(K/ref["path"])
+ assert sha(K/rec["logFile"])==rec["logSha256"]
+ stale=[d["path"] for d in rec["sourceFiles"] if sha((P if d["path"].startswith("botsales-kit/") else F)/d["path"])!=d["sha256"]]
+ assert len(stale)==1
+ print(t,s,stale[0])
+manifest=[x.split("  ",1) for x in (D/"SHA256SUMS.txt").read_text(encoding="utf-8-sig").splitlines()]
+assert len(manifest)==20 and all(sha(D/name)==h.lower() for h,name in manifest)
+print("20/20 SHA-256")

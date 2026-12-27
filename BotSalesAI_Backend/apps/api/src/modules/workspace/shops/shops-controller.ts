@@ -1,17 +1,16 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Role } from '../../../generated/prisma/client.js';
-import { schemaFromContract, SchemaPipe } from '../../../http/contracts.js';
 import { ContractOperation } from '../../../http/operations.js';
-import { envelope, noStore, versionETag, versionedEnvelope } from '../../../http/response.js';
-import { validator } from '../../../http/contract-source.js';
+import { envelope, noStore, requestId, versionETag, versionedEnvelope } from '../../../http/response.js';
+import { schemaPipe } from '../../../http/contract-source.js';
 import { idPipe } from '../../../http/query.js';
 import { ShopsService, type ShopPatch, type ShopWrite } from './shops-service.js';
 
-const memberInvite = new SchemaPipe(validator.compile(schemaFromContract('MemberInvite')));
-const memberRolePatch = new SchemaPipe(validator.compile(schemaFromContract('MemberRolePatch')));
-const shopCreate = new SchemaPipe(validator.compile(schemaFromContract('ShopWrite')));
-const shopUpdate = new SchemaPipe(validator.compile(schemaFromContract('ShopPatch')));
+const memberInvite = schemaPipe('MemberInvite');
+const memberRolePatch = schemaPipe('MemberRolePatch');
+const shopCreate = schemaPipe('ShopWrite');
+const shopUpdate = schemaPipe('ShopPatch');
 
 @Controller('shops')
 export class ShopsController {
@@ -40,7 +39,7 @@ export class ShopsController {
     @ContractOperation('createShop')
     async create(@Body(shopCreate) body: ShopWrite, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shops.create(request.headers, body, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shops.create(request.headers, body, requestId(response)));
     }
 
     @Patch(':shopId')
@@ -48,7 +47,7 @@ export class ShopsController {
     async update(@Param('shopId', idPipe) shopId: string, @Body(shopUpdate) patch: ShopPatch,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shops.update(request.headers, shopId, patch, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shops.update(request.headers, shopId, patch, requestId(response)));
     }
 
     @Post(':shopId/close')
@@ -56,7 +55,7 @@ export class ShopsController {
     @ContractOperation('closeShop')
     async close(@Param('shopId', idPipe) shopId: string, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shops.changeStatus(request.headers, shopId, 'closeShop', String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shops.changeStatus(request.headers, shopId, 'closeShop', requestId(response)));
     }
 
     @Post(':shopId/reopen')
@@ -64,7 +63,7 @@ export class ShopsController {
     @ContractOperation('reopenShop')
     async reopen(@Param('shopId', idPipe) shopId: string, @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.shops.changeStatus(request.headers, shopId, 'reopenShop', String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.shops.changeStatus(request.headers, shopId, 'reopenShop', requestId(response)));
     }
 
     @Get(':shopId/members')
@@ -81,7 +80,7 @@ export class ShopsController {
     async invite(@Param('shopId', idPipe) shopId: string, @Body(memberInvite) body: { email: string; roles: Role[] },
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const member = await this.shops.invite(request.headers, shopId, body, String(response.getHeader('X-Request-Id')));
+        const member = await this.shops.invite(request.headers, shopId, body, requestId(response));
         response.setHeader('ETag', versionETag(member.permissionVersion));
         return envelope(response, member);
     }
@@ -102,7 +101,7 @@ export class ShopsController {
         @Body(memberRolePatch) body: { roles: Role[] }, @Req() request: IncomingMessage,
         @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const updated = await this.shops.updateRoles(request.headers, shopId, memberId, body, String(response.getHeader('X-Request-Id')));
+        const updated = await this.shops.updateRoles(request.headers, shopId, memberId, body, requestId(response));
         response.setHeader('ETag', versionETag(updated.permissionVersion));
         return envelope(response, updated);
     }
@@ -113,6 +112,6 @@ export class ShopsController {
     async revoke(@Param('shopId', idPipe) shopId: string, @Param('memberId', idPipe) memberId: string,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse): Promise<void> {
         noStore(response);
-        await this.shops.revoke(request.headers, shopId, memberId, String(response.getHeader('X-Request-Id')));
+        await this.shops.revoke(request.headers, shopId, memberId, requestId(response));
     }
 }

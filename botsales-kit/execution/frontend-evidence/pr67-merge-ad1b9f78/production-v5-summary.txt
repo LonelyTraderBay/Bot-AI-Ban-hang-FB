@@ -1,0 +1,17 @@
+FE026 production v5 bounded smoke: PASS
+Command: node D:\BotSalesAI\artifacts\merge-pr67-ad1b9f78\validation\snapshot-production-v5\production-smoke.cjs
+cwd: D:\BotSalesAI\artifacts\merge-pr67-ad1b9f78\validation\snapshot-src\BotSalesAI_Frontend
+UTC: 2026-12-27T06:51:39.0638785Z to 2026-12-27T06:51:44.2346594Z
+Node v24.22.3; npm 11.17.0; Playwright 1.63.0
+Snapshot HEAD 6ee7a76c026790b798f1c486419fc8f2ecd1fb50; tree a2a5006673b038489954b0ffef550efaace33cff
+chromium 159.0.8154.113: PASS; document 200; session GET 503; visible error and retry; service worker registrations/controller absent; probe TCP 1, HTTP 0.
+firefox 155.0: PASS; document 200; session GET 503; visible error and retry; service worker registrations/controller absent; probe TCP 0, HTTP 0.
+Probe listener total: 1 TCP, 0 HTTP; socket byte observations [{"id": "socket-13", "closed": true, "bytesReadRecorded": true, "bytesRead": 0}].
+Four local traversal/absolute/CONNECT/upgrade probes: client observed 403 for 4/4.
+Socket audit: 33/33 closed; fatal errors 0; recorded socket errors 0.
+Artifact manifest 68dcfa5433b517e79a2726c9f54a88ab09c401390c062eda63332ffd8e3a2144 (40 files) and source manifest ab8993da65ec54f34b5e94c18709a65407b1d3498635535a9f54c654bd4f3e4b (193 files) match before/after; Git status unchanged.
+Prior v1–v4 manifests and all registered hashes unchanged: True. Stored v4-v5 diff matches fresh comparison: True.
+Five project JS markers absent; production includes samples/products.csv import template, which was not requested in these app scenarios. This is not a comprehensive secrets or fixture scan.
+Existing built-demo evidence remains separate in snapshot-production/demo-reference.json: session/worker 200 on both browsers.
+context.route does not cover requests handled by service workers; logs do not prove OS-level firewall isolation.
+Synthetic local 503 only; no claim of real API, staging, UAT, human/speech FE-G05 or user acceptance.

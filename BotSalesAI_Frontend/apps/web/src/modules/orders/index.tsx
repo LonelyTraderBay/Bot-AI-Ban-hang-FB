@@ -94,9 +94,14 @@ export function OrdersPage() {
                             <Typography fontWeight={visualSx.typography.fontWeight.strong}>{order.id}</Typography>
                             <Typography variant="caption" color="text.secondary">{dateTime(order.createdAt, shop.timezone)}</Typography>
                         </Stack> },
-                        { key: 'customer', label: 'Khách', render: order => canReadCustomers
-                            ? <RouteLink to={`/s/${shop.id}/customers/${encodeURIComponent(order.customerId)}`}><OrderCustomerName customerId={order.customerId}/></RouteLink>
-                            : `Mã khách hàng: ${order.customerId}` },
+                        { key: 'customer', label: 'Khách', render: order => {
+                            const fallback = `Mã khách hàng: ${order.customerId}`;
+                            if (!canReadCustomers) return fallback;
+                            const name = order.redactedFields.includes('customerName') ? null : order.customerName;
+                            return <RouteLink to={`/s/${shop.id}/customers/${encodeURIComponent(order.customerId)}`}>
+                                {name === undefined ? <OrderCustomerName customerId={order.customerId}/> : name || fallback}
+                            </RouteLink>;
+                        } },
                         { key: 'order', label: 'Trạng thái đơn', render: order => <Status value={order.orderState}/> },
                         { key: 'shipping', label: 'Giao hàng', render: order => <Status value={order.fulfillmentState}/> },
                         { key: 'payment', label: 'Thanh toán', render: order => <Status value={order.paymentState}/> },

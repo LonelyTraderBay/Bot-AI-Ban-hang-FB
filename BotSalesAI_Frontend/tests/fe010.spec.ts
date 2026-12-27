@@ -1,4 +1,4 @@
-import { navigateDemoAndRead, setDemoControl } from './session/demo-controls';
+import { createGotoDemo, navigateDemoAndRead, setDemoControl } from './session/demo-controls';
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -16,9 +16,7 @@ test.beforeAll(async()=>{
 
 test.afterAll(async()=>closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page,path: string){
-    await page.goto(new URL(path,demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function chooseMockOption(page: import('@playwright/test').Page,label: string,value: string){
     await page.getByRole('combobox',{name:label}).click();

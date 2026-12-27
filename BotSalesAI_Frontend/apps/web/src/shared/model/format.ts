@@ -186,13 +186,20 @@ export function formatMoney(value: Money | null | undefined): string {
     const symbol: Record<string, string> = { VND: '₫', LAK: '₭', THB: '฿', USD: 'USD' };
     return `${negative ? '−' : ''}${grouped}${decimal ? ',' + decimal : ''} ${symbol[value.currency] || value.currency}`;
 }
+
+// Rows in the active shop share a timezone. Keep only the last formatter.
+let shopDateTime: { timezone: string; formatter: Intl.DateTimeFormat } | undefined;
 export function dateTime(value: string | null | undefined, timezone: string): string {
     if (!value)
         return 'Chưa ghi nhận';
     const d = new Date(value);
     if (Number.isNaN(d.getTime()))
         return 'Thời gian không hợp lệ';
-    return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: timezone }).format(d);
+    if (!shopDateTime || shopDateTime.timezone !== timezone) {
+        const formatter = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: timezone });
+        shopDateTime = { timezone, formatter };
+    }
+    return shopDateTime.formatter.format(d);
 }
 export function productNameWithoutSku(name: string, sku: string): string {
     const code = sku.trim();

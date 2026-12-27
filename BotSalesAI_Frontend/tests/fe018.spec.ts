@@ -1,4 +1,4 @@
-import { navigateDemoAndRead, setDemoControl } from './session/demo-controls';
+import { createGotoDemo, navigateDemoAndRead, setDemoControl } from './session/demo-controls';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
@@ -16,9 +16,7 @@ test.beforeEach(async () => {
 
 test.afterEach(async () => closeDemo?.());
 
-async function gotoDemo(page: import('@playwright/test').Page, route: string) {
-    await page.goto(new URL(route, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 async function gotoBotConfigReady(page: import('@playwright/test').Page) {
     const response = await navigateDemoAndRead(page, new URL('/s/shop-demo/bot', demoUrl).toString(),

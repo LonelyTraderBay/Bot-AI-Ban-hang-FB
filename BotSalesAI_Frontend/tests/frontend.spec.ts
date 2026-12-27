@@ -1,4 +1,4 @@
-import { navigateDemoAndRead, setDemoControl } from './session/demo-controls';
+import { createGotoDemo, navigateDemoAndRead, setDemoControl } from './session/demo-controls';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { startDemoPreview, startDemoServer, startLiveServer } from './session/demo-server.mjs';
@@ -29,9 +29,7 @@ test.afterAll(async () => {
     await stopLiveServer?.();
 });
 
-async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString());
-}
+const gotoDemo = createGotoDemo(() => demoUrl);
 
 test('catalog create uses the HTTP mock and successful save clears the draft guard', async ({ page }) => {
     const products = await navigateDemoAndRead(page, new URL('/s/shop-demo/products', demoUrl).toString(), response =>

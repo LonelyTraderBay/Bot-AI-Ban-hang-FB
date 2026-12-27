@@ -1443,14 +1443,14 @@ Ghim baseline tại commit `e22bb99d6839df9943308556c94499c04e7b7f85`. Khi ngu�
 
 | Nguồn | Số mục | SHA-256 |
 |---|---:|---|
-| [openapi.json](../botsales-kit/contracts/openapi.json) | 270 thao tác / 398 schema | `2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3` |
+| [openapi.json](../botsales-kit/contracts/openapi.json) | 270 thao tác / 398 schema | `438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6` |
 | [operation-index.json](../botsales-kit/contracts/operation-index.json) | 270 thao tác | `b0de2eea6abf78e9f28696703309dc720ccac441c28cb687dfe86e031e7215a3` |
 | [route-manifest.json](../botsales-kit/contracts/route-manifest.json) | 67 màn hình | `5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532` |
 | [feature-catalog.json](../botsales-kit/contracts/feature-catalog.json) | 64 tính năng | `0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0` |
 | [permission-catalog.json](../botsales-kit/contracts/permission-catalog.json) | 56 quyền / 7 preset / 4 vai trò AI | `144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd` |
 | [events.schema.json](../botsales-kit/contracts/events.schema.json) | 32 loại sự kiện phân biệt | `7b67ae36fabe0b22978fbb47e897b635ca4b7518b7599eee486d3a1af23f18fc` |
-| [migration-map.json](../botsales-kit/contracts/migration-map.json) | Các mốc tương thích | `7aadcab2a2dfecace76ef92793f2e13521b88d604e5bf12ce051e1568f06248e` |
-| [core-acceptance-scenarios.json](../botsales-kit/fixtures/core-acceptance-scenarios.json) | 55 ca màn hình | `5a4b1e81181a5c70bc03ff6e05da958edad159a93b55e4cf358e4d43bcfd93e6` |
+| [migration-map.json](../botsales-kit/contracts/migration-map.json) | Các mốc tương thích | `bddaeadab911deeb6cae51615a933f0e9f6c245348d4b8dcc0a2622edddc4241` |
+| [core-acceptance-scenarios.json](../botsales-kit/fixtures/core-acceptance-scenarios.json) | 55 ca màn hình | `f66a3282d7a5498442d657a6c704a5f3e53fda116908cab965f53378d3225e0a` |
 | [acceptance-scenarios.json](../botsales-kit/fixtures/acceptance-scenarios.json) | 69 ca theo tính năng, gồm ca bổ sung cho R61 | `485633643bcb58ef13854561c7d8fe19d0c46098f4b8359985e025a1be1618c4` |
 
 ### Toàn bộ màn hình

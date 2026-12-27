@@ -1,0 +1,114 @@
+{
+  "taskId": "FE016",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-13T20:43:31.096Z",
+  "sourceRevision": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE016/S05-pr58-inbox-cancel-20261204.json",
+    "sha256": "e3df5b63c07f1b8f24f7c671da15917bc23cbf8090e00584244eda16397d79d4"
+  },
+  "changedSources": [
+    "botsales-kit/execution/frontend-plan.json",
+    "botsales-kit/contracts/openapi.json",
+    "tests/session/demo-controls.ts",
+    "tests/fe016.spec.ts"
+  ],
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu Inbox và takeover với danh mục hiện hành. 12 mã thao tác và 2 mã màn hình trong phạm vi đều tồn tại. Đối chiếu OpenAPI với a88104ea, chỉ thêm Order.customerName tùy chọn, giữ nguyên đường dẫn và quyền. Kiểm các tệp Playwright liên quan, 38/38 ca đạt trên mỗi trình duyệt. Verify đạt 12/12 bước.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node 24.22.3, npm 11.17.0",
+    "details": "MSW cục bộ. Chromium 159 và Firefox 155, không chạy lại tự động.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 88,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh lại phạm vi thay đổi Frontend trên dữ liệu tổng hợp. Các tiêu chí không chịu tác động giữ bằng chứng trước. Không xác nhận staging, thiết bị thật, chấp thuận người dùng hay CI.",
+  "logFile": "execution/frontend-evidence/FE012/verification-performance-20261214.json",
+  "specsVerified": [
+    "tests/fe016.spec.ts",
+    "tests/ui-inbox-parity.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/inbox/index.tsx",
+      "sha256": "b456d9a4ca838a21745b2e975561fa72c90f5ee1e7649330a9a132b8b16d538f"
+    },
+    {
+      "path": "apps/web/src/modules/inbox/conversation-components.tsx",
+      "sha256": "fbae79b147a37d09e2b45fd7f2786fdc50b8dc5c8dea93e530f00ce557d0eecd"
+    },
+    {
+      "path": "apps/web/src/modules/orders/conversation-draft-panel.tsx",
+      "sha256": "056105a737f99fc112b4924da4866b3a5b0eef2f30e3d08885568043a10ea832"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/files.ts",
+      "sha256": "7750a9eccf136ee653fa4594d72b3919e3fc9b63237ac5b0f6b8994161cda78d"
+    },
+    {
+      "path": "apps/web/src/mocks/conversation-drafts.ts",
+      "sha256": "8a65520bba515acfc01856d56ba330d1faf7df6d9c9c35d1d46302110395b352"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "5ee11e2ebbc57068222efc441e256deb1342f3eb614e625b703c91309779be30"
+    },
+    {
+      "path": "tests/fe016.spec.ts",
+      "sha256": "0d1fb7657ee38ad7a98fd966d7fc5c6a9601f3c8e86cb3157a830c6285efe76e"
+    },
+    {
+      "path": "tests/ui-inbox-parity.spec.ts",
+      "sha256": "ab4fac49b824262aee49785df7112fae7edc7d3abea4e6beb51f908f516cd374"
+    }
+  ],
+  "sourceSnapshotSha256": "12ba5917b4f9bf7d587bd984dee93208849cc9e7ffdbd379f982a23244121347",
+  "logSha256": "a118691e19211a7afca22e5e279b3b90330727ce50b5e6937d5624d7a641a20d"
+}

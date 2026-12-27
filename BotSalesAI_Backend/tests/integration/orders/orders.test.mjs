@@ -451,6 +451,39 @@ test('SC-022 and SC-023: draft reads and edits respect tenant, version, exact pr
     assert.deepEqual(list.map(order => order.id), [initial.id]);
 });
 
+test('R17 lists the current customer name only while the session and the customer allow it', async () => {
+    const { variants: [variant] } = await product();
+    const client = await customer();
+    const key = randomUUID();
+    const create = async () => json(await send('orders', draft(client, variant), { key }), 201, 'OrderResponse');
+    const order = await create();
+    assert.equal(Object.hasOwn(order, 'customerName'), false);
+    assert.equal(Object.hasOwn(await create(), 'customerName'), false);
+    assert.equal(Object.hasOwn(await json(await request(route('orders/' + order.id)), 200, 'OrderResponse'), 'customerName'), false);
+
+    async function checkName(actor, expected) {
+        const [row] = await json(await request(route('orders?customerId=' + client.person.id), actor), 200, 'OrderListResponse');
+        assert.equal(row.id, order.id);
+        assert.equal(row.customerName, expected);
+        assert.equal(row.redactedFields.includes('customerName'), expected === null);
+    }
+    const membership = { shopId_userId: { shopId, userId: viewer.userId } };
+    const original = await db.membership.findUniqueOrThrow({ where: membership });
+    const setRoles = roles => db.membership.update({ where: membership, data: { roles, permissionVersion: { increment: 1 } } });
+    try {
+        await setRoles(['sales']);
+        await checkName(viewer, client.person.displayName);
+    } finally {
+        await setRoles(original.roles);
+    }
+    await checkName(viewer, null);
+    const where = { shopId_id: { shopId, id: client.person.id } };
+    await db.customer.update({ where, data: { redactedFields: ['displayName'] } });
+    await checkName(owner, null);
+    await db.customer.update({ where, data: { redactedFields: [], privacyErasedAt: new Date() } });
+    await checkName(owner, null);
+});
+
 test('SC-024 and SC-025: evidence is bound to message and quote, final SKU is allocated once and lost responses recover', async () => {
     const { variants: [variant] } = await product();
     await fillStock(variant);

@@ -1,0 +1,130 @@
+{
+  "taskId": "FE028",
+  "stepId": "S02",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T05:24:30.4621284Z",
+  "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S02.json",
+    "sha256": "92aedbce4b154e0cf5195906e43674b4a9f48aeed0bc74f9d2141f1570aece37"
+  },
+  "expected": "Không cycle/duplicate state/provider hoặc abstraction vô căn cứ; tự review không giả peer review. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Rà soát độc lập kiến trúc tại snapshot: kiểm public entry, import boundaries/cycle, provider/state và transport/mock theo mã cùng báo cáo boundaries. Không phát hiện lỗi chặn trong phạm vi đọc; không chứng minh mọi trạng thái runtime.",
+  "command": "Rà soát độc lập bằng git rev-parse HEAD 'HEAD^{tree}', git status --short và node - đọc Git HEAD/tệp/log theo báo cáo review đính kèm",
+  "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+  "reviewer": "Codex — người rà soát độc lập theo báo cáo",
+  "environment": {
+    "name": "Windows x64; Node v24.22.3",
+    "details": "Rà soát tại snapshot source 6ee7a76; kết quả build/test được dẫn lại theo log có hash và không dùng output sinh khác HEAD làm source đã commit.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.ts",
+      "sha256": "7b354da2d3c1434410a25a89f1e1fae695acb3342f1ba89a03c3cadca5cc9384"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "97ae6f42c9d158c84fdf4d5e9b8b6ce7756d592c39cf9d554bad5b00b8d77dd3"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/app/ScopeEvents.tsx",
+      "sha256": "f4eaa4d731645a61378358d6c16db19ae53a0d2cead0f540d85fb81a4de3e076"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "229b5dcabda8a75df09d69f7453bbc3c6f4c4238561586cc36ee66a3f5a0585c"
+    },
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "64e2453c1b4186bf86a6c74e3917ecb0d9d5b73e9d77195be3e401e97aec7d0f"
+    },
+    {
+      "path": "botsales-kit/docs/18_CODING_STANDARDS.md",
+      "sha256": "73a663bbbb5d43661ac1829bd3e19e1c2d5210621d847d55e275dde8395a98ea"
+    },
+    {
+      "path": "botsales-kit/docs/13_EXTENSION_AND_MIGRATION.md",
+      "sha256": "64943c3d171ae5086d80821693060309c7405c5f8d5d7db6167d3c62ca308318"
+    }
+  ],
+  "sourceSnapshotSha256": "f36d2ac08dbad17ee397e7a0a964a029d417039c3ad24c8a82602f75055454c9",
+  "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE028-S02.txt",
+  "logSha256": "4a879d0002ea419b152f53e24e1a5260f00ab69eddd230ca4b9ee25c9734073c",
+  "specsVerified": [
+    "tests/vertical-slices/fe022-flows.spec.ts"
+  ],
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/verification.json",
+    "sha256": "8e3057d77d0ba46d055dc163aa1cc4dc9171c9ea52e5a0f080582cb4c494676a"
+  },
+  "parentHistory": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/parent-history.json",
+    "sha256": "19a20c87220571b16e017ca5a911203609e80632291474b2b30af9cd40c0ba18"
+  },
+  "scopeLimits": "Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ."
+}

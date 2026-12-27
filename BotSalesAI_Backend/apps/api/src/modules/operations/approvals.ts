@@ -2,11 +2,10 @@ import { Body, ConflictException, Controller, Get, HttpCode, NotFoundException, 
     UnprocessableEntityException } from '@nestjs/common';
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http';
 import type { Approval, Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { validator } from '../../http/contract-source.js';
-import { schemaFromContract, SchemaPipe } from '../../http/contracts.js';
+import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { financeMoney } from '../finance/index.js';
@@ -15,8 +14,8 @@ import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig, ty
 type Ref = { type: string; id: string };
 type RequestApproval = { action: string; resource: Ref; resourceVersion: number; intentHash: string; reason: string };
 type Decision = { expectedVersion: number; intentHash: string; decision: 'approve' | 'reject'; reason: string };
-const createBody = new SchemaPipe(validator.compile(schemaFromContract('ApprovalCreate')));
-const decisionBody = new SchemaPipe(validator.compile(schemaFromContract('ApprovalDecision')));
+const createBody = schemaPipe('ApprovalCreate');
+const decisionBody = schemaPipe('ApprovalDecision');
 const key = (shopId: string, id: string) => ({ shopId_id: { shopId, id } });
 export const approvalCommands = ['createApproval', 'decideApproval'].map(operationId => ({ operationId, resourceType: 'approval' }));
 
@@ -157,7 +156,7 @@ export class ApprovalController {
     async create(@Param('shopId', idPipe) shopId: string, @Body(createBody) input: RequestApproval,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.approvals.create(request.headers, shopId, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.approvals.create(request.headers, shopId, input, requestId(response)));
     }
 
     @Post(':resourceId/decision')
@@ -166,6 +165,6 @@ export class ApprovalController {
     async decide(@Param('shopId', idPipe) shopId: string, @Param('resourceId', idPipe) id: string, @Body(decisionBody) input: Decision,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        return versionedEnvelope(response, await this.approvals.decide(request.headers, shopId, id, input, String(response.getHeader('X-Request-Id'))));
+        return versionedEnvelope(response, await this.approvals.decide(request.headers, shopId, id, input, requestId(response)));
     }
 }
