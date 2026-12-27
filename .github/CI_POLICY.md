@@ -27,7 +27,7 @@ Frontend chạy `npm audit --audit-level=low`. Backend chạy `npm audit --inclu
 
 ## Vòng commit, push và merge
 
-Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. Chạy `npm run verify` khi chốt nhóm thay đổi Frontend trước push. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng. Xem [kiểm trước push](../README.md#kiểm-trước-push).
+Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. [Bộ kiểm trước push](../README.md#kiểm-trước-push) tự chạy `npm run verify` theo workspace bị ảnh hưởng. Khi đã bật hook, để `git push` chạy bộ kiểm một lần. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng.
 
 Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Chờ cả ba workflow thành công trên PR trước khi merge. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`.
 
@@ -73,6 +73,7 @@ Các phần trình duyệt còn lại vẫn bắt buộc qua hai job tổng hợ
 ## Kiểm chứng và giới hạn
 
 - Regression local/Ubuntu/Windows: `node --test .github/scripts/check-repository-hygiene.test.mjs .github/scripts/require-success.test.mjs`.
+- Kiểm bộ chọn trước push, Git hook và trình theo dõi CI trên cả hai hệ điều hành bằng `node --test .github/scripts/pre-push-check.test.mjs .github/scripts/git-hooks.test.mjs .github/scripts/watch-ci.test.mjs`.
 - Trên Ubuntu và Windows, `repository-hygiene` kiểm thêm API, bản phân phối token, quy tắc Universal và các trường hợp sai lệch biên nhận bằng `node --test .github/scripts/document-sources.test.mjs .github/scripts/check-document-links.test.mjs .github/scripts/pre-push-evidence.test.mjs`. Kiểm cấu trúc FE bằng `node botsales-kit/scripts/progress.mjs validate`.
 - Từ gốc repo, `node .github/scripts/check-document-links.mjs` kiểm đường dẫn nội bộ trong Markdown một dòng theo danh sách tệp trong Git index. Khi chạy local, đích mới cần có trong index. Bỏ qua nguồn trong kho bằng chứng và thư mục reference, URL ngoài repo và tên mục sau dấu `#`.
 - Kiểm Kit bằng `python -B botsales-kit/scripts/test_release_sync.py` và chạy `generate-theme.py`, `prototype/build.py`, `sync-release.py` của Kit với `--check`. Kiểm phát hành đầy đủ dùng chín hợp đồng lịch sử theo [UPGRADE](../botsales-kit/UPGRADE.md) khi có bản gốc cục bộ. CI không tự tải bản lưu này.

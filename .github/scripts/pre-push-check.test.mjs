@@ -326,6 +326,7 @@ test('--plan works from a subdirectory and reports the choices without running t
     assert.match(result, /--grep/);
     assert.match(result, /chưa chạy/i);
     assert.match(result, /working tree/i);
+    assert.doesNotMatch(result, /Đang chạy|Tổng thời gian|Bước chậm nhất/);
 });
 
 test('planning rejects missing, mismatched and duplicate route data in the current worktree', t => {
@@ -363,6 +364,8 @@ test('pre-push gives frontend verify a private temporary directory and preserves
     });
     assert.equal(result.status, 1, result.stderr); // The fixture lacks the mandatory S17 report and ledger.
     assert.match(result.stderr, /S17-current-evidence/);
+    assert.match(result.stdout, /Tổng thời gian \d+\.\d{2} s/);
+    assert.match(result.stdout, /Bước chậm nhất [\w:-]+ \(\d+\.\d{2} s\)/);
     assert.equal(readFileSync(path.join(root, report), 'utf8'), 'original');
     const dirs = readdirSync(temp).filter(name => name.startsWith('botsales-pre-push-'));
     assert.equal(dirs.length, 1, result.stderr);
@@ -455,4 +458,12 @@ test('failed checks block dependents while independent checks still run', () => 
     }, () => {});
     assert.deepEqual(seen, ['build', 'evidence']);
     assert.deepEqual(result, { passed: ['evidence'], failed: ['build'], skipped: ['browser'] });
+});
+
+test('timing includes a throwing check and excludes skipped dependents', () => {
+    const logs = [];
+    const checks = [{ id: 'build' }, { id: 'browser', requires: ['build'] }];
+    const result = runChecks(checks, () => { throw new Error('failed'); }, line => logs.push(line));
+    assert.deepEqual(result, { passed: [], failed: ['build'], skipped: ['browser'] });
+    assert.match(logs.at(-1), /^Bước chậm nhất build \(\d+\.\d{2} s\)/);
 });

@@ -32,52 +32,45 @@ Frontend dùng API mock trong chế độ demo. Tài liệu và trạng thái Ba
 
 ## Kiểm trước push
 
-Chạy lệnh sau từ gốc repository bằng Node.js 24.
-
-```bash
-node .github/scripts/pre-push-check.mjs
-```
-
-Lệnh dùng `origin/main` đang có trên máy làm mốc. Kết quả liệt kê thay đổi đã commit, đã stage, chưa stage và chưa được Git theo dõi. Dùng `--plan` để chỉ xem phân loại và danh sách kiểm tra, hoặc `--base <ref>` khi PR nhắm đến nhánh khác.
-
-Lượt kiểm chạy trên nội dung hiện có trong worktree. Lệnh kiểm whitespace của diff, quy tắc Git và SHA-256 của hồ sơ S17 cùng biên nhận Frontend đã đăng ký. Khi kiểm tra thất bại hoặc checksum lệch, lệnh trả mã thoát khác `0` và chỉ ra hồ sơ hoặc tệp liên quan.
-
-Thay đổi Frontend chọn kiểm mã sinh, lint, kiểu dữ liệu và unit test. Các tệp Playwright còn tồn tại trong diff được chạy trên Chromium và Firefox. Thay đổi Backend chọn lint, build và unit test. Thay đổi chỉ gồm tài liệu hoặc bằng chứng lịch sử dùng bộ kiểm Git và checksum.
-
-### Kết hợp với kiểm tra đầy đủ Frontend
-
-Khi kế hoạch chọn đủ bộ kiểm Frontend, thêm `--verify-frontend` để chạy cả `npm run verify` trong cùng lượt.
-
-```bash
-node .github/scripts/pre-push-check.mjs --verify-frontend
-```
-
-Trong cùng tiến trình, lệnh có thể dùng lại kết quả của `generate:check`, `lint`, `typecheck` và `test`. Cả `verify` và bước tương ứng phải đạt. Nếu thiếu bằng chứng hoặc lệnh, đầu vào hay môi trường thay đổi, bước đó chạy lại. Không lưu kết quả giữa các lượt.
-
-Khi sửa `BotSalesAI_Frontend/scripts/run-verify.mjs`, đối chiếu lại bốn bước và định dạng kết quả trước khi cập nhật SHA-256 `runnerHash` trong [pre-push-check.mjs](.github/scripts/pre-push-check.mjs).
-
-`npm run verify` ghi lại ba báo cáo Git đang theo dõi trong `BotSalesAI_Frontend/evidence/` gồm `source-check.json`, `boundaries.json` và `domain-tests.json`, cùng nhật ký `logs/mock-typecheck.log`. Kiểm tra `git status` trước khi chạy, sao lưu thay đổi cần giữ ngoài worktree và xem `git diff` sau đó.
+**Khi hook đã bật, chỉ cần `git push`.** Git chạy bộ kiểm một lần trước khi gửi commit. Để xem trước danh sách tệp và lệnh mà không chạy kiểm tra, dùng `node .github/scripts/pre-push-check.mjs --plan` từ gốc repo với Node.js 24.
 
 ### Bật Git hook riêng cho worktree (tùy chọn)
 
-Kiểm tra cấu hình hiện có từ gốc repository.
+Bản clone mới chưa tự bật hook. Chạy lệnh cài một lần ở gốc worktree cần dùng.
 
 ```bash
-git config --local --bool --get extensions.worktreeConfig
-git config --show-origin --get-all core.hooksPath
-git rev-parse --git-path hooks
+node .github/scripts/install-git-hooks.mjs
 ```
 
-Chỉ bật khi lệnh đầu trả `true`, lệnh thứ hai không có giá trị (mã thoát 1) và thư mục ở lệnh cuối không có hook nào ngoài tệp mẫu `*.sample`. Nếu chưa đủ điều kiện, chạy lệnh kiểm thủ công và giữ nguyên cấu hình chung. Không đặt `core.hooksPath` ở cấp toàn cục hoặc cấp repository.
+Kiểm tra bằng `git config --show-scope --show-origin --get-all core.hooksPath`. Kết quả cần có đúng một giá trị `.githooks` ở phạm vi `worktree`. Bộ cài có thể chạy lại. Nếu Git chưa tách cấu hình theo worktree, bộ cài chỉ tự bật `extensions.worktreeConfig` ở repo đơn giản có một worktree. Khi phát hiện xung đột cấu hình hoặc hook riêng, bộ cài dừng và báo lý do. Giữ nguyên cấu hình cũ.
 
-```bash
-git config --worktree core.hooksPath .githooks
-```
+**Khi chưa bật hook**, chạy `node .github/scripts/pre-push-check.mjs` một lần trước khi đẩy. Lệnh dùng tổ tiên chung của `HEAD` và `origin/main` hiện có trên máy. Có thể truyền `--base <ref>` khi kiểm thủ công. Ngoài diff đã commit, lệnh tính cả thay đổi đã stage, chưa stage và tệp chưa được Git theo dõi.
 
-- [pre-commit](.githooks/pre-commit) kiểm khoảng trắng của thay đổi đã stage và chạy kiểm tra vệ sinh repository.
-- [pre-push](.githooks/pre-push) chạy lệnh mặc định với mốc `origin/main` trên máy. Commit đẩy lên phải khớp `HEAD` và worktree phải sạch, kể cả tệp chưa theo dõi. Hook chặn đẩy trực tiếp hoặc xóa `main` và chặn đẩy hoặc xóa tag. Nếu chỉ xóa nhánh khác, hook bỏ qua bộ kiểm.
+- [pre-commit](.githooks/pre-commit) kiểm khoảng trắng trong diff đã stage và quy tắc vệ sinh repository.
+- [post-commit](.githooks/post-commit) chạy nền `graphify update .` cho commit có mã hoặc cấu hình được nhận diện, khi worktree đã có chỉ mục hợp lệ. Hook bỏ qua Markdown thuần và kho bằng chứng, không mở tiến trình theo dõi. Lỗi không làm hỏng commit. Xem thông báo lúc commit và nhật ký lần cập nhật gần nhất tại đường dẫn do `git rev-parse --git-path graphify-post-commit.log` trả về. Đối chiếu SHA bằng `graph_stats` theo [quy trình Codex](docs/QUY_TRINH_CODEX.md).
+- [pre-push](.githooks/pre-push) yêu cầu commit đẩy lên khớp `HEAD` và worktree sạch, kể cả tệp chưa theo dõi. Hook chặn đẩy trực tiếp hoặc xóa `main`, chặn đẩy hoặc xóa tag. Nếu chỉ xóa nhánh khác, hook bỏ qua bộ kiểm.
 
-Để tắt, chạy `git config --worktree --unset core.hooksPath` nếu giá trị vẫn là `.githooks` đã đặt ở trên.
+Để tắt, chỉ chạy `git config --worktree --unset core.hooksPath` khi đã xác nhận giá trị và phạm vi như trên.
+
+### Bộ kiểm theo thay đổi
+
+Mọi lượt đều kiểm khoảng trắng trong diff, quy tắc repository và SHA-256 của hồ sơ S17 cùng biên nhận Frontend đã đăng ký. Chỉ sửa Markdown hoặc bằng chứng lịch sử thì dừng ở các bước này.
+
+| Thay đổi | Kiểm tra bổ sung |
+|---|---|
+| Mã Frontend hoặc workflow Frontend | `npm run verify` trong Frontend và các test Node thay đổi còn tồn tại. |
+| Mã Backend hoặc workflow Backend | Một lượt `npm run verify` trong Backend gồm lint, `db:validate`, build, `verify:matrix` và test. |
+| Kit | Kiểm kế hoạch. Thay đổi trong `contracts/` hoặc `fixtures/` chọn cả hai workspace, `design/` chọn thêm Frontend. |
+| `package.json`, `package-lock.json`, `npm-shrinkwrap.json` hoặc `.npmrc` của workspace | Frontend chạy `npm audit --audit-level=low`, Backend chạy `npm audit --include=dev --audit-level=high` theo workspace thay đổi. |
+| CI, Git hook hoặc công cụ repo | Chạy các test công cụ, gồm kiểm trước push, hook và trình theo dõi CI. |
+
+Khi sửa mã web hoặc gói dùng chung của Frontend, bộ chọn đối chiếu [67 route](botsales-kit/contracts/route-manifest.json) với [tệp triển khai](BotSalesAI_Frontend/docs/route-implementation.json). Playwright chạy các kịch bản liên quan và các spec thay đổi còn tồn tại trên Chromium và Firefox. Mã dùng chung hoặc module chưa có trong danh mục dẫn đến kiểm toàn bộ route. Thiếu dữ liệu hoặc spec bắt buộc sẽ làm bước lập kế hoạch thất bại.
+
+Frontend tự chạy `verify` khi được chọn. Cờ `--verify-frontend` chỉ giữ để tương thích. Bốn bước `generate:check`, `lint`, `typecheck` và `test` chỉ dùng lại kết quả trong cùng lượt khi cả `verify` và bước đó đạt, lệnh, đầu vào và môi trường vẫn khớp. Nếu thiếu bằng chứng, bước tương ứng chạy lại. Khi sửa `BotSalesAI_Frontend/scripts/run-verify.mjs`, đối chiếu bốn bước và định dạng kết quả trước khi cập nhật SHA-256 `runnerHash` trong [pre-push-check.mjs](.github/scripts/pre-push-check.mjs).
+
+Lượt kiểm trước push ghi báo cáo Frontend vào thư mục tạm được in khi chạy. Nếu chạy riêng `npm run verify` trong Frontend, xem `git status` và giữ bản sao thay đổi cần bảo vệ trước khi chạy vì lệnh này có thể ghi lại báo cáo trong `evidence/`. Kiểm tra `git diff` sau đó.
+
+Cuối lượt, xem **Bước chậm nhất** và **Tổng thời gian**. Lỗi kiểm tra, checksum lệch hoặc bước bị bỏ qua do thiếu điều kiện đều trả mã khác `0` và chặn push qua hook. Sửa nguyên nhân rồi thử lại.
 
 GitHub Actions vẫn phải chạy đầy đủ trên PR và trên `main`. Xem [quy trình Codex](docs/QUY_TRINH_CODEX.md) và [chính sách CI](.github/CI_POLICY.md).
 

@@ -242,6 +242,7 @@ export function runChecks(checks, run, log = console.log) {
     const passed = [];
     const failed = [];
     const skipped = [];
+    let slowest;
     for (const check of checks) {
         const unavailable = (check.requires ?? []).filter(id => !passed.includes(id));
         if (unavailable.length) {
@@ -250,6 +251,7 @@ export function runChecks(checks, run, log = console.log) {
             continue;
         }
         log('Đang chạy ' + check.id);
+        const start = performance.now();
         try {
             if (run(check)) passed.push(check.id);
             else failed.push(check.id);
@@ -257,7 +259,10 @@ export function runChecks(checks, run, log = console.log) {
             log(check.id + ' lỗi ' + error.message);
             failed.push(check.id);
         }
+        const elapsed = performance.now() - start;
+        if (!slowest || elapsed > slowest.elapsed) slowest = { id: check.id, elapsed };
     }
+    if (slowest) log('Bước chậm nhất ' + slowest.id + ' (' + (slowest.elapsed / 1000).toFixed(2) + ' s).');
     return { passed, failed, skipped };
 }
 
@@ -375,6 +380,7 @@ function spawnCheck(check, root, env, onOutput) {
 }
 
 async function main() {
+    const start = performance.now();
     const options = parseArguments(process.argv.slice(2));
     if (options.help) {
         console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan] [--verify-frontend]');
@@ -427,7 +433,8 @@ async function main() {
     };
     const result = runChecks(plan, run);
     console.log('Kết quả kiểm cục bộ ' + result.passed.length + ' đạt, ' +
-        result.failed.length + ' lỗi, ' + result.skipped.length + ' bỏ qua. CI đầy đủ chạy trên PR và main.');
+        result.failed.length + ' lỗi, ' + result.skipped.length + ' bỏ qua. Tổng thời gian ' +
+        ((performance.now() - start) / 1000).toFixed(2) + ' s. CI đầy đủ chạy trên PR và main.');
     if (result.failed.length || result.skipped.length) process.exitCode = 1;
 }
 

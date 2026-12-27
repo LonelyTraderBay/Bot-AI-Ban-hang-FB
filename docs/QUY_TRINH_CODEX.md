@@ -25,7 +25,7 @@ Hai bản Universal `AI_RULES.md` nằm ở [Frontend](../BotSalesAI_Frontend/AI
    ```
 
 3. Nếu chỉ sửa lời văn, kiểm liên kết và nguồn tham chiếu rồi chuyển đến bước 6. Khi phân tích tác động tới mã hoặc hành vi, mọi lệnh Graphify MCP dùng `project_path` tuyệt đối từ `git rev-parse --show-toplevel`. Đổi worktree thì làm lại bước 2 và gọi lại `graph_stats`. Nếu đường dẫn sai, sửa đích truy vấn trước khi tiếp tục.
-4. Đối chiếu commit trong `graph_stats` với `HEAD` và kiểm cả thay đổi cục bộ. Dùng lại chỉ mục còn đúng. Nếu lệch `HEAD` hoặc có mã liên quan chưa được lập chỉ mục, tự cập nhật đúng đồ thị khi được phép rồi kiểm lại `graph_stats` và truy vấn MCP. Không bật tiến trình theo dõi hay dựng lại đồ thị sau mỗi commit. Phiên chỉ đọc giữ nguyên chỉ mục và báo phần còn thiếu.
+4. Đối chiếu commit trong `graph_stats` với `HEAD` và kiểm cả thay đổi cục bộ. Nếu đã bật [hook của worktree](../README.md#kiểm-trước-push), `post-commit` chạy nền `graphify update .` khi có thay đổi mã hoặc cấu hình được nhận diện và chỉ mục đã tồn tại. Chờ lượt đang chạy xong rồi kiểm lại SHA. Khi có lỗi, xem thông báo lúc commit và tệp do `git rev-parse --git-path graphify-post-commit.log` chỉ ra. Nếu đồ thị còn lệch hoặc thiếu mã liên quan, cập nhật đúng chỉ mục khi được phép rồi kiểm lại `graph_stats` và truy vấn MCP. Không bật tiến trình theo dõi hay dựng lại toàn bộ sau mỗi commit. Phiên chỉ đọc giữ nguyên chỉ mục và báo phần còn thiếu.
 5. Dùng `get_node` hoặc `query_graph` tìm tệp hay symbol, `get_neighbors` xem phụ thuộc, `affected` lần ngược nơi gọi. Tăng độ sâu khi cần. Đối chiếu mã, hợp đồng, test và workflow với Git và `rg`, kể cả phần thay đổi từ khi lập chỉ mục, đã stage, chưa stage và tệp chưa được theo dõi. Kiểm lại quan hệ suy đoán, kết quả bị cắt hoặc thiếu dữ liệu. Chỉ mục chỉ chứa mã có thể bỏ sót Markdown.
 6. Dùng Karpathy (`karpathy-guidelines`) nêu yêu cầu hoặc nguyên nhân đã xác minh, giả định, tệp, luồng ảnh hưởng và tiêu chí đo được. Dùng Ponytail (`full`) sửa nguyên nhân, ưu tiên mã dự án, thư viện chuẩn, tính năng nền tảng rồi thư viện đã cài. Giải thích phần bổ sung, giữ kiểm tra dữ liệu, xử lý lỗi và khả năng truy cập.
 
@@ -59,7 +59,9 @@ Mẫu Playwright `--list` dùng checkout `76c333d2` với `BotSalesAI_Frontend/s
 
 Áp dụng Superpowers `verification-before-completion` cho từng việc và bản tích hợp. Khi có thể, tái hiện lỗi rồi kiểm lại sau sửa. Chạy lại phép kiểm của workspace trên bản cuối, đọc kết quả và mã thoát. Báo tệp, luồng ảnh hưởng, lệnh, kết quả thực, mô phỏng, lỗi còn mở và phần chưa chạy.
 
-Xem [kiểm trước push](../README.md#kiểm-trước-push) và [chính sách CI](../.github/CI_POLICY.md). GitHub Actions không phụ thuộc công cụ Codex trên máy. Kết quả cục bộ không xác nhận CI của một commit. Không tự push, merge hoặc triển khai.
+Không tự push, merge hoặc triển khai. Khi được phép đẩy, [kiểm tra hook của worktree](../README.md#kiểm-trước-push). Dùng `node .github/scripts/pre-push-check.mjs --plan` nếu cần xem trước. Khi hook đã bật, để `git push` chạy bộ kiểm một lần. Chỉ chạy lệnh thủ công bỏ `--plan` khi chưa bật hook.
+
+GitHub Actions không phụ thuộc công cụ Codex trên máy. Kết quả cục bộ không xác nhận CI của một commit. Xem [chính sách CI](../.github/CI_POLICY.md).
 
 Từ gốc repo, dùng biến môi trường `GITHUB_TOKEN` hoặc `GH_TOKEN` có quyền chỉ đọc Actions. Không in giá trị token.
 
