@@ -1,0 +1,33 @@
+FE001.S04 | Independent technical artifact review | Codex | source-only
+Command  python -B ../review-s04/review.py --revision 0ed65df1ff0e4ad9c13b66d6b5e4c3f907af0dbd
+Cwd  D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src
+UTC  2026-12-27T15:32:13.735267+00:00 | Windows 11 AMD64 Python 3.13.18
+Git  0ed65df1ff0e4ad9c13b66d6b5e4c3f907af0dbd | tree 6e9cf900a77f4d7468cc77cf3076d9b15a24c956
+Scope  FRONTEND_WITH_SYNTHETIC_MOCK_API | Git objects only. Generated working files are excluded.
+Review script SHA-256  820bc63ec90d120365af6056c54394cecc93cac918d08f6c40866c64b4d4b996
+Expected  Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+FE001 Tiếp nhận source và khóa phạm vi frontend | owner Codex | route/operation IDs none | docs/PROJECT_CONTEXT.md, docs/FRONTEND_SCOPE.md, docs/KNOWN_GAPS.md, ../botsales-kit/execution/SESSION_HANDOFF.md
+FE002 Toolchain và dependencies tái lập | owner Codex | route/operation IDs none | package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md
+FE002 depends only on FE001. Change budget per guide L33–40, AI_RULES L132,148–152 and SESSION_HANDOFF L50.
+One toolchain objective, one lockfile writer, 7 files. No fixed FE002 duration specified. No unrelated stack upgrade.
+V0 baseline and owner. V1 Node 24 (.node-version 24.19.0), dependency checks, setup and doctor with failures blocking.
+V2 manifest, lock, imports and MSW worker. V3 clean npm ci in separate copy with hashes before/after, React build and browser if impacted.
+V4 frontend risk including secrets in env, templates, logs and bundle. Mock acceptance excludes real backend, providers and production.
+Previous receipt  botsales-kit/execution/frontend-evidence/pr68-dialog-4638c401/FE001.S04.json 439d9f39a68599cd2fe61fca24834a851c338dbc27ea95b63ee8a52714df57ff
+Preserved receipt chain  {'previousEvidence': 14, 'previousReceipt': 3} | 18 receipts with matching logs and internal snapshots.
+FE001 5 original receipts/logs matched. Changed source links only [('S04', 'BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json')]
+FE002 5 original receipts/logs matched. Changed source links only []
+FE001.S04 17/18 unchanged, matching prior revision 4638c401b56337153f864e30bd54aa73b1cefa6e for 18/18 original hashes.
+S17 SHA-256 old 0a5465ef3f6cdb3fc34da52e43ca5ec0463f2f7ef6406b59b8b1398b7882ba01 current dbb9293b25baae61eca54dca2b6c8dc253d931b3d3a643673b08d52e3bea57e5
+Current 18-source snapshot SHA-256 e8ac309d3214daf2b4f6055f38ddb1d05d52facd44b266a6c82c6354486408e2
+FE001.S01–S05 baseline read from Git, 67 route IDs/paths and cited components in 16 modules. REPORT and KNOWN_GAPS are historical.
+Frontend 28/140 separate from full product 84 tasks, revision 0. S04 stale on entry. This review does not update progress.
+S17 IN_PROGRESS. 300 prior checks unchanged. All 463 fingerprints and 301 log references match. Changes ['.github/CI_POLICY.md', 'BotSalesAI_Frontend/scripts/ci-timings.json']
+S17 historical + latest {'PASS': 287, 'FAIL': 9, 'NOT_RUN': 5} coverage {'COMPLETE': 173, 'OPEN': 8, 'N/A': 1} known limits 73
+New S17 log BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-ci-partitions-20261227.log 93ede9870805749fbf8268f317b58334b03356a3d4f7de7afccda2274a796e9e
+Recorded run at 76c333d2 with regenerated timing data. 28/28 Node tests, 0 skipped. Playwright list only, 802 IDs per engine selected once over 9 shards.
+Timing inputs 18 historical reports on a8b7b7016016db818908781f5462f262e0661efb run 52117756851 attempt 1. No hosted duration inferred.
+Five-file CI diff from a8b7b701, git diff --check clean. Separate P0.1 targets require >=3 matched pairs, median <11 min, >=15% median paired reduction and no extra FE machine seconds. Not assessed.
+Limits  No fresh app, browser, CI, backend, credentials, production or acceptance checks. No ledger writes. No re-award of historical outcomes.
+UTC finished  2026-12-27T15:32:14.259867+00:00
+Result PASS for the FE001.S04 source-only artifact review. The stale S04 receipt requires a separate refresh.
