@@ -1,8 +1,10 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { checkRepository } from './check-repository-hygiene.mjs';
 
 const frontend = 'BotSalesAI_Frontend';
@@ -27,6 +29,7 @@ export function parseArguments(args) {
     for (let index = 0; index < args.length; index++) {
         const arg = args[index];
         if (arg === '--plan') options.plan = true;
+        else if (arg === '--verify-frontend') options.verifyFrontend = true;
         else if (arg === '--help' || arg === '-h') options.help = true;
         else if (arg === '--base') {
             const ref = args[++index];
@@ -101,7 +104,7 @@ function playwrightPath(file) {
         .join('[/\\\\]') + '$';
 }
 
-export function buildPlan(changeSet, { fileExists = () => true } = {}) {
+export function buildPlan(changeSet, { fileExists = () => true, verifyFrontend = false } = {}) {
     const { changes, mergeBase, head } = changeSet;
     const hasCategory = category => changes.some(change => change.category === category);
     const files = changes.map(change => change.file);
@@ -126,6 +129,7 @@ export function buildPlan(changeSet, { fileExists = () => true } = {}) {
         checks.push(nodeCheck('repository:tests', '.', ['--test', ...tests]));
     }
     if (hasKit) checks.push(nodeCheck('kit:plan', '.', ['botsales-kit/scripts/progress.mjs', 'validate']));
+    if (hasFrontend && verifyFrontend) checks.push(npmCheck(frontend, 'verify'));
     if (hasFrontend || hasSharedContract || files.some(file => file.startsWith(kit + '/design/'))) {
         checks.push(npmCheck(frontend, 'generate:check'));
     }
@@ -214,7 +218,70 @@ function reportPlan(changeSet, checks) {
     for (const check of checks) console.log('  ' + describeCheck(check));
 }
 
-function spawnCheck(check, root, env) {
+// Re-evaluate this allowlist and the runner's output contract when run-verify.mjs changes.
+const runnerHash = 'c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9';
+const reusableScripts = ['generate:check', 'lint', 'typecheck', 'test'];
+
+function frontendInputs(root) {
+    try {
+        const read = file => readFileSync(path.join(root, file));
+        const runner = read(frontend + '/scripts/run-verify.mjs');
+        if (createHash('sha256').update(runner).digest('hex') !== runnerHash) return;
+        const { scripts } = JSON.parse(read(frontend + '/package.json'));
+        if (scripts.verify !== 'node scripts/run-verify.mjs' || scripts.preverify || scripts.postverify) return;
+        const files = git(root, ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--',
+            frontend, ':(exclude)' + frontend + '/evidence', kit + '/contracts', kit + '/design', kit + '/fixtures']);
+        const hash = createHash('sha256').update(runner).update(read(frontend + '/package.json'));
+        for (const file of files.split('\0').filter(Boolean)) {
+            const data = read(file);
+            hash.update(file + '\0' + data.length + '\0').update(data);
+        }
+        return hash.digest('hex');
+    } catch {
+        // Missing or unreadable inputs make the ordinary checks necessary.
+        return undefined;
+    }
+}
+
+function successfulSteps(output) {
+    const entries = new Map();
+    for (const line of output.split(/\r?\n/)) {
+        if (!line.startsWith('VERIFY_STEP_FINISHED=')) continue;
+        try {
+            const { script, exitCode } = JSON.parse(line.slice('VERIFY_STEP_FINISHED='.length));
+            entries.set(script, !entries.has(script) && exitCode === 0);
+        } catch {
+            return [];
+        }
+    }
+    return reusableScripts.filter(script => entries.get(script)).map(script => npmCheck(frontend, script));
+}
+
+export function createFrontendRunner(root, spawn = spawnCheck) {
+    let inputs, environment;
+    let completed = [];
+    return (check, env) => {
+        if (isDeepStrictEqual(check, npmCheck(frontend, 'verify'))) {
+            inputs = frontendInputs(root);
+            environment = { ...env };
+            completed = [];
+            let output = '';
+            const ok = spawn(check, root, env, text => { output = text; });
+            if (ok && inputs) completed = successfulSteps(output);
+            return ok;
+        }
+        if (completed.some(step => isDeepStrictEqual(step, check))) {
+            if (isDeepStrictEqual(environment, env) && frontendInputs(root) === inputs) {
+                console.log('Dùng lại ' + check.id + ' từ frontend:verify vừa đạt.');
+                return true;
+            }
+            completed = [];
+        }
+        return spawn(check, root, env);
+    };
+}
+
+function spawnCheck(check, root, env, onOutput) {
     let executable = check.tool === 'node' ? process.execPath : check.tool;
     let args = check.args;
     if (check.tool === 'npm') {
@@ -229,8 +296,13 @@ function spawnCheck(check, root, env) {
     }
     const result = spawnSync(executable, args, {
         cwd: path.resolve(root, check.cwd ?? '.'),
-        stdio: 'inherit', windowsHide: true, env,
+        stdio: onOutput ? ['inherit', 'pipe', 'inherit'] : 'inherit', windowsHide: true, env,
+        maxBuffer: 64 * 1024 * 1024,
     });
+    if (onOutput && result.stdout) {
+        process.stdout.write(result.stdout);
+        onOutput(result.stdout.toString('utf8'));
+    }
     if (result.error) throw result.error;
     if (result.status !== 0) console.error(check.id + ' kết thúc với ' + (result.status ?? result.signal));
     return result.status === 0;
@@ -239,14 +311,16 @@ function spawnCheck(check, root, env) {
 async function main() {
     const options = parseArguments(process.argv.slice(2));
     if (options.help) {
-        console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan]');
+        console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan] [--verify-frontend]');
         console.log('--base REF   Mốc Git để tính merge base, mặc định origin/main đã có trên máy.');
         console.log('--plan       Chỉ xem tệp và bộ kiểm sẽ chạy.');
+        console.log('--verify-frontend   Chạy npm run verify khi chọn đủ bộ kiểm Frontend và dùng lại các bước trùng đã đạt.');
         return;
     }
     const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).trim();
     const changeSet = collectChanges(root, options.base);
-    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)) });
+    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)),
+        verifyFrontend: options.verifyFrontend });
     reportPlan(changeSet, plan);
     if (options.plan) {
         console.log('Chế độ báo cáo, chưa chạy kiểm tra.');
@@ -254,6 +328,7 @@ async function main() {
     }
 
     const { checkEvidence } = await import('./pre-push-evidence.mjs');
+    const runCommand = createFrontendRunner(root);
     let artifactRoot;
     const run = check => {
         if (check.tool === 'hygiene') {
@@ -280,7 +355,7 @@ async function main() {
             env.BOTSALES_E2E_RUNTIME = 'preview';
         }
         if (check.browser || check.id === 'frontend:build:demo') env.VITE_E2E_MOCK_CONTROL = '1';
-        return spawnCheck(check, root, env);
+        return runCommand(check, env);
     };
     const result = runChecks(plan, run);
     console.log('Kết quả kiểm cục bộ ' + result.passed.length + ' đạt, ' +

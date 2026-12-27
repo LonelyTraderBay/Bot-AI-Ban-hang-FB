@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { buildPlan, classifyPath, collectChanges, parseArguments, runChecks } from './pre-push-check.mjs';
+import { buildPlan, classifyPath, collectChanges, createFrontendRunner, parseArguments, runChecks } from './pre-push-check.mjs';
 
 const cliPath = fileURLToPath(new URL('./pre-push-check.mjs', import.meta.url));
 const selection = (...files) => buildPlan({
@@ -160,13 +160,84 @@ test('--plan works from a subdirectory and reports the choices without running t
     const { root, git, put } = repository(t);
     put('BotSalesAI_Frontend/apps/web/src/example.ts', 'updated\n');
     git('add', '.');
-    const result = execFileSync(process.execPath, [cliPath, '--plan'], {
+    const result = execFileSync(process.execPath, [cliPath, '--plan', '--verify-frontend'], {
         cwd: path.join(root, 'BotSalesAI_Frontend'), encoding: 'utf8',
     });
     assert.match(result, /example\.ts/);
     assert.match(result, /typecheck/);
+    assert.match(result, /frontend:verify/);
     assert.match(result, /chưa chạy/i);
     assert.match(result, /working tree/i);
+});
+
+const frontend = 'BotSalesAI_Frontend';
+const scripts = ['generate:check', 'lint', 'typecheck', 'test'];
+const finished = (script, exitCode = 0) => 'VERIFY_STEP_FINISHED=' + JSON.stringify({ script, exitCode, seconds: 1 });
+const success = scripts.map(script => finished(script)).join('\n');
+
+function verifyPlan(...files) {
+    return buildPlan({ changes: files.map(file => ({ file, category: classifyPath(file) })) }, { verifyFrontend: true });
+}
+
+test('verify is opt-in for full frontend checks only', () => {
+    for (const file of ['README.md', 'botsales-kit/contracts/openapi.json', 'botsales-kit/design/tokens.json']) {
+        assert(!verifyPlan(file).some(check => check.id === 'frontend:verify'));
+    }
+    assert(!selection(frontend + '/app.ts').includes('frontend:verify'));
+});
+
+function verifyFixture(t) {
+    const { root, put } = repository(t);
+    for (const file of ['package.json', 'scripts/run-verify.mjs']) {
+        const dest = path.join(root, frontend, file);
+        mkdirSync(path.dirname(dest), { recursive: true });
+        copyFileSync(new URL('../../' + frontend + '/' + file, import.meta.url), dest);
+    }
+    const plan = verifyPlan(frontend + '/tests/example.spec.ts', frontend + '/tests/extra.test.mjs',
+        'BotSalesAI_Backend/index.ts').filter(check => /^(frontend|backend):/.test(check.id));
+    const execute = (output, ok = true, during = () => {}) => {
+        const seen = [];
+        const run = createFrontendRunner(root, (check, cwd, env, onOutput) => {
+            seen.push(check.id);
+            if (check.id !== 'frontend:verify') return true;
+            during();
+            onOutput(output);
+            return ok;
+        });
+        const result = runChecks(plan, check => run(check, {}), () => {});
+        return { ...result, seen };
+    };
+    return { plan, execute, put };
+}
+
+test('only same-run successful matching steps are reused, leaving other checks and dependencies intact', t => {
+    const { execute, plan } = verifyFixture(t);
+    const result = execute(success);
+    assert.deepEqual(result.seen, ['frontend:verify', 'frontend:node-tests', 'frontend:build:demo',
+        'frontend:playwright', 'backend:lint', 'backend:build', 'backend:test']);
+    assert.deepEqual(result.passed, plan.map(check => check.id));
+    plan.find(check => check.id === 'frontend:lint').args.push('--fix');
+    assert(execute(success).seen.includes('frontend:lint'));
+    assert.deepEqual(execute('').seen, plan.map(check => check.id));
+});
+
+test('missing, duplicate, non-numeric or failed steps rerun and failed verify blocks the overall result', t => {
+    const { execute, plan } = verifyFixture(t);
+    const invalid = [finished('lint'), finished('lint'), finished('typecheck', '0'), finished('test', 1)].join('\n');
+    assert.deepEqual(execute(invalid).seen, plan.map(check => check.id));
+    const failed = execute(success, false);
+    assert.deepEqual(failed.failed, ['frontend:verify']);
+    assert.deepEqual(failed.seen, plan.map(check => check.id));
+});
+
+test('changes to source, package or official runner prevent reuse', t => {
+    const manifest = JSON.parse(readFileSync(new URL('../../' + frontend + '/package.json', import.meta.url)));
+    for (const file of ['apps/web/src/example.ts', 'package.json', 'scripts/run-verify.mjs']) {
+        const { execute, put, plan } = verifyFixture(t);
+        const content = file === 'package.json' ? JSON.stringify({ ...manifest, description: 'edited' }) : 'edited';
+        const result = execute(success, true, () => put(frontend + '/' + file, content));
+        assert.deepEqual(result.seen, plan.map(check => check.id), file);
+    }
 });
 
 test('failed checks block dependents while independent checks still run', () => {
