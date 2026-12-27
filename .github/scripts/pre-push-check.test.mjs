@@ -65,6 +65,33 @@ test('Playwright selects only live specs, safely escapes paths and preserves the
     assert(built.args.includes('playwright.built-demo.config.ts'));
 });
 
+test('inventory changes select the R16 spec once alongside any changed specs for both browsers', () => {
+    const source = 'BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx';
+    const r16 = 'BotSalesAI_Frontend/tests/ui-remaining-tables.spec.ts';
+    const other = 'BotSalesAI_Frontend/tests/other.spec.ts';
+    for (const files of [[source], [source, other], [source, r16, other]]) {
+        const checks = buildPlan({
+            changes: files.map(file => ({ file, category: classifyPath(file) })),
+        });
+        const normal = checks.filter(check => check.id === 'frontend:playwright');
+        assert.equal(normal.length, 1);
+        assert.deepEqual(normal[0].requires, ['frontend:build:demo']);
+        const args = normal[0].args;
+        assert(!args.some(arg => arg.startsWith('--project') || arg === '--list'));
+        const filters = args.filter(arg => arg.endsWith('$')).map(arg => new RegExp(arg));
+        assert.equal(filters.filter(pattern => pattern.test(r16)).length, 1);
+        assert.equal(filters.filter(pattern => pattern.test(other)).length, files.includes(other) ? 1 : 0);
+    }
+    assert(!selection(source.replace('index.tsx', 'helper.ts')).includes('frontend:playwright'));
+});
+
+test('inventory changes fail planning if the required R16 spec is missing', () => {
+    const file = 'BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx';
+    const changes = [{ file, category: classifyPath(file) }];
+    const fileExists = candidate => candidate !== 'BotSalesAI_Frontend/tests/ui-remaining-tables.spec.ts';
+    assert.throws(() => buildPlan({ changes }, { fileExists }), /ui-remaining-tables\.spec\.ts/);
+});
+
 test('config-only Playwright changes validate discovery instead of running every scenario', () => {
     const checks = buildPlan({
         mergeBase: 'a'.repeat(40), head: 'b'.repeat(40),

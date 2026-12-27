@@ -138,6 +138,11 @@ export function buildPlan(changeSet, { fileExists = () => true } = {}) {
 
         const builtSpecName = '/built-demo-regression.spec.ts';
         const browserSpecs = survivingTests.filter(file => file.endsWith('.spec.ts') && !file.endsWith(builtSpecName));
+        if (files.includes(frontend + '/apps/web/src/modules/inventory/index.tsx')) {
+            const r16Spec = 'tests/ui-remaining-tables.spec.ts';
+            if (!fileExists(frontend + '/' + r16Spec)) throw new Error('Thiếu tệp kiểm thử R16 ' + r16Spec);
+            if (!browserSpecs.includes(r16Spec)) browserSpecs.push(r16Spec);
+        }
         const builtSpec = survivingTests.some(file => file.endsWith(builtSpecName));
         const browserArgs = ['node_modules/@playwright/test/cli.js', 'test', '--forbid-only', '--retries=0'];
         if (browserSpecs.length || builtSpec) {
