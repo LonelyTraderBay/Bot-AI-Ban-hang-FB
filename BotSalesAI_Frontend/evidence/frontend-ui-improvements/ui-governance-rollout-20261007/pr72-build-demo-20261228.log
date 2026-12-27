@@ -1,0 +1,40 @@
+PR #72 local checks at e016dfb4c88920dd02a70d5be500ac918375ba46
+Fingerprints verified against Git for BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs, .github/workflows/frontend.yml, .github/scripts/require-success.test.mjs, .github/CI_POLICY.md.
+
+. $ node --test ".github/scripts/*.test.mjs"
+ℹ tests 205
+ℹ suites 0
+ℹ pass 205
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18355.8005
+exit 0
+
+BotSalesAI_Frontend $ node --test tests/ui-shared-api-contract.test.mjs
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4227.8321
+exit 0
+
+Isolated Windows clone with Frontend and Kit trees identical to cd23857dbf0969551c39f39d48454cd34f8ecf6f.
+CI=true. Timings exclude install. Only demo gets VITE_E2E_MOCK_CONTROL=1.
+baseline npm run build and npm run build:demo in seconds, all exit 0: 17.3647843, 17.0026243, 16.9634182.
+parallel npm run build and npm run build:demo in seconds, all exit 0: 9.6745004, 9.7257165, 11.8652555.
+All six runs have matching paths and SHA-256 for 92 files. Each ran generate:check and typecheck twice.
+Parallel commands from the new workflow. Mock worker present only in dist-demo.
+
+BotSalesAI_Frontend $ BOTSALES_BUILT_DEMO_WORKERS=2 node scripts/run-ci-built-demo.mjs
+chromium 390px: 67 routes, 0 issues, 0 page errors.
+chromium 1440px: 67 routes, 0 issues, 0 page errors.
+firefox 390px: 67 routes, 0 issues, 0 page errors.
+firefox 1440px: 67 routes, 0 issues, 0 page errors.
+6 passed (2.0m)
+exit 0
+Local demo only. Excludes hosted CI, the full E2E suite, production services and UI acceptance. S17 remains IN_PROGRESS.
