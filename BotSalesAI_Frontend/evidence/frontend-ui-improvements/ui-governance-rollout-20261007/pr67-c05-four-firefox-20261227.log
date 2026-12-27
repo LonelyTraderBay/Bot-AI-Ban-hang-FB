@@ -1,0 +1,53 @@
+
+Running 39 tests using 2 workers
+
+
+
+
+
+[1/39] [firefox] › tests\fe010.spec.ts:37:1 › SC-012 keeps catalog filters when opening and saving a product
+[2/39] [firefox] › tests\fe015.spec.ts:61:1 › FE015.AC01 report filters use exact timezone boundaries and mock API aggregates
+[3/39] [firefox] › tests\fe015.spec.ts:111:1 › FE021.E08 report explanation is mock-only, cites the filtered P&L snapshot, and never writes finance data
+[4/39] [firefox] › tests\fe010.spec.ts:62:1 › product editor validates positive prices, protects image-only drafts, and saves variant payload through mock HTTP
+[5/39] [firefox] › tests\fe015.spec.ts:132:1 › UI003 report timestamps follow the active shop timezone
+[6/39] [firefox] › tests\fe015.spec.ts:189:1 › FE015.E02/E03 profit report renders canonical cost, gross-profit and operating-expense values
+[7/39] [firefox] › tests\fe010.spec.ts:144:1 › SC-013 duplicate SKU marks only the conflicting create row and keeps the draft
+[8/39] [firefox] › tests\fe015.spec.ts:217:1 › FE015.AC02 journal rejects unbalanced decimal lines before POST and sends exact money strings
+[9/39] [firefox] › tests\fe010.spec.ts:175:1 › SC-013 stored SKU conflict marks the edit field and accepts a corrected draft
+[10/39] [firefox] › tests\fe010.spec.ts:204:1 › product update sends If-Match and keeps edits visible after a 412 conflict
+[11/39] [firefox] › tests\fe015.spec.ts:252:1 › FE015.AC02 closed accounting period is visible and disables journal draft creation
+[12/39] [firefox] › tests\fe010.spec.ts:236:1 › warehouse role can read catalog products but cannot edit product fields or price cost data
+[13/39] [firefox] › tests\fe010.spec.ts:245:1 › categories create, search, update with a version, and render cursor pagination
+[14/39] [firefox] › tests\fe015.spec.ts:276:1 › FE015.E04 offline statement import preserves the verified preview and never replays the write
+[15/39] [firefox] › tests\fe010.spec.ts:274:1 › CSV preview reports row-level errors and commits only valid product rows
+[16/39] [firefox] › tests\fe015.spec.ts:312:1 › FE015.E04 permission changes clear a statement preview before writes resume
+[17/39] [firefox] › tests\fe015.spec.ts:335:1 › FE015.AC03 CSV import keeps partial row failures visible and deduplicates external transactions
+[18/39] [firefox] › tests\fe010.spec.ts:346:1 › import validation token is rejected with 412 after catalog changes and the preview remains visible
+[19/39] [firefox] › tests\fe010.spec.ts:378:1 › CSV demo row limit is explained and rejects more than 1000 data rows before preview
+[20/39] [firefox] › tests\fe015.spec.ts:358:1 › UI001 reconciliation cursors stay scoped and dialogs load choices beyond the visible table page
+[21/39] [firefox] › tests\fe010.spec.ts:391:1 › demo upload rejects files over 5 MB before making an upload request
+[22/39] [firefox] › tests\fe010.spec.ts:402:1 › product category lookup pages the full collection and preserves the selected category while editing
+[23/39] [firefox] › tests\fe015.spec.ts:496:1 › FE015.AC03 COD settlement matches net remittance plus documented fee
+[24/39] [firefox] › tests\fe015.spec.ts:531:1 › FE015.AC03 partial bank allocation leaves the remaining amount and debt visible
+[firefox] › tests\fe010.spec.ts:402:1 › product category lookup pages the full collection and preserves the selected category while editing
+UI005 acceptance: {"categoryTotal":105,"createCategoryId":"cat-2","editCategoryId":"cat-0","categoryRequests":19}
+
+[25/39] [firefox] › tests\fe015.spec.ts:557:1 › FE015.AC03 unknown journal posting is not resent from the same draft
+[26/39] [firefox] › tests\ui-finance-management.spec.ts:14:1 › C06 opening validates before HTTP and preserves added/removed list drafts through every close guard
+[27/39] [firefox] › tests\ui-finance-management.spec.ts:19:1 › C06 opening UI posts only its reviewed version and reports/ledger drill down to real journal IDs
+[firefox] › tests\fe015.spec.ts:557:1 › FE015.AC03 unknown journal posting is not resent from the same draft
+BROWSER=firefox ROLE_STATE=command_unknown ROLE=owner ROUTE=R48 OPERATION=postJournal RESULT=PASS
+
+[28/39] [firefox] › tests\fe015.spec.ts:597:1 › FE015.E04 private transfer evidence is listed under the selected payment review
+[29/39] [firefox] › tests\fe015.spec.ts:615:1 › FE015.E06 debt terms record a hold and show the overdue bracket
+[30/39] [firefox] › tests\ui-master-resources.spec.ts:13:1 › C05 warehouses validate before HTTP, protect drafts and create/update/archive with visible results
+[31/39] [firefox] › tests\ui-finance-management.spec.ts:29:1 › C06 opening conflict retains whole lists and reconciles two changing server versions without forced retry
+[32/39] [firefox] › tests\ui-master-resources.spec.ts:33:1 › C05 warehouse conflicts keep the draft across two concurrent versions and require explicit reconciliation
+[33/39] [firefox] › tests\ui-master-resources.spec.ts:46:1 › C05 accounts create and protect used fields; journal choices come from the same API lookup
+[34/39] [firefox] › tests\ui-master-resources.spec.ts:52:1 › C05 customer address UI never replays a masked phone and orders load per-customer addresses
+[35/39] [firefox] › tests\ui-finance-management.spec.ts:35:1 › C06 finance entry validation and refetch conflict keep the saved baseline and draft
+[36/39] [firefox] › tests\ui-master-resources.spec.ts:61:1 › C05 new management routes and address dialog reflow at all required widths with keyboard and axe
+[37/39] [firefox] › tests\ui-finance-management.spec.ts:39:1 › C06 all new financial routes and dialog use keyboard/axe and reflow at required widths
+[38/39] [firefox] › tests\ui-master-resources.spec.ts:92:1 › C05 complete customer addresses create/archive through HTTP; masked mandatory fields prevent creation
+[39/39] [firefox] › tests\ui-master-resources.spec.ts:111:1 › C05 an unknown warehouse creation keeps the draft and prevents a second request
+  39 passed (2.2m)

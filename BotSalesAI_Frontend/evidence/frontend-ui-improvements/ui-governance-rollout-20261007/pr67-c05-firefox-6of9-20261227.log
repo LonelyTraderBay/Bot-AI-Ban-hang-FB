@@ -1,0 +1,449 @@
+{"project":"firefox","shard":"6/9","workers":3,"builtDemoReserved":false,"inventory":796,"selected":133,"historicalSeconds":[630,551,1597,1579,1563,1609,1619,1599,1565],"estimatedWallSeconds":[630,540,537,538,537,539,540,538,536]}
+
+Running 133 tests using 3 workers
+
+
+
+
+
+
+
+[1/133] [firefox] › tests\data-sync-cross-page.spec.ts:27:1 › return inspection refreshes dashboard, order and stock history without SSE
+[2/133] [firefox] › tests\fe010.spec.ts:37:1 › SC-012 keeps catalog filters when opening and saving a product
+[3/133] [firefox] › tests\accessibility\routes.spec.ts:41:9 › all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo › R01–R17
+[4/133] [firefox] › tests\fe010.spec.ts:62:1 › product editor validates positive prices, protects image-only drafts, and saves variant payload through mock HTTP
+[5/133] [firefox] › tests\data-sync-cross-page.spec.ts:66:1 › approval refreshes the cached purchase detail without SSE
+[6/133] [firefox] › tests\fe010.spec.ts:144:1 › SC-013 duplicate SKU marks only the conflicting create row and keeps the draft
+[7/133] [firefox] › tests\fe010.spec.ts:175:1 › SC-013 stored SKU conflict marks the edit field and accepts a corrected draft
+[8/133] [firefox] › tests\data-sync-cross-page.spec.ts:97:1 › posted goods receipt refreshes stock history and ledger without SSE
+[9/133] [firefox] › tests\fe010.spec.ts:204:1 › product update sends If-Match and keeps edits visible after a 412 conflict
+[10/133] [firefox] › tests\fe010.spec.ts:236:1 › warehouse role can read catalog products but cannot edit product fields or price cost data
+[11/133] [firefox] › tests\fe010.spec.ts:245:1 › categories create, search, update with a version, and render cursor pagination
+[12/133] [firefox] › tests\data-sync-cross-page.spec.ts:150:1 › finance entry detail follows posting and reversal without SSE
+[13/133] [firefox] › tests\fe010.spec.ts:274:1 › CSV preview reports row-level errors and commits only valid product rows
+[14/133] [firefox] › tests\data-sync-cross-page.spec.ts:184:1 › resolved conversation updates dashboard count without SSE
+[15/133] [firefox] › tests\fe010.spec.ts:346:1 › import validation token is rejected with 412 after catalog changes and the preview remains visible
+[16/133] [firefox] › tests\data-sync-cross-page.spec.ts:203:1 › cancelled order updates dashboard count without SSE
+[17/133] [firefox] › tests\data-sync-cross-page.spec.ts:222:1 › created order updates dashboard count without SSE
+[18/133] [firefox] › tests\fe010.spec.ts:378:1 › CSV demo row limit is explained and rejects more than 1000 data rows before preview
+[19/133] [firefox] › tests\fe010.spec.ts:391:1 › demo upload rejects files over 5 MB before making an upload request
+[20/133] [firefox] › tests\accessibility\routes.spec.ts:41:9 › all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo › R18–R34
+[21/133] [firefox] › tests\fe010.spec.ts:402:1 › product category lookup pages the full collection and preserves the selected category while editing
+[22/133] [firefox] › tests\data-sync-cross-page.spec.ts:240:1 › posted receipt updates dashboard and ledger without SSE
+[23/133] [firefox] › tests\data-sync-cross-page.spec.ts:278:1 › order payment updates dashboard cash and finance entries without SSE
+[24/133] [firefox] › tests\data-sync-cross-page.spec.ts:311:1 › posted journal refreshes the dashboard across pages without relying on SSE
+[25/133] [firefox] › tests\fe014.spec.ts:30:1 › FE014.AC01 multi-line purchase validates MOQ/pack size and binds approval to the created intent
+[26/133] [firefox] › tests\fe014.spec.ts:82:1 › FE027.D02 supplier workspace edits the selected contact through its current version and displays MOQ offers
+[firefox] › tests\fe010.spec.ts:402:1 › product category lookup pages the full collection and preserves the selected category while editing
+UI005 acceptance: {"categoryTotal":105,"createCategoryId":"cat-2","editCategoryId":"cat-0","categoryRequests":20}
+
+[27/133] [firefox] › tests\fe016.spec.ts:91:1 › UI015 inbox stays within narrow viewports without demo controls
+[28/133] [firefox] › tests\fe014.spec.ts:100:1 › FE014.AC02 approval covers the exact purchase intent; unknown send is blocked from blind retry
+[29/133] [firefox] › tests\accessibility\routes.spec.ts:41:9 › all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo › R35–R51
+[30/133] [firefox] › tests\fe016.spec.ts:114:1 › FE016 conversation fills desktop height and keeps its composer usable
+[31/133] [firefox] › tests\fe016.spec.ts:234:1 › FE016 two-pane workspace opens customer and sales views with keyboard and preserves the draft
+[firefox] › tests\fe014.spec.ts:100:1 › FE014.AC02 approval covers the exact purchase intent; unknown send is blocked from blind retry
+BROWSER=firefox ROLE_STATE=command_unknown ROLE=owner ROUTE=R46 OPERATION=sendPurchaseOrder RESULT=PASS
+
+[32/133] [firefox] › tests\fe014.spec.ts:162:1 › FE014.S03 auto-send requires an active matching purchase delegation
+[33/133] [firefox] › tests\fe016.spec.ts:283:1 › FE016 expired reply keeps chat space and records only the authorized internal note
+[34/133] [firefox] › tests\fe014.spec.ts:176:1 › FE014.S04 owner manages a paused purchase delegation only after rechecking the buyer role
+[35/133] [firefox] › tests\fe016.spec.ts:309:1 › FE016 drawer keeps the selected assignee and submits the assignment once
+[36/133] [firefox] › tests\fe016.spec.ts:335:1 › FE016.AC01 inbox filters call canonical query fields and remain bookmarked through conversation details
+[37/133] [firefox] › tests\fe014.spec.ts:230:1 › FE014.S03 manager without procurement.receive cannot open receipt actions
+[38/133] [firefox] › tests\fe016.spec.ts:363:1 › Shared consolidation Inbox preserves selected filters and composer draft through metadata pending error empty and recovery
+[39/133] [firefox] › tests\fe014.spec.ts:250:1 › FE014.AC03 partial receipt posts only accepted units to synthetic stock and payable once
+[40/133] [firefox] › tests\fe016.spec.ts:436:1 › FE016.AC01 list cursor is isolated from message cursor and restored on back navigation
+[41/133] [firefox] › tests\fe016.spec.ts:455:1 › UI002 inbox list and message cursors stay independent through paging, conversation switch and shop change
+[42/133] [firefox] › tests\fe014.spec.ts:321:1 › FE014.D03/D04/D07 replenishment uses min-max rules, labels forecast limits, and blocks duplicate proposals
+[43/133] [firefox] › tests\accessibility\routes.spec.ts:41:9 › all canonical routes pass whole-page WCAG 2.1 A/AA axe checks in the React demo › R52–R67
+[44/133] [firefox] › tests\fe017.spec.ts:18:1 › FE017.AC01 demo publishing uses the approved permission and lifecycle substitute without an API allowedActions field
+[45/133] [firefox] › tests\fe016.spec.ts:550:1 › SC-036 prepends older messages without moving the reading position or announcing them as new
+[46/133] [firefox] › tests\fe017.spec.ts:122:1 › FE017.AC02 knowledge file upload sends canonical purpose and detail reads processing status
+[47/133] [firefox] › tests\fe016.spec.ts:603:1 › UI002 mobile keeps the list page while messages page and Back restores it
+[48/133] [firefox] › tests\fe017.spec.ts:161:1 › FE017 price and stock source preview uses canonical product and timestamped inventory APIs
+[49/133] [firefox] › tests\fe016.spec.ts:647:1 › UI002 Inbox search resets only the list cursor while a message page is open
+[50/133] [firefox] › tests\fe017.spec.ts:193:1 › FE017.AC03 missing content, unsupported and oversized files keep creation unavailable
+[51/133] [firefox] › tests\fe017.spec.ts:215:1 › FE017.AC04 feedback approval creates inert draft content and its first revision only
+[52/133] [firefox] › tests\fe016.spec.ts:706:1 › UI002 deep link, refresh and mobile Back preserve their own cursors
+[53/133] [firefox] › tests\fe016.spec.ts:760:1 › UI002 list and message panel errors remain isolated
+[54/133] [firefox] › tests\fe017.spec.ts:252:1 › FE017.AC05 manager sees knowledge read-only and synthetic API rejects purpose-specific upload and publish
+[55/133] [firefox] › tests\fe017.spec.ts:272:1 › FE017.AC06 stale review preserves the reason and explains the conflict
+[56/133] [firefox] › tests\fe017.spec.ts:287:1 › FE027.G02 product content brief edits source, size, warranty, alternatives, and forbidden claims locally
+[57/133] [firefox] › tests\fe017.spec.ts:305:1 › FE027.G03 policy revisions keep the published snapshot immutable when a draft changes
+[58/133] [firefox] › tests\fe017.spec.ts:325:1 › B01 saves a structured draft for review with policies and the advising persona
+[59/133] [firefox] › tests\accessibility\routes.spec.ts:106:1 › contained action buttons do not animate between contrasting enabled and disabled color pairs
+[60/133] [firefox] › tests\fe016.spec.ts:784:1 › UI002 send, invalidation and resync keep both cursors and send only once
+[61/133] [firefox] › tests\fe017.spec.ts:347:1 › G02 opens the product knowledge form from shop settings and saves a linked draft
+[62/133] [firefox] › tests\fe020.spec.ts:62:1 › R38 enabled approval selection meets the 44 px target at both layouts
+[63/133] [firefox] › tests\fe020.spec.ts:89:1 › R38 empty approval list keeps the batch button at the Panel start and at least 44 px
+[64/133] [firefox] › tests\fe016.spec.ts:844:1 › FE016.AC01 takeover and reply use current versions and show API send state without claiming delivery
+[65/133] [firefox] › tests\pilot-shipping-exceptions.spec.ts:13:1 › R62 saves a rate through the demo API and R19 displays it on the order quote
+[66/133] [firefox] › tests\fe020.spec.ts:99:1 › R38 two empty purchase delegation tables stay compact and the create button keeps its hit target
+[67/133] [firefox] › tests\fe016.spec.ts:871:1 › FE016.AC02 internal notes render HTML-like text inert and feedback creates only a review draft
+[68/133] [firefox] › tests\fe020.spec.ts:162:1 › FE020.AC01 approval detail is fetched and a changed source resource rejects the stale decision
+[69/133] [firefox] › tests\pilot-shipping-exceptions.spec.ts:51:1 › R63 queries server filters and verifies unknown commands without replay at phone width
+[70/133] [firefox] › tests\fe016.spec.ts:904:1 › FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends
+[firefox] › tests\fe016.spec.ts:904:1 › FE016.AC03 unknown send keeps the reply draft, exposes command recovery and never blindly resends
+BROWSER=firefox ROLE_STATE=command_unknown ROLE=owner ROUTE=R06 OPERATION=sendMessage RESULT=PASS
+
+[71/133] [firefox] › tests\session\demo-worker-startup.spec.ts:18:1 › demo conditional module requests return complete exports without changing live or non-asset caching
+[72/133] [firefox] › tests\fe016.spec.ts:930:1 › FE016.AC04 role without customer/order permissions cannot open those cross-module references
+[73/133] [firefox] › tests\fe020.spec.ts:228:1 › F04 batch records each decision and excludes a changed source while approving the valid row
+[74/133] [firefox] › tests\fe016.spec.ts:942:1 › FE016.S03 stale takeover preserves reason and reports the version conflict
+[75/133] [firefox] › tests\session\demo-worker-startup.spec.ts:81:1 › demo keeps the active mock worker and UI when its update request is rejected
+[76/133] [firefox] › tests\fe016.spec.ts:958:1 › FE016.B05 cross-sell reads effective promotions without changing the conversation or order
+[77/133] [firefox] › tests\session\demo-worker-startup.spec.ts:173:1 › demo worker remains isolated across concurrent contexts and reloads
+[78/133] [firefox] › tests\fe016.spec.ts:975:1 › FE016.B08 capability-driven image, voice and document media upload and send by scoped file IDs
+[79/133] [firefox] › tests\fe020.spec.ts:265:1 › F04 batch pauses after an unknown decision and does not submit the next row
+[80/133] [firefox] › tests\session\demo-worker-startup.spec.ts:206:1 › demo startup explains the required setup when the browser blocks Service Workers
+[81/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R04 /s/:shopId/overview
+[82/133] [firefox] › tests\fe016.spec.ts:1066:1 › FE016.B09 pending media send preserves newer text and blocks blind retry after unknown outcome
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R04 /s/:shopId/overview
+ROUTE_ERROR_COMPOSITION_ROUTE=R04 RESULT=PASS
+
+[83/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R24 /s/:shopId/knowledge/:knowledgeId
+[84/133] [firefox] › tests\fe020.spec.ts:290:1 › FE020.AC02/03 work-item actions follow allowedActions and operations health stays explicitly synthetic
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R24 /s/:shopId/knowledge/:knowledgeId
+ROUTE_ERROR_COMPOSITION_ROUTE=R24 RESULT=PASS
+
+[85/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R30 /s/:shopId/integrations/ai
+[86/133] [firefox] › tests\fe020.spec.ts:339:1 › FE020.AC03 role pause control uses the canonical versioned mock and never claims readiness
+[87/133] [firefox] › tests\fe016.spec.ts:1110:1 › FE016.B10 a channel without an explicit media policy keeps text composer and denies attachments
+[88/133] [firefox] › tests\fe020.spec.ts:356:1 › FE020.F03 operations exception filter groups overdue, blocked, and unclaimed synthetic work
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R30 /s/:shopId/integrations/ai
+ROUTE_ERROR_COMPOSITION_ROUTE=R30 RESULT=PASS
+
+[89/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R35 /s/:shopId/settings/privacy
+[90/133] [firefox] › tests\fe016.spec.ts:1128:1 › FE027.B01 industry sales script preview asks for missing facts and stays a local draft
+[91/133] [firefox] › tests\fe020.spec.ts:393:1 › R38 delegation dialog keeps missing prerequisites compact with no empty select or early amount error
+[92/133] [firefox] › tests\fe016.spec.ts:1145:1 › FE027.B02 inbox price and available stock preview uses current canonical mock reads
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R35 /s/:shopId/settings/privacy
+ROUTE_ERROR_COMPOSITION_ROUTE=R35 RESULT=PASS
+
+[93/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R44 /s/:shopId/suppliers
+[94/133] [firefox] › tests\fe020.spec.ts:412:1 › R38 delegation fields prompt for a choice when lookups finish after opening
+[95/133] [firefox] › tests\fe016.spec.ts:1167:1 › FE027.B03 order capture links the active customer and conversation into the manual order form
+[96/133] [firefox] › tests\fe020.spec.ts:446:1 › R38 delegation can find an offer after the first lookup page
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R44 /s/:shopId/suppliers
+ROUTE_ERROR_COMPOSITION_ROUTE=R44 RESULT=PASS
+
+[97/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R48 /s/:shopId/finance/journals
+[98/133] [firefox] › tests\fe016.spec.ts:1178:1 › FE027.B04 automatic order confirmation stays unavailable until policy and customer evidence exist
+[99/133] [firefox] › tests\fe020.spec.ts:478:1 › FE020.F05 purchase delegation is bounded, saved paused, and requires a separate activation decision
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R48 /s/:shopId/finance/journals
+ROUTE_ERROR_COMPOSITION_ROUTE=R48 RESULT=PASS
+
+[100/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R50 /s/:shopId/finance/debts-periods
+[101/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R56 /s/:shopId/finance/accounts
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R50 /s/:shopId/finance/debts-periods
+ROUTE_ERROR_COMPOSITION_ROUTE=R50 RESULT=PASS
+
+[102/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R51 /s/:shopId/bot/team
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R56 /s/:shopId/finance/accounts
+ROUTE_ERROR_COMPOSITION_ROUTE=R56 RESULT=PASS
+
+[103/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R60 /s/:shopId/finance/balance-sheet
+[104/133] [firefox] › tests\fe020.spec.ts:527:1 › FE020.F06/H01 digest and dependency health panels show synthetic history without claiming workers are ready
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R51 /s/:shopId/bot/team
+ROUTE_ERROR_COMPOSITION_ROUTE=R51 RESULT=PASS
+
+[105/133] [firefox] › tests\states\route-role-capability-composition.spec.ts:40:5 › R27 capability failure stays distinct and preserves the prompt for owner
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R60 /s/:shopId/finance/balance-sheet
+ROUTE_ERROR_COMPOSITION_ROUTE=R60 RESULT=PASS
+
+[106/133] [firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R64 /s/:shopId/products/promotions
+[107/133] [firefox] › tests\fe020.spec.ts:560:1 › FE020.F06/F07 links historical source work and shows the runbook on both operations routes
+[firefox] › tests\states\route-role-capability-composition.spec.ts:40:5 › R27 capability failure stays distinct and preserves the prompt for owner
+BROWSER=firefox ROLE_STATE=capability_unavailable ROLE=owner ROUTE=R27 OPERATION=runPlayground FAULT=budget_exceeded RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=capability_unavailable ROLE=owner ROUTE=R27 OPERATION=runPlayground FAULT=tool_denied RESULT=PASS
+
+[108/133] [firefox] › tests\states\route-role-capability-composition.spec.ts:40:5 › R27 capability failure stays distinct and preserves the prompt for bot_admin
+[firefox] › tests\states\route-role-capability-composition.spec.ts:40:5 › R27 capability failure stays distinct and preserves the prompt for bot_admin
+BROWSER=firefox ROLE_STATE=capability_unavailable ROLE=bot_admin ROUTE=R27 OPERATION=runPlayground FAULT=budget_exceeded RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=capability_unavailable ROLE=bot_admin ROUTE=R27 OPERATION=runPlayground FAULT=tool_denied RESULT=PASS
+
+[109/133] [firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+[firefox] › tests\states\route-error-composition.spec.ts:43:9 › every shop route composes the shared API error state with its page content › R64 /s/:shopId/products/promotions
+ROUTE_ERROR_COMPOSITION_ROUTE=R64 RESULT=PASS
+
+[110/133] [firefox] › tests\ui-composition-positive-ancestry.spec.ts:62:1 › S15 Dashboard conditional content keeps an independently bordered surface inside its Panel owner
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R04 RESULT=PASS
+
+[111/133] [firefox] › tests\fe020.spec.ts:582:1 › FE027.H08 restore and release readiness stay unknown without a verified rehearsal or deployment gate
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R05 RESULT=PASS
+
+[112/133] [firefox] › tests\ui-composition-positive-ancestry.spec.ts:103:1 › S15 catalog QueryState fragment keeps DataTable and Pager as peer children of one Panel
+[113/133] [firefox] › tests\fe020.spec.ts:603:5 › FE020.F07 health refreshes fresh observations while operations stays open
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R06 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R07 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R08 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R09 RESULT=PASS
+
+[114/133] [firefox] › tests\ui-composition-positive-ancestry.spec.ts:136:1 › S15 Knowledge action group wraps children without losing its shared action owner
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R10 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R11 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R12 RESULT=PASS
+
+[115/133] [firefox] › tests\fe020.spec.ts:603:5 › FE020.F07 health refreshes fresh observations while operations/digests stays open
+[116/133] [firefox] › tests\ui-master-resources.spec.ts:13:1 › C05 warehouses validate before HTTP, protect drafts and create/update/archive with visible results
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R13 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R14 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R15 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R16 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R17 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R18 RESULT=PASS
+
+[117/133] [firefox] › tests\fe020.spec.ts:630:1 › FE020.F07 health presents distinct problems and can refresh after an expired result
+[118/133] [firefox] › tests\ui-master-resources.spec.ts:33:1 › C05 warehouse conflicts keep the draft across two concurrent versions and require explicit reconciliation
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R19 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R20 RESULT=PASS
+
+[119/133] [firefox] › tests\ui028-w28-routes.spec.ts:68:5 › UI028.W28 67 canonical routes render with measured 390px layout geometry
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R21 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R22 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R23 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R24 RESULT=PASS
+
+[120/133] [firefox] › tests\ui-master-resources.spec.ts:46:1 › C05 accounts create and protect used fields; journal choices come from the same API lookup
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R25 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R26 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R27 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R28 RESULT=PASS
+
+[121/133] [firefox] › tests\ui-master-resources.spec.ts:52:1 › C05 customer address UI never replays a masked phone and orders load per-customer addresses
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R29 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R30 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R31 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R32 RESULT=PASS
+
+[122/133] [firefox] › tests\ui-master-resources.spec.ts:61:1 › C05 new management routes and address dialog reflow at all required widths with keyboard and axe
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R34 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R35 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R36 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R38 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R39 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R40 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R41 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R42 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R43 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R44 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R45 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R46 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R47 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R48 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R49 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R50 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R51 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R52 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R53 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R54 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R55 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R56 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R57 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R58 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R59 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R60 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R62 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R63 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R64 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R65 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R66 RESULT=PASS
+
+[123/133] [firefox] › tests\ui-master-resources.spec.ts:92:1 › C05 complete customer addresses create/archive through HTTP; masked mandatory fields prevent creation
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R67 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=error ROLE=owner ROUTE=R37 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R05 RESULT=PASS
+
+[124/133] [firefox] › tests\ui-master-resources.spec.ts:111:1 › C05 an unknown warehouse creation keeps the draft and prevents a second request
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R06 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R07 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R08 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R09 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R10 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R11 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R12 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R13 RESULT=PASS
+
+[125/133] [firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 form-error-short: 200% text and spacing stress at 320x480
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R15 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R16 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R17 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R18 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R21 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R23 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R24 RESULT=PASS
+
+[firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 form-error-short: 200% text and spacing stress at 320x480
+[w30-stress] {"browser":"firefox","scenario":"form-error-short","viewport":{"width":320,"height":480},"scaledTextElements":49,"issues":0,"pageErrors":0,"evidence":"evidence\\frontend-ui-improvements\\UI028\\W30\\stress-firefox-form-error-short-current-20261227-162918-47524.json"}
+
+[126/133] [firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R25 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R26 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R28 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R29 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R30 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R31 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R32 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R34 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R35 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R37 RESULT=PASS
+
+[firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 mobile-menu-long-label: 200% text and spacing stress at 390x560
+[w30-stress] {"browser":"firefox","scenario":"mobile-menu-long-label","viewport":{"width":390,"height":560},"scaledTextElements":150,"issues":0,"pageErrors":0,"evidence":"evidence\\frontend-ui-improvements\\UI028\\W30\\stress-firefox-mobile-menu-long-label-current-20261227-162918-47524.json"}
+
+[127/133] [firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 report-long-id: 200% text and spacing stress at 640x450
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R38 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R39 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R40 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R41 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R42 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R43 RESULT=PASS
+
+[firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 report-long-id: 200% text and spacing stress at 640x450
+[w30-stress] {"browser":"firefox","scenario":"report-long-id","viewport":{"width":640,"height":450},"scaledTextElements":301,"issues":0,"pageErrors":0,"evidence":"evidence\\frontend-ui-improvements\\UI028\\W30\\stress-firefox-report-long-id-current-20261227-162918-47524.json"}
+
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R44 RESULT=PASS
+
+[128/133] [firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R45 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R46 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R47 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R48 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R49 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R50 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R51 RESULT=PASS
+
+[firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 inbox-long-composer: 200% text and spacing stress at 390x560
+[w30-stress] {"browser":"firefox","scenario":"inbox-long-composer","viewport":{"width":390,"height":560},"scaledTextElements":32,"issues":0,"pageErrors":0,"evidence":"evidence\\frontend-ui-improvements\\UI028\\W30\\stress-firefox-inbox-long-composer-current-20261227-162918-47524.json"}
+
+[129/133] [firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R52 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R54 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R55 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R56 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R57 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R58 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R63 RESULT=PASS
+
+[firefox] › tests\ui028-w30-stress.spec.ts:75:5 › UI028.W30 dialog-long-reason: 200% text and spacing stress at 320x480
+[w30-stress] {"browser":"firefox","scenario":"dialog-long-reason","viewport":{"width":320,"height":480},"scaledTextElements":41,"issues":0,"pageErrors":0,"evidence":"evidence\\frontend-ui-improvements\\UI028\\W30\\stress-firefox-dialog-long-reason-current-20261227-162918-47524.json"}
+
+[130/133] [firefox] › tests\ui61-consistency.spec.ts:195:5 › R67 search has one 12 px boundary without a warehouse notice
+[firefox] › tests\states\route-role-state-composition.spec.ts:78:9 › route read states render under every role allowed by the canonical route contract › API error and empty states for owner
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R64 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R65 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R66 RESULT=PASS
+
+BROWSER=firefox ROLE_STATE=empty ROLE=owner ROUTE=R67 RESULT=PASS
+
+[131/133] [firefox] › tests\ui61-consistency.spec.ts:195:5 › R67 search has one 12 px boundary with a warehouse notice
+[132/133] [firefox] › tests\ui61-consistency.spec.ts:231:1 › UI61 A04 operational cards and outlined form lines use card radius while dialogs keep dialog radius
+[firefox] › tests\ui028-w28-routes.spec.ts:68:5 › UI028.W28 67 canonical routes render with measured 390px layout geometry
+[w28-route-geometry] {"browser":"firefox","width":390,"routes":67,"issues":0,"pageErrors":0,"evidence":"..\\..\\output\\frontend\\ci-firefox-6-e8fd6943-1da1-48a1-9290-9d437674b8cb\\ui028-w28-routes-UI028-W28-011c1-sured-390px-layout-geometry-firefox\\route-geometry.json"}
+
+[133/133] [firefox] › tests\ui028-w28-routes.spec.ts:68:5 › UI028.W28 67 canonical routes render with measured 1440px layout geometry
+[firefox] › tests\ui028-w28-routes.spec.ts:68:5 › UI028.W28 67 canonical routes render with measured 1440px layout geometry
+[w28-route-geometry] {"browser":"firefox","width":1440,"routes":67,"issues":0,"pageErrors":0,"evidence":"..\\..\\output\\frontend\\ci-firefox-6-e8fd6943-1da1-48a1-9290-9d437674b8cb\\ui028-w28-routes-UI028-W28-bcae0-ured-1440px-layout-geometry-firefox\\route-geometry.json"}
+
+  133 passed (4.8m)
