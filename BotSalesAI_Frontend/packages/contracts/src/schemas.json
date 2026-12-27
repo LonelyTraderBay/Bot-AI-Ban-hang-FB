@@ -1795,6 +1795,57 @@
           },
           "actorId": {
             "$ref": "#/components/schemas/Id"
+          },
+          "variantName": {
+            "description": "Current product and variant names. Requires catalog.read and a visible variant.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variantSku": {
+            "description": "Current SKU for the same visible variant, independent of the recorded movement SKU.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warehouseLabel": {
+            "description": "Current warehouse code and name in this shop. Requires inventory.read.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actorName": {
+            "description": "Current display name of an active reply-capable shop member. Requires conversations.read.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "redactedFields": {
+            "description": "Hidden labels are null. Clients must not look them up.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [

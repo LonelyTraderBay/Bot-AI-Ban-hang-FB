@@ -10,5 +10,6 @@ export type MultipartUploadRequiresOptions = Assert<[] extends ApiArguments<'upl
 export type VersionedMutationRequiresOptions = Assert<[] extends ApiArguments<'updateCustomer'> ? false : true>;
 export type BodylessLogoutAllowsOptionsOmission = Assert<[] extends ApiArguments<'logout'> ? true : false>;
 export type OrdersAllowCustomerFilter = Assert<'customerId' extends keyof NonNullable<QueryApiOptions<'listOrders'>['query']> ? true : false>;
-export type ServiceCasesDoNotAllowCustomerFilter = Assert<'customerId' extends keyof Operations['listServiceCases']['query'] ? false : true>;
+export type ServiceCasesAllowCustomerFilter = Assert<IsOptional<Operations['listServiceCases']['query'], 'customerId'>>;
+export type ShipmentsAllowCustomerFilter = Assert<IsOptional<Operations['listShipments']['query'], 'customerId'>>;
 export type CashflowQueryRequiresRange = Assert<IsOptional<Operations['getCashflow']['query'], 'from' | 'to' | 'timezone'> extends false ? true : false>;

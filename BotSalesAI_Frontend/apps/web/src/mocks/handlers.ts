@@ -50,13 +50,15 @@ export const handlers = Object.entries(operations).filter(([id]) => id !== 'subs
                     if (op === 'listShops' && item && typeof item === 'object' && 'id' in item)
                         return (url.searchParams.get('status') ?? 'active') + ':' + item.id;
                     if (item && typeof item === 'object')
-                    return String('id' in item ? item.id : 'providerId' in item ? item.providerId : index); return String(index); };
+                        return (result.cursorScope ?? '') + String('id' in item ? item.id : 'providerId' in item ? item.providerId : index);
+                    return String(index);
+                };
                 const cursor = url.searchParams.get('cursor');
                 let offset = 0;
                 if (cursor) {
                     const index = data.findIndex((item, i) => key(item, i) === cursor);
                     if (index < 0)
-                        return failure(op === 'listShops' ? 400 : 422, 'INVALID_CURSOR', 'Cursor không còn phù hợp. Mở lại đầu danh sách.', requestId);
+                        return failure(['listShops', 'listShipments', 'listServiceCases'].includes(op) ? 400 : 422, 'INVALID_CURSOR', 'Cursor không còn phù hợp. Mở lại đầu danh sách.', requestId);
                     offset = index + 1;
                 }
                 const count = data.length;

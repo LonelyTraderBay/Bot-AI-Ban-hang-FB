@@ -14,6 +14,12 @@ export function envelope<T>(response: ServerResponse, data: T) {
     return { data, meta: { requestId: requestId(response), asOf: new Date().toISOString() } };
 }
 
+export function pagedEnvelope<T, P extends { hasMore: boolean; limit: number; nextCursor: string | null }>(
+    response: ServerResponse, result: { data: T[]; page: P },
+) {
+    return { ...envelope(response, result.data), page: result.page };
+}
+
 export function versionETag(version: number): string {
     return '"' + version + '"';
 }

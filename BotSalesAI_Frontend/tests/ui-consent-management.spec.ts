@@ -2,19 +2,12 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('R35 creates a pending challenge from API and shows consent history without local opt-out state', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/settings/privacy', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/settings/privacy', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Quyền riêng tư', exact: true })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Lịch sử consent khách hàng' })).toContainText('c1');
     await expect(page.getByRole('table', { name: 'Yêu cầu xác nhận đang chờ' })).toContainText('c3');
@@ -40,7 +33,7 @@ test('R61 confirms an opt-out through POST body, removes the token from URL and 
         const url = new URL(request.url());
         if (url.pathname === '/api/v2/auth/csrf') csrfReferer = request.headers()['referer'];
     });
-    await page.goto(new URL(`/consent/confirm?token=${token}`, demoUrl).toString());
+    await page.goto(new URL(`/consent/confirm?token=${token}`, server.url).toString());
     await expect(page.getByRole('heading', { name: 'Xác nhận lựa chọn marketing', exact: true })).toBeVisible();
     await expect(page).not.toHaveURL(/\/login/);
     await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
@@ -57,7 +50,7 @@ test('R61 confirms an opt-out through POST body, removes the token from URL and 
     expect(challenge.data.action).toBe('withdraw');
     expect(challenge.data).not.toHaveProperty('customerId');
     expect(challenge.data).not.toHaveProperty('identityId');
-    await expect(page).toHaveURL(new URL('/consent/confirm', demoUrl).toString());
+    await expect(page).toHaveURL(new URL('/consent/confirm', server.url).toString());
     expect(csrfReferer || '').not.toContain(token);
 
     const confirmation = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === '/api/v2/public/consent/confirmations');
@@ -74,7 +67,7 @@ test('R61 confirms an opt-out through POST body, removes the token from URL and 
 test('R61 public confirmation remains keyboard-accessible and reflows at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     const token = 'local-demo-reconfirm-consent-challenge-20261009';
-    await page.goto(new URL(`/consent/confirm?token=${token}`, demoUrl).toString());
+    await page.goto(new URL(`/consent/confirm?token=${token}`, server.url).toString());
     await expect(page.getByRole('heading', { name: 'Xác nhận lựa chọn marketing', exact: true })).toBeVisible({ timeout: 30_000 });
     const checkButton = page.getByRole('button', { name: 'Xem nội dung yêu cầu', exact: true });
     await expect(checkButton).toBeVisible({ timeout: 30_000 });

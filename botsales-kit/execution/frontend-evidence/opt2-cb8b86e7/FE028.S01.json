@@ -1,0 +1,100 @@
+{
+  "taskId": "FE028",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "expected": "Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE028.S01.json",
+    "sha256": "7b4b8501bd16bb2f3d066a5a5aa34dc9cbad9f4f3a8c21fdc49cdaf083fbdab7"
+  },
+  "changedSources": [
+    "tests/route-role-matrix.spec.ts"
+  ],
+  "addedSources": [
+    "tests/ci-partitions.test.mjs"
+  ],
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/built-demo-regression.spec.ts",
+    "tests/route-role-matrix.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bc51f6405818c9ebf8ed8fd231656b1da1ff7d3fc45b55a5ce11ff5b146727bf"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "b462f91ee224c153b4bcd6b69087f6c631a931e7028c3f02c5fd2c31f4b06ac0"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/ci-partitions.test.mjs",
+      "sha256": "3bacf7e54acd2f072b12f5e729cc5fd78d5f9eda438dd2b0ca2d92cbdc063ebb"
+    }
+  ],
+  "sourceSnapshotSha256": "b79da07f4a042a0477ff3f641745c70346836c87cee0d9b1731ce5eef0d7e953",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/artifacts/demo-preview.spec.ts": "focus",
+    "tests/built-demo-regression.spec.ts": "built2",
+    "tests/route-role-matrix.spec.ts": "fe023-focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Rà FE-G01–09 theo từng kết quả trong gateReview. Giữ giới hạn FE-G05, hosted CI tại FE-G08 và nghiệm thu người dùng tại FE-G09. 3 tệp Playwright liên quan đạt 7 ca Chromium và 7 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 26,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

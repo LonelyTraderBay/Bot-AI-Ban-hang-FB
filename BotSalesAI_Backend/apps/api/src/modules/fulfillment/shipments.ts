@@ -5,7 +5,7 @@ import { Prisma, type PrismaClient, type ShipmentState } from '../../generated/p
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { ExactDecimal } from '../../platform/money/index.js';
@@ -73,9 +73,16 @@ export class ShipmentsService {
     list(headers: IncomingHttpHeaders, shopId: string, query: Record<string, unknown>) {
         return readAsSession(this.db, headers, async (tx, userId) => {
             const scope = await requireShopAccess(tx, userId, shopId, 'fulfillment.read');
-            const page = paging(listQuery(query, 'page'), ['shipments', shopId, userId, String(scope.permissionVersion)]);
+            const filters = listQuery(query, 'customerPage');
+            const { customerId } = filters;
+            if (customerId && (!scope.permissions.includes('customers.read') || !scope.permissions.includes('orders.read'))) {
+                throw new ForbiddenException();
+            }
+            if (customerId && !validUuid(customerId)) throw new UnprocessableEntityException();
+            const page = paging(filters, ['shipments', shopId, userId, String(scope.permissionVersion), ...(customerId ? [customerId] : [])]);
             const result = page.result(await tx.shipment.findMany({
-                where: { shopId, ...page.after }, orderBy: page.orderBy, take: page.limit + 1, include: visible,
+                where: { shopId, order: customerId ? { shopId, customerId } : undefined, ...page.after },
+                orderBy: page.orderBy, take: page.limit + 1, include: visible,
             }));
             return { ...result, data: result.data.map(shipmentView) };
         });
@@ -245,8 +252,7 @@ export class ShipmentsController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.shipments.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.shipments.list(request.headers, shopId, query));
     }
 
     @Get(':resourceId')

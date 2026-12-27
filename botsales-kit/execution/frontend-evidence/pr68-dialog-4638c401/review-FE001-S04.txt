@@ -1,0 +1,56 @@
+FE001.S04 | Rà soát kỹ thuật độc lập sau thay đổi bài kiểm ConfirmDialog
+Thư mục  D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/src
+Lệnh  python -B - --revision 4638c401b56337153f864e30bd54aa73b1cefa6e --checkpoint FE001.S04
+Nguồn kiểm qua stdin  script.source trong summary.json, UTF-8
+Bản gốc  72b88f6f8e08d30b17ceb5cac78963e292c3e126
+Commit test  ef39de67f524eb082a3aba0b2d5b348ac236043d
+HEAD H2  4638c401b56337153f864e30bd54aa73b1cefa6e
+Tree  5bfc1f76022656219056d6a73badcaad79747074
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+
+Kết luận
+ĐẠT về nội dung rà soát FE001.S04. Đã xác nhận mục tiêu FE002, người phụ trách, bảy đường dẫn, điều kiện V0–V4 và phạm vi mock độc lập với Backend. Một trong 18 nguồn FE001.S04 đổi do S17. S17 giữ IN_PROGRESS, 300 bản ghi, 182 mục phạm vi, 463 mã băm nguồn và 73 giới hạn. Trên H2, tệp kiểm tra có 60/60 ca đạt, verify đạt 12/12 bước.
+
+Tiêu chí gốc trong botsales-kit/execution/frontend-plan.json, mục FE001.S04
+Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+
+1. Điều kiện bắt đầu và phạm vi
+FE001 tiếp nhận nguồn và xác định phạm vi Frontend dùng API tổng hợp. FE002 chỉ phụ thuộc FE001, tập trung tái lập công cụ và gói phụ thuộc. Cả hai do Codex phụ trách, không chỉ định routeId hoặc operationId. Đã kiểm frontend-plan.json mục FE001/FE002, frontend-progress.json, FRONTEND_PLAN_GUIDE.md dòng 27, 33–40 và SESSION_HANDOFF.md dòng 43–51.
+FE001 có bốn đường dẫn tính từ BotSalesAI_Frontend gồm docs/PROJECT_CONTEXT.md, docs/FRONTEND_SCOPE.md, docs/KNOWN_GAPS.md, ../botsales-kit/execution/SESSION_HANDOFF.md.
+FE002 có bảy đường dẫn gồm package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md.
+Đã đối chiếu 11 lượt trên 10 tệp. docs/PROJECT_CONTEXT.md dùng chung. Giới hạn thay đổi giữ nguyên. Một người ghi lockfile, cài sạch bằng npm ci trên bản sao cô lập, ghi hash trước và sau cài, bảo vệ dữ liệu bí mật trong môi trường, mẫu và log. FE002 yêu cầu doctor đạt hoặc nêu nguyên nhân bị chặn.
+Theo AI_RULES.md dòng 148–152, V0 kiểm nguồn và quyền, V1 kiểm công cụ và setup, V2 kiểm hợp đồng, phạm vi và import, V3 kiểm cài đặt, dựng và luồng React khi có ảnh hưởng, V4 xét rủi ro Frontend. .node-version quy định 24.19.0, engines cho phép Node 24. Điều kiện này không yêu cầu Backend thật. Không đánh giá lại các cổng sản phẩm còn nguyên.
+
+2. Nguồn và lịch sử
+Đã so Git từ 72b88f6f qua hai commit. Commit ef39de67 chỉ sửa một ca ở apps/web/tests/shared-ui-render-contract.test.tsx dòng 418. Commit H2 chỉ thay S17 và thêm một log. components.tsx, cấu hình Vitest, manifest và tệp khóa giữ nguyên. git diff --check trên hai commit đạt.
+Biên nhận trước  execution/frontend-evidence/pr68-f9a23ba-20261227/FE001.S04.json
+SHA-256 biên nhận  38373667cdc198a8d201dfc3a61e0d73ee581cd95fadd56bade8bf71d48d0253
+SHA-256 báo cáo trước  b859d8f46a142172c4b7a42b098d495acd9af55152d802f4a328ca3c729a0abf
+Đã đối chiếu 13 liên kết previousEvidence và log. 17/18 nguồn giữ nguyên. S17 là nguồn duy nhất thay đổi trong FE001.S04. FE006.S02, S03 và S05 ghim chính tệp kiểm thử, cần biên nhận riêng.
+SHA-256 S17 cũ  cb34d55208ae86393ad84457f4c6f6e2630e342e93645462ace6867e8d206336
+SHA-256 S17 mới  0a5465ef3f6cdb3fc34da52e43ca5ec0463f2f7ef6406b59b8b1398b7882ba01
+SHA-256 tập 18 nguồn mới  25b10ce4909654d01d590b4d837ad7c7a34c1267c34eefddb4b5391b04eef7f9
+
+3. S17 và cơ chế bài kiểm
+Giữ nguyên 299 bản ghi cũ, 182 mục phạm vi, 73 giới hạn, 462 mã băm nguồn khác. Chỉ bổ sung pr68-confirmdialog-keyboard-20261227 cùng một log, cập nhật mã băm bài kiểm và thời điểm. Đã đối chiếu toàn bộ 300 liên kết log cùng 463 nguồn theo Git.
+SHA-256 test  4cfa49f739094bd3c61d42159a4e3bfc0a355822007ce9f705a0f0a89a53e290
+SHA-256 stdout S17  da931c9dceab38fff85d56a5f8de28f86c3fa570661a3f530ebc0bce6d4c4497
+Dòng 813–865 của shared/ui/components.tsx kiểm lý do sau trim theo số điểm mã, chặn dưới 5, đợi onConfirm và hiện lỗi nếu lời gọi bị từ chối. Bài kiểm mới bỏ lỗi truyền sẵn, xác nhận không có cảnh báo trước khi bấm, kiểm ngưỡng 4 và 5 cho chữ số lẫn emoji. Ca dùng fireEvent.change cho bốn chữ số đầu, user.keyboard cho ký tự thứ năm, user.clear giữa hai lượt và user.paste cho bốn emoji đầu. Hai lần bấm, đúng hai đối số theo thứ tự, lỗi bất đồng bộ và hộp thoại còn mở đều được kiểm. Đây là thao tác mô phỏng trong jsdom.
+
+4. Các lượt chạy trên bản sao riêng
+Theo keyboard-provenance.json, bộ lọc tên chỉ chạy một ca mỗi lượt. 59 ca ngoài bộ lọc. Thời gian gốc lần lượt 1110.824, 1234.705, 1174.383 ms. Sau sửa lần lượt 811.781, 837.091, 865.320 ms. Trung vị từ 1174.383 xuống 837.091 ms. Chỉ có ba mẫu mỗi bên. Bản gốc cũng đạt cả ba lần nên chưa tái hiện timeout CI tại máy này.
+Hai thử nghiệm keyboard-1 và keyboard-final-1 không đạt khi nhập emoji và đã được giữ riêng. Đối chứng âm của bản chốt thay callback từ chối bằng Promise còn chờ. Ca trượt đúng lúc tìm alert, exit 1. Đây là kiểm chứng độ nhạy của ca, không tính là kết quả ứng dụng đạt.
+Bản 72b88f6f cộng thay đổi test sau đó commit ef39de67 đạt 60/60 trên cả tệp, không bỏ qua. Ca mục tiêu mất 782,744 ms, log làm tròn 783 ms. stdout khớp log S17 từng byte.
+H2 được kiểm trong bản sao sạch lúc khởi tạo. Lượt kiểm riêng tệp đạt 60/60, ca mục tiêu 1.022 ms. Cả hai lượt toàn tệp cùng có bốn cảnh báo cập nhật FormControl ngoài act ở các ca EditDialog khi nhấn Escape và bấm nền, cùng một cảnh báo thành phần tạm dừng trong phạm vi act chưa được đợi ở ca Escape. Không bỏ qua stderr.
+SHA-256 stderr hai lượt  a18c8dd51fa5d1ee6e7a5056b801b07d55fdc4b6647c3d947b8588ac0bbf277d
+H2 verify đạt 12/12 bước, gồm 317/317 ca Vitest và kiểm S17 còn IN_PROGRESS.
+Lệnh H2  npm.cmd --script-shell=cmd.exe run test -- apps/web/tests/shared-ui-render-contract.test.tsx --reporter=verbose
+Lệnh H2  npm.cmd --script-shell=cmd.exe run verify
+Thư mục chạy H2  D:\BotSalesAI\artifacts\b68-dialog-verify\src\BotSalesAI_Frontend
+Mã thoát targeted và verify  0, 0
+SHA-256 stdout targeted  2fe8af5f2e41bfde966fc30161db91a9907ee0621eb8d37b5e1eafeef1ce0c6e
+SHA-256 stdout verify  e50d811fd9b60363fac155eb289ee03d462eab38f029c703b6c741c6ad4e6bac
+
+Giới hạn
+Chỉ rà soát phần thay đổi trên Frontend tổng hợp. Vitest dùng jsdom. Chưa xác nhận browser, CI sau sửa, độ ổn định lâu dài, Backend, API thật, UAT hay phát hành. Cảnh báo act còn ở các ca EditDialog khác. Không tái cấp kết luận cho các tiêu chí ngoài phần thay đổi.
+Xem summary.json để tra lệnh, thư mục, mã thoát, thời điểm, mã băm log và bản ghi đúng từng lượt. Báo cáo này chỉ đọc bằng chứng có sẵn. Không chạy lại test ứng dụng, không sửa Git hoặc tracker.

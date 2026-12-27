@@ -1,0 +1,135 @@
+{
+  "taskId": "FE028",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:28:07.608113+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE028.S03.json",
+    "sha256": "4f530883ecd68089c10c911890bcf601d7bae130bb3bb985aa0a85f5bf222ef5"
+  },
+  "expected": "Người tiếp quản tái lập được; tương lai nối API qua transport mà không import mocks vào UI. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Hướng dẫn cài, chạy, build, đặt lại dữ liệu và đổi API cùng origin khớp lệnh, mã nguồn và cấu hình. Đã kiểm bản dựng production và demo cùng biên nhận. Không xác nhận kết nối API thật hoặc thao tác trực tiếp theo mọi bước.",
+  "command": "python -B ../validation/review68-h/review.py --revision f9a23ba1341391683c9613cea367f54d707e9099 --checkpoint FE028.S03",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr68-df5ff74b\\src",
+  "reviewer": "Codex, independent technical artifact reviewer",
+  "environment": {
+    "name": "Windows 11 AMD64 Python 3.13.18",
+    "dataSource": "source-only",
+    "details": "Môi trường do review manifest ghi nhận; không suy thêm runtime."
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": ".env.example",
+      "sha256": "4c84f5adbfd1214e497f7a0712695dbd48f9e4da2933ce69a8277a64a347f149"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "apps/web/src/mocks/control.ts",
+      "sha256": "53b30ccf85357683a168a1fc8760a3f18a30a8aff5bbbbb61c7bf419389ac3cc"
+    },
+    {
+      "path": "apps/web/src/mocks/database.ts",
+      "sha256": "879d29e4aa18b835c768f741d4c238f953154dec306d32081487eab265fb8b4d"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "53549dc76667cfc5d5d3b11e0b7db9dd0d446220473953c88fb9ffc276bbbca1"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    }
+  ],
+  "sourceSnapshotSha256": "6fa6ec3186250bb3ffca713de6dd51455382fd36793a9272c0e47ddc9719f786",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/review/FE028.S03.txt",
+  "logSha256": "f4158f27a64fae0a6255319112446411555de832c22589eaf19a2eb0f9df2f34",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Rà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nRà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành.\nGiới hạn lịch sử cha A: Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ.\nGiới hạn lịch sử cha B: Chỉ kiểm lại tác động của thay đổi Frontend với dữ liệu tổng hợp. Giữ bằng chứng trước cho tiêu chí ngoài phạm vi thay đổi. S17 vẫn IN_PROGRESS. Không xác nhận API thật, thiết bị thật, trình đọc màn hình, CI từ xa, nghiệm thu hay phát hành."
+}

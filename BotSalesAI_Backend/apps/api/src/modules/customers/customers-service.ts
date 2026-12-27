@@ -160,11 +160,13 @@ export class CustomersService {
 
     listCases(headers: IncomingHttpHeaders, shopId: string, raw: Record<string, unknown>) {
         return this.read(headers, shopId, async (tx, userId, permissionVersion) => {
-            const query = listQuery(raw);
+            const query = listQuery(raw, 'serviceCases');
             if (query.q !== undefined || query.status !== undefined || query.sort !== undefined) throw new UnprocessableEntityException();
-            const page = paging(query, ['service-cases', shopId, userId, String(permissionVersion)]);
+            const { customerId } = query;
+            if (customerId && !validUuid(customerId)) throw new UnprocessableEntityException();
+            const page = paging(query, ['service-cases', shopId, userId, String(permissionVersion), ...(customerId ? [customerId] : [])]);
             return page.result(await tx.serviceCase.findMany({
-                where: { shopId, ...page.after }, orderBy: page.orderBy, take: page.limit + 1,
+                where: { shopId, customerId, ...page.after }, orderBy: page.orderBy, take: page.limit + 1,
             }));
         });
     }

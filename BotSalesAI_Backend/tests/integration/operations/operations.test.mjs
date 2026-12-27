@@ -193,6 +193,46 @@ test('SC2-F03 derives exceptions from recurring sources without double opening a
     await refreshOperationExceptions(db);
 });
 
+test('SC2-F03 batches operation notices with a separate ordered backlog per recipient', async t => {
+    const prior = await db.notificationPolicy.findUnique({ where: { shopId } });
+    const ids = Array.from({ length: 21 }, () => randomUUID()).sort().reverse();
+    t.after(async () => {
+        if (prior) await admin.notificationPolicy.update({ where: { shopId }, data: { ...prior, eventPriorities: prior.eventPriorities ?? Prisma.DbNull } });
+        else await admin.notificationPolicy.deleteMany({ where: { shopId } });
+        await admin.workItem.updateMany({ where: { shopId, id: { in: ids } }, data: { state: 'completed' } });
+    });
+    const policy = {
+        enabled: true, timezone: shopA.timezone, quietStart: null, quietEnd: null, remindAfterMinutes: 5,
+        primaryUserIds: [owner.userId], fallbackUserIds: [reviewer.userId], eventPriorities: { paymentMismatch: 'normal' },
+    };
+    await admin.notificationPolicy.upsert({ where: { shopId }, create: { shopId, ...policy }, update: policy });
+    await admin.workItem.createMany({ data: ids.map((id, index) => ({
+        shopId, id, kind: index % 2 ? 'payment_mismatch' : 'unmatched_bank', sourceType: 'fixture_f03', sourceId: randomUUID(),
+        updatedAt: new Date(index),
+    })) });
+    const received = async recipientUserId => (await db.appNotification.findMany({
+        where: { shopId, recipientUserId, sourceId: { in: ids } }, select: { sourceId: true }, orderBy: { sourceId: 'desc' },
+    })).map(row => row.sourceId);
+    await publishOperationNotices(db);
+    assert.deepEqual(await received(owner.userId), ids.slice(0, 10));
+    assert.deepEqual(await received(reviewer.userId), []);
+
+    await admin.notificationPolicy.update({ where: { shopId }, data: { primaryUserIds: [owner.userId, reviewer.userId], fallbackUserIds: [] } });
+    let scans = 0;
+    const counted = db.$extends({ query: { $queryRaw({ args, query }) {
+        if (args.values.includes(shopId) && args.sql.includes('work_items')) scans++;
+        return query(args);
+    } } });
+    await publishOperationNotices(counted);
+    assert.deepEqual(await received(owner.userId), ids.slice(0, 20));
+    assert.deepEqual(await received(reviewer.userId), ids.slice(0, 10));
+    assert.equal(scans, 1);
+
+    await Promise.all([publishOperationNotices(db), publishOperationNotices(db)]);
+    assert.deepEqual(await received(owner.userId), ids);
+    assert.deepEqual(await received(reviewer.userId), ids);
+});
+
 test('SC2-F01 SC2-F04 SC2-H02 SC2-H03 -- role fences, immutable approved amount and expiry', async () => {
     const roles = await request('agent-roles?limit=100', 'AgentRoleListResponse');
     assert.equal(roles.length, 4);

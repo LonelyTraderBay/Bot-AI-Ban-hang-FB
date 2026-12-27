@@ -1,30 +1,18 @@
-import { setDemoControl } from './session/demo-controls';
+import { chooseOption, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 async function gotoDemo(page: import('@playwright/test').Page, path: string) {
-    await page.goto(new URL(path, demoUrl).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL(path, server.url).toString(), { waitUntil: 'domcontentloaded' });
     await page.getByRole('progressbar', { name: /^Đang tải (phiên làm việc|cửa hàng)$/ }).waitFor({ state: 'hidden', timeout: 30_000 });
     await page.getByRole('progressbar', { name: 'Đang tải màn hình', exact: true }).waitFor({ state: 'hidden', timeout: 30_000 });
     await expect(page.locator('main h1')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('main .MuiCircularProgress-root, main .MuiLinearProgress-root')).toHaveCount(0, { timeout: 30_000 });
-}
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
 }
 
 test('FE014.AC01 multi-line purchase validates MOQ/pack size and binds approval to the created intent', async ({ page }) => {

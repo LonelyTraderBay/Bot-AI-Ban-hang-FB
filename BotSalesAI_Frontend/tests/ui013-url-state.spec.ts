@@ -2,18 +2,11 @@ import { test, expect } from '@playwright/test';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 test('UI013 reconciliation tab deep links and survives refresh; malformed tab safely falls back', async ({ page }) => {
     await gotoDemo(page, '/s/shop-demo/finance/reconciliation?tab=cod&keep=filter');

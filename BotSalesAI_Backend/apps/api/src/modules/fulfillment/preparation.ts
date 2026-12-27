@@ -5,7 +5,7 @@ import { Prisma, type PreparationState, type PrismaClient } from '../../generate
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
 import { approvedPreparationImages } from '../knowledge/index.js';
@@ -189,8 +189,7 @@ export class PreparationController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.preparation.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.preparation.list(request.headers, shopId, query));
     }
 
     @Get(':resourceId')

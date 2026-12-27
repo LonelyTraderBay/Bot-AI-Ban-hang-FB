@@ -5,7 +5,7 @@ import type { Prisma, PrismaClient, StockTransferStatus } from '../../generated/
 import { StockTransferStatus as States } from '../../generated/prisma/enums.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { ExactDecimal, proportionalAmount } from '../../platform/money/index.js';
 import { bookBusinessPairs, financeShop } from '../finance/index.js';
 import { readAsSession, requireShopAccess, type AuthConfig } from '../workspace/index.js';
@@ -198,8 +198,7 @@ export class TransfersController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.transfers.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.transfers.list(request.headers, shopId, query));
     }
 
     @Post()

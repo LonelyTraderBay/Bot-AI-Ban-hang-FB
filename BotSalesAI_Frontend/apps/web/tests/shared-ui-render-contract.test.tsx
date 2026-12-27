@@ -420,24 +420,46 @@ describe('S10 shared component rendered-slot contract', () => {
         const onConfirm = vi.fn().mockRejectedValue(new Error('Không thể xác nhận'));
         function Harness() {
             const [open, setOpen] = useState(true);
-            return <><ConfirmDialog open={open} title="Xác nhận thao tác" description="Xem lại lý do" onClose={() => setOpen(false)} onConfirm={onConfirm} error={new Error('Không thể xác nhận')} requireReason /><output aria-label="Trạng thái dialog">{open ? 'đang mở' : 'đã đóng'}</output></>;
+            return <><ConfirmDialog open={open} title="Xác nhận thao tác" description="Xem lại lý do" onClose={() => setOpen(false)} onConfirm={onConfirm} requireReason /><output aria-label="Trạng thái dialog">{open ? 'đang mở' : 'đã đóng'}</output></>;
         }
         renderWithTheme(<Harness />);
         const confirm = screen.getByRole('button', { name: 'Xác nhận' });
-        expect(confirm).toBeDisabled();
         const reason = screen.getByRole('textbox', { name: /Lý do/ });
-        await user.type(reason, '1234');
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         expect(confirm).toBeDisabled();
-        await user.type(reason, '5');
+        fireEvent.change(reason, { target: { value: '1234' } });
+        expect(reason).toHaveValue('1234');
+        expect(confirm).toBeDisabled();
+        expect(onConfirm).not.toHaveBeenCalled();
+        await user.click(reason);
+        expect(reason).toHaveFocus();
+        await user.keyboard('5');
+        expect(reason).toHaveValue('12345');
         expect(confirm).toBeEnabled();
         await user.click(confirm);
-        await waitFor(() => expect(onConfirm).toHaveBeenCalledWith('12345'));
+        await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
+        expect(onConfirm).toHaveBeenNthCalledWith(1, '12345');
+        expect(await screen.findByRole('alert')).toHaveTextContent('Không thể xác nhận');
+        expect(screen.getByRole('dialog', { name: 'Xác nhận thao tác' })).toBeInTheDocument();
         expect(screen.getByLabelText('Trạng thái dialog')).toHaveTextContent('đang mở');
-        expect(screen.getByRole('alert')).toHaveTextContent('Không thể xác nhận');
-        await user.clear(reason); await user.type(reason, '😀'.repeat(4));
+        await user.clear(reason);
+        expect(reason).toHaveValue('');
         expect(confirm).toBeDisabled();
-        await user.type(reason, '😀'); expect(confirm).toBeEnabled();
-        await user.click(confirm); await waitFor(() => expect(onConfirm).toHaveBeenLastCalledWith('😀'.repeat(5)));
+        expect(reason).toHaveFocus();
+        await user.paste('😀'.repeat(4));
+        expect(reason).toHaveValue('😀'.repeat(4));
+        expect(confirm).toBeDisabled();
+        expect(onConfirm).toHaveBeenCalledTimes(1);
+        expect(reason).toHaveFocus();
+        await user.keyboard('😀');
+        expect(reason).toHaveValue('😀'.repeat(5));
+        expect(confirm).toBeEnabled();
+        await user.click(confirm);
+        await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(2));
+        expect(onConfirm).toHaveBeenNthCalledWith(2, '😀'.repeat(5));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Không thể xác nhận');
+        expect(screen.getByRole('dialog', { name: 'Xác nhận thao tác' })).toBeInTheDocument();
+        expect(screen.getByLabelText('Trạng thái dialog')).toHaveTextContent('đang mở');
     });
 
     it('ConfirmDialog closes only after a successful confirmation', async () => {

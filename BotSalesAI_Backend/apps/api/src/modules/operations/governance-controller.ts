@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import { AutomationService, type ControlWrite, type RoleWrite } from './automation.js';
 import { BudgetService, type BudgetWrite } from './budgets.js';
 import { OperationsOverview } from './overview.js';
@@ -17,8 +17,7 @@ export class GovernanceController {
     async listAgentRoles(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.automation.roles(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.automation.roles(request.headers, shopId, query));
     }
 
     @Get('agent-roles/:resourceId')
@@ -42,8 +41,7 @@ export class GovernanceController {
     async listBudgetPolicies(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.budgets.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.budgets.list(request.headers, shopId, query));
     }
 
     @Get('budget-policies/:resourceId')
@@ -67,8 +65,7 @@ export class GovernanceController {
     async listDigests(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.overview.digests(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.overview.digests(request.headers, shopId, query));
     }
 
     @Get('digests/:resourceId')

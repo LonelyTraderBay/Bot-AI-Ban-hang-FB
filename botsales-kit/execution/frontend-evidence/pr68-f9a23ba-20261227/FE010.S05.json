@@ -1,0 +1,100 @@
+{
+  "taskId": "FE010",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:26:19.201696+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-c05-20261227/FE010.S05.json",
+    "sha256": "b44f668e72f08f191cea6306b396e5ee36d81c5c49d61b88f6922cc80f54eb7c"
+  },
+  "expected": "Acceptance dưới đây có bằng chứng browser phù hợp; labels/keyboard/responsive áp dụng; không đòi backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Trên c44, đã đối chiếu 8 liên kết case với report/receipt thật (chromium: 4, firefox: 4). Các assertion được ánh xạ: 412 keeps draft and presents comparison; CSV preview retains per-row errors and valid rows; Paginated category lookup and retained selection; Product draft validation and mock create/update payload.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "apps/web/src/mocks/catalog.ts",
+      "sha256": "6948cddca53ba7487a12c3d32885527830e38d07eaf76dbe2113ef6accec1bbe"
+    },
+    {
+      "path": "apps/web/src/mocks/files.ts",
+      "sha256": "7750a9eccf136ee653fa4594d72b3919e3fc9b63237ac5b0f6b8994161cda78d"
+    },
+    {
+      "path": "apps/web/src/modules/catalog/imports.tsx",
+      "sha256": "5823cf6a5346cb709fd54591b1b90e4c52fef97542f0c98b6378ce850ed6eebb"
+    },
+    {
+      "path": "apps/web/src/modules/catalog/index.tsx",
+      "sha256": "67fa6300aa0233c47f877e57bd8ec675271bc5f6965578f85eb927b6f146019a"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "94685f3bc9c2878adbbd3980dcd3153713d91d3761ed604de1fa293cb692c3fc"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/fe010.spec.ts",
+      "sha256": "0863f648a823280d6559c8984cf30bb7b7eb343d923174da2c3ad2b896592b59"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "3f1a5f64abfdc5784aac2ad1b453362e313a4c271d775aca1db08b02fcac9c30"
+    },
+    {
+      "path": "tests/ui-master-resources.spec.ts",
+      "sha256": "8ed9dbd295371b7845c177b3672360eca0303061d689325a46b4884e18b42311"
+    }
+  ],
+  "sourceSnapshotSha256": "b14bec2e7aaf3520cd3577d12f5eff73912309d4a1fd63ba10152d471c7333a7",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+  "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Chỉ các assertion và runtime cục bộ được liên kết tại c44; không suy toàn bộ tiêu chí, API/provider thật, CI hosted, UAT hay nghiệm thu. Verify chạy trên H. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Tái xác minh delta Frontend mock; các tiêu chí ngoài phạm vi mới kế thừa previousEvidence. Verify không chạy Playwright. Không xác nhận nguyên nhân CI, API thật, CI hosted sau sửa, FE-G05/manual/speech, bảo mật toàn diện, UAT hay nghiệm thu; S17 giữ IN_PROGRESS. Raw logs/trace ngoài repo cần chuyển riêng.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "verify-current-20261002"
+}

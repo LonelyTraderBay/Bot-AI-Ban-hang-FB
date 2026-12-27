@@ -60,18 +60,9 @@ async function navigateWithinDemo(page: import('@playwright/test').Page, path: s
     }, routePath(path));
 }
 
-let demoUrl = '';
-let stopDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    stopDemo = server.close;
-});
-
-test.afterAll(async () => {
-    await stopDemo?.();
-});
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test.describe('route read states render under every role allowed by the canonical route contract', () => {
     for (const role of roles) {
@@ -84,7 +75,7 @@ test.describe('route read states render under every role allowed by the canonica
             const bootstrapRoute = privateRoutes.find(route => route.id === 'R37');
             const secondaryBootstrapRoute = privateRoutes.find(route => route.id === 'R52');
             if (!bootstrapRoute || !secondaryBootstrapRoute || !canRead(bootstrapRoute, role) || !canRead(secondaryBootstrapRoute, role)) throw new Error('R37 and R52 must remain readable by every simulated role.');
-            await page.goto(new URL(routePath(bootstrapRoute.path), demoUrl).toString());
+            await page.goto(new URL(routePath(bootstrapRoute.path), server.url).toString());
             await chooseRole(page, role);
             await setDemoControl(page, 'fault', 'error_persistent_all');
 
@@ -103,7 +94,7 @@ test.describe('route read states render under every role allowed by the canonica
 
             const secondaryPage = await page.context().newPage();
             try {
-                await secondaryPage.goto(new URL(routePath(secondaryBootstrapRoute.path), demoUrl).toString());
+                await secondaryPage.goto(new URL(routePath(secondaryBootstrapRoute.path), server.url).toString());
                 await chooseRole(secondaryPage, role);
                 await setDemoControl(secondaryPage, 'fault', 'error_persistent_all');
                 await navigateWithinDemo(secondaryPage, bootstrapRoute.path);
@@ -119,7 +110,7 @@ test.describe('route read states render under every role allowed by the canonica
             // Start a clean page so failed error-state queries cannot remain cached when testing empty results.
             const emptyPage = await page.context().newPage();
             try {
-                await emptyPage.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+                await emptyPage.goto(new URL('/s/shop-demo/overview', server.url).toString());
                 await chooseRole(emptyPage, role);
                 await setDemoControl(emptyPage, 'fault', 'empty_persistent');
                 for (const route of readableEmptyRoutes) {
@@ -187,7 +178,7 @@ test.describe('route loading state appears for every readable route with route-o
                     const bootstrapPattern = new RegExp(operationPattern(bootstrap.readOperations[0]));
                     // Match the existing demo-preview startup proof: await a real API read,
                     // then retain the original DOM assertion deadline. No sleep or retry.
-                    const bootstrapRead = await navigateDemoAndRead(page, new URL(routePath(bootstrap.path), demoUrl).toString(),
+                    const bootstrapRead = await navigateDemoAndRead(page, new URL(routePath(bootstrap.path), server.url).toString(),
                         response => response.request().method() === 'GET' && bootstrapPattern.test(new URL(response.url()).pathname));
                     expect(bootstrapRead.status(), `Bootstrap ${bootstrap.id} must load before testing ${role}/${route.id}`).toBe(200);
                     expect(await bootstrapRead.finished()).toBeNull();

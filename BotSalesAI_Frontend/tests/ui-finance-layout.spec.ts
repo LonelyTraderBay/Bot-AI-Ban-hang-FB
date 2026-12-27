@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectDialogWithinViewport } from './design/viewport';
+import { expectDialogWithinViewport, expectRouteWidth } from './design/viewport';
 import { startDemoServer } from './session/demo-server.mjs';
 import { ownedLabelGeometry } from './design/owned-label-geometry.mjs';
 
@@ -83,12 +83,7 @@ test('Finance R20/R21/R22/R48/R49/R50 route layouts retain shell gutter without 
             await gotoDemo(page, route.path);
             await expect(page.getByRole('heading', { name: route.heading, exact: true })).toBeVisible({ timeout: 30_000 });
             await expect(page.locator('main#main-content')).toHaveCSS('padding-left', '8px');
-            const geometry = await page.evaluate(() => ({
-                clientWidth: document.documentElement.clientWidth,
-                scrollWidth: document.documentElement.scrollWidth,
-            }));
-            expect(geometry.scrollWidth, `${route.id} document width at ${width}px`).toBeLessThanOrEqual(geometry.clientWidth);
-            observations.push({ route: route.id, width, ...geometry });
+            observations.push(await expectRouteWidth(page, route.id, width));
         }
     }
 

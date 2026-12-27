@@ -6,7 +6,7 @@ import type { Job, NotificationDevice, Prisma, PrismaClient } from '../../genera
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto } from '../../platform/commands/index.js';
 import { serializable } from '../../platform/database/transactions.js';
@@ -277,8 +277,7 @@ export class DeviceController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.devices.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.devices.list(request.headers, shopId, query));
     }
 
     @Get('devices/:resourceId')

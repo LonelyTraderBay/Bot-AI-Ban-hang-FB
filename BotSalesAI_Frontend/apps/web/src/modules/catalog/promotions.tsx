@@ -3,7 +3,7 @@ import { Alert, Button, MenuItem, TextField } from '@mui/material';
 import type { Promotion, PromotionDraft } from '@botsales/contracts';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { useCan, useCanWrite, useScope } from '@/shared/model/scope';
-import { useListQuery } from '@/shared/model/filters';
+import { useListQuery, useLookupSearch } from '@/shared/model/filters';
 import { codePointLength, dateOnlyInTimezone, formatDateOnly, isValidDateOnly, productNameWithoutSku } from '@/shared/model/format';
 import { ActionGroup, FieldGroup, FormFields } from '@/shared/ui/composition';
 import { PopupSelect, Amount, ConfirmDialog, DataTable, DetailLine, EditDialog, ErrorNotice, LookupLoadMore, MutationButton, PageHeader, Pager, Panel, QueryState, RouteLink, Status, Toolbar } from '@/shared/ui/components';
@@ -92,9 +92,9 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
     const [lines, setLines] = useState<DraftLine[]>(() => initial
         ? initial.lines.map(line => ({ key: line.variantId, variantId: line.variantId, label: bundleSkuLabel(line.sku, line.label), quantity: String(line.quantity) }))
         : [blank(), blank()]);
-    const [search, setSearch] = useState('');
+    const search = useLookupSearch();
     const [submitted, setSubmitted] = useState(false);
-    const products = usePagedApi('listProducts', { query: { status: 'active', q: search.trim() || undefined, limit: 20 } }, canRead);
+    const products = usePagedApi('listProducts', { query: { status: 'active', q: search.q, limit: 20 } }, canRead && search.ready);
     const options = (products.data?.data ?? []).flatMap(product => product.variants.filter(variant => variant.active)
         .map(variant => ({ id: variant.id, label: bundleSkuLabel(variant.sku, product.name + ' · ' + variant.name) })));
     const updateLine = (key: string, patch: Partial<DraftLine>) => setLines(current => current.map(line => line.key === key ? { ...line, ...patch } : line));
@@ -130,7 +130,7 @@ function PromotionEditor({ initial, today, onClose }: { initial?: Promotion; tod
                 <TextField label={`Giảm mỗi đơn (${shop.currency})`} value={discountAmount} onChange={event => setDiscount(event.target.value)} inputProps={{ inputMode: 'decimal' }} />
                 <TextField label="Biên lợi nhuận tối thiểu (%)" value={margin} onChange={event => setMargin(event.target.value)} inputProps={{ inputMode: 'numeric' }} helperText="Tính trên giá combo sau giảm." />
             </FieldGroup>
-            <TextField label="Tìm SKU hoặc sản phẩm" value={search} onChange={event => setSearch(event.target.value)} />
+            <TextField label="Tìm SKU hoặc sản phẩm" value={search.value} onChange={event => search.change(event.target.value)} />
             <LookupLoadMore hasMore={products.hasMore} busy={products.isLoadingMore} loadedCount={products.loadedCount}
                 onLoadMore={() => void products.loadMore()} label="sản phẩm" />
             {lines.map((line, index) => <FieldGroup key={line.key} direction={{ xs: 'column', sm: 'row' }}>

@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:
 import { Prisma } from '../../generated/prisma/client.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging } from '../../http/query.js';
-import { envelope, noStore } from '../../http/response.js';
+import { noStore, pagedEnvelope } from '../../http/response.js';
 import { ExactDecimal } from '../../platform/money/index.js';
 import { FinanceAccess } from './access.js';
 import { financeMoney, financeShop } from './journal.js';
@@ -202,7 +202,6 @@ export class PaymentReviewsController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.reviews.list(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.reviews.list(request.headers, shopId, raw));
     }
 }

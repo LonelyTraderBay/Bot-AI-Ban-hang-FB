@@ -1,25 +1,13 @@
-import { createGotoDemo, setDemoControl } from './session/demo-controls';
+import { chooseOption, createGotoDemo, setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
-
-async function chooseOption(page: import('@playwright/test').Page, label: string, value: string) {
-    await page.getByRole('combobox', { name: label }).click();
-    await page.getByRole('option', { name: value, exact: true }).click();
-}
+const gotoDemo = createGotoDemo(() => server.url);
 
 type ObservedRequest = { method: string; path: string; body: string | null; headers: Record<string, string> };
 function observeShopRequests(page: import('@playwright/test').Page) {
@@ -30,6 +18,40 @@ function observeShopRequests(page: import('@playwright/test').Page) {
     });
     return requests;
 }
+
+test('R18 debounces independent lookups, hides old options and clears immediately', async ({ page }) => {
+    await page.clock.install();
+    const calls = observeShopRequests(page);
+    const searches = () => calls.map(call => new URL(call.path, server.url))
+        .filter(url => url.searchParams.has('q')).map(url => [url.pathname.split('/').at(-1), url.searchParams.get('q')]);
+    await gotoDemo(page, '/s/shop-demo/orders/new');
+    await expect(page.getByText('Chọn khách hàng để lưu đơn nháp.')).toBeVisible();
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
+    const customers = page.getByRole('textbox', { name: 'Tìm khách hàng' });
+    const products = page.getByRole('textbox', { name: 'Tìm sản phẩm hoặc SKU' });
+    await customers.fill('Li');
+    await products.fill('AO');
+    await page.clock.runFor(150);
+    await customers.fill('Linh');
+    await products.fill('AO-002');
+    await page.clock.runFor(249);
+    expect(searches()).toEqual([]);
+    await expect(customers).toHaveValue('Linh');
+    await expect(page.getByText('Đang tải khách hàng…')).toBeVisible();
+    await page.getByRole('combobox', { name: 'Khách hàng' }).press('ArrowDown');
+    await expect(page.getByRole('option', { name: 'Chọn khách hàng' })).toBeDisabled();
+    await expect(page.getByRole('option', { name: 'Linh (khách mẫu)' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.clock.runFor(1);
+    await expect.poll(() => searches().sort()).toEqual([['customers', 'Linh'], ['products', 'AO-002']]);
+
+    await page.clock.runFor(250); // Let the select's exit transition finish before typing again.
+    await customers.fill('other');
+    await customers.clear();
+    await expect(page.getByText('Chọn khách hàng để lưu đơn nháp.')).toBeVisible();
+    await page.clock.runFor(300);
+    expect(searches()).toHaveLength(2);
+});
 
 test('FE012.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity', async ({ page }) => {
     const calls = observeShopRequests(page);

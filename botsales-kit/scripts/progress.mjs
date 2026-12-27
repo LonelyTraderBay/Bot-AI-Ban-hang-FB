@@ -45,7 +45,11 @@ function matchesMigratedPlanningInput(file,actualSha){
  checkedCarryForward??=planningCarry(state,planningBytes);
  return checkedCarryForward(name,file.sha256,actualSha);
 }
-function verifyEvidence(t,s,evidencePath,registeredSha256){
+function fileDigest(absolute,digests){
+ if(!digests.has(absolute))digests.set(absolute,sha(fs.readFileSync(absolute)));
+ return digests.get(absolute);
+}
+function verifyEvidence(t,s,evidencePath,registeredSha256,digests=new Map()){
  const absolute=rel(ROOT,evidencePath),bytes=fs.readFileSync(absolute),e=JSON.parse(bytes),evidenceSha=sha(bytes);
  if(e.taskId!==t.id||e.stepId!==s.id||e.result!=='PASS')fail('Wrong task/step or non-PASS evidence');
  if(e.kind!==s.requiredEvidenceKind)fail('Evidence kind mismatch: expected '+s.requiredEvidenceKind);
@@ -54,10 +58,10 @@ function verifyEvidence(t,s,evidencePath,registeredSha256){
  if(!e.environment?.name||!e.environment?.details)fail('Missing actual environment');
  if(!Number.isInteger(e.checksTotal)||e.checksTotal<1||e.failed!==0)fail('No checks or failures present');
  if(!Array.isArray(e.sourceFiles)||!e.sourceFiles.length)fail('Missing actual source hashes');
- const unique=new Set();for(const f of e.sourceFiles){if(unique.has(f.path))fail('Duplicate source path');unique.add(f.path);if(!/^[a-f0-9]{64}$/.test(f.sha256||''))fail('Invalid source hash');const actualSha=sha(fs.readFileSync(sourceFile(f.path)));if(actualSha!==f.sha256&&!(registeredSha256===evidenceSha&&matchesMigratedPlanningInput(f,actualSha)))fail('Changed source '+f.path);}
+ const unique=new Set();for(const f of e.sourceFiles){if(unique.has(f.path))fail('Duplicate source path');unique.add(f.path);if(!/^[a-f0-9]{64}$/.test(f.sha256||''))fail('Invalid source hash');const actualSha=fileDigest(sourceFile(f.path),digests);if(actualSha!==f.sha256&&!(registeredSha256===evidenceSha&&matchesMigratedPlanningInput(f,actualSha)))fail('Changed source '+f.path);}
  const actualSnapshot=sha(Buffer.from(e.sourceFiles.map(f=>f.path+':'+f.sha256).sort().join('\n')));
  if(e.sourceSnapshotSha256!==actualSnapshot)fail('Snapshot digest mismatch');
- if(sha(fs.readFileSync(rel(ROOT,e.logFile)))!==e.logSha256)fail('Changed/missing log');
+ if(fileDigest(rel(ROOT,e.logFile),digests)!==e.logSha256)fail('Changed/missing log');
  if(frontend){
   if(e.verificationScope!=='FRONTEND_WITH_SYNTHETIC_MOCK_API')fail('Frontend evidence must declare its mock API verification scope');
   if(!['source-only','synthetic-msw'].includes(e.environment.dataSource))fail('Frontend evidence needs source-only or synthetic-msw data source');
@@ -74,11 +78,11 @@ function verifyEvidence(t,s,evidencePath,registeredSha256){
  return {evidence:e,sha256:evidenceSha};
 }
 function effective(){
- const result=new Map();
+ const result=new Map(), digests=new Map();
  const evaluate=t=>{
   if(result.has(t.id))return result.get(t.id);
   const ts=state.tasks[t.id], depOK=t.dependsOn.every(d=>evaluate(taskMap.get(d)).done);
-  let earned=0, previousOK=true;const steps=t.implementationSteps.map(s=>{const ss=ts.steps[s.id];let status=ss.status,note='';if(status==='VERIFIED'){try{const v=verifyEvidence(t,s,ss.evidence.path,ss.evidence.sha256);if(v.sha256!==ss.evidence.sha256)fail('Evidence modified');}catch(e){status='STALE';note=e.message;}}if(status==='VERIFIED'&&!depOK){status='STALE';note='Dependency is no longer fully verified';}if(status==='VERIFIED'&&!previousOK){status='STALE';note='Previous checkpoint is not verified';}if(status==='VERIFIED')earned+=s.weight;else previousOK=false;return {...s,status,note};});
+  let earned=0, previousOK=true;const steps=t.implementationSteps.map(s=>{const ss=ts.steps[s.id];let status=ss.status,note='';if(status==='VERIFIED'){try{const v=verifyEvidence(t,s,ss.evidence.path,ss.evidence.sha256,digests);if(v.sha256!==ss.evidence.sha256)fail('Evidence modified');}catch(e){status='STALE';note=e.message;}}if(status==='VERIFIED'&&!depOK){status='STALE';note='Dependency is no longer fully verified';}if(status==='VERIFIED'&&!previousOK){status='STALE';note='Previous checkpoint is not verified';}if(status==='VERIFIED')earned+=s.weight;else previousOK=false;return {...s,status,note};});
   const total=t.implementationSteps.reduce((n,s)=>n+s.weight,0),done=earned===total;
   const status=done?'DONE':ts.status==='BLOCKED'?'BLOCKED':steps.some(s=>s.status==='STALE')?'STALE':earned>0||ts.status==='IN_PROGRESS'?'IN_PROGRESS':'NOT_STARTED';
   const r={...t,status,owner:ts.owner,blockedReason:ts.blockedReason,earned,total,percent:Math.round(earned/total*10000)/100,done,dependencyReady:depOK,steps};result.set(t.id,r);return r;
@@ -86,7 +90,7 @@ function effective(){
  plan.tasks.forEach(evaluate);return result;
 }
 function summary(){const items=[...effective().values()].sort((a,b)=>a.priority-b.priority);const phases=plan.phases.map(p=>{const ts=items.filter(t=>t.phase===p.id),earned=ts.reduce((n,t)=>n+t.earned,0),total=ts.reduce((n,t)=>n+t.total,0);return {...p,earned,total,percent:earned/total*100};});return {planId:plan.planId,version:plan.version,bundleVersion:release.version,paletteVersion:release.versions.palette,designDecisionRef:release.designDecisionRef,generatedAt:new Date().toISOString(),scope:plan.scope||'REAL_PROJECT_IMPLEMENTATION_ONLY',overallPercent:Math.round(phases.reduce((n,p)=>n+p.weightPercent*p.percent/100,0)*100)/100,verifiedSteps:items.reduce((n,t)=>n+t.steps.filter(s=>s.status==='VERIFIED').length,0),totalSteps:items.reduce((n,t)=>n+t.steps.length,0),phases,tasks:items,releaseAuthorized:false,note:'Progress is evidence bookkeeping, not certification. Owner release approval is a separate artifact.'};}
-function nextTasks(){return summary().tasks.filter(t=>!t.done&&t.dependencyReady&&t.status!=='BLOCKED').sort((a,b)=>a.priority-b.priority);}
+function nextTasks(r=summary()){return r.tasks.filter(t=>!t.done&&t.dependencyReady&&t.status!=='BLOCKED').sort((a,b)=>a.priority-b.priority);}
 function atomicWrite(p,obj){const temp=p+'.'+process.pid+'.tmp';fs.writeFileSync(temp,JSON.stringify(obj,null,2)+'\n',{encoding:'utf8',flag:'wx'});fs.renameSync(temp,p);}
 function mutate(fn){if(!frontend&&hasFrontendPlan)fail('Full-product ledger is read-only in this frontend-only workspace');const lock=path.join(ROOT,'execution/.progress.lock');let fd;try{fd=fs.openSync(lock,'wx');fs.writeFileSync(fd,JSON.stringify({pid:process.pid,at:new Date().toISOString()}));if(sha(fs.readFileSync(FILE))!==stateBefore)fail('Concurrent modification: reload');fn();state.revision++;state.history.push({at:new Date().toISOString(),action:process.argv.slice(2).join(' '),revision:state.revision});atomicWrite(FILE,state);sourceRoot=path.resolve(ROOT,state.sourceRootRelative||'..');if(!deferReports)renderReports();}finally{if(fd!==undefined){fs.closeSync(fd);fs.unlinkSync(lock);}}}
 const stable=value=>JSON.stringify(value);
@@ -269,7 +273,7 @@ try{
  validateStructure();
  if(frontend&&cmd==='validate')planningCarry(state,planningBytes);
  if(cmd==='validate'){console.log(JSON.stringify({valid:true,tasks:plan.tasks.length,checkpoints:plan.tasks.reduce((n,t)=>n+t.implementationSteps.length,0),scope:'Structure only; does not run product tests'}));}
- else if(cmd==='status'){const r=summary();console.log(JSON.stringify({overallPercent:r.overallPercent,verifiedSteps:r.verifiedSteps,totalSteps:r.totalSteps,phases:r.phases,next:nextTasks().slice(0,3).map(t=>({id:t.id,title:t.title,nextStep:t.steps.find(s=>s.status!=='VERIFIED')})),blocked:r.tasks.filter(t=>t.status==='BLOCKED').map(t=>({id:t.id,reason:t.blockedReason})),stale:r.tasks.filter(t=>t.status==='STALE').map(t=>t.id)},null,2));}
+ else if(cmd==='status'){const r=summary();console.log(JSON.stringify({overallPercent:r.overallPercent,verifiedSteps:r.verifiedSteps,totalSteps:r.totalSteps,phases:r.phases,next:nextTasks(r).slice(0,3).map(t=>({id:t.id,title:t.title,nextStep:t.steps.find(s=>s.status!=='VERIFIED')})),blocked:r.tasks.filter(t=>t.status==='BLOCKED').map(t=>({id:t.id,reason:t.blockedReason})),stale:r.tasks.filter(t=>t.status==='STALE').map(t=>t.id)},null,2));}
  else if(cmd==='next'){const t=nextTasks()[0];console.log(JSON.stringify(t||{message:'No ready task. Check blockers, dependencies and release authority; do not bypass.'},null,2));}
  else if(cmd==='report'){const r=renderReports();console.log(`Generated ${frontend?'IMPLEMENTATION_PLAN.md and execution/FRONTEND_PROGRESS.md':'execution/FULL_PRODUCT_PLAN.md and PROGRESS reports'} — ${r.overallPercent}% verified.`);}
  else if(cmd==='bind'){if(!id||!fs.statSync(path.resolve(id)).isDirectory())fail('bind requires actual repo directory');mutate(()=>{if(Object.values(state.tasks).some(t=>Object.values(t.steps).some(s=>s.status==='VERIFIED')))fail('Cannot change source root after verification without approved rebaseline');state.sourceRootRelative=path.relative(ROOT,path.resolve(id));});console.log('Bound source root; no source files modified.');}

@@ -1,0 +1,121 @@
+{
+  "taskId": "FE006",
+  "stepId": "S05",
+  "kind": "test_run",
+  "expected": "Bridge và tokens đồng nhất; public props rõ, không generic form/table engine. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE006/S05-performance-20261214.json",
+    "sha256": "5ede7343226b6953ae2070d2c88a3d4b21f74323fe3e7b5341527d4c9b4b15d2"
+  },
+  "changedSources": [
+    "tests/ui012-keyboard.spec.ts",
+    "tests/fe013.spec.ts",
+    "tests/ui-finance-layout.spec.ts",
+    "tests/design/viewport.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/built-demo-regression.spec.ts",
+    "tests/fe013.spec.ts",
+    "tests/ui-finance-layout.spec.ts",
+    "tests/ui012-keyboard.spec.ts",
+    "tests/ui61-consistency.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4839723bf6e62d3dcb9fb45298a519cd74234058ea995b5156cc4faa60d6f038"
+    },
+    {
+      "path": "tests/visual-token-checker.test.mjs",
+      "sha256": "7f39234f4d7f60750a8645d85389e2cf7285e16e4e5243a84b61982962aef9d2"
+    },
+    {
+      "path": "tests/ui-shared-api-contract.test.mjs",
+      "sha256": "2cd3d9ec66ed865aae3fef689b8300f4168fbe1f26bae3d2f12ee7ee74653f6d"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "11170e47f517bc95b67b90fca47223dd3431db736830ce186037b33e31dda4d1"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe"
+    },
+    {
+      "path": "tests/fe013.spec.ts",
+      "sha256": "1f1cf89a908c56d68cf2a5d88d391713f5f3e4e6d47d6757c4320e0078748041"
+    },
+    {
+      "path": "tests/ui-finance-layout.spec.ts",
+      "sha256": "d23c4a570dbb1a2342aec5dd687adbc0f6313657c3da3ee4207464910f1fd036"
+    },
+    {
+      "path": "tests/ui61-consistency.spec.ts",
+      "sha256": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "0b7808cc8af6eb7e27c2109585bec7f0500dfbbd32576d7211b17c836d0f6346"
+    }
+  ],
+  "sourceSnapshotSha256": "7cf3d6432fbf2c62ede321f48d5e4016183fa0fa4f1ddd15718d0bd8dcbf5d9d",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/built-demo-regression.spec.ts": "built2",
+    "tests/fe013.spec.ts": "focus",
+    "tests/ui-finance-layout.spec.ts": "focus",
+    "tests/ui012-keyboard.spec.ts": "fe023-focus",
+    "tests/ui61-consistency.spec.ts": "focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Design system Graphite Gold và UI nền. 5 tệp Playwright liên quan đạt 35 ca Chromium và 35 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 82,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

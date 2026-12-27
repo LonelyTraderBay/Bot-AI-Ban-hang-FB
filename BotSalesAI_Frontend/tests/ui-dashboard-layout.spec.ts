@@ -3,19 +3,12 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
 test('Shared consolidation Dashboard primary link respects all eight permission tuples and native anchor interactions', async ({ page }, info) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.locator('main h1')).toBeVisible();
     const fixtureUrl = '/@fs/' + path.resolve('tests/design/shared-consolidation-fixture.ts').replaceAll('\\', '/');
     const observations = [];
@@ -65,7 +58,7 @@ test('Shared consolidation Dashboard leaves native modified-click navigation to 
         && new URL(response.url()).pathname === '/api/v2/session');
     const dashboard = page.waitForResponse(response => response.request().method() === 'GET'
         && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/dashboard');
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     const current = await session; expect(current.status()).toBe(200);
     const membership = (await current.json()).data.memberships.find((row: { shopId: string }) => row.shopId === 'shop-demo');
     expect(membership.permissions).toEqual(expect.arrayContaining(['operations.read', 'orders.read', 'orders.write']));
@@ -89,7 +82,7 @@ test('Shared consolidation Dashboard leaves native modified-click navigation to 
 });
 
 test('dashboard hierarchy, CTA targets, and page width hold across supported breakpoints', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Tình hình hiện tại', exact: true })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText('Dữ liệu cập nhật', { exact: false })).toBeVisible();
 
@@ -131,7 +124,7 @@ test('dashboard hierarchy, CTA targets, and page width hold across supported bre
 });
 
 test('dashboard finance summary uses one content track at every supported width', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     const financeHeading = page.getByRole('heading', { name: 'Dòng tiền và doanh thu', exact: true });
     await expect(financeHeading).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('link', { name: 'Xem lợi nhuận', exact: true })).toHaveAttribute('href', '/s/shop-demo/finance/profit-loss');
@@ -161,7 +154,7 @@ test('dashboard finance summary uses one content track at every supported width'
 });
 
 test('dashboard KPI strip and role cards keep their surface boundaries at every breakpoint', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await expect(page.getByText('Dữ liệu cập nhật', { exact: false })).toBeVisible();
     const observations = [];
     for (const width of [320, 390, 768, 1280, 1920]) {
@@ -234,7 +227,7 @@ test('dashboard order identifier stays a single link with accessible copy succes
             },
         } });
     });
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     const link = page.getByRole('link', { name: 'DH-1001', exact: true });
     await expect(link).toBeVisible();
     const row = link.locator('xpath=ancestor::*[@data-ui-composition="surface-content"][1]');
@@ -256,7 +249,7 @@ test('shared standalone Stats retain their boundary and long values on every aff
     for (const route of ['operations', 'finance', 'finance/profit-loss', 'finance/ledger', 'finance/trial-balance', 'finance/balance-sheet', 'reports/marketing']) {
         for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 1000 });
-            await page.goto(new URL(`/s/shop-demo/${route}`, demoUrl).toString());
+            await page.goto(new URL(`/s/shop-demo/${route}`, server.url).toString());
             if (route === 'reports/marketing') {
                 await expect(page).toHaveURL(url => ['fromDate', 'toDate', 'bucket'].every(key => url.searchParams.has(key)));
             }

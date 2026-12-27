@@ -13,6 +13,7 @@ import type { Order, OrderDraft } from '@botsales/contracts';
 import { tokens } from '@botsales/tokens';
 import { useApi, useCommand, usePagedApi } from '@/shared/api/hooks';
 import { request } from '@/shared/api/client';
+import { useLookupSearch } from '@/shared/model/filters';
 import { useScope, useCan, useCanWrite } from '@/shared/model/scope';
 import { codePointLength, productSkuLabel } from '@/shared/model/format';
 import { Amount, DetailLine, Panel, MutationButton, ErrorNotice, LookupLoadMore } from '@/shared/ui/components';
@@ -31,10 +32,10 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
     const canReadProducts = useCan('catalog.read');
     const canReadConversations = useCan('conversations.read');
     const canWriteOrders = useCanWrite('orders.write');
-    const [customerSearch, setCustomerSearch] = useState('');
-    const [productSearch, setProductSearch] = useState('');
-    const customers = usePagedApi('listCustomers', { query: { q: customerSearch.trim() || undefined, limit: 20 } }, canReadCustomers);
-    const products = usePagedApi('listProducts', { query: { q: productSearch.trim() || undefined, limit: 20 } }, canReadProducts);
+    const customerSearch = useLookupSearch();
+    const productSearch = useLookupSearch();
+    const customers = usePagedApi('listCustomers', { query: { q: customerSearch.q, limit: 20 } }, canReadCustomers && customerSearch.ready);
+    const products = usePagedApi('listProducts', { query: { q: productSearch.q, limit: 20 } }, canReadProducts && productSearch.ready);
     const promotions = usePagedApi('listPromotions', { query: { effective: 'yes', limit: 20 } }, canReadProducts);
     const create = useCommand('createOrder', ['listOrders', 'getDashboard', 'listPaymentReviews']);
     const update = useCommand('updateOrderDraft', ['getOrder', 'listOrders', 'listPaymentReviews']);
@@ -111,7 +112,7 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
         {customers.isError && <ErrorNotice error={customers.error}/>}
         {products.isError && <ErrorNotice error={products.error}/>}
         <Panel title="Khách hàng" bodyMode="inset"><FormFields density="compact">
-            <TextField size="small" label="Tìm khách hàng" value={customerSearch} onChange={e => setCustomerSearch(e.target.value)} disabled={!canReadCustomers}/>
+            <TextField size="small" label="Tìm khách hàng" value={customerSearch.value} onChange={e => customerSearch.change(e.target.value)} disabled={!canReadCustomers}/>
             <TextField id="order-customer" name="customerId" size="small" select label="Khách hàng" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'order-customer-label' } }} value={customerId} onChange={e => { setCustomer(e.target.value); setConversation(''); setAddress(''); }} disabled={!canReadCustomers && !resource} required={canReadCustomers} helperText={canReadCustomers ? (customers.isPending ? 'Đang tải khách hàng…' : customers.data?.data.length === 0 ? 'Không tìm thấy khách phù hợp.' : !customerId ? 'Chọn khách hàng để lưu đơn nháp.' : undefined) : undefined}>
                 <MenuItem value="" disabled>Chọn khách hàng</MenuItem>
                 {customerId && !selectedCustomer && <MenuItem value={customerId}>Đang giữ mã khách: {customerId}</MenuItem>}
@@ -125,7 +126,7 @@ export function DraftForm({ initial, onSaved, onBusyChange }: {
         </FormFields></Panel>
         <Panel title="Sản phẩm đặt mua" bodyMode="inset" action={<Button startIcon={<AddRounded />} disabled={lines.length >= 100} onClick={() => setLines(current => [...current, { key: crypto.randomUUID(), variantId: '', variantLabel: '', quantity: '1' }])}>Thêm dòng</Button>}>
             <FormFields density="compact">
-                <TextField size="small" label="Tìm sản phẩm hoặc SKU" value={productSearch} onChange={e => setProductSearch(e.target.value)} disabled={!canReadProducts}/>
+                <TextField size="small" label="Tìm sản phẩm hoặc SKU" value={productSearch.value} onChange={e => productSearch.change(e.target.value)} disabled={!canReadProducts}/>
                 {lines.map((line, index) => {
                     const selectedVariant = variants.find(variant => variant.id === line.variantId);
                     return <FormFields key={line.key} direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'start' }}>

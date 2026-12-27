@@ -1,0 +1,87 @@
+{
+  "taskId": "FE021",
+  "stepId": "S03",
+  "kind": "test_run",
+  "expected": "Luồng âm giữ dữ liệu người dùng và hiện lý do phù hợp; không hành động vượt allowedActions hoặc báo thành công giả. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE021.S03.json",
+    "sha256": "e2c24b1e1fa1795d6cd1f4b7d2c3b87d343291c00356f86e6edd2cb41157e592"
+  },
+  "changedSources": [
+    "tests/fe021.spec.ts",
+    "tests/fe015.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/fe015.spec.ts",
+    "tests/fe021.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "apps/web/src/modules/finance/index.tsx",
+      "sha256": "ee7375c2d4592e02df56b657e616fa983cda4a3a8b9e4c0235201bf15b1aa44b"
+    },
+    {
+      "path": "apps/web/src/modules/reports/index.tsx",
+      "sha256": "0dfb5ab0a99aa32d37c70a512aa13995bcc5680bbc89e37a9169eabaa3ea6e3b"
+    },
+    {
+      "path": "apps/web/src/modules/dashboard/index.tsx",
+      "sha256": "a59089ae1748403e2adea7714059e71d52f73e2da1ef2c89556ba925d74954ff"
+    },
+    {
+      "path": "apps/web/tests/fe021-source-map.test.ts",
+      "sha256": "4c8c32172469e83c819ac73a90034c74cc9b5440ed3b026baa50630552f532bf"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "33c8c8ca29605f184b75f9c5364878aa1857474b78b2c2777863ddf21d11a2df"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "df4f8a349bc8b50aead97b9a1b1a4abea98c00160dc10973dff18b26082f690d"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    }
+  ],
+  "sourceSnapshotSha256": "22a757ac3a0fe6568fb4382397c2bb45e1bd16bb5eef4c3af4c0777b9df8b970",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/artifacts/demo-preview.spec.ts": "focus",
+    "tests/fe015.spec.ts": "focus",
+    "tests/fe021.spec.ts": "focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Dashboard, báo cáo và xuất dữ liệu. Đối chiếu 3 mã route và 7 mã thao tác với nguồn chuẩn. 3 tệp Playwright liên quan đạt 32 ca Chromium và 32 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 76,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

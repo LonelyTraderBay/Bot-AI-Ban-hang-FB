@@ -1,0 +1,140 @@
+FE028.S01 | Rà soát kỹ thuật độc lập
+Nguồn Git  f9a23ba1341391683c9613cea367f54d707e9099
+Tree  3d5e539153bd75f643287d3ec8e708792c6e21be
+Thư mục  D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/src
+Lệnh  python -B ../validation/review68-h/review-gates.py --revision f9a23ba1341391683c9613cea367f54d707e9099 --checkpoint FE028.S01
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+Người rà soát  Codex, độc lập với người tích hợp và đăng ký biên nhận
+
+Kết luận
+ĐẠT trong phạm vi rà soát bằng chứng cho thay đổi. Đã rà đủ FE-G01–09 và điều kiện hoàn thành trong phạm vi thay đổi. Verify 12/12 trên f9a23ba1. Lượt c44d8983 có 1.054 ca tập trung và 6 ca built-demo đạt, đối chiếu riêng 2 sự kiện stdout. FE-G05 còn phần thủ công và FE-G09 chưa có chấp thuận người dùng. Chưa kết luận phát hành.
+
+Yêu cầu từ botsales-kit/execution/frontend-plan.json
+Đối chiếu FE-G01..09 và Definition of Done với log/artifact/source diff thực; ghi ĐẠT/CHƯA ĐẠT/CHƯA XÁC MINH/N/A có lý do.
+Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+
+Đối chiếu theo botsales-kit/execution/FRONTEND_PLAN_GUIDE.md dòng 39, 72–80 và 132, frontend-plan.json dòng 5813–5819 cùng BotSalesAI_Frontend/AI_RULES.md mục 17, 18, 19.6 và 23. Kết luận ĐẠT dành cho việc rà soát có dẫn chứng. Từng tiêu chí giữ kết quả riêng.
+
+FE-G01  ĐẠT cục bộ
+Bản sao f9a23ba1 đã cài sạch từ lockfile, bảo toàn .env.local tổng hợp, khớp worker MSW, doctor 9/9 và build. Node thực tế 24.22.3 phù hợp engines 24, chưa thử riêng bản ghim 24.19.0. Cảnh báo eslint và allowScripts được giữ.
+
+FE-G02  ĐẠT cục bộ
+Generator, typecheck, lint và kiểm ranh giới trên f9a23ba1 đạt. Đối chiếu FE028.S02 ghi 125 tệp, 1.083 import, không báo chu trình, 10/10 tình huống kiểm luật.
+
+FE-G03  ĐẠT trong phạm vi kiểm
+Generator 7 ca, kiểm domain 92 mô phỏng và 31 mạng, 317 ca Vitest. Kiểm 106 operation bằng domain, 270 handler. JSON và YAML tương đương theo kiểm tra Kit c44d8983. Hai lượt kiểm Kit ban đầu dừng vì thiếu yaml và công cụ biên dịch C++ cho PyYAML. Lượt dùng uv với Python 3.13 và --no-build đạt, xác nhận JSON và YAML tương đương, tham số đường dẫn và 398 schema trong phạm vi bộ kiểm. Lượt này không xác nhận toàn bộ đặc tả OpenAPI hoặc khả năng phục vụ của API thật.
+
+FE-G04  ĐẠT phần hồi quy đã chọn
+Mỗi trình duyệt có 441 cặp quyền từ 63 route riêng × 7 vai trò. Bản demo mở 67 route × hai kích thước × hai trình duyệt. FE022.S05 đối chiếu 64 mã tính năng cùng 67 route và gap. Không xác nhận đã chạy mọi tổ hợp trạng thái × vai trò. Ma trận docs/route-state-role-matrix.json ngoài tập đo mới chỉ là dữ liệu lịch sử.
+
+FE-G05  CHƯA ĐẠT ĐẦY ĐỦ
+Hai trình duyệt có 24 lượt ui012-keyboard, kiểm lỗi biểu mẫu, focus và bản nháp. Bản demo có 268 lượt mở ở 390 và 1.440 px không báo tràn khung hoặc lỗi trang. Chưa tái kiểm toàn bộ zoom gốc, phát âm trình đọc màn hình, thiết bị và đánh giá thủ công. Không chứng nhận WCAG.
+
+FE-G06  ĐẠT phần kiểm tự động
+Hai trình duyệt có 8 lượt security.spec.ts. Các bài kiểm hiển thị chuỗi không tin cậy, đổi shop, phân quyền và chặn gửi lại lệnh chưa rõ kết quả đạt. Kiểm Gitleaks ở bản production cùng 8 tệp đo và log c44d8983 có đối chứng và không có phát hiện. Chưa kiểm quyền thực thi phía server hoặc mọi dạng dữ liệu nhạy cảm.
+
+FE-G07  ĐẠT ngưỡng demo cục bộ
+Trên cả hai trình duyệt, route tổng quan ở 1.280 × 720 có JavaScript đầu trang sau gzip 510.642 byte, ngưỡng 512.000 byte. Tệp lớn nhất sau gzip 104.226 byte, ngưỡng 204.800 byte. Đã tính lại từ 45 tệp JS. FE025-LARGE-CUSTOMERS-1000-V1 có 1.004 khách, trang đầu 20 mục và 21 dòng tính tiêu đề. Không suy ra tải thực tế hay SLO Backend.
+
+FE-G08  ĐẠT kỹ thuật cục bộ
+Bản production và demo có biên nhận build tại c44d8983. Production f9a23ba1 được kiểm HTTP 503, không quan sát chuyển sang mock. Hai ảnh tổng quan c44d8983 đã xem có nhãn Shop mẫu và tài khoản mẫu. Chỉ đánh giá hai ảnh đó. Cảnh báo kích thước chunk production vẫn ghi trong stderr. Chưa xác nhận hosted CI tại hai SHA trong lượt này.
+
+FE-G09  CHƯA XÁC MINH nghiệm thu người dùng
+FE022.VS01–04 và FE022.S05 đạt trên hai trình duyệt trong môi trường tổng hợp. FE028.S03 đối chiếu cách chạy, build, khởi tạo dữ liệu mẫu và chuyển API. Đây là các tình huống kỹ thuật, chưa nhận đủ UAT theo vai trò, quyết định của người dùng hoặc quyền phát hành.
+
+Điều kiện hoàn thành và giới hạn dữ liệu
+Đã kiểm nguồn, lịch sử, thời điểm, câu lệnh, thư mục, mã thoát, hash, tài liệu và phần chưa kiểm chứng. input-audit.json ghi 323 đầu vào cho mỗi trạng thái Git, đối chiếu 5 bản sao tại thời điểm đo. Không theo dõi liên tục. Toàn bộ tệp kiểm thử trình duyệt đã chọn khớp cả hai SHA. Tập hồi quy chạy ở c44d8983, không gắn lại cho f9a23ba1. Kết quả tự động chưa đóng toàn bộ điều kiện hoàn thành sản phẩm, S17 giữ IN_PROGRESS.
+
+Đối chiếu dữ liệu Playwright
+Bộ chọn 67 tệp với bốn worker khớp từng ID, trình duyệt, tên, tệp và dòng giữa --list và focus.json. Đạt 527 ca Chromium và 527 ca Firefox, không bỏ qua, chạy lại hay bất ổn. Cấu hình chung preview, riêng FE016 và FE020 khởi chạy dev. Có kiểm tĩnh và ca đặc thù trong tập chọn. Cấu hình riêng built-demo kiểm ba ca mỗi trình duyệt với hai worker tổng cộng. Đây là 1.060 lượt kiểm trong hai nhóm, chưa xác nhận toàn bộ suite.
+linked-both.json là bản đồ truy vết. FE028.S01 trong bản đồ yêu cầu review riêng, dòng mô tả built-demo còn BUILT_REPORT_PENDING. Rà soát này đã kiểm trực tiếp ba tệp liên quan, gồm demo-preview 6 lượt, route-role-matrix 2 lượt và built-demo-regression 6 lượt. Không dùng nhãn chờ đó làm kết quả.
+
+Cách kiểm chứng native.json
+Biên nhận built.receipt.json khóa SHA-256 stdout 3b6e9cae19a88e24b29e6a140a8dc4d98bc938d6cde5f7d7be6ff962a3a71fbc, không lưu mã băm native.json. Điều phối viên ghi riêng băm native ngay sau tiến trình. Tôi tính lại SHA-256 a258ed87cf37c216f75e13e10d14d1cd7660c256343d9a7ebb86e6b941cfb9a7, đối chiếu với linked-both.json và demo-hashes.json, kiểm thư mục đầu ra, hai sự kiện built-demo-complete, tên project, thứ tự ba ID mỗi project, số ca và worker với báo cáo gốc. Cả sáu ID có đúng một kết quả passed, retry 0, không bỏ qua, không bất ổn. Đây là đối chiếu sau chạy, không có chữ ký hoặc bằng chứng bất biến liên tục.
+Đã tính lại SHA-256 của 52 tệp dist-demo theo thứ tự và nội dung, khớp d1b8bccea1fa605593545f83af25f1cd17081868aa742739daf083aa274fa160. Cùng giá trị xuất hiện ở hai sự kiện bản dựng và bốn sự kiện điều hướng. Mỗi báo cáo quan sát có đúng 67 mã route, không có lỗi hay tràn trang. Danh sách ID và mã băm cụ thể nằm trong summary-all.json.
+
+
+Nguồn và lịch sử
+A  75ddf0b43c6eb612ea2e7d1f1d7262b40b7e1189
+  execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S01.json
+  SHA-256 92a845e8f207affd6c0d1606995a3d888104ae250b6006878a39019296e59f43
+  Khác nguồn tại c44d8983  tests/route-role-matrix.spec.ts
+B  15f4d197d7b384e10ce51733418a49075eb70455
+  execution/frontend-evidence/opt2-cb8b86e7/FE028.S01.json
+  SHA-256 b90d0c245574577b5878d9003f8b27500dc3f8bbb58579e0e6dcad8cb1f5ee7d
+  Khác nguồn tại c44d8983  README.md, docs/FRONTEND_SCOPE.md, package-lock.json
+Đã kiểm liên kết biên nhận và log của cả hai nhánh. A là main, có cùng Git tree với mốc 60fa9472 trong bản xem trước. B là nhánh PR 68. Đã hợp nhất đường dẫn từ hai nguồn và tính lại mã băm từ Git. Không dùng kết quả lịch sử thay cho phép kiểm đang ghi.
+Tập 13 nguồn, SHA-256  97b78193e85253d82c96ce55c3222fe1a5580e35425849f4e09baf23b96777cd
+Các tệp kiểm thử liên quan  tests/artifacts/demo-preview.spec.ts, tests/built-demo-regression.spec.ts, tests/route-role-matrix.spec.ts
+
+Kiểm tra bản dựng f9a23ba1
+Smoke dùng máy chủ cục bộ và phiên trả HTTP 503 giả lập. Chromium và Firefox đều hiện thông báo lỗi và nút thử lại, không quan sát fallback demo, lỗi trang hay đăng ký service worker. Kiểm tra ngoài origin ghi 0 yêu cầu HTTP và 0 byte nhận, không chứng minh tường lửa cấp hệ điều hành. 40 tệp dist và 193 tệp đầu vào không đổi giữa hai lần đo. Log build ghi tên và kích thước, mã băm dist được đo sau build. Trong bản sao kiểm tra có ba báo cáo sinh lại, gồm thay đổi thời điểm, số import ở boundaries và transcript ở domain-tests. Không sửa ba báo cáo này trong repo đang ghép.
+Bản dựng vẫn có mẫu nhập samples/products.csv. Không thấy năm dấu hiệu dùng cho test trong 35 tệp JS. Báo cáo Gitleaks dùng stdin, đối chứng dương trả 1 và âm trả 0, kiểm đúng 40 tệp theo kích thước và SHA-256 với 0 phát hiện. Phạm vi này chưa đủ để kết luận không có bí mật nào.
+Lệnh quét được ghi  gitleaks stdin --no-banner --no-color --redact=100 --exit-code=1 --log-level=error < file
+Thư mục quét  D:\BotSalesAI\artifacts\b68-final-verify\dist-audit
+Mã thoát tổng hợp  0
+SHA-256 kết quả quét  68ed0c909edaf34c5d4c35a48b1fe25b68ddc284e3101596db4647b8c8d89908
+
+Bằng chứng bổ trợ
+Lệnh và kết quả ứng dụng được gắn đúng SHA thực thi. Chỉ thay đổi tests/ci-partitions.test.mjs, S17 và log kiểm kê giữa c44d8983 và f9a23ba1. Các bản ghi từ c44d8983 bổ trợ cho phần không thay đổi. Verify tại f9a23ba1 đạt 12/12 bước, 317 ca Vitest và 123 kiểm tra domain. Đối chiếu npm audit --audit-level=low tại SHA này cho kết quả 0 phát hiện trong báo cáo gói phụ thuộc. Không coi đây là kiểm tra toàn bộ bảo mật. Kiểm tra điều kiện môi trường bằng seed rồi setup và check ở f9a23ba1 cho thấy SHA-256 tệp .env.local tổng hợp không đổi và worker khớp tệp MSW đã cài. Tác vụ kiểm kê chỉ dùng --list. Tại c44d8983 cộng thay đổi sau đó commit e607b0a0, 14 ca Node đạt và hai trình duyệt đều có 802/802 mục phân vùng. Test bỏ giới hạn 15 giây của tiến trình con nhưng vẫn giữ 60 giây của test cùng tín hiệu hủy. Các tên tệp Playwright trong bảng nguồn không tự chứng minh các ca đó đã chạy. Danh sách dưới đây ghi cả lệnh lỗi có liên quan.
+b68-final-verify/npm-ci | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe ci
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 cfcc4d2e4d2aca5a5b311926ab6d6da29a6ba3d8b61a155931fe4488f9bea0a1
+b68-final-verify/seed | f9a23ba1 | exit 0 | python -B ../merge-pr68-df5ff74b/validation/setup-check.py seed
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 ade9666b13b2f295b285f2d4a7891ed95deffce662ed772084edb187b017f75a
+b68-final-verify/setup | f9a23ba1 | exit 0 | npm.cmd --script-shell=powershell.exe run setup
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 9d3652ed6ef6150f7acfd2c2de8b11906d1a3b06f28bbe215940bcbe7e2ed911
+b68-final-verify/check | f9a23ba1 | exit 0 | python -B ../merge-pr68-df5ff74b/validation/setup-check.py check
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 0da2f7efccd3c68119fa65b323bf0461079f3a558ffbf5bf39f6cc63344a0bde
+b68-final-verify/doctor | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe run doctor
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 1170ed7c593a587d0bd4e80eb2e079b739ef7847765cdee729ec041e74fdb5c5
+b68-final-verify/audit | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe audit --audit-level=low --json
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 b4f43556ce8d70db6adc9415be958acec1e88f2b7999e596a7f73bef3e9c3c89
+b68-final-verify/generator | f9a23ba1 | exit 0 | node --test tests/contracts/generator.test.mjs
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 d2f0bc7b2a44e477f5b9486b4875befa00a39cca2e81365d46f9ebc6c5195a06
+b68-final-verify/verify | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe run verify
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377
+b68-kit/contracts | c44d8983 | exit 1 | python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+b68-kit/contracts-uv | c44d8983 | exit 1 | uv run --no-project --with-requirements scripts/requirements-validation.txt python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+b68-kit/contracts-313 | c44d8983 | exit 0 | uv run --python 3.13 --no-project --no-build --with-requirements scripts/requirements-validation.txt python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 8681656f0bb784806ce37230316b21bacc20eb7052b2c6df335922c1b5fbb253
+b68-final-verify/smoke | f9a23ba1 | exit 0 | node production-guard/production-smoke.cjs
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 42ab9a9bb044bcd519d96d09f9565783a21e8799e18c487bd56ae7e018e97296
+b68-app/npm-ci | c44d8983 | exit 0 | npm.cmd --script-shell=cmd.exe ci
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 c7cdfcebdd7b681c3135759c337ab7c8c35c128e931a28639c616902300d434e
+b68-app/setup | c44d8983 | exit 0 | npm.cmd --script-shell=powershell.exe run setup
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 09fdda2b799cfbd6c9a2ed9c5ff7efcac0623221890c8fd719267eb9a3ce1c56
+b68-app/build-production | c44d8983 | exit 0 | npm.cmd --script-shell=cmd.exe run build
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 a82831c2af0c1276c8791dcd91e4ebee37c6415dd2a30277c95aaddf24cb23eb
+b68-app/build-demo | c44d8983 | exit 0 | npm.cmd --script-shell=cmd.exe run build:demo
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 0b147bf634ec04dc359ecf23968cd0796a23f96e897d27f4089f9a5bd3ab9158
+b68-app/list | c44d8983 | exit 0 | node node_modules/@playwright/test/cli.js test tests/accessibility/routes.spec.ts tests/artifacts/demo-preview.spec.ts tests/browser-runtime-identity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe009.spec.ts tests/fe010.spec.ts tests/fe011.spec.ts tests/fe012.spec.ts tests/fe013.spec.ts tests/fe014.spec.ts tests/fe015.spec.ts tests/fe016.spec.ts tests/fe017-validation.spec.ts tests/fe017.spec.ts tests/fe018.spec.ts tests/fe019.spec.ts tests/fe020.spec.ts tests/fe021.spec.ts tests/frontend-completeness.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/security.spec.ts tests/session/session-revocation.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-command-unknown-master-actions.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-component-layout.spec.ts tests/ui-consent-management.spec.ts tests/ui-customers-layout.spec.ts tests/ui-dashboard-layout.spec.ts tests/ui-finance-layout.spec.ts tests/ui-finance-management.spec.ts tests/ui-fulfillment-layout.spec.ts tests/ui-inbox-parity.spec.ts tests/ui-inventory-layout.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-master-resources.spec.ts tests/ui-notifications-layout.spec.ts tests/ui-order-parity.spec.ts tests/ui-order-permission-followup.spec.ts tests/ui-orders-layout.spec.ts tests/ui-popup-spacing.spec.ts tests/ui-procurement-layout.spec.ts tests/ui-query-state-layout.spec.ts tests/ui-remaining-tables.spec.ts tests/ui-shell-layout.spec.ts tests/ui-team-mobile-dialog.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui008-integration-empty.spec.ts tests/ui009-scope-regression.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui011-date-time.spec.ts tests/ui012-keyboard.spec.ts tests/ui013-url-state.spec.ts tests/ui028-w24-inbox-layout.spec.ts tests/ui028-w25-reports-layout.spec.ts tests/ui028-w28-routes.spec.ts tests/ui028-w29-reflow.spec.ts tests/ui028-w30-stress.spec.ts tests/ui61-consistency.spec.ts tests/vertical-slices/fe022-flows.spec.ts --project=chromium --project=firefox --workers=4 --forbid-only --retries=0 --list --reporter=json
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 3ffbe296aac542740133785adc76e738aed765fe3b90dc16471ada9369412296
+b68-app/focus | c44d8983 | exit 0 | node node_modules/@playwright/test/cli.js test tests/accessibility/routes.spec.ts tests/artifacts/demo-preview.spec.ts tests/browser-runtime-identity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe009.spec.ts tests/fe010.spec.ts tests/fe011.spec.ts tests/fe012.spec.ts tests/fe013.spec.ts tests/fe014.spec.ts tests/fe015.spec.ts tests/fe016.spec.ts tests/fe017-validation.spec.ts tests/fe017.spec.ts tests/fe018.spec.ts tests/fe019.spec.ts tests/fe020.spec.ts tests/fe021.spec.ts tests/frontend-completeness.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/security.spec.ts tests/session/session-revocation.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-command-unknown-master-actions.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-component-layout.spec.ts tests/ui-consent-management.spec.ts tests/ui-customers-layout.spec.ts tests/ui-dashboard-layout.spec.ts tests/ui-finance-layout.spec.ts tests/ui-finance-management.spec.ts tests/ui-fulfillment-layout.spec.ts tests/ui-inbox-parity.spec.ts tests/ui-inventory-layout.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-master-resources.spec.ts tests/ui-notifications-layout.spec.ts tests/ui-order-parity.spec.ts tests/ui-order-permission-followup.spec.ts tests/ui-orders-layout.spec.ts tests/ui-popup-spacing.spec.ts tests/ui-procurement-layout.spec.ts tests/ui-query-state-layout.spec.ts tests/ui-remaining-tables.spec.ts tests/ui-shell-layout.spec.ts tests/ui-team-mobile-dialog.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui008-integration-empty.spec.ts tests/ui009-scope-regression.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui011-date-time.spec.ts tests/ui012-keyboard.spec.ts tests/ui013-url-state.spec.ts tests/ui028-w24-inbox-layout.spec.ts tests/ui028-w25-reports-layout.spec.ts tests/ui028-w28-routes.spec.ts tests/ui028-w29-reflow.spec.ts tests/ui028-w30-stress.spec.ts tests/ui61-consistency.spec.ts tests/vertical-slices/fe022-flows.spec.ts --project=chromium --project=firefox --workers=4 --forbid-only --retries=0 --reporter=line,json --max-failures=1
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 d7815238f1d4fbc18ca6aa11d053e146f32da2b8868c8f33c0b87a7403ace9a3
+b68-app/built | c44d8983 | exit 0 | node scripts/run-ci-built-demo.mjs
+  cwd D:/BotSalesAI/artifacts/b68-app/src/BotSalesAI_Frontend
+  stdout SHA-256 3b6e9cae19a88e24b29e6a140a8dc4d98bc938d6cde5f7d7be6ff962a3a71fbc
+
+Giới hạn
+Rà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành.
+Biên nhận, stderr, dữ liệu kiểm tra và đầu ra gốc nằm ngoài kho. Xem bản tóm tắt đi kèm để đối chiếu từng mã băm và thời điểm chạy.

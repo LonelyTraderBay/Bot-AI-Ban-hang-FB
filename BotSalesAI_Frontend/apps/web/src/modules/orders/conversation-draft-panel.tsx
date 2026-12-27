@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Alert, Box, Button, IconButton, MenuItem, TextField, Typography } from '@mui/material';
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded';
 import type { ConversationOrderDraftValues } from '@botsales/contracts';
+import { useLookupSearch } from '@/shared/model/filters';
 import { useApi, usePagedApi } from '@/shared/api/hooks';
 import { registerDraftFlush, useDraftForm } from '@/shared/model/dirty-drafts';
 import { productSkuLabel } from '@/shared/model/format';
@@ -27,8 +28,8 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
     const canReadCatalog = useCan('catalog.read');
     const canReadCustomers = useCan('customers.read');
     const canReadInventory = useCan('inventory.read');
-    const [query, setQuery] = useState('');
-    const products = usePagedApi('listProducts', { query: { q: query.trim() || undefined, limit: 20 } }, canReadCatalog);
+    const search = useLookupSearch();
+    const products = usePagedApi('listProducts', { query: { q: search.q, limit: 20 } }, canReadCatalog && search.ready);
     const warehouses = usePagedApi('listWarehouses', { query: { status: 'active', limit: 20 } }, canReadInventory);
     const addresses = usePagedApi('listCustomerAddresses', { path: { customerId }, query: { status: 'active', limit: 20 } }, canReadCustomers);
     const options = products.data?.data.filter(product => product.status === 'active').flatMap(product =>
@@ -50,9 +51,9 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
             <Typography component="h3" variant="body1" fontWeight={visualSx.typography.fontWeight.semibold}>Sản phẩm</Typography>
             <Button size="small" disabled={disabled || lines.length >= 100} onClick={() => onChange({ lines: [...lines, {}], lastField: 'product' })}>Thêm dòng</Button>
         </ActionGroup>
-        <Box data-draft-field="product"><TextField size="small" fullWidth label="Tìm sản phẩm hoặc SKU" value={query} onChange={event => setQuery(event.target.value)} disabled={!canReadCatalog || disabled} /></Box>
+        <Box data-draft-field="product"><TextField size="small" fullWidth label="Tìm sản phẩm hoặc SKU" value={search.value} onChange={event => search.change(event.target.value)} disabled={!canReadCatalog || disabled} /></Box>
         <ErrorNotice error={products.error} />
-        {!!query.trim() && <Box role="region" aria-label="Kết quả tìm sản phẩm" sx={{ maxHeight: 'min(7rem, 25dvh)', overflowY: 'auto' }}>
+        {!!search.q && <Box role="region" aria-label="Kết quả tìm sản phẩm" sx={{ maxHeight: 'min(7rem, 25dvh)', overflowY: 'auto' }}>
             {options.length ? options.map(option => <Button key={option.id} fullWidth size="small" disabled={disabled || lines.some(line => line.variantId === option.id)}
                 onClick={() => {
                     const emptyIndex = lines.findIndex(line => !line.variantId);
@@ -61,7 +62,7 @@ function ConversationDraftFields({ customerId, values, onChange, disabled, selec
                         onSelectVariant(option);
                         onChange({ lastField: 'product', lines: [...lines, { variantId: option.id, quantity: 1 }] });
                     }
-                    setQuery('');
+                    search.change('');
                 }}>{option.label}</Button>)
                 : !products.isPending && <Typography variant="body2" color="text.secondary">Không tìm thấy sản phẩm phù hợp.</Typography>}
         </Box>}

@@ -4,18 +4,11 @@ import path from 'node:path';
 import { createGotoDemo } from '../session/demo-controls';
 import { startDemoServer } from '../session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function chooseOption(page: import('@playwright/test').Page, label: string, value: string | RegExp, within?: import('@playwright/test').Locator) {
     const scope = within || page;
@@ -276,7 +269,7 @@ test('FE022.VS04 inbox → knowledge draft → bot evaluation preserves feedback
     expect(knowledgeResult.status()).toBe(200);
     const knowledge = await knowledgeResult.json() as { data: Array<{ id: string; title: string }> };
     expect(knowledge.data).toContainEqual(expect.objectContaining({ id: reviewed.knowledgeDraftId, title: 'Đề xuất từ phản hồi' }));
-    await expect(page).toHaveURL(new URL('/s/shop-demo/knowledge', demoUrl).toString());
+    await expect(page).toHaveURL(new URL('/s/shop-demo/knowledge', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Kiến thức cửa hàng', exact: true })).toBeVisible();
     const draftLink = page.getByRole('link', { name: 'Đề xuất từ phản hồi', exact: true });
     await expect(draftLink).toBeVisible();

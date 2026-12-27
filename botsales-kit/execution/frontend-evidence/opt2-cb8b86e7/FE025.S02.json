@@ -1,0 +1,84 @@
+{
+  "taskId": "FE025",
+  "stepId": "S02",
+  "kind": "test_run",
+  "expected": "Màn 320px/desktop theo docs dùng được; responsive không làm mất action/data bắt buộc. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE025.S02.json",
+    "sha256": "8bb44c67ad7df6615bef76c280b1971d58d6524f1e8ea975a022dd58fd83aef5"
+  },
+  "changedSources": [
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/ui012-keyboard.spec.ts",
+    "tests/ui028-w28-routes.spec.ts",
+    "tests/ui028-w29-reflow.spec.ts",
+    "tests/ui028-w30-stress.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "tests/ui028-w28-routes.spec.ts",
+      "sha256": "c95dca8de3f3b172fcec92c01045834e240ab501b23089c18d3b3350cf80825b"
+    },
+    {
+      "path": "tests/ui028-w29-reflow.spec.ts",
+      "sha256": "d30929d22f0177ff59c56c62e9eb2584cb8a3528222bcdd4b0cb486de66bc8fd"
+    },
+    {
+      "path": "tests/ui028-w30-stress.spec.ts",
+      "sha256": "25d81fd7359a6ec0d25cf8f1cc7e2b2696d211f5b3033825e3bbd38c87137c20"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe"
+    }
+  ],
+  "sourceSnapshotSha256": "66f21a6d69956d2c810401b6a24d96bad012b3b1fd5df0b36938539c409f312e",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/ui012-keyboard.spec.ts": "fe023-focus",
+    "tests/ui028-w28-routes.spec.ts": "focus",
+    "tests/ui028-w29-reflow.spec.ts": "focus",
+    "tests/ui028-w30-stress.spec.ts": "focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Responsive, accessibility và hiệu năng frontend. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. 4 tệp Playwright liên quan đạt 29 ca Chromium và 29 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 70,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

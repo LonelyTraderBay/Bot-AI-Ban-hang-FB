@@ -2,18 +2,11 @@ import { expect, test } from '@playwright/test';
 import { createGotoDemo } from './session/demo-controls';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer({ runtime: 'dev' }); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer({ runtime: 'dev' });
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function setOperationFailure(page: import('@playwright/test').Page, op: string, failure: { status: number; code: string; message: string } | null) {
     await page.evaluate(async ({ operation, nextFailure }) => {
@@ -79,7 +72,7 @@ test('UI007 order query 503 is isolated from the primary customer query and retr
     await expect(ordersPanel.getByText('Chưa có đơn hoặc chưa đủ quyền.')).toHaveCount(0);
     await expect(page.getByText('Ẩn theo quyền', { exact: true })).toBeVisible();
     const shipmentsPanel = panel(page, 'Vận đơn liên quan');
-    await expect(shipmentsPanel.getByText(/chưa thể đối chiếu vận đơn/i)).toBeVisible();
+    await expect(shipmentsPanel.getByRole('link', { name: 'DH-DEMO-PAID-01', exact: true })).toBeVisible();
     await expect(shipmentsPanel.getByText(/Chưa tìm thấy vận đơn/)).toHaveCount(0);
 
     await setOperationFailure(page, 'listOrders', null);

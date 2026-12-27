@@ -17,18 +17,9 @@ const detailIds: Record<string, string> = {
     knowledgeId: 'k1', jobId: 'missing-job',
 };
 
-let demoUrl = '';
-let stopDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    stopDemo = server.close;
-});
-
-test.afterAll(async () => {
-    await stopDemo?.();
-});
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 function routePath(path: string) {
     return path
@@ -45,7 +36,7 @@ test('route read access matches canonical permissions for every demo role', asyn
     const deniedMessage = page.getByText(/Bạn không có quyền truy cập màn hình này trong .+\. Việc kiểm quyền thực thi vẫn thuộc backend\./);
 
     for (const role of roles) {
-        const session = await navigateDemoAndRead(page, new URL('/s/shop-demo/overview', demoUrl).toString(), response =>
+        const session = await navigateDemoAndRead(page, new URL('/s/shop-demo/overview', server.url).toString(), response =>
             response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/session');
         expect(session.status(), `${role} · phiên demo`).toBe(200);
         await expect(page.locator('#main-content')).toBeVisible();

@@ -3,18 +3,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
-
-const gotoDemo = createGotoDemo(() => demoUrl);
+const gotoDemo = createGotoDemo(() => server.url);
 
 async function chooseOption(page: import('@playwright/test').Page, label: string, value: string) {
     const select = page.getByRole('combobox', { name: label });
@@ -45,7 +38,7 @@ test('FE013.C04 shipping preview distinguishes missing address, unserviceable zo
         const url = new URL(request.url());
         if (url.pathname.includes('/shops/') && request.method() !== 'GET') writes.push(`${request.method()} ${url.pathname}`);
     });
-    const shipments = await navigateDemoAndRead(page, new URL('/s/shop-demo/shipments', demoUrl).toString(),
+    const shipments = await navigateDemoAndRead(page, new URL('/s/shop-demo/shipments', server.url).toString(),
         response => response.request().method() === 'GET' && new URL(response.url()).pathname === '/api/v2/shops/shop-demo/shipments');
     expect(shipments.status()).toBe(200);
     expect(await shipments.finished()).toBeNull();

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectRouteWidth } from './design/viewport';
 import { startDemoServer } from './session/demo-server.mjs';
 
 let demoUrl = '';
@@ -34,12 +35,7 @@ test('Orders R17/R18/R19/R43 preserve responsive page geometry at 320-1440px', a
             await expect(page.getByRole('heading', { name: route.heading, exact: true })).toBeVisible({ timeout: 30_000 });
             const main = page.locator('main#main-content');
             await expect(main).toHaveCSS('padding-left', '8px');
-            const geometry = await page.evaluate(() => ({
-                clientWidth: document.documentElement.clientWidth,
-                scrollWidth: document.documentElement.scrollWidth,
-            }));
-            expect(geometry.scrollWidth, `${route.id} document width at ${width}px`).toBeLessThanOrEqual(geometry.clientWidth);
-            observations.push({ route: route.id, width, ...geometry });
+            observations.push(await expectRouteWidth(page, route.id, width));
         }
     }
 

@@ -8,6 +8,11 @@ export function createGotoDemo(getDemoUrl: () => string) {
     };
 }
 
+export async function chooseOption(page: Page, label: string, value: string | RegExp) {
+    await page.getByRole('combobox', { name: label }).click();
+    await page.getByRole('option', { name: value, exact: true }).click();
+}
+
 type MockControlWindow = Window & {
     __setMockControl?: (key: string, value: string) => Promise<void>;
 };

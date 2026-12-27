@@ -6,7 +6,7 @@ import { schemaPipe } from '../../http/contract-source.js';
 import { UnprocessableInput } from '../../http/contracts.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { noStore, pagedEnvelope, requestId, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
 import { initializeDocument, knowledgeKey, knowledgeText } from './data.js';
@@ -107,8 +107,7 @@ export class FeedbackController {
     async list(@Param('shopId', idPipe) shopId: string, @Query() raw: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.feedback.list(request.headers, shopId, raw);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.feedback.list(request.headers, shopId, raw));
     }
 
     @Post()

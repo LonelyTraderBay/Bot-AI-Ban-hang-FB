@@ -1,0 +1,92 @@
+{
+  "taskId": "FE024",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:26:19.201696+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE024.S04.json",
+    "sha256": "fb6cec68fbaaadfc99ba7447d01f71213149d9cc74ec39c739d715e19d92f128"
+  },
+  "expected": "Payload bị xử lý an toàn; field visibility/permissions/scope cleanup hoạt động trên browser thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Trên c44, đã đối chiếu 8 liên kết case với report/receipt thật (chromium: 4, firefox: 4). Các assertion được ánh xạ: Role hides finance fields; Shop switch cancels delayed request; Synthetic credential write-only UI/API flow; Untrusted markup remains inert.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/fe019.spec.ts",
+      "sha256": "97621bf88fce7ed1a9b2967a04bb1d9ec39d736b704813dfa91b0b492080f7bc"
+    },
+    {
+      "path": "tests/fe021.spec.ts",
+      "sha256": "33c8c8ca29605f184b75f9c5364878aa1857474b78b2c2777863ddf21d11a2df"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/security.spec.ts",
+      "sha256": "99189eb3d385ff60860dd3bc869a0a23125fe502b25d1202a18526edd95f05d1"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    }
+  ],
+  "sourceSnapshotSha256": "c458465055ee15e023b0a5b571983866ae8518fb1a5e74457f784bac8ac22934",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+  "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Chỉ các assertion và runtime cục bộ được liên kết tại c44; không suy toàn bộ tiêu chí, API/provider thật, CI hosted, UAT hay nghiệm thu. Verify chạy trên H. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Đây là tái xác minh DELTA theo phạm vi mock của hai receipt parent, không phải chứng nhận toàn bộ tiêu chí bảo mật tuyệt đối. Chưa kiểm toàn diện secret, SDK, PII, URL, key storage, log hoặc header; không xác nhận server enforcement, API/provider thật, CI hosted hay UAT/nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn ở validation cục bộ.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "verify-current-20261002"
+}

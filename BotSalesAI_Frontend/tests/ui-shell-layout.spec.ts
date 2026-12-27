@@ -14,16 +14,9 @@ const detailIds: Record<string, string> = {
     knowledgeId: 'k1', jobId: 'missing-job',
 };
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 function routePath(route: Route) {
     return route.path
@@ -44,7 +37,7 @@ function profileFor(route: Route) {
 test('Shell keeps an 8px content edge and responsive footer inset', async ({ page }) => {
     for (const viewport of [{ width: 1280, height: 900, header: 64, footerInset: 24 }, { width: 390, height: 844, header: 56, footerInset: 16 }]) {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
-        await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
         await expect(page.locator('main#main-content')).toBeVisible();
         await expect(page.getByRole('button', { name: /Công cụ demo/i })).toHaveCount(0);
 
@@ -106,7 +99,7 @@ test('Every shop route renders without demo controls', async ({ page }) => {
 
     for (const route of shellRoutes) {
         const pathname = routePath(route);
-        await page.goto(new URL(pathname, demoUrl).toString(), { waitUntil: 'domcontentloaded' });
+        await page.goto(new URL(pathname, server.url).toString(), { waitUntil: 'domcontentloaded' });
         await page.getByRole('progressbar', { name: 'Đang tải cửa hàng', exact: true }).waitFor({ state: 'hidden', timeout: 30000 });
         await expect(page.locator('#main-content'), route.id + ' ' + profileFor(route) + ' ' + pathname).toBeVisible({ timeout: 30_000 });
         await expect(page.getByRole('complementary', { name: 'Công cụ mô phỏng', exact: true })).toHaveCount(0);
@@ -116,7 +109,7 @@ test('Every shop route renders without demo controls', async ({ page }) => {
 
 test('unmatched route fallback owns its page gutter without horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(new URL('/w09-unmatched-route', demoUrl).toString());
+    await page.goto(new URL('/w09-unmatched-route', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible();
     const fallback = page.locator('main#main-content');
     await expect(fallback).toHaveCSS('padding-left', '8px');

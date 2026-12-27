@@ -1,0 +1,56 @@
+{
+  "taskId": "FE006",
+  "stepId": "S04",
+  "kind": "test_run",
+  "expected": "Focus/order/contrast/error label đạt; ảnh React app thật, không ảnh prototype. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE006/S04-pr54-revalidation-20261203.json",
+    "sha256": "971bfbdc04d0c9bdc96435be153c9e5fb96fd3d5ca2928965b5d7104224b1e12"
+  },
+  "changedSources": [
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/accessibility/routes.spec.ts",
+    "tests/ui012-keyboard.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "tests/accessibility/routes.spec.ts",
+      "sha256": "ed8ec1f4b29b5e6aae652905ddf2ef16c1a9cc5617ff4b3c3fc58c4d2b8c2d4d"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe"
+    }
+  ],
+  "sourceSnapshotSha256": "a317ee7179b321e10dff70089831e2f3da93a3853d0b7f702d5af7ac1a01229b",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/accessibility/routes.spec.ts": "focus",
+    "tests/ui012-keyboard.spec.ts": "fe023-focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Design system Graphite Gold và UI nền. 2 tệp Playwright liên quan đạt 17 ca Chromium và 17 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 46,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

@@ -4,7 +4,7 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe } from '../../http/query.js';
-import { envelope, noStore, requestId, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, versionedEnvelope } from '../../http/response.js';
 import type { AuthConfig } from '../workspace/index.js';
 import { FinanceBook, type AccountWrite, type ManualJournal, type PeriodReopen, type PeriodWrite, type Reason, type Version } from './book.js';
 import { FinanceEntries, type EntryWrite } from './entries.js';
@@ -43,8 +43,7 @@ class FinanceBookController {
     async listAccounts(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.book.accounts(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.book.accounts(request.headers, shopId, query));
     }
 
     @Get('finance/accounts/:accountId')
@@ -85,8 +84,7 @@ class FinanceBookController {
     async listAccountingPeriods(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.book.periods(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.book.periods(request.headers, shopId, query));
     }
 
     @Get('periods/:resourceId')
@@ -128,8 +126,7 @@ class FinanceBookController {
     async listJournals(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.book.journals(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.book.journals(request.headers, shopId, query));
     }
 
     @Get('journals/:resourceId')
@@ -189,8 +186,7 @@ class FinanceEntriesController {
     async listFinanceEntries(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.entries.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.entries.list(request.headers, shopId, query));
     }
 
     @Get('finance/entries/:entryId')
@@ -245,8 +241,7 @@ class OpeningBalancesController {
     async listOpeningBalances(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.opening.list(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.opening.list(request.headers, shopId, query));
     }
 
     @Get('finance/opening-balances/:openingId')

@@ -1,19 +1,12 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('R54 only blocks navigation and close while the selected request kind differs from its opening value', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/customers', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/customers', server.url).toString());
     await page.getByRole('link', { name: 'Chăm sóc sau bán', exact: true }).click();
     await page.getByRole('button', { name: 'Tạo yêu cầu', exact: true }).click();
     const editor = page.getByRole('dialog', { name: 'Yêu cầu mới' });
@@ -46,7 +39,7 @@ test('R54 only blocks navigation and close while the selected request kind diffe
 });
 
 test('R54 preserves the create draft when continuing and clears it after confirmed discard', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/service-cases', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/service-cases', server.url).toString());
     const trigger = page.getByRole('button', { name: 'Tạo yêu cầu', exact: true });
     await trigger.click();
     const editor = page.getByRole('dialog', { name: 'Yêu cầu mới' });
@@ -85,7 +78,7 @@ test('R54 preserves the create draft when continuing and clears it after confirm
 });
 
 test('a temporary filter selection does not block leaving its list', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/customers', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/customers', server.url).toString());
     await page.getByRole('link', { name: 'Đơn hàng', exact: true }).click();
     await page.getByRole('button', { name: 'Bộ lọc', exact: true }).click();
     const filters = page.getByRole('dialog', { name: 'Bộ lọc đơn hàng' });
@@ -105,7 +98,7 @@ test('UI010 a discarded confirmation reason is cleared before the dialog opens a
             takeoverRequests.push(request.url());
     });
 
-    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
     const trigger = page.getByRole('button', { name: 'Tiếp quản', exact: true });
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: 'Tiếp quản cuộc trò chuyện' });
@@ -146,7 +139,7 @@ async function expectKeyboardScroll(page: Page, warning: Locator, title: string)
 
 test('the discard confirmation can be scrolled with the keyboard in a short viewport', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 225 });
-    await page.goto(new URL('/s/shop-demo/inbox/cv1', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/inbox/cv1', server.url).toString());
     await page.getByRole('button', { name: 'Tiếp quản', exact: true }).click();
     const editor = page.getByRole('dialog', { name: 'Tiếp quản cuộc trò chuyện' });
     const reason = editor.getByRole('textbox', { name: /Lý do/ });
@@ -163,7 +156,7 @@ test('the discard confirmation can be scrolled with the keyboard in a short view
 
 test('the dirty navigation warning can be scrolled with the keyboard in a short viewport', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 225 });
-    await page.goto(new URL('/onboarding', demoUrl).toString());
+    await page.goto(new URL('/onboarding', server.url).toString());
     const name = page.getByRole('textbox', { name: 'Tên cửa hàng', exact: true });
     await name.fill('Bản nháp cửa hàng');
     const back = page.getByRole('link', { name: 'Quay lại', exact: true });

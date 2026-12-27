@@ -5,6 +5,7 @@ import { after, before, test } from 'node:test';
 import { createApp } from '../apps/api/dist/app.js';
 import { readDatabaseUrl, readHttpConfig } from '../apps/api/dist/config.js';
 import { createContractValidator, schemaFromContract } from '../apps/api/dist/http/contracts.js';
+import { pagedEnvelope } from '../apps/api/dist/http/response.js';
 import { readAuthConfig } from '../apps/api/dist/modules/workspace/index.js';
 
 const spec = JSON.parse(readFileSync(new URL('../../botsales-kit/contracts/openapi.json', import.meta.url)));
@@ -36,6 +37,20 @@ async function readProblem(path, status, code, options) {
     assert.match(problem.requestId, /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
     return problem;
 }
+
+test('paged responses preserve data, page and request metadata without exposing internal fields', () => {
+    const response = { getHeader: name => name === 'X-Request-Id' ? 'request-1' : undefined };
+    const data = [];
+    const page = { limit: 10, hasMore: false, nextCursor: null, total: 0 };
+    const body = pagedEnvelope(response, { data, page, internal: true });
+    assert.deepEqual(Object.keys(body), ['data', 'meta', 'page']);
+    assert.equal(body.data, data);
+    assert.equal(body.page, page);
+    assert.deepEqual(Object.keys(body.meta), ['requestId', 'asOf']);
+    assert.equal(body.meta.requestId, 'request-1');
+    const validate = validator.compile(schemaFromContract('ShopListResponse'));
+    assert.equal(validate(body), true, JSON.stringify(validate.errors));
+});
 
 test('operational endpoints respond 200 under /api/v2 and have distinct trace IDs', async () => {
     const live = await fetch(base + '/api/v2/health/live');

@@ -1,0 +1,56 @@
+{
+  "taskId": "FE008",
+  "stepId": "S02",
+  "kind": "test_run",
+  "expected": "UI dùng cùng transport; không fixture trong JSX hoặc mock fallback live. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/r17-vitest-c8ee15a7/FE008.S02.json",
+    "sha256": "476928a70a44cdaddcc4854f6b1c0815bf01beee67360bc1929c50f1c4b0fda5"
+  },
+  "changedSources": [
+    "apps/web/src/mocks/handlers.ts",
+    "apps/web/src/mocks/service.ts",
+    "apps/web/tests/order-customer-name.test.tsx"
+  ],
+  "addedSources": [],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "09df0d64c6bb89f725773f0dad9a736c1d2c063118d01d44cf813d2b11d2dc9a"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "53549dc76667cfc5d5d3b11e0b7db9dd0d446220473953c88fb9ffc276bbbca1"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "2715d5de32a64c59f71a410f8d709445038fc44a7391643a00dc4398478abba6"
+    }
+  ],
+  "sourceSnapshotSha256": "474ff349d52f818dd1e719c61b2f9dbb63b026f9874eca597f402f0eb30c4cd8",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Mock API và bộ dữ liệu nghiệm thu. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 12,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

@@ -2,16 +2,9 @@ import { setDemoControl } from './session/demo-controls';
 import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('UI028.W25 Reports semantic spacing stays stable at mobile, tablet and desktop widths', async ({ page }) => {
     const pageErrors: string[] = [];
@@ -24,7 +17,7 @@ test('UI028.W25 Reports semantic spacing stays stable at mobile, tablet and desk
     const widths = [320, 390, 768, 1024, 1280, 1440];
     for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto(new URL('/s/shop-demo/reports?reportType=orders&fromDate=2026-09-28&toDate=2026-09-29', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/reports?reportType=orders&fromDate=2026-09-28&toDate=2026-09-29', server.url).toString());
         await expect(page.getByRole('heading', { name: 'Xuất báo cáo' })).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Công việc gần đây' })).toBeVisible();
         const spacing = await page.evaluate(() => {
@@ -66,7 +59,7 @@ test('UI028.W25 Reports semantic spacing stays stable at mobile, tablet and desk
             return response.request().method() === 'GET' && url.pathname.endsWith('/marketing-summary')
                 && ['fromDate', 'toDate', 'bucket'].every(key => url.searchParams.has(key));
         });
-        await page.goto(new URL('/s/shop-demo/reports/marketing', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/reports/marketing', server.url).toString());
         expect((await canonicalResponse).status()).toBe(200);
         await expect(page.getByRole('heading', { name: 'Thông tin marketing' })).toBeVisible();
         await expect(page.getByTestId('marketing-loss-chart')).toBeVisible();
@@ -123,9 +116,9 @@ test('UI028.W25 Reports semantic spacing stays stable at mobile, tablet and desk
 });
 
 test('UI028.W25 authorized report download link retains its 44px hit target', async ({ page }) => {
-    await page.goto(new URL('/s/shop-demo/overview', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/overview', server.url).toString());
     await setDemoControl(page, 'role', 'owner');
-    await page.goto(new URL('/s/shop-demo/reports', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/reports', server.url).toString());
     await expect(page.getByRole('heading', { name: 'Tạo tệp báo cáo' })).toBeVisible();
     await page.getByLabel('Từ ngày').fill('2026-09-29');
     await page.getByLabel('Đến ngày').fill('2026-09-29');

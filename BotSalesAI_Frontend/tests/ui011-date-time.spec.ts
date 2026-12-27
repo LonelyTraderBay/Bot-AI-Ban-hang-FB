@@ -2,20 +2,13 @@ import { test, expect } from '@playwright/test';
 import { startDemoServer } from './session/demo-server.mjs';
 
 const fixedInstant = new Date('2026-09-30T17:30:00.000Z');
-let demoUrl = '';
-let closeDemo: (() => Promise<void>) | undefined;
-
-test.beforeAll(async () => {
-    const server = await startDemoServer();
-    demoUrl = server.url;
-    closeDemo = server.close;
-});
-
-test.afterAll(async () => closeDemo?.());
+let server: Awaited<ReturnType<typeof startDemoServer>>;
+test.beforeAll(async () => { server = await startDemoServer(); });
+test.afterAll(async () => server?.close());
 
 test('UI011 report defaults use the active shop calendar month at a UTC month boundary', async ({ page }) => {
     await page.clock.install({ time: new Date(fixedInstant.getTime() - 60_000) });
-    await page.goto(new URL('/s/shop-demo/finance', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/finance', server.url).toString());
     const from = page.getByRole('textbox', { name: 'Từ ngày' });
     const to = page.getByRole('textbox', { name: 'Đến trước ngày' });
     await expect(from).toBeVisible();
@@ -28,7 +21,7 @@ test('UI011 report defaults use the active shop calendar month at a UTC month bo
 
 test('UI011 journal effective date defaults to the active shop calendar date', async ({ page }) => {
     await page.clock.install({ time: new Date(fixedInstant.getTime() - 60_000) });
-    await page.goto(new URL('/s/shop-demo/finance/journals', demoUrl).toString());
+    await page.goto(new URL('/s/shop-demo/finance/journals', server.url).toString());
     const openJournal = page.getByRole('button', { name: 'Tạo bút toán nháp', exact: true });
     await expect(openJournal).toBeVisible();
     await page.clock.pauseAt(fixedInstant);
@@ -43,7 +36,7 @@ test('UI011 shipment event input and API instant use the shop timezone, not brow
     const page = await context.newPage();
     try {
         await page.clock.install({ time: new Date(fixedInstant.getTime() - 60_000) });
-        await page.goto(new URL('/s/shop-demo/shipments', demoUrl).toString());
+        await page.goto(new URL('/s/shop-demo/shipments', server.url).toString());
         const shipment = page.getByRole('row').filter({ hasText: 'DH-DEMO-PAID-01' });
         await expect(shipment).toBeVisible();
         await page.clock.pauseAt(fixedInstant);

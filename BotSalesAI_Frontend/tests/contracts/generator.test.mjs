@@ -37,10 +37,11 @@ test('generated operation registry preserves required and optional query paramet
         { name: 'to', required: true, schema: { $ref: '#/components/schemas/DateTime' } },
         { name: 'timezone', required: true, schema: { type: 'string' } },
     ]);
-    assert.deepEqual(operations.listOrders.queryParameters.find(parameter => parameter.name === 'customerId'), {
-        name: 'customerId', required: false, schema: { $ref: '#/components/schemas/Id' },
-    });
-    assert.equal(operations.listServiceCases.queryParameters.some(parameter => parameter.name === 'customerId'), false);
+    for (const operation of [operations.listOrders, operations.listServiceCases, operations.listShipments]) {
+        assert.deepEqual(operation.queryParameters.find(parameter => parameter.name === 'customerId'), {
+            name: 'customerId', required: false, schema: { $ref: '#/components/schemas/Id' },
+        });
+    }
     assert.deepEqual(operations.listProducts.pathParameters, [
         { name: 'shopId', required: true, schema: { $ref: '#/components/schemas/Id' } },
     ]);

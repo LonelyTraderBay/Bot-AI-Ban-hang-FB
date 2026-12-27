@@ -173,6 +173,40 @@ test('SC2-D01 and SC-021: ledger is append-only, earlier variants have positions
     await assert.rejects(db.$executeRaw`UPDATE stock_positions SET reserved = on_hand + 1 WHERE id = ${initial.id}::uuid`, /stock_positions_nonnegative/i);
 });
 
+test('R16 movement names follow current shop, catalog visibility and inbox assignee permissions', async () => {
+    const item = await product();
+    const [variant] = item.variants;
+    await tx(t => recordStockMovement(t, receipt(variant.id, 1, '10.00')));
+    const resource = 'inventory/movements?variantId=' + variant.id;
+    const list = actor => request(route(resource), actor).then(response => json(response, 200, 'StockMovementListResponse'));
+    const [visible] = await list(owner);
+    const warehouse = await db.warehouse.findUniqueOrThrow({ where: { shopId_id: { shopId, id: shopA.defaultWarehouseId } } });
+    const actor = await db.user.findUniqueOrThrow({ where: { id: owner.userId } });
+    assert.equal(visible.variantName, item.name + ' · ' + variant.name);
+    assert.equal(visible.variantSku, variant.sku);
+    assert.equal(visible.warehouseLabel, warehouse.code + ' · ' + warehouse.name);
+    assert.equal(visible.actorName, actor.displayName);
+    assert.deepEqual(visible.redactedFields, []);
+    assert.deepEqual(await json(await request(route(resource, shopB), other), 200, 'StockMovementListResponse'), []);
+    const [hidden] = await list(warehouseUser);
+    assert.equal(hidden.actorName, null);
+    assert.deepEqual(hidden.redactedFields, ['actorName']);
+    assert.equal(hidden.variantName, visible.variantName);
+    assert.doesNotMatch(JSON.stringify(hidden), /displayName|roles|permissionVersion|requestHash|carryingDelta/);
+    await tx(t => recordStockMovement(t, { ...receipt(variant.id, 1, '10.00'), actorId: warehouseUser.userId }));
+    const restricted = (await list(owner)).find(row => row.actorId === warehouseUser.userId);
+    assert.equal(restricted.actorName, null);
+    assert.deepEqual(restricted.redactedFields, ['actorName']);
+    const own = (await list(warehouseUser)).find(row => row.actorId === warehouseUser.userId);
+    assert.equal(own.actorName, null);
+    assert.deepEqual(own.redactedFields, ['actorName']);
+    await db.variant.update({ where: { shopId_id: { shopId, id: variant.id } }, data: { archivedAt: new Date(), active: false } });
+    const [retired] = await list(owner);
+    assert.equal(retired.variantName, null);
+    assert.equal(retired.variantSku, null);
+    assert.ok(retired.redactedFields.includes('variantName') && retired.redactedFields.includes('variantSku'));
+});
+
 test('SC-019: 100 contenders for the last unit have one winner, release and consume each write once', async () => {
     const { variants: [variant] } = await product();
     await tx(t => recordStockMovement(t, receipt(variant.id, 1, '9007199254740993.000000000000000001')));

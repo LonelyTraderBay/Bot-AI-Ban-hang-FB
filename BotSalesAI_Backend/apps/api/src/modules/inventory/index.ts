@@ -8,12 +8,12 @@ import { StockMovementKind } from '../../generated/prisma/enums.js';
 import { schemaPipe } from '../../http/contract-source.js';
 import { ContractOperation } from '../../http/operations.js';
 import { idPipe, listQuery, paging, validUuid } from '../../http/query.js';
-import { envelope, noStore, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
+import { envelope, noStore, pagedEnvelope, requestId, requireIfMatch, requireVersion, versionedEnvelope } from '../../http/response.js';
 import { recordAudit } from '../../platform/audit/index.js';
 import { commandDto, type ResourceRef } from '../../platform/commands/index.js';
 import { proportionalAmount } from '../../platform/money/index.js';
 import { enqueueResourceUpdate } from '../../platform/outbox/index.js';
-import { readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
+import { permissionsFor, readAsSession, requireShopAccess, writeShopCommand, type AuthConfig } from '../workspace/index.js';
 import { lockWarehouse, requireWarehouseClear } from './stock.js';
 import { StocktakeController, StocktakeService } from './stocktakes.js';
 import { TransfersController, TransfersService } from './transfers.js';
@@ -100,6 +100,8 @@ class InventoryService {
                 { sku: { contains: page.keyword, mode: 'insensitive' as const } },
                 ...(q && validUuid(q) ? [{ variantId: q }, { sourceId: q }] : []),
             ] } : {};
+            const catalog = scope.permissions.includes('catalog.read');
+            const directory = scope.permissions.includes('conversations.read');
             const result = page.result(await tx.stockMovement.findMany({
                 where: {
                     shopId, warehouseId: query.warehouseId, variantId: query.variantId,
@@ -112,9 +114,31 @@ class InventoryService {
                     sourceType: true, sourceId: true, createdAt: true,
                 },
             }));
-            return { ...result, data: result.data.map(({ sourceType, sourceId, ...row }) => ({
-                ...row, sourceRef: { type: sourceType, id: sourceId },
-            })) };
+            const warehouses = await tx.warehouse.findMany({
+                where: { shopId, id: { in: result.data.map(row => row.warehouseId) } }, select: { id: true, code: true, name: true },
+            });
+            const variants = catalog ? await tx.variant.findMany({
+                where: { shopId, id: { in: result.data.map(row => row.variantId) }, archivedAt: null },
+                select: { id: true, name: true, sku: true, product: { select: { name: true } } },
+            }) : [];
+            const actors = directory ? await tx.membership.findMany({
+                where: { shopId, userId: { in: result.data.map(row => row.actorId) }, status: 'active' },
+                select: { userId: true, roles: true, user: { select: { displayName: true } } },
+            }) : [];
+            const warehouseLabels = new Map(warehouses.map(row => [row.id, row.code + ' · ' + row.name]));
+            const byVariant = new Map(variants.map(variant => [variant.id, variant]));
+            const actorNames = new Map(actors.filter(actor => permissionsFor(actor.roles).includes('conversations.reply'))
+                .map(actor => [actor.userId, actor.user.displayName]));
+            return { ...result, data: result.data.map(({ sourceType, sourceId, ...row }) => {
+                const variant = byVariant.get(row.variantId);
+                const actorName = actorNames.get(row.actorId) ?? null;
+                return {
+                    ...row, sourceRef: { type: sourceType, id: sourceId },
+                    variantName: variant ? variant.product.name + ' · ' + variant.name : null,
+                    variantSku: variant?.sku ?? null, warehouseLabel: warehouseLabels.get(row.warehouseId) ?? null,
+                    actorName, redactedFields: [...(variant ? [] : ['variantName', 'variantSku']), ...(actorName === null ? ['actorName'] : [])],
+                };
+            }) };
         });
     }
 
@@ -208,8 +232,7 @@ class InventoryController {
     async snapshots(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.snapshots(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.snapshots(request.headers, shopId, query));
     }
 
     @Get('inventory/movements')
@@ -217,8 +240,7 @@ class InventoryController {
     async movements(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.movements(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.movements(request.headers, shopId, query));
     }
 
     @Get('warehouses')
@@ -226,8 +248,7 @@ class InventoryController {
     async warehouses(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const { data, page } = await this.inventory.warehouses(request.headers, shopId, query);
-        return { ...envelope(response, data), page };
+        return pagedEnvelope(response, await this.inventory.warehouses(request.headers, shopId, query));
     }
 
     @Get('warehouses/:warehouseId')

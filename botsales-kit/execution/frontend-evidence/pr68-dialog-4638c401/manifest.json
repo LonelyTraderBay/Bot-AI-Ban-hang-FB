@@ -1,0 +1,195 @@
+{
+  "type": "ConfirmDialog test delta revalidation; not release or acceptance",
+  "sourceRevision": "4638c401b56337153f864e30bd54aa73b1cefa6e",
+  "tree": "5bfc1f76022656219056d6a73badcaad79747074",
+  "baseline": {
+    "path": "D:\\BotSalesAI\\artifacts\\merge-pr68-df5ff74b\\validation\\dialog-receipts\\baseline-72b.json",
+    "sha256": "ad69aa98491812fc0e2f56565c0dbabe4287956177539d7b060e1840f1d63c33"
+  },
+  "sourceChanges": [
+    [
+      "M",
+      "BotSalesAI_Frontend/apps/web/tests/shared-ui-render-contract.test.tsx"
+    ],
+    [
+      "M",
+      "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json"
+    ],
+    [
+      "A",
+      "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr68-confirmdialog-keyboard-20261227.log"
+    ]
+  ],
+  "previousEvidence": {
+    "FE001.S04": {
+      "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE001.S04.json",
+      "sha256": "38373667cdc198a8d201dfc3a61e0d73ee581cd95fadd56bade8bf71d48d0253"
+    },
+    "FE006.S02": {
+      "path": "execution/frontend-evidence/opt2-cb8b86e7/FE006.S02.json",
+      "sha256": "538212034897364ef1eb35a64f646d8d8f9800ebc8ff3d3d8ef095b5749e503d"
+    },
+    "FE006.S03": {
+      "path": "execution/frontend-evidence/opt2-cb8b86e7/FE006.S03.json",
+      "sha256": "aacce86b8d50ceee5774416c23232572de48e7f1d1986b07ec311166503ea448"
+    },
+    "FE006.S05": {
+      "path": "execution/frontend-evidence/opt2-cb8b86e7/FE006.S05.json",
+      "sha256": "906628cab8615ed59ca184c56217e26553b54ed9f1c3528f5a677e2568bc4b67"
+    }
+  },
+  "startup": {
+    "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\startup.json",
+    "sha256": "f7e6ae17853b366e16c66aa7619beeedcf59160bce38b3a44d87cff4023a095d",
+    "head": "4638c401b56337153f864e30bd54aa73b1cefa6e",
+    "tree": "5bfc1f76022656219056d6a73badcaad79747074",
+    "observedUTC": "2026-12-27T12:38:24.2756690Z",
+    "cwd": "D:/BotSalesAI/artifacts/b68-dialog-verify/src",
+    "command": "git status --porcelain=v1 --untracked-files=all",
+    "status": [],
+    "exitCode": 0
+  },
+  "verify": {
+    "receipt": {
+      "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\verify.receipt.json",
+      "sha256": "a67bf94260c39e7d7ef887c6eb1e4065849441e1f9935d140ebbc53aed363228"
+    },
+    "command": [
+      "npm.cmd",
+      "--script-shell=cmd.exe",
+      "run",
+      "verify"
+    ],
+    "cwd": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\src\\BotSalesAI_Frontend",
+    "startedUTC": "2026-12-27T12:39:05.692102+00:00",
+    "endedUTC": "2026-12-27T12:41:09.768417+00:00",
+    "exitCode": 0,
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.2767396
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 8.598454799999999
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 14.1402728
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 2.2212999
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 3.0651083
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 5.259556199999999
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 86.76579579999999
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 70.9547561
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 10.773464599999992
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 10.650075199999993
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 123.1326548
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.45895249999999943
+      }
+    ],
+    "vitestPassed": 317,
+    "stdout": {
+      "path": "execution/frontend-evidence/pr68-dialog-4638c401/verify.stdout.log",
+      "sha256": "e50d811fd9b60363fac155eb289ee03d462eab38f029c703b6c741c6ad4e6bac"
+    },
+    "stderr": {
+      "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\verify.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "targeted": {
+    "receipt": {
+      "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\targeted.receipt.json",
+      "sha256": "00478f17aed00a26f831f64cf7a6bf6413def7dcae037880b28e178db9be07b9"
+    },
+    "command": [
+      "npm.cmd",
+      "--script-shell=cmd.exe",
+      "run",
+      "test",
+      "--",
+      "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "--reporter=verbose"
+    ],
+    "cwd": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\src\\BotSalesAI_Frontend",
+    "startedUTC": "2026-12-27T12:38:56.401678+00:00",
+    "endedUTC": "2026-12-27T12:39:05.532136+00:00",
+    "exitCode": 0,
+    "caseTitle": "ConfirmDialog validates the reason and keeps a rejected action visible",
+    "testsPassed": 60,
+    "stderrWarningCounts": {
+      "actNotWrapped": 4,
+      "actNotAwaited": 1
+    },
+    "stdout": {
+      "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\targeted.stdout.log",
+      "sha256": "2fe8af5f2e41bfde966fc30161db91a9907ee0621eb8d37b5e1eafeef1ce0c6e"
+    },
+    "stderr": {
+      "path": "D:\\BotSalesAI\\artifacts\\b68-dialog-verify\\targeted.stderr.log",
+      "sha256": "a18c8dd51fa5d1ee6e7a5056b801b07d55fdc4b6647c3d947b8588ac0bbf277d"
+    }
+  },
+  "review": {
+    "manifest": {
+      "path": "D:\\BotSalesAI\\artifacts\\merge-pr68-df5ff74b\\validation\\dialog-review\\summary.json",
+      "sha256": "3bc76b92ac442c8dfb89a382a2ca498c921dff114fb1fddd9f68db90ff7cc501"
+    },
+    "reviewer": "Codex, independent technical artifact reviewer",
+    "command": "python -B - --revision 4638c401b56337153f864e30bd54aa73b1cefa6e --checkpoint FE001.S04",
+    "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr68-df5ff74b\\src",
+    "executedAt": "2026-12-27T12:41:27.793827+00:00",
+    "exitCode": 0,
+    "log": {
+      "path": "execution/frontend-evidence/pr68-dialog-4638c401/review-FE001-S04.txt",
+      "sha256": "953577c83196850e9251821693b46a3014041c9ece3366e894dbe7957a30008f"
+    }
+  },
+  "s17": {
+    "checks": 300,
+    "coverage": 182,
+    "fingerprints": 463,
+    "status": "IN_PROGRESS",
+    "sha256": "0a5465ef3f6cdb3fc34da52e43ca5ec0463f2f7ef6406b59b8b1398b7882ba01"
+  },
+  "limits": "Tái xác minh delta test local; verify có bước test:source gọi Playwright --list để liệt kê Chromium/Firefox, không chạy E2E trên trình duyệt. Các tiêu chí/browser ngoài delta kế thừa previousEvidence; không nhận API thật, CI hosted, UAT hay nghiệm thu. FE-G05 human/speech và FE-G09 chưa hoàn tất."
+}

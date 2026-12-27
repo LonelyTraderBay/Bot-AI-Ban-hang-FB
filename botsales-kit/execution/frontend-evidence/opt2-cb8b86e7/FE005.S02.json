@@ -1,0 +1,71 @@
+{
+  "taskId": "FE005",
+  "stepId": "S02",
+  "kind": "test_run",
+  "expected": "npm generate:check đồng nhất; contract YAML/index/generated DTO không thành nguồn song song. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE005/S02-pr54-revalidation-20261203.json",
+    "sha256": "ac56f75a346b7e82c21f71bcaaf5190e14df5ca00490df17d89e7c3f50f54980"
+  },
+  "changedSources": [
+    "tests/contracts/generator.test.mjs",
+    "packages/contracts/src/operations.json"
+  ],
+  "addedSources": [
+    "apps/web/src/shared/api/client.type-contracts.ts",
+    "botsales-kit/contracts/migration-map.json",
+    "packages/contracts/src/schemas.json"
+  ],
+  "specsVerified": [],
+  "sourceFiles": [
+    {
+      "path": "scripts/generate.mjs",
+      "sha256": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c"
+    },
+    {
+      "path": "tests/contracts/generator.test.mjs",
+      "sha256": "e1c9d51da1c4484e41447e48e5cba8e9bb425a12e7bf0c2726714060c02fbfb1"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.type-contracts.ts",
+      "sha256": "f0c4025fea1ebc9f1b3a47ddcc694e0bf948dc7c453cb8df492d104accb51d61"
+    },
+    {
+      "path": "botsales-kit/contracts/migration-map.json",
+      "sha256": "585c72342c44342495ee04f6f879da1c0de2c815751b5cd09a5db2c3e67114f0"
+    },
+    {
+      "path": "packages/contracts/src/schemas.json",
+      "sha256": "c2980eaf2225a50359a9b209fa689a70097066786c9e4cae9307b4f03bb4448f"
+    }
+  ],
+  "sourceSnapshotSha256": "e115fb1913cb6c34f05f20aed8eefe27c69d8567336fa61c61aed4557b5441b2",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {},
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Contracts và HTTP transport có kiểu. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 12,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

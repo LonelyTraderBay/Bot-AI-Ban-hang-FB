@@ -49,7 +49,8 @@ test('stock history displays names from accessible lookups and keeps staff fallb
  await expect(row).toBeVisible();
  await expect(async () => {
   if (!(await details.evaluate(node=>node.hasAttribute('open')))) await row.getByText('Xem thêm thông tin',{exact:true}).click();
-  await expect(details.getByText('Jokertrader · tài khoản mẫu')).toBeVisible({timeout:1000});
+  await expect(details.getByText('Mã nhân sự: user-demo',{exact:true})).toBeVisible({timeout:1000});
+  await expect(details).not.toContainText('Jokertrader',{timeout:1000});
  }).toPass({timeout:7000});
 });
 test('team preserves explicit IDs when directory does not supply names',async({page})=>{

@@ -1,7 +1,7 @@
 import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { ContractOperation } from '../../../http/operations.js';
-import { envelope, noStore } from '../../../http/response.js';
+import { envelope, noStore, pagedEnvelope } from '../../../http/response.js';
 import { idPipe } from '../../../http/query.js';
 import { ActivityService } from './activity-service.js';
 
@@ -14,8 +14,7 @@ export class ActivityController {
     async listCommands(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.activity.listCommands(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.activity.listCommands(request.headers, shopId, query));
     }
 
     @Get('commands/:commandId')
@@ -31,8 +30,7 @@ export class ActivityController {
     async listJobs(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.activity.listJobs(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.activity.listJobs(request.headers, shopId, query));
     }
 
     @Get('jobs/:jobId')
@@ -48,7 +46,6 @@ export class ActivityController {
     async listAudit(@Param('shopId', idPipe) shopId: string, @Query() query: Record<string, unknown>,
         @Req() request: IncomingMessage, @Res({ passthrough: true }) response: ServerResponse) {
         noStore(response);
-        const result = await this.activity.listAudit(request.headers, shopId, query);
-        return { ...envelope(response, result.data), page: result.page };
+        return pagedEnvelope(response, await this.activity.listAudit(request.headers, shopId, query));
     }
 }

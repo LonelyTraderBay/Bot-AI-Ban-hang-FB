@@ -1,0 +1,93 @@
+{
+  "taskId": "FE022",
+  "stepId": "S04",
+  "kind": "test_run",
+  "expected": "Các bước/expected state hợp lệ được chứng minh bằng browser và requests thật tới MSW. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE022.S04.json",
+    "sha256": "4d0a108ef3321c7d9c3f5c8c8ee1cd83b28aebe28565fda60f032f1315ce1f41"
+  },
+  "changedSources": [
+    "tests/vertical-slices/fe022-flows.spec.ts",
+    "tests/fe015.spec.ts"
+  ],
+  "addedSources": [],
+  "specsVerified": [
+    "tests/fe015.spec.ts",
+    "tests/fe018.spec.ts",
+    "tests/states/route-role-command-unknown-master-actions.spec.ts",
+    "tests/vertical-slices/fe022-flows.spec.ts"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "941a8fb6de373f772504577023e974173bf098789384082700ecfab150be4564"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "21e216bdffdce5debebd66ea431c8a489148f48bd5e3f5ba8073f01341a8f522"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "df4f8a349bc8b50aead97b9a1b1a4abea98c00160dc10973dff18b26082f690d"
+    },
+    {
+      "path": "tests/states/route-role-command-unknown-master-actions.spec.ts",
+      "sha256": "2917e736833b3e0493b68978a8f4de4c6cb899c7f352e6adcafae34b9ab6b436"
+    }
+  ],
+  "sourceSnapshotSha256": "236099223db67cfdec6d1ddcec4085962d7caa0e731b778ce89346d9c2c66d47",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "specRuns": {
+    "tests/fe015.spec.ts": "focus",
+    "tests/fe018.spec.ts": "focus",
+    "tests/states/route-role-command-unknown-master-actions.spec.ts": "focus",
+    "tests/vertical-slices/fe022-flows.spec.ts": "fe023-focus"
+  },
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "observed": "Luồng xuyên module qua app composition. Đối chiếu 67 mã route và 224 mã thao tác với nguồn chuẩn. 4 tệp Playwright liên quan đạt 78 ca Chromium và 78 ca Firefox, không thử lại. Verify đạt 12/12 bước, gồm 317 ca Vitest.",
+  "reviewer": "Codex",
+  "executedAt": "2026-12-20T17:48:56.289+00:00",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "checksTotal": 168,
+  "failed": 0,
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Kiểm cục bộ. Lệnh, mốc mã, dữ liệu, giới hạn và SHA-256 nhật ký trong verification.json."
+  },
+  "logFile": "execution/frontend-evidence/opt2-cb8b86e7/verification.json",
+  "logSha256": "df9760fc8f2f0615f189428753ce995ac6bd220fc16b82b70e72aac9c7aba706"
+}

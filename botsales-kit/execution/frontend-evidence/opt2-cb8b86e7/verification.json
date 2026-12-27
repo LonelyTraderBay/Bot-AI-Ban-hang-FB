@@ -1,0 +1,1008 @@
+{
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "scopeLimits": "Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "baseCommit": "cb8b86e7321f19dd9a094de2135e9e9a5ad8956f",
+  "sourceRevision": "1ced40b0922031bb92992a73894df617d6742cff",
+  "method": "Đối chiếu phần thay đổi với từng hồ sơ trước. checksTotal đếm lệnh chính hoặc các bước verify và số ca trình duyệt trong specsVerified. Không cộng dồn giữa hồ sơ. Mã băm nhật ký tính trên byte gốc, mã băm ID tính từ các dòng project:id sắp tăng, ghép bằng LF.",
+  "changedInputs": {
+    "BotSalesAI_Frontend/apps/web/src/app/i18n.ts": "dd3d7ccef2f2a6378c24d3cc4ef44eca96601f600c8525f21da235f3da611cc9",
+    "BotSalesAI_Frontend/apps/web/src/app/locales/vi/customers.ts": "d495d9421a230ef22989147c6d4d87bf8e47e2c06d71bb1f1406e0d1f976bd8a",
+    "BotSalesAI_Frontend/apps/web/src/mocks/handlers.ts": "09df0d64c6bb89f725773f0dad9a736c1d2c063118d01d44cf813d2b11d2dc9a",
+    "BotSalesAI_Frontend/apps/web/src/mocks/service.ts": "53549dc76667cfc5d5d3b11e0b7db9dd0d446220473953c88fb9ffc276bbbca1",
+    "BotSalesAI_Frontend/apps/web/src/modules/catalog/imports.tsx": "5823cf6a5346cb709fd54591b1b90e4c52fef97542f0c98b6378ce850ed6eebb",
+    "BotSalesAI_Frontend/apps/web/src/modules/catalog/index.tsx": "67fa6300aa0233c47f877e57bd8ec675271bc5f6965578f85eb927b6f146019a",
+    "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx": "59d59cb1ce873be15879e5e44ae19f45e36fdff269ce50a84d92a448d9cc22c2",
+    "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx": "9028f09993fc2ee48405f62d0964004f0907101821652047aada0fed8adc36a3",
+    "BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx": "51c04b3553d896c2d11b78c62032d7265bab7cb23f14dc3fde0feb1afa2ff3f7",
+    "BotSalesAI_Frontend/apps/web/src/modules/inventory/warehouse-forms.tsx": "71407b3d387ca7080eb76529d48b9b89e308b5c66686e047ccbae471a760f9e7",
+    "BotSalesAI_Frontend/apps/web/src/modules/inventory/warehouses.tsx": "e1d134abfc37572ba11d291b08ff70c295788b4e397b2a7425fb1a54c1fcfac9",
+    "BotSalesAI_Frontend/apps/web/src/modules/knowledge/index.tsx": "aef0087b2645836a719d905b8f195ee4dd8873485ef21bce1eb57361eb28b196",
+    "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx": "26a3b20f6928571f5bbf9a29b884aca22532f02e7789a1a414efc9e53418014c",
+    "BotSalesAI_Frontend/apps/web/src/modules/orders/conversation-draft-panel.tsx": "2f3931c3eb5d198b359d361042454396bf32f608fe3eb1e32236a90d657402bf",
+    "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx": "3d05ddb16aa90b735fb62d581090f767477825363f8d2ac1a91bc1e19b5b60e8",
+    "BotSalesAI_Frontend/apps/web/src/modules/workspace/index.tsx": "819f1e570d05a2dd4bdc4281c78a21b794248caff3acd4f4b552c848919edc49",
+    "BotSalesAI_Frontend/apps/web/src/shared/api/client.type-contracts.ts": "f0c4025fea1ebc9f1b3a47ddcc694e0bf948dc7c453cb8df492d104accb51d61",
+    "BotSalesAI_Frontend/apps/web/src/shared/api/hooks.ts": "94685f3bc9c2878adbbd3980dcd3153713d91d3761ed604de1fa293cb692c3fc",
+    "BotSalesAI_Frontend/apps/web/src/shared/model/filters.ts": "ee0a438f59b210f4dd8d2e50846fe39c4f5cf692f372a50d22a1bf301a03eed4",
+    "BotSalesAI_Frontend/apps/web/tests/order-customer-name.test.tsx": "2715d5de32a64c59f71a410f8d709445038fc44a7391643a00dc4398478abba6",
+    "BotSalesAI_Frontend/apps/web/tests/stock-movement-labels.test.tsx": "d2885537c9aca5e32f08b54776d86d46949fe3b8b14f0e3c631d720a11818b91",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "b2ad041b058802d45e092a9373573e18a8c88b902c5246decc7e6e13473fa023",
+    "BotSalesAI_Frontend/evidence/performance-20261220/REPORT.md": "5b1d7e4d0cbd11f8e1f10241072f4c14be1c64407a0244a9bcbe0f913d268a98",
+    "BotSalesAI_Frontend/evidence/performance-20261220/results.json": "823c16a4194595cad54648701b8fc38d0a6e60a5b179f1ef58ac8d637081e6c8",
+    "BotSalesAI_Frontend/packages/contracts/src/generated.ts": "2e5126cc2ccb46b7c9e9cfd2afdfb6a9b32c2b9816f370d2982f89db73b33de3",
+    "BotSalesAI_Frontend/packages/contracts/src/operations.json": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f",
+    "BotSalesAI_Frontend/packages/contracts/src/schemas.json": "c2980eaf2225a50359a9b209fa689a70097066786c9e4cae9307b4f03bb4448f",
+    "BotSalesAI_Frontend/tests/ci-partitions.test.mjs": "3bacf7e54acd2f072b12f5e729cc5fd78d5f9eda438dd2b0ca2d92cbdc063ebb",
+    "BotSalesAI_Frontend/tests/contracts/generator.test.mjs": "e1c9d51da1c4484e41447e48e5cba8e9bb425a12e7bf0c2726714060c02fbfb1",
+    "BotSalesAI_Frontend/tests/design/viewport.ts": "0b7808cc8af6eb7e27c2109585bec7f0500dfbbd32576d7211b17c836d0f6346",
+    "BotSalesAI_Frontend/tests/fe011.spec.ts": "ef36667efc67004c24b804b8e035208a4491ccfe8fc4d440058187626492f912",
+    "BotSalesAI_Frontend/tests/fe012.spec.ts": "66b7a3b538c4d6d76f21bac9887f85e24b9cad15709edb27fa7ae097f6254272",
+    "BotSalesAI_Frontend/tests/fe013.spec.ts": "1f1cf89a908c56d68cf2a5d88d391713f5f3e4e6d47d6757c4320e0078748041",
+    "BotSalesAI_Frontend/tests/fe014.spec.ts": "7cce6377b7b5f79759df5d12481a31beb24e581fb51a3bb1a54b4eab9407a6a2",
+    "BotSalesAI_Frontend/tests/fe015.spec.ts": "df4f8a349bc8b50aead97b9a1b1a4abea98c00160dc10973dff18b26082f690d",
+    "BotSalesAI_Frontend/tests/fe016.spec.ts": "881b8d21c4f1e8e7739465434df97680791b8eadf9084ad1c8a37957ba2f3cdd",
+    "BotSalesAI_Frontend/tests/fe017-validation.spec.ts": "28e5d48641f6d3b11db16f137eacb3555a5b4a2b0b625dac5c243023c35da964",
+    "BotSalesAI_Frontend/tests/fe017.spec.ts": "b611f3722b0ea3ec073b0cbde88753d804604cd298ac55cc0e7f7d6e2bd5b852",
+    "BotSalesAI_Frontend/tests/fe019.spec.ts": "97621bf88fce7ed1a9b2967a04bb1d9ec39d736b704813dfa91b0b492080f7bc",
+    "BotSalesAI_Frontend/tests/fe020.spec.ts": "acf40a9d97dbe98cab0f993c452ef6346c0d3544d9366f50dd842f23010f5d23",
+    "BotSalesAI_Frontend/tests/fe021.spec.ts": "33c8c8ca29605f184b75f9c5364878aa1857474b78b2c2777863ddf21d11a2df",
+    "BotSalesAI_Frontend/tests/route-role-matrix.spec.ts": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7",
+    "BotSalesAI_Frontend/tests/session/demo-controls.ts": "3f1a5f64abfdc5784aac2ad1b453362e313a4c271d775aca1db08b02fcac9c30",
+    "BotSalesAI_Frontend/tests/states/fe023.spec.ts": "38b4764bd58c9ef2a621cf4db18cef2ae7b84f0227934c6fa4ca46f46a6c9e61",
+    "BotSalesAI_Frontend/tests/states/route-role-ready-composition.spec.ts": "ca8069a686edf5a733d649f2fd9fdf0c2788ac865482d90d835b612f10da9b76",
+    "BotSalesAI_Frontend/tests/states/route-role-state-composition.spec.ts": "bd2abb6c2583651fac801cf968b0d8099dfd73f926c27e2fd96bfe8b561a2b71",
+    "BotSalesAI_Frontend/tests/ui-consent-management.spec.ts": "9ac81627564da12fd68942eba791112f52a8e05e29e87fcdaf51b6cfe583baa4",
+    "BotSalesAI_Frontend/tests/ui-customers-layout.spec.ts": "03f9f9534b92aabcad87508f530b4e6881ca17548063ee8c474f2f94bc287e45",
+    "BotSalesAI_Frontend/tests/ui-dashboard-layout.spec.ts": "733c1b55aaa7c47700d22229801da7ec2a13ea8095674c21bb26f3930ac73fe2",
+    "BotSalesAI_Frontend/tests/ui-finance-layout.spec.ts": "d23c4a570dbb1a2342aec5dd687adbc0f6313657c3da3ee4207464910f1fd036",
+    "BotSalesAI_Frontend/tests/ui-fulfillment-layout.spec.ts": "765eb08e3bad54bcb2ad0674776a272d3c58bf4e6cc932db86b77cd7322ad220",
+    "BotSalesAI_Frontend/tests/ui-marketing-chart-ticks.spec.ts": "a3316d1c66cdc770547086d172349c4e018fc42a9954337acaee659ed9779513",
+    "BotSalesAI_Frontend/tests/ui-orders-layout.spec.ts": "1e9004004046e1e164fe9d3152bf414ba36bea43f4663625a082b28430fcd8be",
+    "BotSalesAI_Frontend/tests/ui-shell-layout.spec.ts": "fe21818bd127d38308e18238262dc65a385d4995dff216d65c58b7b42dd9a3b6",
+    "BotSalesAI_Frontend/tests/ui006-lookups.spec.ts": "0a644afc9a44aa5f8d6ed51fbca20170399fdc05893de947c3174a165d446729",
+    "BotSalesAI_Frontend/tests/ui007-query-states.spec.ts": "8e9f8f695c84c6bb1b4f2b663de66a112d1c6fef20eb22dadfbfebdd34a23d28",
+    "BotSalesAI_Frontend/tests/ui008-integration-empty.spec.ts": "e5c3cf3214a229e46a05b0a585d44181a6870a760c7375bccfa52140669d3eab",
+    "BotSalesAI_Frontend/tests/ui009-scope-regression.spec.ts": "fc26a672260cb720a3b6f9038c297963288476f98b88023b12827e75c492ba2b",
+    "BotSalesAI_Frontend/tests/ui010-dialog-draft.spec.ts": "984757e40d15d141c18c8fd65cb1d0b7b97d36af1c13adfed446940172d4ae69",
+    "BotSalesAI_Frontend/tests/ui011-date-time.spec.ts": "e8004320c4b2468cf660186fb11bc7a6e5f09f239bbc0bef1be15b88a73a1dd8",
+    "BotSalesAI_Frontend/tests/ui012-keyboard.spec.ts": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe",
+    "BotSalesAI_Frontend/tests/ui013-url-state.spec.ts": "9dd54395e880c22f54cfd5c5f269d6dd37797426a77635bca7b6dce2f0e60ee2",
+    "BotSalesAI_Frontend/tests/ui028-w24-inbox-layout.spec.ts": "2fbc918496c6e4669478642ada3a4ba2a4f121b807c1fba58e88c6136af0f306",
+    "BotSalesAI_Frontend/tests/ui028-w25-reports-layout.spec.ts": "137bf75e58367e325f31866fdf578d4313f0e58ca859d001cfce84de31bb20b5",
+    "BotSalesAI_Frontend/tests/vertical-slices/fe022-flows.spec.ts": "941a8fb6de373f772504577023e974173bf098789384082700ecfab150be4564",
+    "botsales-kit/contracts/migration-map.json": "585c72342c44342495ee04f6f879da1c0de2c815751b5cd09a5db2c3e67114f0",
+    "botsales-kit/contracts/openapi.json": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27",
+    "botsales-kit/contracts/openapi.yaml": "2b0be6e595c3cb416f442b8f9d85cd6f62e38ec21eb6b980eca70a29f4ae00a4",
+    "botsales-kit/scripts/progress.mjs": "d4a628924ca73d2c699c90438bcb5c30d93b6ed43c39f23cab6b56ffae4b18fa",
+    "botsales-kit/scripts/test_progress.py": "d6a1e3454c691711073fc4f539a743abd1aa025ec590f0aec77a358d2026adc3"
+  },
+  "priorLedgerRevision": 6407,
+  "review": {
+    "beforeRegistration": {
+      "validate": {
+        "command": "node scripts/progress.mjs validate",
+        "cwd": "botsales-kit",
+        "exitCode": 0,
+        "sha256": "d28b21018570b08a1bf0cc1d7aa60110128354ffc02ef3e3cef089af709f28bc"
+      },
+      "status": {
+        "command": "node scripts/progress.mjs status",
+        "cwd": "botsales-kit",
+        "exitCode": 0,
+        "sha256": "3b5b5d05e85dc8df703d55847873c27a0e8e6c19ad26e123aa9133af3a84080a"
+      },
+      "next": {
+        "command": "node scripts/progress.mjs next",
+        "cwd": "botsales-kit",
+        "exitCode": 0,
+        "sha256": "ae7508df7a7216952332546344e4250235a1b50149742369714a6a7149e05832"
+      }
+    },
+    "effectiveBefore": 3,
+    "next": "FE001.S04",
+    "fullProductLedger": {
+      "tasks": 84,
+      "unchangedSince": "cb8b86e7",
+      "sha256": "23f3034ff445b069843cd6e5eda52f4cf471e2efa10d899a9bcfd7387efa31ed"
+    },
+    "isolated": {
+      "scope": "Fixture CLI on empty isolated FE ledger with current plan, no product claim. Generator tests on current checkout.",
+      "fixture": {
+        "tasks": 28,
+        "checkpoints": 140,
+        "verified": 0,
+        "next": "FE001",
+        "negativeCases": 5,
+        "ledgerUnchanged": true
+      },
+      "generator": {
+        "passed": 7,
+        "failed": 0
+      },
+      "records": [
+        {
+          "command": "node scripts/progress.mjs validate",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:16.649+00:00",
+          "finished": "2026-12-20T17:12:16.877+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "d28b21018570b08a1bf0cc1d7aa60110128354ffc02ef3e3cef089af709f28bc"
+        },
+        {
+          "command": "node scripts/progress.mjs status",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:16.878+00:00",
+          "finished": "2026-12-20T17:12:17.045+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "3ef43dc5cb78fcb9466d0dbbe2a84203b6f1cb41addef2529effa2110116e8ef"
+        },
+        {
+          "command": "node scripts/progress.mjs next",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:17.046+00:00",
+          "finished": "2026-12-20T17:12:17.270+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "d44833806029a87bfe933e97f79ad348f6a285013203e8d7563fa35483fb3e73"
+        },
+        {
+          "command": "node scripts/progress.mjs start FE001 fixture --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:17.271+00:00",
+          "finished": "2026-12-20T17:12:17.479+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "7ea1795d4d122956a91d45aa64441fcb74397c653d3b31afd75c3c9d2affe3ad"
+        },
+        {
+          "command": "node scripts/progress.mjs checkpoint FE001 S01 wrong-scope.json --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:17.487+00:00",
+          "finished": "2026-12-20T17:12:17.679+00:00",
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "sha256": "de673dae5577eedb3235d6f462f2c42978f9aa41a93302fc2adb60ffd5adfff4",
+          "reason": "PROGRESS_ERROR: Frontend evidence must declare its mock API verification scope"
+        },
+        {
+          "command": "node scripts/progress.mjs checkpoint FE001 S01 missing-log.json --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:17.680+00:00",
+          "finished": "2026-12-20T17:12:17.877+00:00",
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "sha256": "6ca6d88a5ba5177a180b74b56d1be099b9e597b931be6d80bad50331e323a966",
+          "reason": "PROGRESS_ERROR: Missing evidence/source file: missing.log"
+        },
+        {
+          "command": "node scripts/progress.mjs checkpoint FE001 S01 missing-source-hashes.json --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:17.879+00:00",
+          "finished": "2026-12-20T17:12:18.076+00:00",
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "sha256": "a127fe59bc09e396a3586546433049b470c176de57a18725ddf2cd146f4953b5",
+          "reason": "PROGRESS_ERROR: Missing actual source hashes"
+        },
+        {
+          "command": "node scripts/progress.mjs checkpoint FE001 S01 wrong-log-sha.json --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:18.077+00:00",
+          "finished": "2026-12-20T17:12:18.269+00:00",
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "sha256": "e9c391a1fe326465537c0fa80223abbbc180b048906edb35249d801d35a7e073",
+          "reason": "PROGRESS_ERROR: Changed/missing log"
+        },
+        {
+          "command": "node scripts/progress.mjs checkpoint FE001 S01 wrong-snapshot.json --defer-reports",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:18.270+00:00",
+          "finished": "2026-12-20T17:12:18.498+00:00",
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "sha256": "a21aabe4d492c333698404717bdd5ce3786dd709bca681bd5561b31e4e228e2f",
+          "reason": "PROGRESS_ERROR: Snapshot digest mismatch"
+        },
+        {
+          "command": "node scripts/progress.mjs status",
+          "cwd": "botsales-kit",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:18.498+00:00",
+          "finished": "2026-12-20T17:12:18.764+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "3ef43dc5cb78fcb9466d0dbbe2a84203b6f1cb41addef2529effa2110116e8ef"
+        },
+        {
+          "command": "node --test tests/contracts/generator.test.mjs",
+          "cwd": "BotSalesAI_Frontend",
+          "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+          "started": "2026-12-20T17:12:18.765+00:00",
+          "finished": "2026-12-20T17:12:20.304+00:00",
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "sha256": "6f1059acd430016af16c08202aa1a0aed80a7f4012b7319397c927531b8bac7a"
+        }
+      ]
+    },
+    "trackerTests": {
+      "passed": 29,
+      "command": "python botsales-kit/scripts/test_progress.py",
+      "scope": "TRACKER_SELF_TEST_ONLY_ISOLATED_COPIES",
+      "sha256": "7c71b7213d4200a6c7ca73fc1df48a0387efb8abd0caad4b6daba960af29cf0e"
+    }
+  },
+  "registration": {
+    "tasks": 26,
+    "checkpoints": 103,
+    "priorSourceHashMismatches": 450,
+    "unchanged": 37
+  },
+  "commands": {
+    "fe-ci": {
+      "id": "fe-ci",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd ci --no-audit --script-shell=cmd.exe",
+      "head": "76d3d2c51226834ba0518de557172ba428d89ed1",
+      "started": "2026-12-20T16:43:05.1526665Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:43:27.9866561Z",
+      "exitCode": 0,
+      "sha256": "513e6ab3c795f0d0f6f84dcf71436e2e57bd64673e78516c61687f0898cf1360"
+    },
+    "fe-setup": {
+      "id": "fe-setup",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=powershell.exe run setup",
+      "head": "76d3d2c51226834ba0518de557172ba428d89ed1",
+      "started": "2026-12-20T16:43:28.0529968Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:43:29.1309820Z",
+      "exitCode": 0,
+      "sha256": "cfd51f2f5b888374df9ca5282833a37d825ba39428382c5d7e4b3c019a6b9efd"
+    },
+    "doctor": {
+      "id": "doctor",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run doctor",
+      "head": "76d3d2c51226834ba0518de557172ba428d89ed1",
+      "started": "2026-12-20T16:43:30.2822002Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:43:30.5988153Z",
+      "exitCode": 0,
+      "sha256": "898254ed11c4e5e4e72b4fcc9f35a2cbe3571d41db66c005c1dfbd66bb66e4e5"
+    },
+    "fe-audit-full": {
+      "id": "fe-audit-full",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe audit --json",
+      "head": "76d3d2c51226834ba0518de557172ba428d89ed1",
+      "started": "2026-12-20T16:43:29.1762208Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:43:30.2427035Z",
+      "exitCode": 0,
+      "sha256": "5040e40e1f49b19081dfa6e9c07e0ade5c471dabb26063cbf8d8c6951b0792aa"
+    },
+    "demo-build": {
+      "id": "demo-build",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "head": "37aceb36e6977140bf141c4e3e798308e13c400e",
+      "started": "2026-12-20T16:47:28.5881040Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:47:40.9052323Z",
+      "exitCode": 0,
+      "sha256": "d375390d4135d0dc25d57a2fb3a501c644406eccac6acd2c2b636104e089f278"
+    },
+    "interactive-build": {
+      "id": "interactive-build",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "head": "50507b53e85f4e340308c4763d023c35919befbb",
+      "started": "2026-12-20T17:07:34.8280533Z",
+      "runtime": null,
+      "control": "1",
+      "finished": "2026-12-20T17:07:46.2986677Z",
+      "exitCode": 0,
+      "sha256": "c6d4f6cb69d1398dc54e30f2400f7d5a65a035ff70343f112dda95e83fa1dc98"
+    },
+    "fe-production": {
+      "id": "fe-production",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run build",
+      "head": "50507b53e85f4e340308c4763d023c35919befbb",
+      "started": "2026-12-20T17:07:19.4521368Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T17:07:31.9057019Z",
+      "exitCode": 0,
+      "sha256": "d7886254b9a38b2ebc0446babd7a3e2ac91f358764d73ff6acba7997731a5028"
+    },
+    "fe-verify": {
+      "id": "fe-verify",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "head": "2f507664e3c4e79562df868c9dfa4818c915a258",
+      "started": "2026-12-20T17:12:22.0053487Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T17:16:08.9350833Z",
+      "exitCode": 1,
+      "sha256": "15172480ea95b2f9048fc3db9750b12eb796048b33976cb41a8a9d004a9cd256"
+    },
+    "fe-verify2": {
+      "id": "fe-verify2",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run verify",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:34:57.6381688Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T17:37:43.9220431Z",
+      "exitCode": 0,
+      "sha256": "fc88da90235006ce0af83f01d8c8e9407c80f7f8f5ade5b927b6f8e2fbf6564e"
+    },
+    "demo-build2": {
+      "id": "demo-build2",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:34:52.9363048Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T17:35:05.1713207Z",
+      "exitCode": 0,
+      "sha256": "74bd64ae652d4b48ab867dcbfad8346b6bfbb6adb474e0ad43523bd94a90ef40"
+    },
+    "interactive-build2": {
+      "id": "interactive-build2",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:37:09.7373785Z",
+      "runtime": null,
+      "control": "1",
+      "finished": "2026-12-20T17:37:21.4977183Z",
+      "exitCode": 0,
+      "sha256": "b9fb9c2af3f8bdd02c01da31cd6fdb65f7c56c0d1f5b708783133ad852ba3c16"
+    },
+    "built": {
+      "id": "built",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --workers=2 --forbid-only --retries=0 --reporter=line,json",
+      "head": "37aceb36e6977140bf141c4e3e798308e13c400e",
+      "started": "2026-12-20T16:47:40.9742867Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T16:49:46.4905629Z",
+      "exitCode": 0,
+      "sha256": "4199a44669a2f8a391d0034e4f3178b7cf65c3cbe541b104463985e90c1779ca"
+    },
+    "discovery": {
+      "id": "discovery",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test tests/accessibility/routes.spec.ts tests/artifacts/demo-preview.spec.ts tests/browser-runtime-identity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe009.spec.ts tests/fe010.spec.ts tests/fe011.spec.ts tests/fe012.spec.ts tests/fe013.spec.ts tests/fe014.spec.ts tests/fe015.spec.ts tests/fe016.spec.ts tests/fe017-validation.spec.ts tests/fe017.spec.ts tests/fe018.spec.ts tests/fe019.spec.ts tests/fe020.spec.ts tests/fe021.spec.ts tests/frontend-completeness.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/security.spec.ts tests/session/session-revocation.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-command-unknown-master-actions.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-component-layout.spec.ts tests/ui-consent-management.spec.ts tests/ui-customers-layout.spec.ts tests/ui-dashboard-layout.spec.ts tests/ui-finance-layout.spec.ts tests/ui-finance-management.spec.ts tests/ui-fulfillment-layout.spec.ts tests/ui-inbox-parity.spec.ts tests/ui-inventory-layout.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-master-resources.spec.ts tests/ui-notifications-layout.spec.ts tests/ui-order-parity.spec.ts tests/ui-order-permission-followup.spec.ts tests/ui-orders-layout.spec.ts tests/ui-popup-spacing.spec.ts tests/ui-procurement-layout.spec.ts tests/ui-query-state-layout.spec.ts tests/ui-shell-layout.spec.ts tests/ui-team-mobile-dialog.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui008-integration-empty.spec.ts tests/ui009-scope-regression.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui011-date-time.spec.ts tests/ui012-keyboard.spec.ts tests/ui013-url-state.spec.ts tests/ui028-w24-inbox-layout.spec.ts tests/ui028-w25-reports-layout.spec.ts tests/ui028-w28-routes.spec.ts tests/ui028-w29-reflow.spec.ts tests/ui028-w30-stress.spec.ts tests/ui61-consistency.spec.ts tests/vertical-slices/fe022-flows.spec.ts --list --reporter=json",
+      "head": "50507b53e85f4e340308c4763d023c35919befbb",
+      "started": "2026-12-20T17:07:46.3689696Z",
+      "runtime": "preview",
+      "control": "1",
+      "finished": "2026-12-20T17:07:47.9721099Z",
+      "exitCode": 0,
+      "sha256": "4956748f39b023f1e575b973b5233d4c04656ffc857e49771220ae0a6f0b425f"
+    },
+    "focus": {
+      "id": "focus",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test tests/accessibility/routes.spec.ts tests/artifacts/demo-preview.spec.ts tests/browser-runtime-identity.spec.ts tests/data-sync-cross-page.spec.ts tests/fe009.spec.ts tests/fe010.spec.ts tests/fe011.spec.ts tests/fe012.spec.ts tests/fe013.spec.ts tests/fe014.spec.ts tests/fe015.spec.ts tests/fe016.spec.ts tests/fe017-validation.spec.ts tests/fe017.spec.ts tests/fe018.spec.ts tests/fe019.spec.ts tests/fe020.spec.ts tests/fe021.spec.ts tests/frontend-completeness.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/security.spec.ts tests/session/session-revocation.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-command-unknown-master-actions.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-component-layout.spec.ts tests/ui-consent-management.spec.ts tests/ui-customers-layout.spec.ts tests/ui-dashboard-layout.spec.ts tests/ui-finance-layout.spec.ts tests/ui-finance-management.spec.ts tests/ui-fulfillment-layout.spec.ts tests/ui-inbox-parity.spec.ts tests/ui-inventory-layout.spec.ts tests/ui-marketing-chart-ticks.spec.ts tests/ui-master-resources.spec.ts tests/ui-notifications-layout.spec.ts tests/ui-order-parity.spec.ts tests/ui-order-permission-followup.spec.ts tests/ui-orders-layout.spec.ts tests/ui-popup-spacing.spec.ts tests/ui-procurement-layout.spec.ts tests/ui-query-state-layout.spec.ts tests/ui-shell-layout.spec.ts tests/ui-team-mobile-dialog.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui008-integration-empty.spec.ts tests/ui009-scope-regression.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui011-date-time.spec.ts tests/ui012-keyboard.spec.ts tests/ui013-url-state.spec.ts tests/ui028-w24-inbox-layout.spec.ts tests/ui028-w25-reports-layout.spec.ts tests/ui028-w28-routes.spec.ts tests/ui028-w29-reflow.spec.ts tests/ui028-w30-stress.spec.ts tests/ui61-consistency.spec.ts tests/vertical-slices/fe022-flows.spec.ts --workers=4 --forbid-only --retries=0 --reporter=line,json",
+      "head": "50507b53e85f4e340308c4763d023c35919befbb",
+      "started": "2026-12-20T17:07:48.0223669Z",
+      "runtime": "preview",
+      "control": "1",
+      "finished": "2026-12-20T17:33:59.8677741Z",
+      "exitCode": 0,
+      "sha256": "1d12b9cbd82385b2e58953d755d04c5c286644577411405e932c9533e901c1b8"
+    },
+    "built2": {
+      "id": "built2",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --workers=2 --forbid-only --retries=0 --reporter=line,json",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:35:05.2276788Z",
+      "runtime": null,
+      "control": null,
+      "finished": "2026-12-20T17:37:09.6814145Z",
+      "exitCode": 0,
+      "sha256": "184c61672ad87d86a01ff8295f609ecf412494b9ac1fcf2bf6d3213a7f8acfcf"
+    },
+    "fe023-discovery": {
+      "id": "fe023-discovery",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test tests/fe009.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-customers-layout.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui012-keyboard.spec.ts tests/vertical-slices/fe022-flows.spec.ts --list --reporter=json",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:37:34.0830578Z",
+      "runtime": "preview",
+      "control": "1",
+      "finished": "2026-12-20T17:37:34.8984042Z",
+      "exitCode": 0,
+      "sha256": "6dee4dfa515a2d61b5f2ab37f90540fdcc25be8e5b026011a779297721361376"
+    },
+    "fe023-focus": {
+      "id": "fe023-focus",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/@playwright/test/cli.js test tests/fe009.spec.ts tests/frontend.spec.ts tests/p1-commerce-inventory.spec.ts tests/pilot-shipping-exceptions.spec.ts tests/route-role-matrix.spec.ts tests/states/fe023.spec.ts tests/states/route-role-capability-composition.spec.ts tests/states/route-role-empty-list-composition.spec.ts tests/states/route-role-ready-composition.spec.ts tests/states/route-role-state-composition.spec.ts tests/ui-customers-layout.spec.ts tests/ui006-lookups.spec.ts tests/ui007-query-states.spec.ts tests/ui010-dialog-draft.spec.ts tests/ui012-keyboard.spec.ts tests/vertical-slices/fe022-flows.spec.ts --workers=4 --forbid-only --retries=0 --reporter=line,json",
+      "head": "1ced40b0922031bb92992a73894df617d6742cff",
+      "started": "2026-12-20T17:37:34.9594131Z",
+      "runtime": "preview",
+      "control": "1",
+      "finished": "2026-12-20T17:48:28.7766481Z",
+      "exitCode": 0,
+      "sha256": "4f6257ec16fbcc961f0112ca4a23a943491a53b2c49b8c6643dbd7c7b9b4a354"
+    }
+  },
+  "setup": {
+    "status": "PASS",
+    "outputs": 15,
+    "schemas": 398,
+    "operations": 270,
+    "routes": 67
+  },
+  "installed": 412,
+  "doctorPassed": 9,
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 195,
+      "dev": 270,
+      "optional": 54,
+      "peer": 7,
+      "peerOptional": 0,
+      "total": 464
+    }
+  },
+  "routeMatrix": {
+    "routes": 67,
+    "features": 64,
+    "operations": 270
+  },
+  "built": {
+    "reportSha256": "af0853e21c5f9c3d78f68fcb66972b1712711ed54638e4844ebcc55929df7be7",
+    "testIdsSha256": "d88ce01ad30ba764c5ee08327a95e8b8297130aa3bd39e797f0ed5009eb84636",
+    "stats": {
+      "startTime": "2026-12-20T16:47:41.345Z",
+      "duration": 125130.167,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "casesPerFile": {
+      "chromium": {
+        "tests/built-demo-regression.spec.ts": 3
+      },
+      "firefox": {
+        "tests/built-demo-regression.spec.ts": 3
+      }
+    },
+    "artifactSha256": "2a4fcdc8a20e67cc44e177daaadd2439c08c3d1dd4865c10e6bb134af0627fa8",
+    "browserVersions": {
+      "chromium": "159.0.8154.108",
+      "firefox": "155.0"
+    },
+    "routes": [
+      {
+        "browser": "chromium",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "chromium",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "discovery": {
+    "reportSha256": "93d4ccdecea84916a414e334c63d35eb5c25211f1fd2f07f5e2bccb3994b589a",
+    "testIdsSha256": "1eba70b08f7cfbc51102226be49dada5730cbdd26efab1e2ad8c3d0ed3485016",
+    "listed": 1044
+  },
+  "focus": {
+    "reportSha256": "3a6d57e73f8733b8c1ae7c430f37a570a91b992614954de9093e3ca2a787a343",
+    "testIdsSha256": "1eba70b08f7cfbc51102226be49dada5730cbdd26efab1e2ad8c3d0ed3485016",
+    "stats": {
+      "startTime": "2026-12-20T17:07:48.381Z",
+      "duration": 1571416.859,
+      "expected": 1044,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "casesPerFile": {
+      "chromium": {
+        "tests/accessibility/routes.spec.ts": 5,
+        "tests/artifacts/demo-preview.spec.ts": 3,
+        "tests/browser-runtime-identity.spec.ts": 1,
+        "tests/data-sync-cross-page.spec.ts": 10,
+        "tests/fe009.spec.ts": 11,
+        "tests/fe010.spec.ts": 12,
+        "tests/fe011.spec.ts": 9,
+        "tests/fe012.spec.ts": 12,
+        "tests/fe013.spec.ts": 4,
+        "tests/fe014.spec.ts": 8,
+        "tests/fe015.spec.ts": 15,
+        "tests/fe016.spec.ts": 28,
+        "tests/fe017-validation.spec.ts": 1,
+        "tests/fe017.spec.ts": 12,
+        "tests/fe018.spec.ts": 16,
+        "tests/fe019.spec.ts": 10,
+        "tests/fe020.spec.ts": 21,
+        "tests/fe021.spec.ts": 14,
+        "tests/frontend-completeness.spec.ts": 35,
+        "tests/frontend.spec.ts": 10,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/security.spec.ts": 4,
+        "tests/session/session-revocation.spec.ts": 1,
+        "tests/states/fe023.spec.ts": 5,
+        "tests/states/route-role-capability-composition.spec.ts": 2,
+        "tests/states/route-role-command-unknown-master-actions.spec.ts": 42,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/ui-component-layout.spec.ts": 11,
+        "tests/ui-consent-management.spec.ts": 3,
+        "tests/ui-customers-layout.spec.ts": 3,
+        "tests/ui-dashboard-layout.spec.ts": 7,
+        "tests/ui-finance-layout.spec.ts": 5,
+        "tests/ui-finance-management.spec.ts": 5,
+        "tests/ui-fulfillment-layout.spec.ts": 3,
+        "tests/ui-inbox-parity.spec.ts": 10,
+        "tests/ui-inventory-layout.spec.ts": 3,
+        "tests/ui-marketing-chart-ticks.spec.ts": 3,
+        "tests/ui-master-resources.spec.ts": 7,
+        "tests/ui-notifications-layout.spec.ts": 3,
+        "tests/ui-order-parity.spec.ts": 11,
+        "tests/ui-order-permission-followup.spec.ts": 1,
+        "tests/ui-orders-layout.spec.ts": 2,
+        "tests/ui-popup-spacing.spec.ts": 21,
+        "tests/ui-procurement-layout.spec.ts": 7,
+        "tests/ui-query-state-layout.spec.ts": 2,
+        "tests/ui-shell-layout.spec.ts": 3,
+        "tests/ui-team-mobile-dialog.spec.ts": 3,
+        "tests/ui006-lookups.spec.ts": 4,
+        "tests/ui007-query-states.spec.ts": 5,
+        "tests/ui008-integration-empty.spec.ts": 7,
+        "tests/ui009-scope-regression.spec.ts": 1,
+        "tests/ui010-dialog-draft.spec.ts": 6,
+        "tests/ui011-date-time.spec.ts": 3,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/ui013-url-state.spec.ts": 3,
+        "tests/ui028-w24-inbox-layout.spec.ts": 5,
+        "tests/ui028-w25-reports-layout.spec.ts": 2,
+        "tests/ui028-w28-routes.spec.ts": 2,
+        "tests/ui028-w29-reflow.spec.ts": 10,
+        "tests/ui028-w30-stress.spec.ts": 5,
+        "tests/ui61-consistency.spec.ts": 11,
+        "tests/vertical-slices/fe022-flows.spec.ts": 5
+      },
+      "firefox": {
+        "tests/accessibility/routes.spec.ts": 5,
+        "tests/artifacts/demo-preview.spec.ts": 3,
+        "tests/browser-runtime-identity.spec.ts": 1,
+        "tests/data-sync-cross-page.spec.ts": 10,
+        "tests/fe009.spec.ts": 11,
+        "tests/fe010.spec.ts": 12,
+        "tests/fe011.spec.ts": 9,
+        "tests/fe012.spec.ts": 12,
+        "tests/fe013.spec.ts": 4,
+        "tests/fe014.spec.ts": 8,
+        "tests/fe015.spec.ts": 15,
+        "tests/fe016.spec.ts": 28,
+        "tests/fe017-validation.spec.ts": 1,
+        "tests/fe017.spec.ts": 12,
+        "tests/fe018.spec.ts": 16,
+        "tests/fe019.spec.ts": 10,
+        "tests/fe020.spec.ts": 21,
+        "tests/fe021.spec.ts": 14,
+        "tests/frontend-completeness.spec.ts": 35,
+        "tests/frontend.spec.ts": 10,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/security.spec.ts": 4,
+        "tests/session/session-revocation.spec.ts": 1,
+        "tests/states/fe023.spec.ts": 5,
+        "tests/states/route-role-capability-composition.spec.ts": 2,
+        "tests/states/route-role-command-unknown-master-actions.spec.ts": 42,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/ui-component-layout.spec.ts": 11,
+        "tests/ui-consent-management.spec.ts": 3,
+        "tests/ui-customers-layout.spec.ts": 3,
+        "tests/ui-dashboard-layout.spec.ts": 7,
+        "tests/ui-finance-layout.spec.ts": 5,
+        "tests/ui-finance-management.spec.ts": 5,
+        "tests/ui-fulfillment-layout.spec.ts": 3,
+        "tests/ui-inbox-parity.spec.ts": 10,
+        "tests/ui-inventory-layout.spec.ts": 3,
+        "tests/ui-marketing-chart-ticks.spec.ts": 3,
+        "tests/ui-master-resources.spec.ts": 7,
+        "tests/ui-notifications-layout.spec.ts": 3,
+        "tests/ui-order-parity.spec.ts": 11,
+        "tests/ui-order-permission-followup.spec.ts": 1,
+        "tests/ui-orders-layout.spec.ts": 2,
+        "tests/ui-popup-spacing.spec.ts": 21,
+        "tests/ui-procurement-layout.spec.ts": 7,
+        "tests/ui-query-state-layout.spec.ts": 2,
+        "tests/ui-shell-layout.spec.ts": 3,
+        "tests/ui-team-mobile-dialog.spec.ts": 3,
+        "tests/ui006-lookups.spec.ts": 4,
+        "tests/ui007-query-states.spec.ts": 5,
+        "tests/ui008-integration-empty.spec.ts": 7,
+        "tests/ui009-scope-regression.spec.ts": 1,
+        "tests/ui010-dialog-draft.spec.ts": 6,
+        "tests/ui011-date-time.spec.ts": 3,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/ui013-url-state.spec.ts": 3,
+        "tests/ui028-w24-inbox-layout.spec.ts": 5,
+        "tests/ui028-w25-reports-layout.spec.ts": 2,
+        "tests/ui028-w28-routes.spec.ts": 2,
+        "tests/ui028-w29-reflow.spec.ts": 10,
+        "tests/ui028-w30-stress.spec.ts": 5,
+        "tests/ui61-consistency.spec.ts": 11,
+        "tests/vertical-slices/fe022-flows.spec.ts": 5
+      }
+    },
+    "initialRouteGzipBytes": {
+      "chromium": 510641,
+      "firefox": 510641
+    },
+    "initialRouteBudgetBytes": 512000,
+    "pagination": {
+      "total": 1004,
+      "pageSize": 20,
+      "hasMore": true
+    }
+  },
+  "correction": {
+    "previousVerify": "fe-verify",
+    "previousVitest": {
+      "passed": 316,
+      "failed": 1,
+      "total": 317,
+      "failure": "apps/web/tests/states/fe023-state.test.tsx:124:68",
+      "reason": "Danh sách bắt buộc còn hai khóa của trạng thái đơn hàng cũ trên R08."
+    },
+    "targetedCommand": {
+      "id": "fe023-state-opt2",
+      "cwd": "BotSalesAI_Frontend",
+      "command": "node node_modules/vitest/vitest.mjs run --config apps/web/vitest.config.ts apps/web/tests/states/fe023-state.test.tsx",
+      "started": "2026-12-20T17:34:41.719Z",
+      "finished": "2026-12-20T17:34:45.132Z",
+      "baseHead": "2f507664e3c4e79562df868c9dfa4818c915a258",
+      "sources": {
+        "BotSalesAI_Frontend/apps/web/src/app/i18n.ts": "dd3d7ccef2f2a6378c24d3cc4ef44eca96601f600c8525f21da235f3da611cc9",
+        "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json": "b2ad041b058802d45e092a9373573e18a8c88b902c5246decc7e6e13473fa023"
+      },
+      "exitCode": 0,
+      "sha256": "0d7566218197f82897e0b407ab3b9ed2278ed8332b6884bc647a8a1b6ab982e1"
+    },
+    "targetedVitestPassed": 15,
+    "affected": [
+      "FE023.S01",
+      "FE023.S02",
+      "FE023.S03",
+      "FE023.S04",
+      "FE023.S05",
+      "FE027.S01"
+    ],
+    "focusedSpecs": [
+      "tests/fe009.spec.ts",
+      "tests/frontend.spec.ts",
+      "tests/p1-commerce-inventory.spec.ts",
+      "tests/pilot-shipping-exceptions.spec.ts",
+      "tests/route-role-matrix.spec.ts",
+      "tests/states/fe023.spec.ts",
+      "tests/states/route-role-capability-composition.spec.ts",
+      "tests/states/route-role-empty-list-composition.spec.ts",
+      "tests/states/route-role-ready-composition.spec.ts",
+      "tests/states/route-role-state-composition.spec.ts",
+      "tests/ui-customers-layout.spec.ts",
+      "tests/ui006-lookups.spec.ts",
+      "tests/ui007-query-states.spec.ts",
+      "tests/ui010-dialog-draft.spec.ts",
+      "tests/ui012-keyboard.spec.ts",
+      "tests/vertical-slices/fe022-flows.spec.ts"
+    ],
+    "developmentSpecs": [
+      "tests/fe015.spec.ts",
+      "tests/fe016.spec.ts",
+      "tests/fe020.spec.ts",
+      "tests/frontend.spec.ts",
+      "tests/ui-component-layout.spec.ts",
+      "tests/ui-dashboard-layout.spec.ts",
+      "tests/ui-finance-management.spec.ts",
+      "tests/ui-inbox-parity.spec.ts",
+      "tests/ui-master-resources.spec.ts",
+      "tests/ui-order-parity.spec.ts",
+      "tests/ui-query-state-layout.spec.ts",
+      "tests/ui006-lookups.spec.ts",
+      "tests/ui007-query-states.spec.ts",
+      "tests/ui008-integration-empty.spec.ts",
+      "tests/ui009-scope-regression.spec.ts",
+      "tests/ui012-keyboard.spec.ts"
+    ],
+    "change": "Chỉ bỏ customers.detail.ordersLoading và customers.detail.ordersUnavailable khỏi requiredVietnameseKeys. Giữ nguyên kiểm thử FE023 và bản dịch giao diện.",
+    "scope": "focus kiểm 66 tệp tại 50507b53. fe023-focus chạy lại 16 tệp, gồm toàn bộ ca gắn sáu checkpoint đổi i18n.ts. Không cộng hai lượt. Chế độ mặc định preview. 16 tệp ép dev, bốn trong nhóm chạy lại. Riêng session-revocation dùng Vite live với phản hồi chặn tại Playwright và browser-runtime-identity kiểm trình duyệt. Đối chiếu bản dựng chỉ áp dụng cho tệp đã biên dịch. Kết quả dev ngoài nhóm chạy lại giữ mốc cũ.",
+    "manifests": {
+      "dist": {
+        "files": 40,
+        "beforeSha256": "97062510ec3e38c9a4410bc10ef96884bd6f170b4be60a2565d8b6e7ab86cb90",
+        "afterSha256": "97062510ec3e38c9a4410bc10ef96884bd6f170b4be60a2565d8b6e7ab86cb90",
+        "allFileHashesMatch": true
+      },
+      "dist-demo": {
+        "files": 52,
+        "beforeSha256": "a2b97e621560a39e5c204aadb48e1147595e0b00fa33cc53a2e14a33ae9e67c4",
+        "afterSha256": "a2b97e621560a39e5c204aadb48e1147595e0b00fa33cc53a2e14a33ae9e67c4",
+        "allFileHashesMatch": true
+      }
+    }
+  },
+  "verify": {
+    "steps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.4103342
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 10.4910737
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 11.6793313
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 2.3376941000000007
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 3.236861399999998
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 6.2399804
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 16.0150746
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 11.847836000000003
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 13.398017500000002
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 117.3573422
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 164.5979824
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.943262699999992
+      }
+    ],
+    "vitestPassed": 317,
+    "vitestFiles": 37,
+    "domain": {
+      "status": "PASS",
+      "simulatorChecks": 92,
+      "networkChecks": 31,
+      "networkHandlers": 270,
+      "passed": 123,
+      "operations": 106,
+      "node": "v24.22.3",
+      "typescript": "5.9.2"
+    },
+    "boundaries": {
+      "scope": "AST imports resolve aliases/relative paths, module boundaries and cycles; parser diagnostics are errors",
+      "files": 125,
+      "imports": 1083,
+      "negativeFixtures": "Boundary fixtures: PASS 10/10 scenarios (allowed shared/public imports, alias, relative, app deep import, type-only, dynamic, unresolved, cycle, parser error).",
+      "status": "PASS",
+      "issues": []
+    },
+    "s17": {
+      "status": "IN_PROGRESS",
+      "recordedAt": "2026-12-20T17:34:41.717Z",
+      "checks": 286,
+      "coverage": 182,
+      "fingerprints": 463
+    }
+  },
+  "built2": {
+    "reportSha256": "9dff4c63904bb1f7c268234a2bf67f1a6b9e24b8ac886e3ae0714b4c84eb56db",
+    "testIdsSha256": "d88ce01ad30ba764c5ee08327a95e8b8297130aa3bd39e797f0ed5009eb84636",
+    "stats": {
+      "startTime": "2026-12-20T17:35:05.531Z",
+      "duration": 124136.653,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "casesPerFile": {
+      "chromium": {
+        "tests/built-demo-regression.spec.ts": 3
+      },
+      "firefox": {
+        "tests/built-demo-regression.spec.ts": 3
+      }
+    },
+    "artifactSha256": "2a4fcdc8a20e67cc44e177daaadd2439c08c3d1dd4865c10e6bb134af0627fa8",
+    "browserVersions": {
+      "chromium": "159.0.8154.108",
+      "firefox": "155.0"
+    },
+    "routes": [
+      {
+        "browser": "chromium",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 390,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "chromium",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      },
+      {
+        "browser": "firefox",
+        "width": 1440,
+        "routes": 67,
+        "issues": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "fe023-discovery": {
+    "reportSha256": "04ba209cfecd32dd205ae8f12567f38b180f7d8b84a30a6e59ae9fca0e1ee1db",
+    "testIdsSha256": "57ef19d565a77ca9551bd4143e7f4a59faef89e53e581b3ad22dbfdb9b008ec0",
+    "listed": 200
+  },
+  "fe023-focus": {
+    "reportSha256": "8106dab58169e40c2076621b57333826bc3360fa713e1a0804650267c661c258",
+    "testIdsSha256": "57ef19d565a77ca9551bd4143e7f4a59faef89e53e581b3ad22dbfdb9b008ec0",
+    "stats": {
+      "startTime": "2026-12-20T17:37:35.319Z",
+      "duration": 653402.026,
+      "expected": 200,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "casesPerFile": {
+      "chromium": {
+        "tests/fe009.spec.ts": 11,
+        "tests/frontend.spec.ts": 10,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/states/fe023.spec.ts": 5,
+        "tests/states/route-role-capability-composition.spec.ts": 2,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/ui-customers-layout.spec.ts": 3,
+        "tests/ui006-lookups.spec.ts": 4,
+        "tests/ui007-query-states.spec.ts": 5,
+        "tests/ui010-dialog-draft.spec.ts": 6,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/vertical-slices/fe022-flows.spec.ts": 5
+      },
+      "firefox": {
+        "tests/fe009.spec.ts": 11,
+        "tests/frontend.spec.ts": 10,
+        "tests/p1-commerce-inventory.spec.ts": 6,
+        "tests/pilot-shipping-exceptions.spec.ts": 2,
+        "tests/route-role-matrix.spec.ts": 1,
+        "tests/states/fe023.spec.ts": 5,
+        "tests/states/route-role-capability-composition.spec.ts": 2,
+        "tests/states/route-role-empty-list-composition.spec.ts": 7,
+        "tests/states/route-role-ready-composition.spec.ts": 7,
+        "tests/states/route-role-state-composition.spec.ts": 14,
+        "tests/ui-customers-layout.spec.ts": 3,
+        "tests/ui006-lookups.spec.ts": 4,
+        "tests/ui007-query-states.spec.ts": 5,
+        "tests/ui010-dialog-draft.spec.ts": 6,
+        "tests/ui012-keyboard.spec.ts": 12,
+        "tests/vertical-slices/fe022-flows.spec.ts": 5
+      }
+    }
+  },
+  "gateReview": {
+    "FE-G01": "Đạt cài sạch, setup, doctor và build trên Windows.",
+    "FE-G02": "Đạt lint, typecheck, generate:check, kiểm ranh giới và 10 ca kiểm kiến trúc.",
+    "FE-G03": "Đạt kiểm trình sinh, mô phỏng nghiệp vụ, MSW và Vitest.",
+    "FE-G04": "Đã đối chiếu 67 route, 64 tính năng và nhóm hồi quy. Giữ ma trận lịch sử cho tổ hợp ngoài lần chạy này.",
+    "FE-G05": "Chỉ kiểm tự động trong nhóm đã chọn. Chưa kiểm lại zoom gốc, phát âm hay nghiệm thu thủ công.",
+    "FE-G06": "Đạt các ca giao diện với quyền và dữ liệu tổng hợp trong nhóm chọn. Chưa kiểm máy chủ trong hồ sơ FE.",
+    "FE-G07": "Đạt ngân sách JS ban đầu của demo và phân trang dữ liệu 1.004 khách. Không suy rộng tải thực tế.",
+    "FE-G08": "Build production, demo và sáu ca bản dựng đạt cục bộ. Có cảnh báo khối production lớn. Chưa chạy hosted CI.",
+    "FE-G09": "Bàn giao kỹ thuật có giới hạn. Chưa có quyết định nghiệm thu của người dùng."
+  }
+}
