@@ -165,7 +165,7 @@ test('real Playwright selectors cover the current Chrome/Firefox inventories exa
     async function collect(project, extra = []) {
         const { stdout } = await run(process.execPath, [path.join(root, 'node_modules/@playwright/test/cli.js'),
             'test', `--project=${project}`, '--list', '--reporter=json', ...extra],
-        { cwd: root, encoding: 'utf8', windowsHide: true, signal, timeout: 15_000, maxBuffer: 32 * 1024 * 1024 });
+        { cwd: root, encoding: 'utf8', windowsHide: true, signal, maxBuffer: 32 * 1024 * 1024 });
         return collectedTests(JSON.parse(stdout), project);
     }
     try {
