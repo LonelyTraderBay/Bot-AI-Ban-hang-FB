@@ -9,7 +9,7 @@ function walk(dir) {
         .flatMap(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
 }
 
-export function checkSource(targetRoot) {
+export function checkSource(targetRoot, evidenceDir = path.join(targetRoot, 'evidence')) {
     const { ts, source } = typescript();
     const issues = [];
     let files = 0;
@@ -79,8 +79,8 @@ export function checkSource(targetRoot) {
         issues,
         status: issues.length ? 'FAIL' : 'PASS',
     };
-    fs.mkdirSync(path.join(targetRoot, 'evidence'), { recursive: true });
-    fs.writeFileSync(path.join(targetRoot, 'evidence/source-check.json'), JSON.stringify(report, null, 2) + '\n');
+    fs.mkdirSync(evidenceDir, { recursive: true });
+    fs.writeFileSync(path.join(evidenceDir, 'source-check.json'), JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify(report, null, 2));
     return issues.length ? 1 : 0;
 }
@@ -90,7 +90,8 @@ function main() {
     const rootArgument = args.indexOf('--root');
     if (rootArgument >= 0 && !args[rootArgument + 1]) throw new Error('Expected a directory path after --root.');
     const targetRoot = rootArgument >= 0 ? path.resolve(args[rootArgument + 1]) : projectRoot;
-    process.exitCode = checkSource(targetRoot);
+    const evidenceDir = rootArgument >= 0 ? undefined : process.env.BOTSALES_PRE_PUSH_EVIDENCE_DIR || undefined;
+    process.exitCode = checkSource(targetRoot, evidenceDir);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

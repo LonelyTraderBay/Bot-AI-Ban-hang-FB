@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -24,6 +24,41 @@ test('documentation and historical evidence do not select application tests', ()
     assert.equal(classifyPath('BotSalesAI_Frontend/evidence/clean-install/apps/web/src/main.tsx'), 'Bằng chứng');
 });
 
+test('dependency changes audit only the owning workspace using its CI threshold', () => {
+    for (const [workspace, id, args] of [
+        ['BotSalesAI_Frontend', 'frontend:audit', ['audit', '--audit-level=low']],
+        ['BotSalesAI_Backend', 'backend:audit', ['audit', '--include=dev', '--audit-level=high']],
+    ]) {
+        const files = ['package.json', 'apps/web/package.json', 'package-lock.json', 'npm-shrinkwrap.json', '.npmrc'];
+        for (const paths of [...files.map(file => [file]), files]) {
+            const changes = paths.map(name => workspace + '/' + name).map(file => ({ file, category: classifyPath(file) }));
+            const audits = buildPlan({ changes }).filter(check => check.id.endsWith(':audit'));
+            assert.equal(audits.length, 1);
+            assert.equal(audits[0].id, id);
+            assert.equal(audits[0].tool, 'npm');
+            assert.equal(audits[0].cwd, workspace);
+            assert.deepEqual(audits[0].args, args);
+            assert.deepEqual(runChecks(audits, () => false, () => {}).failed, [id]);
+        }
+        for (const dir of ['evidence/snapshot', 'docs/example']) {
+            assert.deepEqual(selection(...files.map(name => workspace + '/' + dir + '/' + name)), selection());
+        }
+    }
+    const both = selection('BotSalesAI_Frontend/package.json', 'BotSalesAI_Backend/apps/api/package.json');
+    assert.deepEqual(both.filter(id => id.endsWith(':audit')), ['frontend:audit', 'backend:audit']);
+    assert(!selection('BotSalesAI_Frontend/package.json.bak', 'BotSalesAI_Backend/api.ts').some(id => id.endsWith(':audit')));
+});
+
+test('backend apps named docs or evidence are live workspaces', () => {
+    for (const app of ['docs', 'evidence']) {
+        const root = 'BotSalesAI_Backend/apps/' + app;
+        const checks = selection(root + '/package.json');
+        assert(checks.includes('backend:audit'), app);
+        assert(checks.includes('backend:verify'), app);
+        assert(selection(root + '/src/index.ts').includes('backend:verify'), app);
+    }
+});
+
 test('app, contract, Kit and workflow changes select their owners once', () => {
     const checks = selection(
         'BotSalesAI_Frontend/apps/web/src/main.tsx',
@@ -32,21 +67,34 @@ test('app, contract, Kit and workflow changes select their owners once', () => {
         'botsales-kit/execution/frontend-plan.json',
         '.github/workflows/frontend.yml',
     );
-    for (const id of ['frontend:generate:check', 'frontend:lint', 'frontend:typecheck', 'frontend:test',
-        'backend:lint', 'backend:build', 'backend:test', 'kit:plan', 'repository:tests']) {
+    for (const id of ['frontend:verify', 'frontend:generate:check', 'frontend:lint', 'frontend:typecheck', 'frontend:test',
+        'backend:verify', 'kit:plan', 'repository:tests']) {
         assert.equal(checks.filter(check => check === id).length, 1, id);
     }
     assert.equal(checks.some(check => check.startsWith('frontend:playwright')), false);
 });
 
+test('backend source, shared contracts and workflow select exactly one full backend verify', () => {
+    const files = ['BotSalesAI_Backend/apps/worker/src/index.ts', 'botsales-kit/contracts/openapi.json',
+        'botsales-kit/fixtures/sample.json', '.github/workflows/backend.yml'];
+    for (const paths of [...files.map(file => [file]), files]) {
+        const changes = paths.map(file => ({ file, category: classifyPath(file) }));
+        const checks = buildPlan({ changes }).filter(check => check.cwd === 'BotSalesAI_Backend');
+        assert.deepEqual(checks.map(check => check.id), ['backend:verify']);
+        assert.equal(checks[0].tool, 'npm');
+        assert.deepEqual(checks[0].args, ['run', 'verify']);
+    }
+});
+
 test('shared contracts and UI design select checks even with untouched consumers', () => {
     const shared = selection('botsales-kit/contracts/openapi.json');
     assert(shared.includes('frontend:generate:check'));
-    assert(shared.includes('backend:build'));
-    assert(!shared.includes('frontend:lint'));
+    assert(shared.includes('backend:verify'));
+    assert(shared.includes('frontend:verify'));
     const design = selection('botsales-kit/design/tokens.json');
     assert(design.includes('frontend:generate:check'));
-    assert(!design.includes('backend:build'));
+    assert(design.includes('frontend:verify'));
+    assert(!design.includes('backend:verify'));
 });
 
 test('Playwright selects only live specs, safely escapes paths and preserves the built-demo config', () => {
@@ -171,6 +219,32 @@ test('--plan works from a subdirectory and reports the choices without running t
 });
 
 const frontend = 'BotSalesAI_Frontend';
+test('pre-push gives frontend verify a private temporary directory and preserves existing reports', t => {
+    const { root, put } = repository(t);
+    const temp = path.join(root, '.git');
+    const report = frontend + '/evidence/source-check.json';
+    put(frontend + '/apps/web/src/example.ts', 'updated\n');
+    put(report, 'original');
+    put('.git/npm.mjs', [
+        "import { mkdirSync, writeFileSync } from 'node:fs';",
+        "if (process.argv[3] === 'verify') {",
+        "    const dir = process.env.BOTSALES_PRE_PUSH_EVIDENCE_DIR || 'evidence';",
+        '    mkdirSync(dir, { recursive: true });',
+        "    writeFileSync(dir + '/source-check.json', 'current');",
+        '}',
+    ].join('\n'));
+    const result = spawnSync(process.execPath, [cliPath], {
+        cwd: root, encoding: 'utf8', env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp,
+            npm_execpath: path.join(temp, 'npm.mjs'), BOTSALES_PRE_PUSH_EVIDENCE_DIR: path.dirname(path.join(root, report)) },
+    });
+    assert.equal(result.status, 1, result.stderr); // The fixture lacks the mandatory S17 report and ledger.
+    assert.match(result.stderr, /S17-current-evidence/);
+    assert.equal(readFileSync(path.join(root, report), 'utf8'), 'original');
+    const dirs = readdirSync(temp).filter(name => name.startsWith('botsales-pre-push-'));
+    assert.equal(dirs.length, 1, result.stderr);
+    assert.equal(readFileSync(path.join(temp, dirs[0], 'evidence/source-check.json'), 'utf8'), 'current');
+});
+
 const scripts = ['generate:check', 'lint', 'typecheck', 'test'];
 const finished = (script, exitCode = 0) => 'VERIFY_STEP_FINISHED=' + JSON.stringify({ script, exitCode, seconds: 1 });
 const success = scripts.map(script => finished(script)).join('\n');
@@ -179,11 +253,19 @@ function verifyPlan(...files) {
     return buildPlan({ changes: files.map(file => ({ file, category: classifyPath(file) })) }, { verifyFrontend: true });
 }
 
-test('verify is opt-in for full frontend checks only', () => {
-    for (const file of ['README.md', 'botsales-kit/contracts/openapi.json', 'botsales-kit/design/tokens.json']) {
+test('frontend verify is automatic and the legacy flag leaves selection unchanged', () => {
+    assert.equal(parseArguments(['--verify-frontend']).verifyFrontend, true);
+    for (const file of [frontend + '/app.ts', frontend + '/docs/route-implementation.json', frontend + '/tsconfig.json',
+        '.github/workflows/frontend.yml', 'botsales-kit/contracts/openapi.json', 'botsales-kit/design/tokens.json']) {
+        const ids = selection(file);
+        assert.deepEqual(verifyPlan(file).map(check => check.id), ids);
+        assert.equal(ids.filter(id => id === 'frontend:verify').length, 1, file);
+        assert(ids.indexOf('frontend:verify') < ids.indexOf('frontend:generate:check'));
+    }
+    for (const file of ['README.md', 'botsales-kit/design/README.md', frontend + '/evidence/demo/index.ts',
+        'BotSalesAI_Backend/apps/api/src/app.ts']) {
         assert(!verifyPlan(file).some(check => check.id === 'frontend:verify'));
     }
-    assert(!selection(frontend + '/app.ts').includes('frontend:verify'));
 });
 
 function verifyFixture(t) {
@@ -214,7 +296,7 @@ test('only same-run successful matching steps are reused, leaving other checks a
     const { execute, plan } = verifyFixture(t);
     const result = execute(success);
     assert.deepEqual(result.seen, ['frontend:verify', 'frontend:node-tests', 'frontend:build:demo',
-        'frontend:playwright', 'backend:lint', 'backend:build', 'backend:test']);
+        'frontend:playwright', 'backend:verify']);
     assert.deepEqual(result.passed, plan.map(check => check.id));
     plan.find(check => check.id === 'frontend:lint').args.push('--fix');
     assert(execute(success).seen.includes('frontend:lint'));

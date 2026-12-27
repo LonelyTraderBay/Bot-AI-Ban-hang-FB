@@ -28,6 +28,8 @@ jobs:
           node-version: '24'
       - name: Test repository policy and failure cases
         run: node --test .github/scripts/check-repository-hygiene.test.mjs .github/scripts/require-success.test.mjs
+      - name: Test pre-push checks, Git hooks and CI watcher
+        run: node --test .github/scripts/pre-push-check.test.mjs .github/scripts/git-hooks.test.mjs .github/scripts/watch-ci.test.mjs
       - name: Check documentation, API and evidence rules
         shell: bash
         run: |

@@ -10,6 +10,7 @@ import { checkRepository } from './check-repository-hygiene.mjs';
 const frontend = 'BotSalesAI_Frontend';
 const backend = 'BotSalesAI_Backend';
 const kit = 'botsales-kit';
+const dependencyFile = /\/(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|\.npmrc)$/;
 const stateLabels = {
     committed: 'đã commit',
     staged: 'đã stage',
@@ -41,8 +42,11 @@ export function parseArguments(args) {
 }
 
 export function classifyPath(file) {
-    if (/(^|\/)(evidence|frontend-evidence|backend-evidence)(\/|$)/.test(file)) return 'Bằng chứng';
-    if (/\.mdx?$/i.test(file)) return 'Tài liệu';
+    // Backend apps/* can contain real packages named docs or evidence.
+    const [area, directory] = file.split('/', 2);
+    const section = area === frontend || area === backend ? directory : file;
+    if (/(^|\/)(evidence|frontend-evidence|backend-evidence)(\/|$)/.test(section)) return 'Bằng chứng';
+    if (/\.mdx?$/i.test(file) || (section === 'docs' && dependencyFile.test(file))) return 'Tài liệu';
     if (file.startsWith(kit + '/contracts/') || file.startsWith(kit + '/fixtures/')) return 'Hợp đồng dùng chung';
     if (file.startsWith(frontend + '/')) return 'Frontend';
     if (file.startsWith(backend + '/')) return 'Backend';
@@ -104,12 +108,15 @@ function playwrightPath(file) {
         .join('[/\\\\]') + '$';
 }
 
-export function buildPlan(changeSet, { fileExists = () => true, verifyFrontend = false } = {}) {
+export function buildPlan(changeSet, { fileExists = () => true } = {}) {
     const { changes, mergeBase, head } = changeSet;
     const hasCategory = category => changes.some(change => change.category === category);
+    const hasDependencyChange = category => changes.some(change =>
+        change.category === category && dependencyFile.test(change.file));
     const files = changes.map(change => change.file);
-    const hasFrontend = hasCategory('Frontend') || files.includes('.github/workflows/frontend.yml');
     const hasSharedContract = hasCategory('Hợp đồng dùng chung');
+    const hasDesign = changes.some(change => change.category === 'Kit' && change.file.startsWith(kit + '/design/'));
+    const hasFrontend = hasCategory('Frontend') || hasSharedContract || hasDesign || files.includes('.github/workflows/frontend.yml');
     const hasBackend = hasCategory('Backend') || hasSharedContract || files.includes('.github/workflows/backend.yml');
     const hasKit = hasCategory('Kit') || hasSharedContract;
     const checks = [
@@ -129,12 +136,15 @@ export function buildPlan(changeSet, { fileExists = () => true, verifyFrontend =
         checks.push(nodeCheck('repository:tests', '.', ['--test', ...tests]));
     }
     if (hasKit) checks.push(nodeCheck('kit:plan', '.', ['botsales-kit/scripts/progress.mjs', 'validate']));
-    if (hasFrontend && verifyFrontend) checks.push(npmCheck(frontend, 'verify'));
-    if (hasFrontend || hasSharedContract || files.some(file => file.startsWith(kit + '/design/'))) {
-        checks.push(npmCheck(frontend, 'generate:check'));
+    if (hasDependencyChange('Frontend')) {
+        checks.push({ id: 'frontend:audit', tool: 'npm', cwd: frontend, args: ['audit', '--audit-level=low'] });
+    }
+    if (hasDependencyChange('Backend')) {
+        checks.push({ id: 'backend:audit', tool: 'npm', cwd: backend, args: ['audit', '--include=dev', '--audit-level=high'] });
     }
     if (hasFrontend) {
-        checks.push(...['lint', 'typecheck', 'test'].map(script => npmCheck(frontend, script)));
+        checks.push(npmCheck(frontend, 'verify'));
+        checks.push(...reusableScripts.map(script => npmCheck(frontend, script)));
         const survivingTests = files.filter(file => file.startsWith(frontend + '/tests/') && fileExists(file))
             .map(file => file.slice(frontend.length + 1));
         const nodeTests = survivingTests.filter(file => file.endsWith('.test.mjs'));
@@ -166,9 +176,7 @@ export function buildPlan(changeSet, { fileExists = () => true, verifyFrontend =
                 [...browserArgs, '--config', 'playwright.built-demo.config.ts', '--list'], [], true));
         }
     }
-    if (hasBackend) {
-        checks.push(npmCheck(backend, 'lint'), npmCheck(backend, 'build'), npmCheck(backend, 'test', ['backend:build']));
-    }
+    if (hasBackend) checks.push(npmCheck(backend, 'verify'));
     return checks;
 }
 
@@ -289,7 +297,7 @@ function spawnCheck(check, root, env, onOutput) {
             executable = process.execPath;
             args = [process.env.npm_execpath, ...check.args];
         } else if (process.platform === 'win32') {
-            // npm.cmd needs cmd.exe. buildPlan supplies only fixed script names here.
+            // npm.cmd needs cmd.exe. buildPlan supplies only fixed npm arguments here.
             executable = process.env.ComSpec || 'cmd.exe';
             args = ['/d', '/s', '/c', 'npm.cmd ' + check.args.join(' ')];
         }
@@ -314,13 +322,12 @@ async function main() {
         console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan] [--verify-frontend]');
         console.log('--base REF   Mốc Git để tính merge base, mặc định origin/main đã có trên máy.');
         console.log('--plan       Chỉ xem tệp và bộ kiểm sẽ chạy.');
-        console.log('--verify-frontend   Chạy npm run verify khi chọn đủ bộ kiểm Frontend và dùng lại các bước trùng đã đạt.');
+        console.log('--verify-frontend   Giữ để tương thích. Frontend tự chạy npm run verify khi có thay đổi liên quan.');
         return;
     }
     const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).trim();
     const changeSet = collectChanges(root, options.base);
-    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)),
-        verifyFrontend: options.verifyFrontend });
+    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)) });
     reportPlan(changeSet, plan);
     if (options.plan) {
         console.log('Chế độ báo cáo, chưa chạy kiểm tra.');
@@ -345,11 +352,14 @@ async function main() {
             for (const issue of result.issues) console.error(issue);
             return result.issues.length === 0;
         }
-        if (check.browser && !artifactRoot) {
-            artifactRoot = mkdtempSync(path.join(os.tmpdir(), 'botsales-pre-push-'));
-            console.log('Thư mục kết quả Playwright ' + artifactRoot);
-        }
         const env = { ...process.env };
+        if (check.cwd === frontend) {
+            if (!artifactRoot) {
+                artifactRoot = mkdtempSync(path.join(os.tmpdir(), 'botsales-pre-push-'));
+                console.log('Thư mục kết quả Frontend ' + artifactRoot);
+            }
+            env.BOTSALES_PRE_PUSH_EVIDENCE_DIR = path.join(artifactRoot, 'evidence');
+        }
         if (check.browser) {
             env.BOTSALES_ARTIFACT_ROOT = artifactRoot;
             env.BOTSALES_E2E_RUNTIME = 'preview';
