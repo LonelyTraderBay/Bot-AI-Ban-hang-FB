@@ -104,11 +104,65 @@ function nodeCheck(id, cwd, args, requires = [], browser = false) {
 
 function playwrightPath(file) {
     // Playwright matches absolute paths. Anchor the literal suffix on both platforms.
-    return file.split('/').map(segment => segment.replace(/[.*+?^$|()[\]{}]/g, '\\$&'))
+    return file.split('/').map(segment => segment.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&'))
         .join('[/\\\\]') + '$';
 }
 
-export function buildPlan(changeSet, { fileExists = () => true } = {}) {
+const routeSpec = 'tests/frontend.spec.ts';
+const routeManifest = kit + '/contracts/route-manifest.json';
+const routeMatrix = frontend + '/docs/route-implementation.json';
+
+function sourceSpecs(changes, root) {
+    const sources = new Set(changes.filter(({ file, category }) => category === 'Frontend'
+        && /^BotSalesAI_Frontend\/(?:apps\/web|packages\/[^/]+)\/src\//.test(file))
+        .map(({ file }) => file.slice(frontend.length + 1)));
+    const specs = new Set();
+    if (changes.some(({ file }) => file === routeManifest || file === routeMatrix)) specs.add(routeSpec);
+    if (!sources.size && !specs.size) return specs;
+
+    const read = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
+    const { routes } = read(routeManifest);
+    const owners = read(routeMatrix);
+    const byId = new Map(routes.map(route => [route.id, route]));
+    if (!routes.length || byId.size !== routes.length || owners.length !== routes.length
+        || new Set(owners.map(owner => owner.routeId)).size !== routes.length) {
+        throw new Error('Danh mục route và ' + routeMatrix + ' không khớp hoặc trùng ID.');
+    }
+    const modules = new Set();
+    const affected = new Set();
+    for (const owner of owners) {
+        const route = byId.get(owner.routeId);
+        if (!route || route.path !== owner.route || !/^[a-z][a-z0-9-]*$/.test(route.module)
+            || !owner.source?.startsWith('apps/web/src/modules/' + route.module + '/')) {
+            throw new Error('Sai nguồn route ' + owner.routeId + ' trong ' + routeMatrix);
+        }
+        modules.add(route.module);
+        if (sources.has(owner.source)) affected.add(route.id);
+    }
+    for (const file of sources) {
+        const module = file.match(/^apps\/web\/src\/modules\/([^/]+)\//)?.[1];
+        if (!modules.has(module)) specs.add(routeSpec); // Shared code or a module outside the known routes.
+        else if (module === 'inbox') specs.add('tests/ui-inbox-parity.spec.ts');
+        else if (module === 'reports') specs.add('tests/ui028-w25-reports-layout.spec.ts');
+        else specs.add('tests/ui-' + module + '-layout.spec.ts');
+        if (module === 'inventory') specs.add('tests/ui-remaining-tables.spec.ts');
+    }
+    // These pages have separate scenarios beyond the original module layout tests.
+    for (const [ids, name] of [
+        [['R55', 'R56'], 'ui-master-resources'],
+        [['R57', 'R58', 'R59', 'R60'], 'ui-finance-management'],
+        [['R61'], 'ui-consent-management'],
+        [['R62', 'R63'], 'pilot-shipping-exceptions'],
+        [['R64', 'R65', 'R66', 'R67'], 'p1-commerce-inventory'],
+    ]) {
+        if (ids.some(id => affected.has(id))) specs.add('tests/' + name + '.spec.ts');
+    }
+    return specs;
+}
+
+const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
+
+export function buildPlan(changeSet, { fileExists = () => true, root = repositoryRoot } = {}) {
     const { changes, mergeBase, head } = changeSet;
     const hasCategory = category => changes.some(change => change.category === category);
     const hasDependencyChange = category => changes.some(change =>
@@ -151,19 +205,23 @@ export function buildPlan(changeSet, { fileExists = () => true } = {}) {
         if (nodeTests.length) checks.push(nodeCheck('frontend:node-tests', frontend, ['--test', ...nodeTests]));
 
         const builtSpecName = '/built-demo-regression.spec.ts';
-        const browserSpecs = survivingTests.filter(file => file.endsWith('.spec.ts') && !file.endsWith(builtSpecName));
-        if (files.includes(frontend + '/apps/web/src/modules/inventory/index.tsx')) {
-            const r16Spec = 'tests/ui-remaining-tables.spec.ts';
-            if (!fileExists(frontend + '/' + r16Spec)) throw new Error('Thiếu tệp kiểm thử R16 ' + r16Spec);
-            if (!browserSpecs.includes(r16Spec)) browserSpecs.push(r16Spec);
+        const browserSpecs = new Set(survivingTests.filter(file => file.endsWith('.spec.ts') && !file.endsWith(builtSpecName)));
+        const changedSpecs = browserSpecs.size;
+        for (const spec of sourceSpecs(changes, root)) {
+            if (!fileExists(frontend + '/' + spec)) throw new Error('Thiếu tệp kiểm thử ' + spec);
+            browserSpecs.add(spec);
         }
         const builtSpec = survivingTests.some(file => file.endsWith(builtSpecName));
         const browserArgs = ['node_modules/@playwright/test/cli.js', 'test', '--forbid-only', '--retries=0'];
-        if (browserSpecs.length || builtSpec) {
+        if (browserSpecs.size || builtSpec) {
             checks.push(npmCheck(frontend, 'build:demo', ['frontend:generate:check']));
         }
-        if (browserSpecs.length) {
-            checks.push(nodeCheck('frontend:playwright', frontend, [...browserArgs, ...browserSpecs.map(playwrightPath)],
+        if (browserSpecs.size) {
+            const filters = [...browserSpecs].map(playwrightPath);
+            if (!changedSpecs && browserSpecs.size === 1 && browserSpecs.has(routeSpec)) {
+                filters.push('--grep', 'all canonical routes render inside the real React demo application');
+            }
+            checks.push(nodeCheck('frontend:playwright', frontend, [...browserArgs, ...filters],
                 ['frontend:build:demo'], true));
         } else if (files.includes(frontend + '/playwright.config.ts')) {
             checks.push(nodeCheck('frontend:playwright:list', frontend, [...browserArgs, '--list'], [], true));
@@ -327,7 +385,7 @@ async function main() {
     }
     const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).trim();
     const changeSet = collectChanges(root, options.base);
-    const plan = buildPlan(changeSet, { fileExists: file => existsSync(path.join(root, file)) });
+    const plan = buildPlan(changeSet, { root, fileExists: file => existsSync(path.join(root, file)) });
     reportPlan(changeSet, plan);
     if (options.plan) {
         console.log('Chế độ báo cáo, chưa chạy kiểm tra.');

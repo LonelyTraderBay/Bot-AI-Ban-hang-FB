@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 import { buildPlan, classifyPath, collectChanges, createFrontendRunner, parseArguments, runChecks } from './pre-push-check.mjs';
 
 const cliPath = fileURLToPath(new URL('./pre-push-check.mjs', import.meta.url));
+const frontend = 'BotSalesAI_Frontend';
+const routeManifest = 'botsales-kit/contracts/route-manifest.json';
+const routeMatrix = frontend + '/docs/route-implementation.json';
+const routeSpec = frontend + '/tests/frontend.spec.ts';
+const sourceDir = frontend + '/apps/web/src/';
 const selection = (...files) => buildPlan({
     mergeBase: 'a'.repeat(40),
     head: 'b'.repeat(40),
@@ -71,7 +76,7 @@ test('app, contract, Kit and workflow changes select their owners once', () => {
         'backend:verify', 'kit:plan', 'repository:tests']) {
         assert.equal(checks.filter(check => check === id).length, 1, id);
     }
-    assert.equal(checks.some(check => check.startsWith('frontend:playwright')), false);
+    assert.equal(checks.filter(check => check === 'frontend:playwright').length, 1);
 });
 
 test('backend source, shared contracts and workflow select exactly one full backend verify', () => {
@@ -98,7 +103,7 @@ test('shared contracts and UI design select checks even with untouched consumers
 });
 
 test('Playwright selects only live specs, safely escapes paths and preserves the built-demo config', () => {
-    const files = ['BotSalesAI_Frontend/tests/a[old].spec.ts',
+    const files = ['BotSalesAI_Frontend/tests/a[old].spec.ts', 'BotSalesAI_Frontend/tests/a\\d+.spec.ts',
         'BotSalesAI_Frontend/tests/deleted.spec.ts', 'BotSalesAI_Frontend/tests/built-demo-regression.spec.ts'];
     const checks = buildPlan({
         mergeBase: 'a'.repeat(40),
@@ -107,6 +112,10 @@ test('Playwright selects only live specs, safely escapes paths and preserves the
     }, { fileExists: file => !file.includes('deleted') });
     const normal = checks.find(check => check.id === 'frontend:playwright');
     assert(normal.args.some(arg => new RegExp(arg).test('/workspace/tests/a[old].spec.ts')));
+    const filters = normal.args.filter(arg => arg.endsWith('$')).map(arg => new RegExp(arg));
+    assert(filters.some(pattern => pattern.test('C:\\workspace\\tests\\a[old].spec.ts')));
+    assert(filters.some(pattern => pattern.test('/workspace/tests/a\\d+.spec.ts')));
+    assert(!filters.some(pattern => pattern.test('/workspace/tests/a1+.spec.ts')));
     assert(!normal.args.some(arg => arg.includes('deleted')));
     assert.deepEqual(normal.requires, ['frontend:build:demo']);
     const built = checks.find(check => check.id === 'frontend:playwright:built-demo');
@@ -130,7 +139,7 @@ test('inventory changes select the R16 spec once alongside any changed specs for
         assert.equal(filters.filter(pattern => pattern.test(r16)).length, 1);
         assert.equal(filters.filter(pattern => pattern.test(other)).length, files.includes(other) ? 1 : 0);
     }
-    assert(!selection(source.replace('index.tsx', 'helper.ts')).includes('frontend:playwright'));
+    assert(selection(source.replace('index.tsx', 'helper.ts')).includes('frontend:playwright'));
 });
 
 test('inventory changes fail planning if the required R16 spec is missing', () => {
@@ -138,6 +147,101 @@ test('inventory changes fail planning if the required R16 spec is missing', () =
     const changes = [{ file, category: classifyPath(file) }];
     const fileExists = candidate => candidate !== 'BotSalesAI_Frontend/tests/ui-remaining-tables.spec.ts';
     assert.throws(() => buildPlan({ changes }, { fileExists }), /ui-remaining-tables\.spec\.ts/);
+});
+
+function browserPlan(files, options) {
+    const changes = files.map(file => ({ file, category: classifyPath(file) }));
+    const checks = buildPlan({ changes }, options);
+    const browser = checks.filter(check => check.id === 'frontend:playwright');
+    assert.equal(browser.length, 1, files.join(', '));
+    const [{ args, requires }] = browser;
+    assert.deepEqual(requires, ['frontend:build:demo']);
+    assert.equal(checks.filter(check => check.id === 'frontend:build:demo').length, 1);
+    assert(!args.some(arg => arg.startsWith('--project') || arg === '--list'));
+    const filters = args.filter(arg => arg.endsWith('$')).map(arg => new RegExp(arg));
+    assert(filters.length > 0, 'never run the entire suite');
+    assert.equal(new Set(filters.map(String)).size, filters.length);
+    const selects = file => filters.some(pattern => pattern.test('/checkout/' + file));
+    return { args, filters, selects };
+}
+
+test('every canonical route and every web source file selects its live browser spec without npm', () => {
+    const atRoot = file => new URL('../../' + file, import.meta.url);
+    const { routes } = JSON.parse(readFileSync(atRoot(routeManifest)));
+    const owners = JSON.parse(readFileSync(atRoot(routeMatrix)));
+    const files = readdirSync(atRoot(sourceDir), { recursive: true })
+        .filter(file => /\.tsx?$/.test(file)).map(file => sourceDir + file.replaceAll(path.sep, '/'));
+    assert(files.length > 0);
+    assert(routes.length >= 67);
+    assert.deepEqual(owners.map(o => o.routeId).sort(), routes.map(r => r.id).sort());
+    const plans = new Map(files.map(file => [file, browserPlan([file], { fileExists: p => existsSync(atRoot(p)) })]));
+    const modules = new Set(routes.map(route => route.module));
+    for (const [file, plan] of plans) {
+        const module = file.match(/\/src\/modules\/([^/]+)\//)?.[1];
+        const layout = module === 'inbox' ? 'ui-inbox-parity'
+            : module === 'reports' ? 'ui028-w25-reports-layout' : 'ui-' + module + '-layout';
+        assert(plan.selects(modules.has(module) ? frontend + '/tests/' + layout + '.spec.ts' : routeSpec), file);
+    }
+    const walk = readFileSync(atRoot(routeSpec), 'utf8');
+    const { args } = browserPlan([routeMatrix]);
+    for (const { id, path: url, module } of routes) {
+        const owner = owners.find(item => item.routeId === id);
+        assert.equal(owner.route, url, id);
+        assert(owner.source.startsWith('apps/web/src/modules/' + module + '/'), id);
+        const plan = plans.get(frontend + '/' + owner.source);
+        assert(plan, id + ' ' + owner.source);
+        assert(readFileSync(atRoot(frontend + '/' + owner.source), 'utf8').includes('function ' + owner.component + '('), id);
+        assert.equal(frontend + '/' + owner.routeEvidence.testFile, routeSpec);
+        assert(walk.includes(owner.routeEvidence.testTitle) && args.includes(owner.routeEvidence.testTitle), id);
+    }
+});
+
+test('later routes also select targeted scenarios beyond the original module layouts', () => {
+    for (const [source, spec] of [
+        ['inventory/warehouses', 'ui-master-resources'], ['finance/accounts', 'ui-master-resources'],
+        ['finance/management', 'ui-finance-management'], ['workspace/index', 'ui-consent-management'],
+        ['fulfillment/shipping-policy', 'pilot-shipping-exceptions'], ['operations/exceptions', 'pilot-shipping-exceptions'],
+        ['catalog/promotions', 'p1-commerce-inventory'], ['finance/payment-reviews', 'p1-commerce-inventory'],
+        ['inventory/stocktakes', 'p1-commerce-inventory'], ['inventory/stock-transfers', 'p1-commerce-inventory'],
+    ]) {
+        const { selects } = browserPlan([sourceDir + 'modules/' + source + '.tsx']);
+        assert(selects(frontend + '/tests/' + spec + '.spec.ts'), source);
+    }
+});
+
+test('shared UI and new modules walk canonical routes without narrowing changed specs', () => {
+    const shared = sourceDir + 'shared/ui/Button.tsx';
+    for (const file of [shared, sourceDir + 'modules/new/page.tsx', sourceDir + 'app/tokens.css',
+        frontend + '/packages/design-tokens/src/index.ts', routeMatrix, routeManifest]) {
+        const { args, filters, selects } = browserPlan([file]);
+        assert.equal(filters.length, 1, file);
+        assert(selects(routeSpec), file);
+        assert(args.includes('--grep') && args.some(arg => arg.includes('all canonical routes render')), file);
+    }
+    for (const file of [routeSpec, frontend + '/tests/a[1].spec.ts', sourceDir + 'modules/orders/returns.tsx']) {
+        const { args, selects } = browserPlan([shared, file]);
+        assert(selects(routeSpec));
+        assert(!args.includes('--grep'));
+        if (file.endsWith('.spec.ts')) assert(selects(file));
+    }
+    for (const file of [sourceDir + 'shared/ui/README.md', frontend + '/docs/archive/apps/web/src/example.tsx',
+        frontend + '/archive/apps/web/src/example.tsx',
+        frontend + '/evidence/snapshot/apps/web/src/example.tsx', frontend + '/tests/deleted.spec.ts']) {
+        const changes = [{ file, category: classifyPath(file) }];
+        assert(!buildPlan({ changes }, { fileExists: () => false }).some(c => c.id === 'frontend:playwright'));
+    }
+});
+
+test('deleted and renamed module sources still select both modules and reject missing required specs', () => {
+    const files = [sourceDir + 'modules/finance/old.tsx', sourceDir + 'modules/orders/new.tsx'];
+    const { selects, filters } = browserPlan(files, { fileExists: file => !files.includes(file) });
+    assert.equal(filters.length, 2);
+    for (const module of ['finance', 'orders']) {
+        const spec = frontend + '/tests/ui-' + module + '-layout.spec.ts';
+        assert(selects(spec));
+        assert.throws(() => browserPlan([...files, spec], { fileExists: file => file !== spec }), /layout\.spec\.ts/);
+    }
+    assert.throws(() => browserPlan([sourceDir + 'main.tsx'], { fileExists: () => false }), /frontend\.spec\.ts/);
 });
 
 test('config-only Playwright changes validate discovery instead of running every scenario', () => {
@@ -206,6 +310,10 @@ test('Git distinguishes committed rename paths, overlapping staged/unstaged edit
 
 test('--plan works from a subdirectory and reports the choices without running them', t => {
     const { root, git, put } = repository(t);
+    for (const file of [routeManifest, routeMatrix, routeSpec]) put(file, readFileSync(new URL('../../' + file, import.meta.url)));
+    git('add', '.');
+    git('commit', '-qm', 'route metadata');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
     put('BotSalesAI_Frontend/apps/web/src/example.ts', 'updated\n');
     git('add', '.');
     const result = execFileSync(process.execPath, [cliPath, '--plan', '--verify-frontend'], {
@@ -214,16 +322,32 @@ test('--plan works from a subdirectory and reports the choices without running t
     assert.match(result, /example\.ts/);
     assert.match(result, /typecheck/);
     assert.match(result, /frontend:verify/);
+    assert.match(result, /frontend:playwright/);
+    assert.match(result, /--grep/);
     assert.match(result, /chưa chạy/i);
     assert.match(result, /working tree/i);
 });
 
-const frontend = 'BotSalesAI_Frontend';
+test('planning rejects missing, mismatched and duplicate route data in the current worktree', t => {
+    const { root, put } = repository(t);
+    const plan = () => browserPlan([sourceDir + 'main.tsx'], { root });
+    assert.throws(plan, /route-manifest\.json/);
+    const route = { id: 'R01', path: '/login', module: 'workspace' };
+    const owner = { routeId: 'R01', route: '/login', source: 'apps/web/src/modules/workspace/index.tsx' };
+    put(routeManifest, JSON.stringify({ routes: [route] }));
+    assert.throws(plan, /route-implementation\.json/);
+    put(routeMatrix, JSON.stringify([{ ...owner, route: '/wrong' }]));
+    assert.throws(plan, /R01/);
+    put(routeManifest, JSON.stringify({ routes: [route, { ...route, id: 'R02' }] }));
+    put(routeMatrix, JSON.stringify([owner, owner]));
+    assert.throws(plan, /trùng ID/);
+});
+
 test('pre-push gives frontend verify a private temporary directory and preserves existing reports', t => {
     const { root, put } = repository(t);
     const temp = path.join(root, '.git');
     const report = frontend + '/evidence/source-check.json';
-    put(frontend + '/apps/web/src/example.ts', 'updated\n');
+    put(frontend + '/scripts/example.ts', 'updated\n');
     put(report, 'original');
     put('.git/npm.mjs', [
         "import { mkdirSync, writeFileSync } from 'node:fs';",
