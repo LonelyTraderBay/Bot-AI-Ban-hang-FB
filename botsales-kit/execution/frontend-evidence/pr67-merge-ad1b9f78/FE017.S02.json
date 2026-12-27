@@ -1,0 +1,107 @@
+{
+  "taskId": "FE017",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T05:19:02.8965340Z",
+  "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE017/S02-performance-20261214.json",
+    "sha256": "4acee68e6edf9e825670f4fe5411ff4b1de1bd2f6d0ffd70c64d2d82ffafed9f"
+  },
+  "expected": "Luồng happy path có payload/request và thay đổi state mock quan sát được; dữ liệu trả đúng schema và totals từ API. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Verify hiện hành đạt 12/12 bước, exit 0; các spec liên quan có 11/11 ID Chromium và 11/11 ID Firefox, không retry. Ví dụ scenario đã chạy: FE017.AC01 demo publishing uses the approved permission and lifecycle substitute without an API allowedActions field; FE017.AC02 knowledge file upload sends canonical purpose and detail reads processing status; G02 opens the product knowledge form from shop settings and saves a linked draft. Danh sách ID, nhóm chạy và giới hạn runtime ở case-index.json và verification.json.",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node v24.22.3; npm 11.17.0; Playwright 1.63.0",
+    "details": "Verify và các nhóm Playwright cục bộ được ghi riêng trong verification.json; các ca FE016/FE017 ở nhóm dev. Runtime từng ID suy từ cấu hình/nguồn, không có telemetry độc lập cho mọi request.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 34,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "438d637ee0b29d189d39194e9be9140d6cd59a2648dc3614d8587ef4c1e588a6"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/knowledge/index.tsx",
+      "sha256": "fb3fca7b310c8531afd5865683530cf2370341df1afd9f691ba91b1d82479fc1"
+    },
+    {
+      "path": "apps/web/src/modules/knowledge/template-fields.tsx",
+      "sha256": "c1d37af122a7e56865a588cbffb9bfe26ff47feceb4120fddddbf75feddcd8d2"
+    },
+    {
+      "path": "apps/web/src/mocks/auxiliary.ts",
+      "sha256": "acc87915574f139c854bc72049f250a613790e1b80c8cb234a5c20cbd4e80730"
+    },
+    {
+      "path": "apps/web/src/mocks/files.ts",
+      "sha256": "7750a9eccf136ee653fa4594d72b3919e3fc9b63237ac5b0f6b8994161cda78d"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "5ee11e2ebbc57068222efc441e256deb1342f3eb614e625b703c91309779be30"
+    },
+    {
+      "path": "tests/fe017.spec.ts",
+      "sha256": "c96ff542e793c574f7510edc455fa7e93f4e5130884b71e4f7fd097c7c9d2a24"
+    }
+  ],
+  "sourceSnapshotSha256": "fe4354cc42facb206b576f4cdb41274f0166f89b9bccb89588ec1db5526e4fd7",
+  "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+  "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+  "specsVerified": [
+    "tests/fe017.spec.ts"
+  ],
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/verification.json",
+    "sha256": "8e3057d77d0ba46d055dc163aa1cc4dc9171c9ea52e5a0f080582cb4c494676a"
+  },
+  "caseIndex": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/case-index.json",
+    "sha256": "b070904b982f1fbcc08fc13b044733c3f9c8490130801eec00f0d38e07ec3702"
+  },
+  "parentHistory": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/parent-history.json",
+    "sha256": "19a20c87220571b16e017ca5a911203609e80632291474b2b30af9cd40c0ba18"
+  },
+  "scopeLimits": "Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ liên kết bằng chứng parent cho tiêu chí lịch sử; không suy các ca này là toàn bộ test, API/provider thật, CI hosted, screen-reader, thiết bị thật hoặc nghiệm thu. Runtime từng ID theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ."
+}
