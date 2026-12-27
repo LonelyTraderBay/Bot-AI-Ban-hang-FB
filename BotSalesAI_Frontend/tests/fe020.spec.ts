@@ -360,15 +360,25 @@ test('FE020.F03 operations exception filter groups overdue, blocked, and unclaim
     });
     await gotoDemo(page, '/s/shop-demo/operations');
     const panel = page.getByTestId('operation-exceptions');
-    await expect(panel).toContainText('quá hạn hoặc sai lệch thanh toán trong trang hiện tại');
-    await panel.getByRole('button', { name: /Chỉ xem ngoại lệ/ }).click();
+    const filter = panel.getByRole('button', { name: /Chỉ xem ngoại lệ|Hiện mọi công việc/ });
     const table = page.getByRole('table', { name: 'Công việc vận hành', exact: true });
+    await expect(panel).toContainText('quá hạn hoặc sai lệch thanh toán trong trang hiện tại');
+    await expect(page.getByText('Chưa có người nhận', { exact: true })).toBeVisible();
+    await expect(filter).toHaveAccessibleName('Chỉ xem ngoại lệ (3)');
+    await expect(filter).toHaveAttribute('aria-pressed', 'false');
+    await expect(table).toBeVisible();
+    await expect(table.getByRole('row')).toHaveCount(5);
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed', 'true');
+    await expect(filter).toHaveAccessibleName('Hiện mọi công việc (4)');
     for (const sourceRef of ['DEMO-SHIPMENT-LATE', 'DEMO-BANK-MISMATCH', 'DEMO-ORDER-UNCLAIMED'])
         await expect(table.getByRole('row').filter({ hasText: sourceRef })).toBeVisible();
     await expect(table.getByRole('row').filter({ hasText: 'DH-DEMO-PAID-01' })).toHaveCount(0);
     await expect(table.getByRole('row')).toHaveCount(4);
 
-    await panel.getByRole('button', { name: /Hiện mọi công việc/ }).click();
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed', 'false');
+    await expect(filter).toHaveAccessibleName('Chỉ xem ngoại lệ (3)');
     await expect(table.getByRole('row').filter({ hasText: 'DH-DEMO-PAID-01' })).toBeVisible();
     await expect(table.getByRole('row')).toHaveCount(5);
     expect(writes).toEqual([]);
