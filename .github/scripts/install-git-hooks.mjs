@@ -19,7 +19,7 @@ function config(key, ...options) {
 
 function install() {
     if (['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_CONFIG'].some(key => process.env[key] !== undefined)
-        || realpathSync(git('rev-parse', '--show-toplevel')) !== realpathSync(root)) {
+        || realpathSync.native(git('rev-parse', '--show-toplevel')) !== realpathSync.native(root)) {
         throw new Error('Không xác định được worktree riêng của bộ cài.');
     }
     const hooks = ['pre-commit', 'post-commit', 'pre-push'];

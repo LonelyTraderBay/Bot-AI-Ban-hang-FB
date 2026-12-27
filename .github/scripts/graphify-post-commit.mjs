@@ -5,7 +5,7 @@ import {
 import path from 'node:path';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-const root = realpathSync(path.resolve(import.meta.dirname, '../..'));
+const root = realpathSync.native(path.resolve(import.meta.dirname, '../..'));
 const [checkout, gitDir, head] = git('rev-parse', '--show-toplevel', '--absolute-git-dir', 'HEAD').trimEnd().split('\n');
 const state = path.join(gitDir, 'graphify-post-commit');
 const lock = state + '.lock';
@@ -31,7 +31,7 @@ function checkIndex() {
     }
     const marker = output + '/.graphify_root';
     if (readdirSync(output, { withFileTypes: true }).some(entry => entry.isSymbolicLink())
-        || (existsSync(marker) && realpathSync(readFileSync(marker, 'utf8').trim()) !== root)) {
+        || (existsSync(marker) && realpathSync.native(readFileSync(marker, 'utf8').trim()) !== root)) {
         throw new Error('Chỉ mục Graphify không thuộc worktree này.');
     }
 }
@@ -100,7 +100,7 @@ function drain() {
 }
 
 try {
-    if (realpathSync(checkout) !== root || realpathSync('.') !== root) throw new Error('Sai worktree Graphify.');
+    if (realpathSync.native(checkout) !== root || realpathSync.native('.') !== root) throw new Error('Sai worktree Graphify.');
     if (process.argv[2] === '--update') {
         drain();
     } else {

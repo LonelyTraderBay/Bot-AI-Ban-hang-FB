@@ -66,6 +66,20 @@ function command({ cwd, env }, program, ...args) {
 
 const install = fixture => command(fixture, process.execPath, '.github/scripts/install-git-hooks.mjs');
 
+function windowsAlias(cwd) {
+    const alias = path.join(path.dirname(cwd), path.basename(cwd).toUpperCase());
+    assert.notEqual(alias, cwd);
+    assert.equal(realpathSync.native(alias), realpathSync.native(cwd));
+    return alias;
+}
+
+test('Windows installer accepts another spelling of the same worktree', { skip: process.platform !== 'win32' }, t => {
+    const { cwd, env, git } = repository(t);
+    const result = install({ cwd: windowsAlias(cwd), env });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(git('config', '--worktree', '--get-all', 'core.hooksPath'), '.githooks');
+});
+
 test('installer enables only this checkout once and Git enforces the hook on real local pushes', t => {
     const fixture = repository(t);
     const { git, calls, env } = fixture;
@@ -214,6 +228,25 @@ async function waitFor(check) {
         await delay(50);
     }
 }
+
+test('Windows Graphify checks the real worktree and index root', { skip: process.platform !== 'win32' }, async t => {
+    const { cwd, gitDir, env, head, commit, put } = graphFixture(t);
+    const alias = windowsAlias(cwd);
+    const worker = command({ cwd: alias, env }, process.execPath, '.github/scripts/graphify-post-commit.mjs', '--update');
+    assert.equal(worker.status, 0, worker.stderr);
+    assert.equal(worker.stderr, '');
+    const output = path.join(cwd, 'graphify-out');
+    mkdirSync(output);
+    put('graphify-out/graph.json', '{}');
+    put('graphify-out/manifest.json', '{"a":{}}');
+    put('graphify-out/.graphify_root', alias);
+    assert.doesNotMatch(commit('src/code.ts'), /post-commit/);
+    const runs = path.join(output, 'runs');
+    await waitFor(() => existsSync(runs) && !existsSync(path.join(gitDir, 'graphify-post-commit.lock')));
+    assert.equal(readFileSync(runs, 'utf8').trim(), head());
+    put('graphify-out/.graphify_root', path.dirname(cwd));
+    assert.match(commit('src/other.ts'), /Chỉ mục Graphify không thuộc worktree này/);
+});
 
 test('post-commit skips prose and evidence and never initializes or follows an external index', t => {
     const { cwd, commit, put } = graphFixture(t);
