@@ -1,0 +1,5 @@
+#!/bin/sh
+# The index belongs to this worktree. Never inherit a redirected Git or Graphify target.
+local_vars=$(git rev-parse --local-env-vars) || exit 0
+unset $local_vars GRAPHIFY_OUT GRAPHIFY_FORCE
+node .github/scripts/graphify-post-commit.mjs || :

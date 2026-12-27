@@ -22,7 +22,7 @@ function install() {
         || realpathSync(git('rev-parse', '--show-toplevel')) !== realpathSync(root)) {
         throw new Error('Không xác định được worktree riêng của bộ cài.');
     }
-    const hooks = ['pre-commit', 'pre-push'];
+    const hooks = ['pre-commit', 'post-commit', 'pre-push'];
     const directory = path.join(root, '.githooks');
     if (!lstatSync(directory).isDirectory()) throw new Error('.githooks phải là thư mục trong worktree.');
     for (const hook of hooks) {
@@ -30,7 +30,7 @@ function install() {
         if (!lstatSync(file).isFile()) throw new Error('Hook không hợp lệ: ' + hook);
         accessSync(file, constants.X_OK);
     }
-    for (const script of ['check-repository-hygiene.mjs', 'pre-push-check.mjs']) {
+    for (const script of ['check-repository-hygiene.mjs', 'graphify-post-commit.mjs', 'pre-push-check.mjs']) {
         const file = path.join(import.meta.dirname, script);
         if (!lstatSync(file).isFile()) throw new Error('Thiếu tệp kiểm tra: ' + script);
         accessSync(file, constants.R_OK);

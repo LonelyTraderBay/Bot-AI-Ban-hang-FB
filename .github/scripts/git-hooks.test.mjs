@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import {
+    chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
+    symlinkSync, utimesSync, writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { buildPlan, classifyPath } from './pre-push-check.mjs';
 
 function repository(t) {
@@ -25,12 +29,12 @@ function repository(t) {
     git('init', '-q', '-b', 'topic');
     mkdirSync(path.join(cwd, '.github/scripts'), { recursive: true });
     mkdirSync(path.join(cwd, '.githooks'));
-    for (const hook of ['pre-commit', 'pre-push']) {
+    for (const hook of ['pre-commit', 'post-commit', 'pre-push']) {
         const file = path.join(cwd, '.githooks', hook);
         copyFileSync(new URL('../../.githooks/' + hook, import.meta.url), file);
         chmodSync(file, 0o755);
     }
-    for (const script of ['check-repository-hygiene.mjs', 'install-git-hooks.mjs']) {
+    for (const script of ['check-repository-hygiene.mjs', 'graphify-post-commit.mjs', 'install-git-hooks.mjs']) {
         copyFileSync(new URL('./' + script, import.meta.url), path.join(cwd, '.github/scripts', script));
     }
     put('.github/scripts/pre-push-check.mjs', [
@@ -157,6 +161,115 @@ test('installer preserves custom config, existing hooks and incomplete checkouts
     rejected(/pre-push/);
 });
 
+function graphFixture(t, linked = false) {
+    const fixture = repository(t);
+    const { git, env } = fixture;
+    git('config', 'user.name', 'Fixture');
+    git('config', 'user.email', 'fixture@example.test');
+    const cwd = linked ? path.join(fixture.cwd, '.git/linked worktree') : fixture.cwd;
+    if (linked) {
+        git('config', '--local', 'extensions.worktreeConfig', 'true');
+        git('worktree', 'add', '-q', '--detach', cwd);
+    }
+    const installed = install({ cwd, env });
+    assert.equal(installed.status, 0, installed.stderr);
+    const gitDir = git('-C', cwd, 'rev-parse', '--absolute-git-dir');
+    const bin = path.join(gitDir, 'bin');
+    mkdirSync(bin);
+    writeFileSync(path.join(bin, 'graphify'), [
+        '#!/bin/sh',
+        '[ "$*" = "update ." ] || exit 44',
+        '[ -z "$GIT_DIR$GIT_INDEX_FILE$GIT_PREFIX$GIT_CONFIG_PARAMETERS$GRAPHIFY_OUT$GRAPHIFY_FORCE" ] || exit 45',
+        'mkdir graphify-out/active || { touch graphify-out/overlap; exit 46; }',
+        'git rev-parse HEAD >> graphify-out/runs',
+        'i=0',
+        'while [ -f graphify-out/hold ] && [ "$i" -lt 150 ]; do sleep 0.1; i=$((i+1)); done',
+        'rmdir graphify-out/active',
+        'exit "$GRAPHIFY_STATUS"',
+    ].join('\n') + '\n');
+    chmodSync(path.join(bin, 'graphify'), 0o755);
+    const pathKey = Object.keys(env).find(key => key.toUpperCase() === 'PATH');
+    const systemPath = env[pathKey].split(path.delimiter).filter(dir =>
+        !['graphify', 'graphify.exe'].some(name => existsSync(path.join(dir, name))));
+    env[pathKey] = [bin, ...systemPath].join(path.delimiter);
+    env.GRAPHIFY_OUT = path.join(cwd, 'wrong');
+    env.GRAPHIFY_FORCE = '1';
+    env.GRAPHIFY_STATUS = '0';
+    const put = (file, text) => writeFileSync(path.join(cwd, file), text);
+    const commit = file => {
+        mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+        put(file, 'change\n');
+        git('-C', cwd, 'add', '--', file);
+        const result = command({ cwd, env }, 'git', '-c', 'commit.gpgSign=false', 'commit', '-qm', file);
+        assert.equal(result.status, 0, result.stderr);
+        return result.stderr;
+    };
+    return { cwd, gitDir, commit, env, put, head: () => git('-C', cwd, 'rev-parse', 'HEAD') };
+}
+
+async function waitFor(check) {
+    const deadline = Date.now() + 15000;
+    while (!check()) {
+        assert(Date.now() < deadline, 'Timed out waiting for ' + check);
+        await delay(50);
+    }
+}
+
+test('post-commit skips prose and evidence and never initializes or follows an external index', t => {
+    const { cwd, commit, put } = graphFixture(t);
+    for (const file of ['README.md', 'BotSalesAI_Frontend/evidence/archive/run.json',
+        'botsales-kit/execution/frontend-evidence/FE001/run.json', 'botsales-kit/execution/backend-evidence/run.json']) {
+        assert.doesNotMatch(commit(file), /graphify/i);
+    }
+    assert.match(commit('src/code.ts'), /graphify extract/);
+    assert.match(commit('BotSalesAI_Backend/apps/evidence/api.ts'), /graphify extract/);
+    assert.match(commit('botsales-kit/execution/frontend-plan/manifest.json'), /graphify extract/);
+    const output = path.join(cwd, 'graphify-out');
+    assert(!existsSync(output));
+    const outside = path.join(cwd, '.git/outside');
+    mkdirSync(outside);
+    put('.git/outside/graph.json', '{}');
+    put('.git/outside/manifest.json', '{"a":{}}');
+    symlinkSync(outside, output, 'junction');
+    assert.match(commit('botsales-kit/contracts/openapi.yaml'), /graphify/i);
+    assert(!existsSync(path.join(outside, 'runs')));
+});
+
+test('post-commit detaches in a linked worktree and catches commits made during an update', async t => {
+    const { cwd, gitDir, head, commit, put, env } = graphFixture(t, true);
+    const out = path.join(cwd, 'graphify-out');
+    mkdirSync(out);
+    put('graphify-out/graph.json', '{}');
+    put('graphify-out/manifest.json', '{"a":{}}');
+    put('graphify-out/hold', '');
+    const log = path.join(gitDir, 'graphify-post-commit.log');
+    const lock = path.join(gitDir, 'graphify-post-commit.lock');
+    const calls = () => readFileSync(path.join(out, 'runs'), 'utf8').trim().split(/\r?\n/);
+    commit('db/001.sql');
+    const first = head();
+    await waitFor(() => existsSync(path.join(out, 'runs')));
+    assert(existsSync(path.join(out, 'active')));
+    commit('src/code.test.mjs');
+    const latest = head();
+    rmSync(path.join(out, 'hold'));
+    await waitFor(() => calls().length === 2 && !existsSync(lock));
+    assert.deepEqual(calls(), [first, latest]);
+    assert(!existsSync(path.join(out, 'overlap')));
+    assert(!existsSync(path.join(cwd, 'wrong')));
+    writeFileSync(lock, '');
+    utimesSync(lock, 0, 0);
+    env.GRAPHIFY_STATUS = '23';
+    commit('.github/workflows/ci.yml');
+    await waitFor(() => calls().length === 3 && !existsSync(lock));
+    assert.match(readFileSync(log, 'utf8'), /23/);
+    writeFileSync(lock, 'not a PID');
+    utimesSync(lock, 0, 0);
+    rmSync(path.join(gitDir, 'bin/graphify'));
+    commit('botsales-kit/contracts/openapi.json');
+    await waitFor(() => readFileSync(log, 'utf8').includes('exit 127') && !existsSync(lock));
+    assert.equal(calls().length, 3);
+});
+
 test('pre-commit checks only the index, preserving whitespace and hygiene failures', t => {
     const { git, put, run } = repository(t);
     put('source.txt', 'bad \n');
@@ -208,7 +321,8 @@ test('pre-push validates all updates, runs once for HEAD and propagates failure'
 });
 
 test('hook and repository tooling changes select hook and CI watcher tests once', () => {
-    for (const file of ['.githooks/pre-push', '.github/scripts/install-git-hooks.mjs', '.github/scripts/watch-ci.test.mjs']) {
+    for (const file of ['.githooks/pre-push', '.githooks/post-commit', '.github/scripts/graphify-post-commit.mjs',
+        '.github/scripts/install-git-hooks.mjs', '.github/scripts/watch-ci.test.mjs']) {
         const plan = buildPlan({ changes: [{ file, category: classifyPath(file) }] });
         const tests = plan.find(check => check.id === 'repository:tests')?.args ?? [];
         for (const name of ['git-hooks', 'watch-ci']) {
