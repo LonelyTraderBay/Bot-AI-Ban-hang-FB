@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "step": "S17",
   "scope": "Governance ledger with current source fingerprints after the CI dependency and selector fixes. Existing command records are historical snapshots, including the prior UI pass; current CI/dependency validation is documented in evidence/ci-push-unblock-20261110. Does not close owner, screen-reader, native zoom or hosted acceptance. UI follow-up 20261110 records current source and limited local demo checks; earlier checks remain historical snapshots. S17 is not UI acceptance. Remaining tables and names 20261110: current synthetic demo results cover the affected routes and bounded lookup behavior; prior records remain historical. PR 20 CI correction 20261111: retained actor ID and updated accessible selectors; select values wrap under text stress. Hosted and native acceptance remain separate. Accessibility follow-up 20261111 records selected native zoom, text resize and service-case results; screen-reader and physical mobile acceptance remain open. Inbox follow-up: desktop native text-only initially found clipped conversation list text; final runs retest after wrapping. Shared dialog heading follow-up 20261111 fixes its accessible name; browser semantics and selected reflow checks are not a screen-reader speech verdict. Two named S17 tables received a scoped mobile reflow on 20261112; the remaining tables and acceptance stay open. Data synchronization follow-up 20261112 updates changed source fingerprints; scoped baseline, tests and limitations are in evidence/data-sync-20261112. S17 remains IN_PROGRESS. Module structure follow-up 20261113 updates only impacted fingerprints; scoped baseline and verification are in evidence/module-structure-20261113. S17 remains IN_PROGRESS. Data synchronization follow-up 20261113 updates impacted source fingerprints; current behavioral evidence is in evidence/data-sync-followup-20261113. S17 remains IN_PROGRESS. Return, approval and receipt synchronization follow-up 20261113 updates affected fingerprints; evidence is in evidence/data-sync-return-receipt-20261113. S17 remains IN_PROGRESS. Pilot shipping and exception queue 20261120 refreshes fingerprints for the affected routes and contracts. See evidence/pilot-shipping-exceptions-20261120/REPORT.md for the scoped mock checks. S17 remains IN_PROGRESS. P1 commerce and inventory routes R64-R67 on 20261120 refresh the affected source fingerprints. Scoped results are in evidence/p1-promotion-payments-inventory-20261120/REPORT.md. BE-05 R32 on 2026-11-21 refreshes the workspace consumer fingerprint after scoped Firefox HTTPS live checks on desktop and at 390px. Results and scope are in BotSalesAI_Backend/BACKEND_PLAN.md, Kết quả kiểm BE-05. Prior S17 checks remain historical. BE-06 on 2026-11-21 refreshes the scoped command recovery consumer fingerprints after a Firefox HTTPS live response-loss test at desktop and 390px. Baseline, exact scope and local outcomes are tracked in BotSalesAI_Backend/BACKEND_PLAN.md, Ket qua kiem BE-06. Dependency update for GHSA-6jcc-5g8w-32mx refreshes three fingerprints after a clean install, a clean npm audit and the FE023 Vietnamese localization checks. Merge reconciliation combined existing branch records and source fingerprints; the fingerprint values were checked against the integrated tree. All command and coverage records remain historical snapshots; no additional test result or acceptance is claimed by this reconciliation.",
-  "recordedAt": "2026-12-27T12:35:12.085Z",
+  "recordedAt": "2026-12-27T15:27:54.517Z",
   "status": "IN_PROGRESS",
   "checks": [
     {
@@ -3604,6 +3604,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr68-confirmdialog-keyboard-20261227.log",
         "sha256": "da931c9dceab38fff85d56a5f8de28f86c3fa570661a3f530ebc0bce6d4c4497"
       }
+    },
+    {
+      "id": "pr72-ci-partitions-20261227",
+      "command": "node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs",
+      "expected": "Local run at 2026-12-27T15:19:58.135Z on 76c333d2 with ci-timings.json from 18 native reports on a8b7b701 (GitHub Actions 52117756851, attempt 1). All 28 Node tests passed with no skips. Playwright --list covered 802/802 Chromium and 802/802 Firefox IDs exactly once across nine shards each. No local browser tests ran. This check does not establish hosted CI speed or status on the updated branch.",
+      "observed": "Local run at 2026-12-27T15:19:58.135Z on 76c333d2 with ci-timings.json from 18 native reports on a8b7b701 (GitHub Actions 52117756851, attempt 1). All 28 Node tests passed with no skips. Playwright --list covered 802/802 Chromium and 802/802 Firefox IDs exactly once across nine shards each. No local browser tests ran. This check does not establish hosted CI speed or status on the updated branch.",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-ci-partitions-20261227.log",
+        "sha256": "93ede9870805749fbf8268f317b58334b03356a3d4f7de7afccda2274a796e9e"
+      }
     }
   ],
   "coverage": [
@@ -5219,7 +5231,7 @@
     "BotSalesAI_Frontend/tests/session/assert-empty-table.ts": "e3d14cad29eb44635d2752f83db85a2f94434dec7e553476b11c61b0f5521cbf",
     "BotSalesAI_Frontend/tests/states/route-role-empty-list-composition.spec.ts": "80826c3ae1477c3b93d7ac25ff49a4cea0b08cff071b1253710ce954ae619714",
     "BotSalesAI_Frontend/evidence/branch-consolidation-20261023/refresh-consumer-evidence.mjs": "5467533e919344825e477f0a10e0282151abcc3f8b35b7838ec68060f2d1d6a7",
-    ".github/CI_POLICY.md": "12a31e9355da2239edfdb867eaac161fae3a47cc323543d5e6b31e3d1553d331",
+    ".github/CI_POLICY.md": "5a66b455832a12380b1daf4893ee339c8558485112da83d298ae802c31ccb4f9",
     "BotSalesAI_Frontend/evidence/commit-workflow-20261023/refresh-evidence.mjs": "ebc1681b0591fea1eb13153ae41f832d5bf939850d41d504a5d58dbccd940494",
     "BotSalesAI_Frontend/tests/states/route-role-ready-composition.spec.ts": "ca8069a686edf5a733d649f2fd9fdf0c2788ac865482d90d835b612f10da9b76",
     "BotSalesAI_Frontend/evidence/commit-workflow-20261023/refresh-readiness.mjs": "39800c84fff9ba30d40b8eaa50756250a0d6c74be101a4a03e508e8625dae58b",
@@ -5230,7 +5242,7 @@
     "BotSalesAI_Frontend/tests/session/demo-server-reuse.spec.ts": "045dcb21acc4d5c5c65608dbfd9b024fc4d7a1ea5cd8dac398a2ab779beaafed",
     "BotSalesAI_Frontend/scripts/ci-partitions.mjs": "4ebae228f01c09951b6a6ce948726b474e55bb24187fd792f0e30ea748d8be7f",
     "BotSalesAI_Frontend/scripts/run-ci-e2e.mjs": "2abc28d4ca57e619e8546c1fd31bca62548f3fe1b8a12c973376586acb9d0963",
-    "BotSalesAI_Frontend/scripts/ci-timings.json": "8fc7487e2a08cee14e2ba6ab0aa573748ce7ebe24e426c5ad12102aa06f5c856",
+    "BotSalesAI_Frontend/scripts/ci-timings.json": "59583a3c7b76b512dff060f2ab73b59204f9a0cd51ad323e6ad09b0a0d8f4eaf",
     "BotSalesAI_Frontend/tests/ci-partitions.test.mjs": "6c7b4f9fb5abf68ae2244988b43085b19d1bf31c7b90c610760ad39826ec088a",
     "BotSalesAI_Frontend/evidence/ci-speed-20261024/refresh-s17.mjs": "9b6d7edccabe31565b0d3e0b0ceaf1c40cf5303d862e8c3dd3b00494f35d66fb",
     "BotSalesAI_Frontend/evidence/ci-speed-20261024/refresh-uri-evidence.mjs": "302e161f3e73b82a7dc2faf535e0c30f20bebe8bf24bd4175ba4e98ee15bfac0",
