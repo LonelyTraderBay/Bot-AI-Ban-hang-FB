@@ -1,0 +1,88 @@
+{
+  "taskId": "FE028",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "sourceRevision": "e4164edb7044e105d71e1984090652d53e76ff43",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S01.json",
+    "sha256": "6120d06a539d5835e317e3a1d6b7f9b761ed6d8ea18038fb1d46d3349f16a973"
+  },
+  "changedSources": [
+    "tests/ci-partitions.test.mjs"
+  ],
+  "action": "Đối chiếu FE-G01..09 và Definition of Done với log/artifact/source diff thực; ghi ĐẠT/CHƯA ĐẠT/CHƯA XÁC MINH/N/A có lý do.",
+  "expected": "Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "tests/ci-partitions.test.mjs",
+      "sha256": "8f696da7e0d402e0582aeda2585eee2ca1e506fffb92ac0823de12bd5965837c"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7"
+    }
+  ],
+  "sourceSnapshotSha256": "3aea4d8cc77b3d4e24c121e30153e30b74388ee22eb4615249a400e5186ba635",
+  "executedAt": "2026-12-27T19:33:46.841480+00:00",
+  "command": "python -B ../d72b-gates/review.py --revision e4164edb7044e105d71e1984090652d53e76ff43",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src",
+  "exitCode": 0,
+  "reviewer": "Codex independent artifact reviewer",
+  "environment": {
+    "name": "Windows-11-10.0.26300-SP0 Python 3.13.18 Node v24.22.3 npm 11.17.0",
+    "dataSource": "source-only",
+    "details": "Independent read-only review of Git blobs, local logs, manifests, S17 and earlier receipts."
+  },
+  "checksTotal": 197,
+  "failed": 0,
+  "observed": "Đã đối chiếu FE-G01–09 và Definition of Done với 13 nguồn, 6 biên nhận, 29 ca kiểm tra Frontend, 205 ca của repo và 12 bước Verify. Chỉ tests/ci-partitions.test.mjs thay đổi trong 13 nguồn. FE-G05 còn 8 mục OPEN, FE-G07 chưa đo lại trên trình duyệt và FE-G09 chưa có xác nhận nghiệm thu. Kiểm kê nhóm đạt 802 ID mỗi trình duyệt, chưa suy ra kết quả chạy E2E.",
+  "scopeLimits": "PASS applies only to the FE028.S01 review. Run 52158444692 at 4a2cb3cc, demo and dual-build comparisons predate the scheduling change. Browser inventory is discovery only. No release, live API, current GitHub Actions, UAT or manual sign-off.",
+  "logFile": "execution/frontend-evidence/pr72-shards-e4164edb/FE028.S01.log",
+  "logSha256": "5abb71acab74e9f49cef5dfddfa31f470a79a8af44fa68d9210e75666059a6e5"
+}

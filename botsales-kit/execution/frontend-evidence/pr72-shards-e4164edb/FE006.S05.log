@@ -1,0 +1,129 @@
+{
+  "checkpoint": "FE006.S05",
+  "sourceRevision": "e4164edb7044e105d71e1984090652d53e76ff43",
+  "executedAt": "2026-12-27T19:31:49.8949002Z",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "details": "npm 11.17.0, TypeScript 5.9.2. BOTSALES_PRE_PUSH_EVIDENCE_DIR trỏ tới thư mục d72b-report ngoài repo.",
+    "dataSource": "synthetic-msw"
+  },
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "exitCode": 0,
+  "checksTotal": 12,
+  "failed": 0,
+  "steps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.2405695
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 7.0226828999999995
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 10.903548
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 2.013780700000001
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 2.2052801
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 4.288744300000002
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 8.588164
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 10.4474244
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 9.085398199999997
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 78.47856660000001
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 105.98889069999998
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.3771321000000025
+    }
+  ],
+  "verifyElapsedSeconds": 106.9369826,
+  "verifyLogSha256": "fec4637d0e1d5c80f372ada4579eb5ea459af43ab94094c0cb926daf2af97dc4",
+  "summary": {
+    "vitest": 317,
+    "domain": 92,
+    "network": 31,
+    "s17Records": 304
+  },
+  "additionalTest": {
+    "revision": "65e4f60397ec7232ff56a0e6a33c6bca8f61221c",
+    "command": "node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs",
+    "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+    "exitCode": 0,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "4128dc24e32de00b8dcaf042a47e95935d3c7866bcb9aff74cd8b93550e7a4a5"
+  },
+  "warning": "Vite reported chunks over 500 kB after minification.",
+  "discovery": {
+    "command": "node scripts/run-ci-e2e.mjs <project> <i>/9 --list",
+    "scope": "Pre-commit list only. Same partition and test sources as 65e4f60397ec7232ff56a0e6a33c6bca8f61221c. No browser execution.",
+    "workers": 3,
+    "exitCode": 0,
+    "logSha256": "43c9bccca4cdce87a2331abe91937255a7e7d673fa77dfb16d91b6d60269d5f9",
+    "shards": {
+      "chromium": [
+        18,
+        126,
+        87,
+        76,
+        100,
+        64,
+        115,
+        111,
+        105
+      ],
+      "firefox": [
+        98,
+        59,
+        121,
+        90,
+        69,
+        92,
+        76,
+        88,
+        109
+      ]
+    }
+  }
+}

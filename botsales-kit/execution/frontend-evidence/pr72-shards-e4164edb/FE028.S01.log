@@ -1,0 +1,330 @@
+{
+  "checkpoint": "FE028.S01",
+  "kind": "artifact_review",
+  "utc": "2026-12-27T19:33:46.841480+00:00",
+  "sourceRevision": "e4164edb7044e105d71e1984090652d53e76ff43",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "dataSource": "source-only",
+  "reviewer": "Codex independent artifact reviewer",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src",
+  "command": "python -B ../d72b-gates/review.py --revision e4164edb7044e105d71e1984090652d53e76ff43",
+  "environment": {
+    "name": "Windows-11-10.0.26300-SP0 Python 3.13.18 Node v24.22.3 npm 11.17.0",
+    "dataSource": "source-only",
+    "details": "Independent read-only review of Git blobs, local logs, manifests, S17 and earlier receipts."
+  },
+  "platform": "Windows-11-10.0.26300-SP0 Python 3.13.18 Node v24.22.3 npm 11.17.0",
+  "expected": "Đối chiếu FE-G01..09 và Definition of Done với log/artifact/source diff thực; ghi ĐẠT/CHƯA ĐẠT/CHƯA XÁC MINH/N/A có lý do. Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": [
+    "FE-G01 — ĐẠT về phiên bản Node v24.22.3, npm 11.17.0 và lockfile v3. Run 52158444692 đạt npm ci với cùng lockfile. Verify hiện tại đạt trên cây đã cài. CHƯA XÁC MINH lại npm ci trong môi trường trắng trên revision này.",
+    "FE-G02 — ĐẠT kiểm tra mã và kiến trúc. Generate, lint, typecheck và boundaries đạt. Kiểm tra import và chu trình không có lỗi, 10/10 tình huống quy tắc đạt.",
+    "FE-G03 — ĐẠT kiểm tự động trong phạm vi synthetic mock. Generate, 92 ca simulator, 31 ca mạng mô phỏng, 37 tệp Vitest với 317 ca đạt. Không suy ra trạng thái API thật.",
+    "FE-G04 — ĐẠT kiểm kê. 67 route. FE027.S01 có 64 feature được truy vết. Đối chiếu toàn bộ ID của 9 nhóm mỗi engine với danh sách Playwright, 802 Chromium và 802 Firefox, không thiếu hoặc trùng. CHƯA XÁC MINH chạy đủ E2E sau đổi lịch hoặc mọi tổ hợp trạng thái và vai trò.",
+    "FE-G05 — CHƯA ĐẠT đầy đủ. Layout, composition, S17 và token tự động đạt. S17 còn 8/182 mục OPEN và 73 giới hạn. Bốn lượt 67 route trên hai trình duyệt ở 390, 1440 px chỉ thuộc demo trước thay đổi. Không thay kiểm thủ công.",
+    "FE-G06 — ĐẠT các ca được kiểm tra trong simulator và transport, gồm phân quyền, cross-shop, tồn kho lỗi thời và thử lại lệnh chưa rõ kết quả. CHƯA XÁC MINH toàn bộ bảo mật, secret, raw HTML và backend trên revision này.",
+    "FE-G07 — CHƯA XÁC MINH lại trên trình duyệt. FE025.S03 ghi 509554/512000 byte JS ban đầu sau gzip ở mốc trước. Cảnh báo chunk trên 500 kB của Vite vẫn xuất hiện, khác chỉ số gzip. Không xác nhận SLO hoặc tốc độ CI mới từ thời lượng ước tính.",
+    "FE-G08 — ĐẠT bước build trong verify hiện tại. Trước chỉnh lịch, 3 cặp build cùng 92 hash, mockServiceWorker.js chỉ ở demo, 6/6 demo đạt. CHƯA XÁC MINH lại smoke production, demo và CI đầy đủ trên revision này.",
+    "FE-G09 — CHƯA XÁC MINH UAT và chấp thuận người dùng. FE028.S03 lưu kiểm tra tài liệu chạy, build và đổi API. Không dùng kết quả mock thay nghiệm thu.",
+    "Definition of Done — ĐẠT đối chiếu FE028.S01 tại revision nêu trên. Chuỗi 6 biên nhận hợp lệ, kiểm 13 nguồn, chỉ tests/ci-partitions.test.mjs đổi. Đối chiếu chính sách CI, kế hoạch, nguồn, kiểm thử và S17. Đạt 29/29 ca FE, 205/205 ca cấp repo và verify 12/12. CHƯA XÁC MINH nghiệm thu toàn sản phẩm. Cần CI cùng commit cuối, kiểm thủ công còn mở và UAT."
+  ],
+  "checksByUnit": {
+    "revision": 1,
+    "guide": 10,
+    "routeManifest": 1,
+    "chain": 13,
+    "receiptHashes": 12,
+    "receiptLogs": 12,
+    "receiptSnapshot": 12,
+    "reviewResult": 12,
+    "sourceOld": 13,
+    "sourceCurrent": 2,
+    "priorRun": 1,
+    "priorInstall": 1,
+    "diff": 1,
+    "s17Fingerprints": 5,
+    "s17Coverage": 1,
+    "partitionPolicy": 2,
+    "localExit": 5,
+    "unitTests": 2,
+    "cli": 19,
+    "inventory": 4,
+    "shards": 20,
+    "firefoxStable": 9,
+    "demoEarlier": 5,
+    "buildEarlier": 1,
+    "environment": 1,
+    "historicalScope": 2,
+    "report": 3,
+    "boundaries": 1,
+    "domain": 2,
+    "negativeCases": 4,
+    "source": 1,
+    "verify": 19
+  },
+  "checksTotal": 197,
+  "failed": 0,
+  "result": "PASS",
+  "exit": 0,
+  "exitCode": 0,
+  "sourcePathsFrom": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S01.json",
+  "sourceFilesCount": 13,
+  "sourceSnapshotSha256": "3aea4d8cc77b3d4e24c121e30153e30b74388ee22eb4615249a400e5186ba635",
+  "changedSinceReceipt": [
+    {
+      "path": "tests/ci-partitions.test.mjs",
+      "sha256": "8f696da7e0d402e0582aeda2585eee2ca1e506fffb92ac0823de12bd5965837c"
+    }
+  ],
+  "proofSha256": [
+    "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S01.json 6120d06a539d5835e317e3a1d6b7f9b761ed6d8ea18038fb1d46d3349f16a973",
+    "execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S01.json 92a845e8f207affd6c0d1606995a3d888104ae250b6006878a39019296e59f43",
+    "execution/frontend-evidence/codex-docs-c1f1e50e/FE028.S01.json 42abb46d0fa91edee6ca3b9a0388cef6974f43884f7a94452d1bfe33efdda851",
+    "execution/frontend-evidence/pr66-vite-semver/FE028.S01.json 7b4b8501bd16bb2f3d066a5a5aa34dc9cbad9f4f3a8c21fdc49cdaf083fbdab7",
+    "execution/frontend-evidence/FE028/S01-docs-20261213.json 21ced61cce7b1fefc46ebcbf6ffed80eda9051f1c5f23f03d9c1d938b7e68d01",
+    "execution/frontend-evidence/FE028/S01-pr54-revalidation-20261203.json b7c25c5b1eda9bd8b6f2a8575045e77f6b92e788aec3baf90fbc2da1d3b3b57e",
+    "attempt-52158444692-1.json bebbfe3ecadd8d8e7afa517c8aa220d9b26a747453f8547f201c6df560da1f9d",
+    "ci72-build-baseline-1.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-build-baseline-2.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-build-baseline-3.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-build-parallel-1.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-build-parallel-2.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-build-parallel-3.sha.json 78cba858f4fdb46498890922fef6fbea2b0b80040a6b71f87b0546133a5f950c",
+    "ci72-dual-local-demo.exit 9dc02568c7bd2c6ce6ab6ade08a4c8b58b95decf57762ad4783d934f2be3b310",
+    "ci72-dual-local-demo.log 1175551e915eb1835f219869bca884956fd13cab140ea6317d80f315b9a1d1cd",
+    "d72b-cli-chromium-inventory.json 09b52c919fe9d48a5181305d5d7d64790397e1b84037d2493940cf79e377d809",
+    "d72b-cli-firefox-inventory.json f9df4dea5571873443ce1974111810632bf6728588e8e47be06e4e82b818fd03",
+    "d72b-cli-list/frontend/ci-chromium-1-7ef2d29e-7f7c-4a31-8359-b3e3062ee47d.plan.json 54710159088d007548716868a2548ea0c79566105691f94e78b093c4d99720f8",
+    "d72b-cli-list/frontend/ci-chromium-2-4cb6074e-34ca-4120-8df8-235ed91956c1.plan.json 07db079f79ffd5e07f8f05e28f5d5f1f913f2b6eb7528597b71ab0ccb1ae94ec",
+    "d72b-cli-list/frontend/ci-chromium-3-f94e315c-7a26-4537-aa55-e7ac59091a6e.plan.json 175a7b8d7cf1fe5426a67611ed62a293273a9f6c3369d6142578dc7d0a276617",
+    "d72b-cli-list/frontend/ci-chromium-4-7d0226c6-bf08-4e10-a076-a0bd9bb3023a.plan.json 23fe723b05a968b183742e1d497d43f5590f4aa46583bfda45d3f6bc7987b9d3",
+    "d72b-cli-list/frontend/ci-chromium-5-3f6f3305-8504-44ba-a80e-ce2aafa3c805.plan.json 09f4488c27e2ce0b9026d76519aece4e0743ba868fa68b7d775a24d14554fad8",
+    "d72b-cli-list/frontend/ci-chromium-6-c92b5019-e503-4d77-a800-4fab3ff5ec06.plan.json 9660460a7f983c3fc00ebb3aff8f04acfebcf7cc8a569a24e1cbde042596c945",
+    "d72b-cli-list/frontend/ci-chromium-7-ec90fe31-da11-4954-84b9-00f8bb0703f3.plan.json 00ba28b7e2192ecd31acfe3a7c13a86092896d402792a5ca14a23e9b3ca4e667",
+    "d72b-cli-list/frontend/ci-chromium-8-ac8b6278-ffeb-4eb0-a980-2db7cdd803bc.plan.json 1767abc888d771c3d53a9e31c0c1242175bfee19157340f6e36b792836ceddc0",
+    "d72b-cli-list/frontend/ci-chromium-9-ed54e1a0-2db8-4b61-92ed-4931f6e902fb.plan.json d4c0bd7db8f2ed5cb930e4806f97eb8e7f21c997d9f97a18d41e429c95eae7f5",
+    "d72b-cli-list/frontend/ci-firefox-1-57652557-52ea-4e92-b0d8-baa69c5f7c32.plan.json 364274c91f7f77161888e526ac436cceb674d5acad08690a334d69b0576b5dc8",
+    "d72b-cli-list/frontend/ci-firefox-2-52c2170b-d868-4ab4-a107-f7f15b4cb509.plan.json 9b68cbb3a209b70228684fea599022efae632bae98b96ecff7bb9e3823d75eb2",
+    "d72b-cli-list/frontend/ci-firefox-3-9faa470c-5c06-4f08-ae06-f72be272c275.plan.json 832545afd063efeb1a4fcea31fe864e08f5fdae6c4ed4ef03b5c1ce041340e44",
+    "d72b-cli-list/frontend/ci-firefox-4-ca3493a0-b3c2-4893-b666-9cd08df7149f.plan.json 13560c3298ea2973d47100be122c9f52964351fd9e8a0d92e247f88d834f2086",
+    "d72b-cli-list/frontend/ci-firefox-5-5996ff26-eee0-418c-ac6c-5efd0457ff02.plan.json 3e2afb519f5835268e5fae3838032d60065e1ca43b3d3e67ef31d132bad8d80e",
+    "d72b-cli-list/frontend/ci-firefox-6-85837bfa-71c7-4a9d-9bef-3e0442de0213.plan.json 6d0bec5e2521537b14be0d25de14b42b8e0dd255d8b68be3d6de717346c80e5e",
+    "d72b-cli-list/frontend/ci-firefox-7-367836f8-4dce-46df-8524-26db1fee696e.plan.json 9ab0e7416b7c61c95530d069a0ef9b4d740932525f431838ef64ce13d1844f5d",
+    "d72b-cli-list/frontend/ci-firefox-8-c95ed9f5-3117-4010-8d8c-9c3f90e0d814.plan.json 3211d0bac649e16b0dc5bc43e6f995427ea4ec06fb3c5dd65f02f857bbeb5434",
+    "d72b-cli-list/frontend/ci-firefox-9-ac57c3fc-0eae-438a-8638-7f99806f0a20.plan.json 27309f1bd8a05a4c7b9f6ae695f604f0861a30330c537aa6eede9beafa73205f",
+    "d72b-cli.exit 34927e0804ebe1e4e13752e5279fdb902d81afc1908ae1d685f2bcef63440a26",
+    "d72b-cli.log 43c9bccca4cdce87a2331abe91937255a7e7d673fa77dfb16d91b6d60269d5f9",
+    "d72b-fe.exit 6e40edaa8f75fbf5360a2bf4a9163d9b2a711856754594cc092fdf2e5be76ccb",
+    "d72b-fe.log 4128dc24e32de00b8dcaf042a47e95935d3c7866bcb9aff74cd8b93550e7a4a5",
+    "d72b-report/boundaries.json c59ef2b3b8d90868398ff07e9d0da612b24cc1ada5f515fa8e1510edb89103e1",
+    "d72b-report/domain-tests.json d6d521d41d2dcdf030ce34d87e23f20e6c2a6a4b03f9fa8ef55c5190d21b228e",
+    "d72b-report/source-check.json d44928bd748ecbf0e8d82330be7e38c64f607f057b5423bc47a544e6add9e008",
+    "d72b-root.exit b9917df919c2ab3010fb8dfc43ab8f31c71697993369eaf931e2b894c3824ab3",
+    "d72b-root.log 12ec63bda0b1390985db4582bd45ea9341340bcc4cb3656b1768efe18bac336b",
+    "d72b-verify.exit 1c20c69bc00a6f7d4f1c8baa5587c5d3221de20e4a62f6ba97479d18bee3372b",
+    "d72b-verify.log fec4637d0e1d5c80f372ada4579eb5ea459af43ab94094c0cb926daf2af97dc4",
+    "timing-proof/frontend/ci-firefox-1-f8635afe-18e4-4296-8411-61ba898b63bf.plan.json 364274c91f7f77161888e526ac436cceb674d5acad08690a334d69b0576b5dc8",
+    "timing-proof/frontend/ci-firefox-2-40bc42c1-5ccd-411a-aa68-e1e1f0c08527.plan.json 9b68cbb3a209b70228684fea599022efae632bae98b96ecff7bb9e3823d75eb2",
+    "timing-proof/frontend/ci-firefox-3-d315c06c-d54c-4a96-b2c1-6f6f7209c624.plan.json 832545afd063efeb1a4fcea31fe864e08f5fdae6c4ed4ef03b5c1ce041340e44",
+    "timing-proof/frontend/ci-firefox-4-d538b03b-eb4b-4e23-80ea-52c4ef41559a.plan.json 13560c3298ea2973d47100be122c9f52964351fd9e8a0d92e247f88d834f2086",
+    "timing-proof/frontend/ci-firefox-5-8b117bac-d9f2-4b32-aebd-909739f0e201.plan.json 3e2afb519f5835268e5fae3838032d60065e1ca43b3d3e67ef31d132bad8d80e",
+    "timing-proof/frontend/ci-firefox-6-9fdf6d19-edc4-4d3e-84c8-7376330f717d.plan.json 6d0bec5e2521537b14be0d25de14b42b8e0dd255d8b68be3d6de717346c80e5e",
+    "timing-proof/frontend/ci-firefox-7-f174adfd-21c9-4665-9014-4b4f29d1b9f6.plan.json 9ab0e7416b7c61c95530d069a0ef9b4d740932525f431838ef64ce13d1844f5d",
+    "timing-proof/frontend/ci-firefox-8-9a6b61ec-c798-43fc-8a1e-b7c3dbdb0f77.plan.json 3211d0bac649e16b0dc5bc43e6f995427ea4ec06fb3c5dd65f02f857bbeb5434",
+    "timing-proof/frontend/ci-firefox-9-9b461db5-dd08-4b18-b918-764bb56caf47.plan.json 27309f1bd8a05a4c7b9f6ae695f604f0861a30330c537aa6eede9beafa73205f"
+  ],
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "tests/ci-partitions.test.mjs",
+      "sha256": "8f696da7e0d402e0582aeda2585eee2ca1e506fffb92ac0823de12bd5965837c"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7"
+    }
+  ],
+  "priorReceipts": {
+    "FE025.S03": {
+      "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE025.S03.json",
+      "sha256": "3e2b17a5a840acdaf809ac4b35c0c7344ebc83f9e9a0a7bb0e1427041c8dcc73",
+      "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+      "log": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+      "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98"
+    },
+    "FE026.S04": {
+      "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE026.S04.json",
+      "sha256": "f3a9089b900fc41f0bde8b980a964c2fc190f8708aafce49338bd85399a3507f",
+      "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+      "log": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+      "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98"
+    },
+    "FE027.S01": {
+      "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE027.S01.json",
+      "sha256": "83f237e031bfde9fd121d85d0078475382d81f1300eac7c47805c173a10f9316",
+      "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+      "log": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+      "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377"
+    },
+    "FE028.S03": {
+      "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S03.json",
+      "sha256": "8794459b7f5a16be946b3e69ca802edfcf48bb74c7de593719f9c1bdbc2592fc",
+      "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+      "log": "execution/frontend-evidence/pr68-f9a23ba-20261227/review/FE028.S03.txt",
+      "logSha256": "f4158f27a64fae0a6255319112446411555de832c22589eaf19a2eb0f9df2f34"
+    }
+  },
+  "diffFromPriorHostedRun": [
+    ".github/CI_POLICY.md",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-early-shard-20261228.log",
+    "BotSalesAI_Frontend/scripts/ci-partitions.mjs",
+    "BotSalesAI_Frontend/scripts/run-ci-e2e.mjs",
+    "BotSalesAI_Frontend/tests/ci-partitions.test.mjs",
+    "BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs",
+    "docs/superpowers/plans/2026-12-28-build-va-demo.md"
+  ],
+  "priorHostedRun": {
+    "id": 52158444692,
+    "head_sha": "4a2cb3cc455b9f4ca95a6141b44e8651df41881f",
+    "conclusion": "success",
+    "jobs": 23
+  },
+  "browserInventory": {
+    "chromium": {
+      "perShard": [
+        18,
+        126,
+        87,
+        76,
+        100,
+        64,
+        115,
+        111,
+        105
+      ],
+      "total": 802,
+      "sortedIdsSha256": "ec893e60636ab602346f428b5b7ffffdd093fb7dda83ebfad6fd70bbbc6c73c8"
+    },
+    "firefox": {
+      "perShard": [
+        98,
+        59,
+        121,
+        90,
+        69,
+        92,
+        76,
+        88,
+        109
+      ],
+      "total": 802,
+      "sortedIdsSha256": "0e1863e266cfd449ca751fec515b624886b31d9c802877738e35562aaf97cb43"
+    }
+  },
+  "verifySteps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.2405695
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 7.0226828999999995
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 10.903548
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 2.013780700000001
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 2.2052801
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 4.288744300000002
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 8.588164
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 10.4474244
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 9.085398199999997
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 78.47856660000001
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 105.98889069999998
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.3771321000000025
+    }
+  ],
+  "limits": "PASS applies only to the FE028.S01 review. Run 52158444692 at 4a2cb3cc, demo and dual-build comparisons predate the scheduling change. Browser inventory is discovery only. No release, live API, current GitHub Actions, UAT or manual sign-off."
+}
