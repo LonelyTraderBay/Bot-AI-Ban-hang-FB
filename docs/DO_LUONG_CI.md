@@ -77,6 +77,42 @@ trong 60,231 giây. [Hook trước push](../.githooks/pre-push) đạt 11/11 ở
 Các test mới cho hook, công cụ theo dõi CI và kiểm tra trước push chạy cục bộ.
 Các workflow GitHub không thay đổi.
 
+## Kiểm trước push trên Windows
+
+Đo thời gian thực trong bản clone cách ly trên cùng máy, không tính `npm ci`.
+Giữ nguyên cây Git của từng mốc. Mỗi ca dùng một commit cha giả lập thiếu hai
+`package-lock.json` hoặc chỉ thiếu `BotSalesAI_Frontend/README.md` để tạo diff.
+Không đổi phiên bản phụ thuộc. Cả 8 lượt đều trả mã 0.
+
+| Phạm vi | Trước `da3efe26` | Sau `29bb1892` | Giảm trong mẫu |
+| --- | ---: | ---: | ---: |
+| Hai lockfile, audit và verify cả hai workspace, 1 lượt mỗi bên | 173,84 s | 122,28 s | 51,55 s (29,66%) |
+| Chỉ README, trung vị 3 lượt mỗi bên | 0,633 s | 0,617 s | 0,016 s |
+
+Chênh lệch tính trước khi làm tròn. Ba lượt README trước mất 0,633 / 0,622 / 0,635 s,
+sau mất 0,627 / 0,592 / 0,617 s. Mỗi lượt chỉ chạy 5 phép kiểm Git, vệ sinh repo và bằng chứng.
+
+- **Trước**, chạy audit riêng cho FE và Backend (BE), `npm run verify` trong BE rồi
+  `node .github/scripts/pre-push-check.mjs --base refs/bench/both-before --verify-frontend`.
+  Lệnh cuối chạy lại lint, build và test BE. Tổng cộng `prisma generate` chạy hai lần.
+- **Sau**, `node .github/scripts/pre-push-check.mjs --base refs/bench/both-after`
+  tự chạy audit và verify mỗi workspace một lần, gồm `verify:matrix` của BE.
+  `prisma generate` chạy một lần. Cả hai mốc đều dùng lại bốn kết quả FE đạt trong cùng lượt.
+
+Riêng `test:layout` của FE giảm từ 128,31 xuống 103,76 s. Một cặp đo chưa tách được
+phần tiết kiệm do bỏ lặp khỏi biến động thời gian chạy. Lượt mặc định cũ trên diff PR
+mất 21,76 s, thiếu audit và verify đầy đủ nên loại khỏi đối chiếu. Các số này chỉ đo trên máy.
+
+**Các phép kiểm riêng** theo [kế hoạch tự động hóa](superpowers/plans/2026-12-27-tu-dong-hoa-truoc-push.md) đi kèm P1.3.
+
+- Đối chiếu 67 màn hình và 125 tệp TS/TSX, chọn 23 spec. Chromium và Firefox
+  đều đạt 104/104 ca trong tổng cộng 612,63 s với hai worker. Nhóm R16 nằm trong
+  bộ này, chạy riêng đạt 16/16 trong 80,21 s.
+- Lệnh tạo commit `764c6d68` mất 0,316 s. Hook cập nhật Graphify nền trong khoảng
+  25 s, `graph_stats` qua MCP xác nhận đúng SHA.
+- S17 có 302 bản ghi lệnh và nhật ký, 463 dấu vân tay và 182 dòng bao phủ.
+  Trạng thái vẫn là `IN_PROGRESS`. Bảng theo dõi FE có 140 mục.
+
 ## P2.3 · Token đầu ra công cụ
 
 | [Mẫu Playwright ở 76c333d2](QUY_TRINH_CODEX.md) | JSON gốc | Tóm tắt giữ mã băm tập ID |

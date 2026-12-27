@@ -26,3 +26,6 @@ và các thay đổi cá nhân ở hai thư mục làm việc riêng.
   Kiểm bằng `npm run test:evidence` trong Frontend và `node scripts/progress.mjs status` trong Kit.
 - Ghi thời gian thực trên cùng máy, tách chi phí mới khỏi phần loại bỏ lặp.
   So sánh GitHub Actions theo đúng SHA và lượt chạy. Giữ lịch sử các lần đo trước.
+
+Xem [số đo P1.3 trên Windows](../../DO_LUONG_CI.md#kiểm-trước-push-trên-windows)
+ở hai mốc `da3efe26` và `29bb1892`.
