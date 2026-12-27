@@ -1,0 +1,52 @@
+FE001.S04 | Rà soát độc lập nguồn và bằng chứng FE020.F03
+
+Thư mục chạy  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src
+Lệnh  python -B ../../merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py
+HEAD  b6ec1e12095991eb15443f00d130341850f840bf
+Tree  3ab2e62c9c5a79cb7e97053c21b5aa4a5791c933
+Commit trước  96c4e5090441e625de232c33e5c5899b7e12a6c2
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+
+Kết luận
+ĐẠT về nội dung FE001.S04. FE002 có mục tiêu, phụ thuộc, người phụ trách, giới hạn thay đổi và tiêu chí kiểm rõ ràng. Có thể thực hiện trên Frontend với API mô phỏng độc lập với Backend thật. Cần thay biên nhận cũ vì SHA-256 của S17 đã đổi. Lượt này không ghi tracker.
+
+Tiêu chí gốc trong botsales-kit/execution/frontend-plan.json, dòng 109–114
+Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+
+1. Điều kiện bắt đầu và giới hạn thay đổi
+Đối chiếu frontend-plan.json dòng 40–58, 71–76, 126–128, 139–157, 167–175 và 228–230, frontend-progress.json dòng 11 và 58, FRONTEND_PLAN_GUIDE.md dòng 27 và 33–40, SESSION_HANDOFF.md dòng 43–51. Kế hoạch có 28 nhiệm vụ, 140 bước. Codex phụ trách FE001 và FE002. FE001 tiếp nhận nguồn và xác định phạm vi. FE002 chỉ phụ thuộc FE001, tập trung vào khả năng tái lập công cụ và các gói phụ thuộc. Cả hai không chỉ định routeId hay operationId.
+FE001.AC01–03 yêu cầu thống nhất phạm vi mock, đối chiếu nguồn và giữ thay đổi có sẵn. Đã kiểm bốn đường dẫn của FE001 so với Git
+docs/PROJECT_CONTEXT.md, docs/FRONTEND_SCOPE.md, docs/KNOWN_GAPS.md, ../botsales-kit/execution/SESSION_HANDOFF.md
+FE002.AC01–03 yêu cầu cài sạch từ lockfile, xác định kết quả doctor hoặc lý do bị chặn và bảo vệ bí mật trong biến môi trường, mẫu và log. Đã kiểm bảy đường dẫn của FE002 so với Git
+package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md
+Tổng cộng 11 lượt đối chiếu trên 10 tệp riêng biệt. Hai danh sách cùng có docs/PROJECT_CONTEXT.md. Chỉ một người ghi lockfile, ghi mã băm trước và sau lệnh cài đặt, chỉ chạy npm ci trên bản sao cô lập và bảo toàn thay đổi ngoài bảy đường dẫn.
+Cấu hình chỉ định Node 24.19.0, engines yêu cầu Node 24 và npm từ 10. Danh sách dependencies và devDependencies của apps/web trùng với mục apps/web trong lockfile phiên bản 3. scripts/setup.mjs kiểm Node, dùng MSW và chỉ tạo .env.local khi chưa có. scripts/doctor.mjs kiểm Node và worker MSW. Đây là đối chiếu tĩnh.
+Theo BotSalesAI_Frontend/AI_RULES.md dòng 148–152, V0 kiểm nguồn, quyền và thay đổi. V1 kiểm phiên bản, setup và doctor. V2 kiểm hợp đồng, phạm vi, import và MSW. V3 kiểm cài sạch, build và luồng React với API tổng hợp khi bị ảnh hưởng. V4 áp dụng theo rủi ro, gồm nguy cơ lộ bí mật qua gói, môi trường hoặc log. Đây là các mức cần chọn cho FE002, chưa xác nhận kết quả thực thi FE002.
+
+2. Nguồn của biên nhận
+Git sạch trước và sau. git diff --check df5ff74b b6ec1e12 đạt. Biên nhận đăng ký tại frontend-progress.json dòng 41
+execution/frontend-evidence/pr67-c05-20261227/FE001.S04.json
+SHA-256 biên nhận trước  4f37fdc8b9efaaa944b8877c95e772cd1aa8deabd8d4c6d500010605dd1a906f
+SHA-256 báo cáo trước  288f3e1c6138c76bcd32139719d6c7913043ccddfba41e1ec578309c1e493ff8
+Đã kiểm 11 liên kết previousEvidence kèm log và đối chiếu 17 nguồn với HEAD. Có 16 nguồn giữ nguyên. Chỉ S17 đổi.
+SHA-256 S17 trước  6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0
+SHA-256 S17 mới  f8b5a56f55c9b888250aafbd5b9dc71e70f3a4a97bd9b4f3c43712fee53c78ab
+SHA-256 tập 17 nguồn mới  8a7fc73126f02f99f75072cb09f82f1f6f9e26cff0e6409d37c75e7aa96a874a
+Năm bước FE014.S03, FE020.S02, FE020.S03, FE020.S04, FE020.S05 ghim bản test FE020 trước. Cần tái xác minh riêng theo tiêu chí từng bước.
+
+3. S17 và phép kiểm FE020.F03
+BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json
+S17 vẫn IN_PROGRESS. So với 96c4e509, giữ nguyên 296 bản ghi, 182 mục phạm vi, 73 giới hạn và 462 mã băm nguồn khác. Chỉ cập nhật thời gian, mã băm tests/fe020.spec.ts ở dòng 5064 và thêm một bản ghi ở dòng 3561 cùng một log. Đã đối chiếu đủ 297 log và 463 mã băm nguồn.
+SHA-256 test trước  2718abca3175db3209f2e41e4002faa919aebaf0e0b2a5b7d8164883eedb2ee0
+SHA-256 test mới  1a546b5a128e41f68a05e5ab39594faf18b09bcc7bf5349196bc9eca50910b61
+Bản chạy cục bộ trên df5ff74b có thay đổi test về sau được commit tại 96c4e509. Báo cáo và biên nhận của focused-final ghi cùng tên ca, tham số chạy, thư mục và kết quả. Mô phỏng MSW trên máy chủ dev, một worker, ba lượt Chromium và ba lượt Firefox đều thành công. Không bỏ qua, thử lại hay thất bại. Mã thoát 0.
+Lệnh  node node_modules/@playwright/test/cli.js test tests/fe020.spec.ts --grep 'FE020.F03 operations exception filter' --project=chromium --project=firefox --workers=1 --repeat-each=3 --retries=0 --reporter=line,json
+Thư mục chạy  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend
+SHA-256 Playwright JSON  84e9daf23cf8ab24b5dbe710c7820d3886e8d631b5c4bfdbf7cfd16ebcaf89cd
+SHA-256 biên nhận chạy  a5ff8f5e177e98228deab28d85e10af11567f659acf0944291731d926691b32d
+SHA-256 log S17 trùng stdout từng byte  3c49f247126792b95740de4584db398814209dfd5118baec224bb1ce23a97c42
+Bài kiểm tra ở tests/fe020.spec.ts dòng 356–385 đợi phần tổng hợp và bảng. Nó xác nhận tên nút và aria-pressed theo hai chiều, số dòng kể cả tiêu đề lần lượt 5, 4, 5, ba mã ngoại lệ và việc ẩn rồi hiện lại đơn đã hoàn tất. Bộ theo dõi yêu cầu của trang không ghi nhận phương thức ngoài GET trong ca này.
+
+4. Giới hạn
+Đây là rà soát nguồn và bằng chứng sẵn có. Không chạy lại ứng dụng hay test, không dựa vào npm run verify, các lượt test rộng hơn hoặc kết quả CI để cấp kết luận này. Không khẳng định đã tái hiện lỗi Firefox gốc hay xác định nguyên nhân chính xác. Không xác nhận API thật, Backend, CI sau sửa, kiểm thử thủ công, UAT, chấp thuận của chủ sở hữu hoặc quyền phát hành.
+Các tệp focused-final bên ngoài repo cùng mã băm và mã thoát được liệt kê trong manifest.json của thư mục rà soát. Các lượt chạy khác thuộc biên nhận riêng.

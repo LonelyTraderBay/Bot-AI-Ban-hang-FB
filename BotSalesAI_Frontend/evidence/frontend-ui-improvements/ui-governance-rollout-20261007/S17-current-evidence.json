@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "step": "S17",
   "scope": "Governance ledger with current source fingerprints after the CI dependency and selector fixes. Existing command records are historical snapshots, including the prior UI pass; current CI/dependency validation is documented in evidence/ci-push-unblock-20261110. Does not close owner, screen-reader, native zoom or hosted acceptance. UI follow-up 20261110 records current source and limited local demo checks; earlier checks remain historical snapshots. S17 is not UI acceptance. Remaining tables and names 20261110: current synthetic demo results cover the affected routes and bounded lookup behavior; prior records remain historical. PR 20 CI correction 20261111: retained actor ID and updated accessible selectors; select values wrap under text stress. Hosted and native acceptance remain separate. Accessibility follow-up 20261111 records selected native zoom, text resize and service-case results; screen-reader and physical mobile acceptance remain open. Inbox follow-up: desktop native text-only initially found clipped conversation list text; final runs retest after wrapping. Shared dialog heading follow-up 20261111 fixes its accessible name; browser semantics and selected reflow checks are not a screen-reader speech verdict. Two named S17 tables received a scoped mobile reflow on 20261112; the remaining tables and acceptance stay open. Data synchronization follow-up 20261112 updates changed source fingerprints; scoped baseline, tests and limitations are in evidence/data-sync-20261112. S17 remains IN_PROGRESS. Module structure follow-up 20261113 updates only impacted fingerprints; scoped baseline and verification are in evidence/module-structure-20261113. S17 remains IN_PROGRESS. Data synchronization follow-up 20261113 updates impacted source fingerprints; current behavioral evidence is in evidence/data-sync-followup-20261113. S17 remains IN_PROGRESS. Return, approval and receipt synchronization follow-up 20261113 updates affected fingerprints; evidence is in evidence/data-sync-return-receipt-20261113. S17 remains IN_PROGRESS. Pilot shipping and exception queue 20261120 refreshes fingerprints for the affected routes and contracts. See evidence/pilot-shipping-exceptions-20261120/REPORT.md for the scoped mock checks. S17 remains IN_PROGRESS. P1 commerce and inventory routes R64-R67 on 20261120 refresh the affected source fingerprints. Scoped results are in evidence/p1-promotion-payments-inventory-20261120/REPORT.md. BE-05 R32 on 2026-11-21 refreshes the workspace consumer fingerprint after scoped Firefox HTTPS live checks on desktop and at 390px. Results and scope are in BotSalesAI_Backend/BACKEND_PLAN.md, Kết quả kiểm BE-05. Prior S17 checks remain historical. BE-06 on 2026-11-21 refreshes the scoped command recovery consumer fingerprints after a Firefox HTTPS live response-loss test at desktop and 390px. Baseline, exact scope and local outcomes are tracked in BotSalesAI_Backend/BACKEND_PLAN.md, Ket qua kiem BE-06. Dependency update for GHSA-6jcc-5g8w-32mx refreshes three fingerprints after a clean install, a clean npm audit and the FE023 Vietnamese localization checks. Merge reconciliation combined existing branch records and source fingerprints; the fingerprint values were checked against the integrated tree. All command and coverage records remain historical snapshots; no additional test result or acceptance is claimed by this reconciliation.",
-  "recordedAt": "2026-12-27T09:37:46.024Z",
+  "recordedAt": "2026-12-27T10:37:41.723Z",
   "status": "IN_PROGRESS",
   "checks": [
     {
@@ -3556,6 +3556,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr67-c05-firefox-6of9-20261227.log",
         "sha256": "2af1b7b46241ab33907a1aae03d54ece4cc26710a97bebaa85159085e68dbaaa"
       }
+    },
+    {
+      "id": "fe020-f03-repeated-20261227",
+      "command": "node node_modules/@playwright/test/cli.js test tests/fe020.spec.ts --grep 'FE020.F03 operations exception filter' --project=chromium --project=firefox --workers=1 --repeat-each=3 --retries=0 --reporter=line,json",
+      "expected": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend. FE020.F03 passed 6/6 locally, three runs each in Chromium and Firefox using one worker, zero retries and the dev server with synthetic MSW. Exit 0. The test verified the exception filter in both directions, its pressed state, the visible rows and no observed writes. This run used df5ff74b with the test change later committed as 96c4e509. Test SHA-256 1a546b5a128e41f68a05e5ab39594faf18b09bcc7bf5349196bc9eca50910b61. Local focused-final.json SHA-256 84e9daf23cf8ab24b5dbe710c7820d3886e8d631b5c4bfdbf7cfd16ebcaf89cd.",
+      "observed": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend. FE020.F03 passed 6/6 locally, three runs each in Chromium and Firefox using one worker, zero retries and the dev server with synthetic MSW. Exit 0. The test verified the exception filter in both directions, its pressed state, the visible rows and no observed writes. This run used df5ff74b with the test change later committed as 96c4e509. Test SHA-256 1a546b5a128e41f68a05e5ab39594faf18b09bcc7bf5349196bc9eca50910b61. Local focused-final.json SHA-256 84e9daf23cf8ab24b5dbe710c7820d3886e8d631b5c4bfdbf7cfd16ebcaf89cd.",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/fe020-f03-repeated-20261227.log",
+        "sha256": "3c49f247126792b95740de4584db398814209dfd5118baec224bb1ce23a97c42"
+      }
     }
   ],
   "coverage": [
@@ -5049,7 +5061,7 @@
     "BotSalesAI_Frontend/tests/fe018.spec.ts": "21e216bdffdce5debebd66ea431c8a489148f48bd5e3f5ba8073f01341a8f522",
     "BotSalesAI_Frontend/tests/fe019.spec.ts": "d672bd98896e0fa8f6b3b32c5eeff293600bf2852b02102e8f8cb7f08389d824",
     "BotSalesAI_Frontend/tests/fe020-source-map.test.mjs": "8d0c9f477965008839c44484a628ff6cf904113af172f95f4314fd3000af3fff",
-    "BotSalesAI_Frontend/tests/fe020.spec.ts": "2718abca3175db3209f2e41e4002faa919aebaf0e0b2a5b7d8164883eedb2ee0",
+    "BotSalesAI_Frontend/tests/fe020.spec.ts": "1a546b5a128e41f68a05e5ab39594faf18b09bcc7bf5349196bc9eca50910b61",
     "BotSalesAI_Frontend/tests/fe021.spec.ts": "20b1ab5d8ff801bd5892fadb13e4bfd46e90ca94b96ef5a1013c521bcaeaf999",
     "BotSalesAI_Frontend/tests/fixtures/finance-management-network.mjs": "a3b1594efbaa86164b6537a5860af89a07e591b8c959f984fc6fb65485a5463b",
     "BotSalesAI_Frontend/tests/fixtures/master-resource-network.mjs": "912277e26b0f268506b7abc01773d15a354be98659314c1fa3cc3c1ae7e6879c",
