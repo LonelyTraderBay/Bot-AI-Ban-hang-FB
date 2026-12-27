@@ -29,7 +29,7 @@ Frontend chạy `npm audit --audit-level=low`. Backend chạy `npm audit --inclu
 
 Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. Chạy `npm run verify` khi chốt nhóm thay đổi Frontend trước push. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng. Xem [kiểm trước push](../README.md#kiểm-trước-push).
 
-Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Khuyến nghị chờ cả ba workflow thành công trên PR. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`. Kiểm tra riêng kết quả Backend vì quy tắc bảo vệ nhánh bên dưới chỉ liệt kê các check Frontend và repository hygiene.
+Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Chờ cả ba workflow thành công trên PR trước khi merge. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`.
 
 ### Xác minh và bản dựng Frontend
 
@@ -59,17 +59,16 @@ Chỉ dùng thời lượng từng ca để phân tải. Đánh giá thời gian
 
 ## Branch protection của main
 
-Ngày 26/12/2026, API `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main` trả về `protected=true` tại `c1f1e50e`. Cả **9 check bắt buộc** thuộc GitHub Actions, App ID `15368`.
+Ngày 27/12/2026, khi `main` ở `a8b7b701`, API `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main/protection` xác nhận **10 check bắt buộc** của GitHub Actions, App ID `15368`. Nhánh PR phải cập nhật với `main` trước khi merge (`strict=true`). Quy tắc áp dụng cả cho quản trị viên (`enforce_admins.enabled=true`). Số phê duyệt bắt buộc là 0.
 
 | Nhóm | Tên check |
 |---|---|
 | Frontend | `verify (source and build)`, `e2e (chromium all)`, `gate frontend (success only)` |
 | Firefox | `e2e (firefox 1-of-9)`, `e2e (firefox 2-of-9)`, `e2e (firefox 3-of-9)` |
 | Repository hygiene | `repository-hygiene (ubuntu-latest)`, `repository-hygiene (windows-latest)`, `gate repository hygiene (success only)` |
+| Backend | `verify backend (matrix and HTTP)` |
 
 Các phần trình duyệt còn lại vẫn bắt buộc qua hai job tổng hợp Frontend. Bỏ qua cả workflow hoặc đổi tên check có thể khiến PR thiếu kết quả bắt buộc. Trước khi đổi tên, kiểm tra cấu hình trên GitHub và giữ đủ phạm vi bảo vệ.
-
-API chi tiết `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main/protection` trả về HTTP 403. Lần đọc này chưa xác nhận chế độ `strict`, áp dụng cho quản trị viên, số phê duyệt hoặc ngoại lệ hiện hành. Đối chiếu API khi cần quyết định dựa vào các trường này.
 
 ## Kiểm chứng và giới hạn
 
@@ -91,6 +90,10 @@ Các ghi chép dưới đây giữ nguyên bối cảnh từng đợt đo và s�
 ### Kích hoạt bảo vệ nhánh
 
 Quy trình kích hoạt yêu cầu giữ bảy check cũ và chỉ thêm hai check tổng hợp sau khi chạy thành công. Khi chuyển từ 8 lên 9 phần, ba tên Firefox `1/2/3-of-8` chuyển thành `1/2/3-of-9`. Bản ghi lúc kích hoạt nêu yêu cầu PR, cập nhật với main, áp dụng cho quản trị viên, 0 ngoại lệ, chặn force-push và xóa nhánh, giải quyết mọi thảo luận và 0 phê duyệt bắt buộc.
+
+Ngày 26/12/2026, API nhánh tại `c1f1e50e` ghi nhận 9 check bắt buộc. Lần đọc cấu hình bảo vệ chi tiết khi đó trả về HTTP 403.
+
+Ngày 27/12/2026, job `verify backend (matrix and HTTP)` thành công trên PR #72 tại `76c333d2` ([lượt chạy 52128832711](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52128832711/attempts/1), lần thử 1). Sau khi đối chiếu tên job với [workflow Backend](workflows/backend.yml), quy tắc bảo vệ `main` được bổ sung check này và giữ nguyên 9 check cũ.
 
 ### Các lần đo và sửa lỗi trước đây
 
