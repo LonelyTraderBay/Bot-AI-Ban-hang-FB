@@ -1,0 +1,542 @@
+{
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "environment": {
+    "node": "v24.22.3",
+    "typescript": "5.9.2",
+    "os": "Windows",
+    "BOTSALES_PRE_PUSH_EVIDENCE_DIR": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report"
+  },
+  "expected": "12 bước verify trả 0. Từng checkpoint có tiêu chí và ca kiểm tương ứng bên dưới.",
+  "observed": "12/12 bước đạt trong một lần chạy cục bộ. Hai nhóm kết quả bổ sung được ghi riêng, không cộng vào tổng của verify.",
+  "file": "auto-verify-final.log",
+  "sha256": "8e1558e264f0f7b39c68107a5a81985b809358ddbe4c737842c1396550b60a19",
+  "exitFile": "auto-verify-final.exit",
+  "exitSha256": "edcf21c73e2bc9d381c0a52fd6a34d986ae2fdbe8b82827402b99f4f322122c7",
+  "exitCode": 0,
+  "seconds": 105.7741443,
+  "logModifiedAt": "2026-12-27T18:13:49.162Z",
+  "steps": [
+    {
+      "script": "generate:check",
+      "exitCode": 0,
+      "seconds": 0.2160701
+    },
+    {
+      "script": "test:visual-tokens",
+      "exitCode": 0,
+      "seconds": 6.862369800000001
+    },
+    {
+      "script": "test:source",
+      "exitCode": 0,
+      "seconds": 10.6567744
+    },
+    {
+      "script": "boundaries",
+      "exitCode": 0,
+      "seconds": 1.9441381000000002
+    },
+    {
+      "script": "lint",
+      "exitCode": 0,
+      "seconds": 2.1302068999999992
+    },
+    {
+      "script": "typecheck",
+      "exitCode": 0,
+      "seconds": 4.146450699999999
+    },
+    {
+      "script": "test:domain",
+      "exitCode": 0,
+      "seconds": 8.604001
+    },
+    {
+      "script": "test",
+      "exitCode": 0,
+      "seconds": 9.619613900000001
+    },
+    {
+      "script": "build",
+      "exitCode": 0,
+      "seconds": 9.2061754
+    },
+    {
+      "script": "test:ui-composition",
+      "exitCode": 0,
+      "seconds": 77.46366569999999
+    },
+    {
+      "script": "test:layout",
+      "exitCode": 0,
+      "seconds": 104.87344370000001
+    },
+    {
+      "script": "test:evidence",
+      "exitCode": 0,
+      "seconds": 0.3819002000000037
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "source-check.json",
+      "sha256": "1ab5ee9b3dc6f565b69891f45b07986f6adbfecc705301f7c26f854b54de07d7"
+    },
+    {
+      "file": "boundaries.json",
+      "sha256": "c3bb53bd7ad5627fd53101b955cef0987e68909a7409d724cedb4afcf612d529"
+    },
+    {
+      "file": "domain-tests.json",
+      "sha256": "bdca2a04f44490d87e49030881785f566f8ee1cb2a16779ff53a9c2369e8304b"
+    },
+    {
+      "file": "logs/mock-typecheck.log",
+      "sha256": "daa885dee48492889b029176e3b98072766d92ebd22f729ea11d63dbada2a601"
+    }
+  ],
+  "checkpoints": {
+    "FE004.S01": {
+      "expected": "Đọc graph/import và full typecheck hiện tại; chọn lỗi cần sửa, map module/api/model/ui/public entry. Có lỗi/quan hệ thật và scope hẹp; không chia mọi file theo mẫu một cách máy móc.",
+      "observed": "TypeScript kiểm toàn bộ ứng dụng và các gói hợp đồng, token. Bộ kiểm import đọc 125 tệp và 1.083 import, không báo lỗi. Router ghép các module qua điểm vào công khai. Phần thay đổi chỉ chuyển nơi ghi báo cáo khi kiểm trước push.",
+      "checks": [
+        "typecheck",
+        "boundaries",
+        "apps/web/src/app/router.tsx"
+      ]
+    },
+    "FE004.S02": {
+      "expected": "Sửa type/lint/boundary theo schema thư viện thật, giữ strict/noUncheckedIndexedAccess và config đã chọn. Không any, type suppression, exclude module lỗi hoặc declaration giả.",
+      "observed": "Typecheck và ESLint đạt trên nguồn ứng dụng với strict, noUncheckedIndexedAccess và giới hạn 0 cảnh báo ESLint. Kiểm mã nguồn trên 125 tệp không phát hiện ép kiểu as any hay chỉ thị bỏ kiểm kiểu. 43/43 ca test:source đạt. Cấu hình và phạm vi biên dịch giữ nguyên.",
+      "checks": [
+        "lint",
+        "typecheck",
+        "test:source",
+        "apps/web/tsconfig.json"
+      ]
+    },
+    "FE004.S03": {
+      "expected": "Tách trách nhiệm phần đang sửa: app composition, module local logic và shared không nghiệp vụ. Không module X import Y, shared import app/modules/mocks hoặc cycle/SDK lọt vào web.",
+      "observed": "Bộ kiểm 1.083 import không phát hiện vòng lặp hay quan hệ vượt ranh giới module. Hai ca hợp lệ cho phép dùng shared và điểm vào công khai. Kiểm bố cục thành phần UI trên 132 tệp không có phát hiện. Phần thay đổi không thêm import vào ứng dụng.",
+      "checks": [
+        "boundaries",
+        "test:ui-composition",
+        "tests/architecture/check-boundaries.mjs"
+      ]
+    },
+    "FE004.S04": {
+      "expected": "Kiểm negative fixtures alias/relative/type-only/dynamic imports và file không parse; sửa checker nếu có lỗi thực. Vi phạm bị phát hiện; checker không bỏ qua nguồn không parse hoặc cycle.",
+      "observed": "Đạt đủ 10 tình huống. Hai ca hợp lệ được chấp nhận. Tám ca còn lại phát hiện import chéo qua alias, đường dẫn tương đối, đường dẫn nội bộ, type-only, dynamic import, alias không tìm thấy, vòng lặp và TypeScript lỗi cú pháp.",
+      "checks": [
+        "boundaries",
+        "tests/architecture/check-boundaries.mjs"
+      ]
+    },
+    "FE004.S05": {
+      "expected": "Chạy full typecheck/lint/boundaries và source checker; review diff theo Change Budget. Các cổng chạy trên full source; refactor chỉ phần liên quan, public behavior giữ đúng.",
+      "observed": "Lint, typecheck, kiểm nguồn và ranh giới đều đạt. Không có vấn đề trong báo cáo nguồn hay import. So với 84238e20, ba script kiểm chỉ điều chỉnh nơi ghi báo cáo. Không thay đổi mã ứng dụng, hợp đồng hoặc tiêu chí kiểm. Build đạt, Vite cảnh báo có gói vượt 500 kB sau nén mã.",
+      "checks": [
+        "test:source",
+        "boundaries",
+        "lint",
+        "typecheck",
+        "build"
+      ]
+    },
+    "FE005.S01": {
+      "expected": "Đọc OpenAPI/routes/permissions/events; map operationId và DTO dùng thật, ghi gaps không tự sửa canonical. Tất cả refs/operation đang dùng tồn tại; Money/id/optional/null khớp source.",
+      "observed": "15 đầu ra sinh từ 398 schema, 270 operation và 67 route đồng nhất. 321 lời gọi trong 125 tệp không phát hiện operation hay quyền không xác định. Money dùng Decimal và Currency, Id là chuỗi, Page.total có thể vắng và nextCursor có thể null. Các ca kiểm DTO, tham số và lỗi HTTP đạt. Kiểm sự kiện SSE dùng schema chuẩn.",
+      "checks": [
+        "generate:check",
+        "test:source",
+        "typecheck",
+        "test",
+        "test:domain",
+        "apps/web/tests/contract-validation.test.ts",
+        "apps/web/tests/api-client.test.tsx",
+        "HTTP 12, 19, 31"
+      ]
+    },
+    "FE008.S01": {
+      "expected": "Lập dataset/scenario theo 67 routes/feature-catalog và canonical schema; dùng hai shops và role presets thật. Quan hệ ID/tiền/trạng thái hợp lệ, dữ liệu tổng hợp và seed/clock/reset tái lập.",
+      "observed": "Các ca HTTP 21–24 và 28 đối chiếu 67 route, 64 tính năng, 7 bộ quyền và hai cửa hàng shop-demo, shop-second. Kiểm dữ liệu phân trang, tách cửa hàng và đặt lại dữ liệu, quyền, lỗi, khóa chống lặp, số thứ tự và đồng hồ cố định đều đạt. Trình mô phỏng kiểm cân đối sổ và không đọc chéo sản phẩm.",
+      "checks": [
+        "test:domain",
+        "tests/fixtures/mock-network.mjs",
+        "HTTP 21–24, 28"
+      ]
+    },
+    "FE008.S03": {
+      "expected": "Bổ sung nhiều dòng/dữ liệu lớn, empty/partial, permission denied, stale/422/unknown, delayed/late response và SSE cases. Có ca happy/unhappy định danh; không toast thành công trong failure; không gọi dịch vụ thật.",
+      "observed": "Các ca HTTP 17, 23–25, 27 và 29–31 đạt với dữ liệu một phần, thêm 125 sản phẩm, danh sách rỗng, lỗi 503, từ chối 403, 422, phiên bản cũ 412, kết quả 202 chưa xác định, hủy đọc chậm và SSE theo cửa hàng. Ca giao diện kiểm chuyển cửa hàng, từ chối theo quyền và giữ bản nháp khi kết quả chưa rõ.",
+      "checks": [
+        "test:domain",
+        "test",
+        "HTTP 17, 23–25, 27, 29–31",
+        "tests/frontend.spec.ts:136,154",
+        "tests/ui-master-resources.spec.ts:111"
+      ]
+    },
+    "FE008.S04": {
+      "expected": "Chạy simulator/schema checks và network tests; kiểm request/response/seed/collections mới cùng fixture quan hệ. Các payload đúng schema; mock-invalid/schema-error và wrong-shop được phát hiện trong test.",
+      "observed": "92 ca mô phỏng và 31 ca HTTP/SSE đạt với 270 handler đăng ký. Các ca HTTP 10, 22, 24–27 và 31 kiểm schema, truy cập chéo cửa hàng trả 404, dữ liệu sai trả 422 và sự kiện đúng phạm vi. Ca kiểm máy khách giữ trạng thái chưa xác định khi phản hồi thay đổi dữ liệu sai DTO.",
+      "checks": [
+        "test:domain",
+        "test",
+        "HTTP 10, 22, 24–27, 31",
+        "apps/web/tests/contract-validation.test.ts",
+        "apps/web/tests/api-client.test.tsx"
+      ]
+    }
+  },
+  "results": {
+    "selectedOutput": [
+      "{\"status\":\"PASS\",\"outputs\":15,\"schemas\":398,\"operations\":270,\"routes\":67}",
+      "ℹ pass 6",
+      "visual-token-check PASS: 133 source files, 0 finding(s)",
+      "ℹ pass 43",
+      "> eslint apps/web/src --max-warnings 0",
+      "{\"status\":\"PASS\",\"simulatorChecks\":92,\"networkChecks\":31,\"networkHandlers\":270,\"passed\":123,\"operations\":106,\"node\":\"v24.22.3\",\"typescript\":\"5.9.2\"}",
+      "Test Files  37 passed (37)",
+      "Tests  317 passed (317)",
+      "{\"status\":\"PASS\",\"outputs\":15,\"schemas\":398,\"operations\":270,\"routes\":67}",
+      "(!) Some chunks are larger than 500 kB after minification. Consider:",
+      "✓ built in 4.59s",
+      "ℹ pass 48",
+      "ui-composition PASS: 132 source files, 0 finding(s)",
+      "ℹ pass 86",
+      "layout-check PASS: 134 source files, 0 finding(s), 1 exception(s) used",
+      "ℹ pass 11",
+      "ui-evidence PASS: S17; 302 command/log record(s), 182 coverage row(s), 463 current fingerprint(s); status=IN_PROGRESS"
+    ],
+    "source": {
+      "checkedAt": "2026-12-27T18:12:04.316Z",
+      "scope": "Syntax, operation identifiers, route-source mapping, permissions and token adoption. NOT React typecheck, build or browser test.",
+      "compiler": "5.9.2",
+      "compilerSource": "project dependency",
+      "files": 125,
+      "operationCalls": 321,
+      "routes": 67,
+      "issues": [],
+      "status": "PASS"
+    },
+    "boundaries": {
+      "checkedAt": "2026-12-27T18:12:16.479Z",
+      "scope": "AST imports resolve aliases/relative paths, module boundaries and cycles; parser diagnostics are errors",
+      "files": 125,
+      "imports": 1083,
+      "negativeFixtures": "Boundary fixtures: PASS 10/10 scenarios (allowed shared/public imports, alias, relative, app deep import, type-only, dynamic, unresolved, cycle, parser error).",
+      "status": "PASS",
+      "issues": []
+    },
+    "boundaryScenarios": [
+      "allowed alias type-only import into shared",
+      "app import through feature public entry",
+      "alias cross-feature import",
+      "relative cross-feature import",
+      "app deep import bypassing feature public entry",
+      "type-only cross-feature import",
+      "dynamic cross-feature import",
+      "unresolved local alias",
+      "module cycle",
+      "unparseable TypeScript file"
+    ],
+    "domain": {
+      "checkedAt": "2026-12-27T18:12:31.312Z",
+      "status": "PASS",
+      "scope": "Synthetic frontend checks: pure TypeScript in-memory simulator plus MSW HTTP/SSE transport. NOT backend, real concurrency, finance certification or browser E2E.",
+      "simulatorChecks": 92,
+      "selectedSimulatorChecks": [
+        "Full order lifecycle and purchase partial receiving use actual simulator handlers",
+        "Procurement rejects cross-shop and unapproved suppliers and unusable auto-send budgets",
+        "Stale purchase approval cannot authorize a changed resource version",
+        "Both sides of every mock journal balance",
+        "Seeded shop does not read another shop product",
+        "Read-only role cannot create products",
+        "Revoked shop membership never falls back to another active shop membership",
+        "Stale inventory adjustment cannot mutate stock",
+        "Unbalanced journal is rejected",
+        "Known failure fault is observable",
+        "Empty state fault is distinguishable",
+        "Unknown command retains the same result on idempotent retry"
+      ],
+      "handlers": 270,
+      "httpAndSse": [
+        {
+          "number": 1,
+          "name": "C05 warehouse CRUD is paginated, versioned and archives without deleting history",
+          "status": "PASS"
+        },
+        {
+          "number": 2,
+          "name": "C05 owner and manager can manage warehouses; every other role is denied at HTTP",
+          "status": "PASS"
+        },
+        {
+          "number": 3,
+          "name": "C05 warehouse archive rejects default, stock/reservations, open orders and reorder rules",
+          "status": "PASS"
+        },
+        {
+          "number": 4,
+          "name": "C05 account CRUD protects used code/group and archived journal references",
+          "status": "PASS"
+        },
+        {
+          "number": 5,
+          "name": "C05 only owner/accountant manage accounts; unknown, cross-shop and wrong-currency IDs cannot post",
+          "status": "PASS"
+        },
+        {
+          "number": 6,
+          "name": "C05 address CRUD enforces customer, tenant, field masking and a second version conflict",
+          "status": "PASS"
+        },
+        {
+          "number": 7,
+          "name": "C05 customer address permission is checked independently of route controls",
+          "status": "PASS"
+        },
+        {
+          "number": 8,
+          "name": "C05 confirmed order keeps the quote snapshot after address edits and hides phone in responses",
+          "status": "PASS"
+        },
+        {
+          "number": 9,
+          "name": "C05 address changes before confirmation invalidate the quoted shipping snapshot",
+          "status": "PASS"
+        },
+        {
+          "number": 10,
+          "name": "C05 invalid schemas, missing version and repeated idempotency are validated over HTTP",
+          "status": "PASS"
+        },
+        {
+          "number": 11,
+          "name": "C05 warehouses and future variants create zero inventory per active location without fabricating balances",
+          "status": "PASS"
+        },
+        {
+          "number": 12,
+          "name": "C05 master events agree with canonical EventEnvelope and duplicate writes emit no second event",
+          "status": "PASS"
+        },
+        {
+          "number": 13,
+          "name": "C06 golden HTTP: opening, receipt, supplier settlement, dispatch/delivery, COD, return and observed refund balance at every stage",
+          "status": "PASS"
+        },
+        {
+          "number": 14,
+          "name": "C06 opening rejects imbalance, inventory mismatch, cross-shop, stale and duplicate posting without replacing history",
+          "status": "PASS"
+        },
+        {
+          "number": 15,
+          "name": "C06 periods reject overlaps and posting after concurrent close; drafts and missing source prevent closing",
+          "status": "PASS"
+        },
+        {
+          "number": 16,
+          "name": "C06 reversal preserves original lines and replacement uses a new source revision, while automatic stock sources cannot be forged",
+          "status": "PASS"
+        },
+        {
+          "number": 17,
+          "name": "C06 statement preview preserves partial rows and rejects invalid scope, duplicate sources and expired/bound tokens",
+          "status": "PASS"
+        },
+        {
+          "number": 18,
+          "name": "C06 finance roles and currency are enforced at HTTP, including public report totals across timezone boundaries",
+          "status": "PASS"
+        },
+        {
+          "number": 19,
+          "name": "Registers every canonical HTTP operation and reports the custom SSE endpoint",
+          "status": "PASS"
+        },
+        {
+          "number": 20,
+          "name": "Loads the service worker only in demo mode and guards production from mock activation",
+          "status": "PASS"
+        },
+        {
+          "number": 21,
+          "name": "Covers the canonical route, feature, shop, and role catalogs",
+          "status": "PASS"
+        },
+        {
+          "number": 22,
+          "name": "Returns schema-valid, paginated data and rejects stale cursors",
+          "status": "PASS"
+        },
+        {
+          "number": 23,
+          "name": "Pages through a deterministic large dataset without dropping or duplicating rows",
+          "status": "PASS"
+        },
+        {
+          "number": 24,
+          "name": "Scopes reads to the requested shop and role permissions",
+          "status": "PASS"
+        },
+        {
+          "number": 25,
+          "name": "Maps request validation, CSRF, and missing If-Match to contract errors",
+          "status": "PASS"
+        },
+        {
+          "number": 26,
+          "name": "Creates a product with schema-complete variants through HTTP",
+          "status": "PASS"
+        },
+        {
+          "number": 27,
+          "name": "Preserves idempotency and exposes stale and unknown mutation outcomes over HTTP",
+          "status": "PASS"
+        },
+        {
+          "number": 28,
+          "name": "Resets records, role, faults, idempotency keys, sequence, and fixed clock deterministically",
+          "status": "PASS"
+        },
+        {
+          "number": 29,
+          "name": "Returns observable transient and empty states without fabricating records",
+          "status": "PASS"
+        },
+        {
+          "number": 30,
+          "name": "Aborted delayed reads do not leak into the next request",
+          "status": "PASS"
+        },
+        {
+          "number": 31,
+          "name": "Streams only the authorized shop and emits events matching the canonical v2 schema",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "supportingRuns": {
+    "provenance": "Các log phụ ghi kết quả và tham số chạy. Mốc Git và môi trường do người chạy cung cấp. Mã ứng dụng, gói, kiểm thử, script Frontend và hợp đồng Kit không thay đổi từ 0bc37139 tới 3024b53b.",
+    "client": {
+      "file": "auto-mock-check.log",
+      "sha256": "8c6cbb42b5d8781b5cfee68b9803ae19fa17db80a6f9dd1a2f3b2f1e47d4df89",
+      "exitFile": "auto-mock-check.exit",
+      "exitSha256": "733e2211edb281bb507de705db34ffaa20a6aa5e88333695dfbd486047a8a038",
+      "exitCode": 0,
+      "seconds": 4.303538,
+      "logModifiedAt": "2026-12-27T17:50:10.668Z",
+      "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+      "revisionAtStart": "0bc37139b9b160dd0dd661b373477f3aa54df012",
+      "commands": [
+        "npm.cmd run generate:check",
+        "npm.cmd test -- --reporter=verbose apps/web/tests/contract-validation.test.ts apps/web/tests/api-client.test.tsx"
+      ],
+      "passed": 28,
+      "testNames": [
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > serializes product status and category filters from the canonical operation contract",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > uses the generated same-origin base path and validates a successful response",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > invalidates the session on a protected API 401 and preserves it on a public 401",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves contract nulls, adds CSRF and idempotency headers, and validates the response DTO",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > sends only the headers declared by an operation contract",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a successful HTTP status that differs from the operation contract",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > marks a mismatched successful mutation status as unresolved instead of treating it as committed",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > sets If-Match from the required typed version option",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > fails closed when a contract-required version or CSRF token is missing",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects invalid CSRF and idempotency values using generated header schemas",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > validates path and query values against generated operation parameter schemas",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a missing contract-required request body before sending",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects a request body that violates its canonical schema before sending",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects missing required query parameters before sending",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 409",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 412",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 422",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 428",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > preserves structured Problem data for HTTP 429",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > does not send a caller-aborted request",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > aborts an in-flight read when the caller AbortSignal fires",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > classifies a mutation timeout as an unknown result and a read timeout as retryable transport failure",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > marks a successful HTTP response with an invalid DTO as unknown for mutations",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > rejects an unsupported command status instead of treating it as successful",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > waits for command completion after HTTP 202 before resolving useCommand",
+        "apps/web/tests/contract-validation.test.ts > precompiled OpenAPI validators > matches the previous validator across all named schemas",
+        "apps/web/tests/contract-validation.test.ts > precompiled OpenAPI validators > matches the previous validator for every parameter shape used by the operation registry",
+        "apps/web/tests/api-client.test.tsx > typed HTTP boundary > keeps an accepted command unresolved when command status polling fails"
+      ]
+    },
+    "browsers": {
+      "file": "auto-p11-selected-browsers.log",
+      "sha256": "c907e7b04fe4c2113c834a663c30ad66b5464ac6f699284f9bd0dd467095bfb1",
+      "exitFile": "auto-p11-selected-browsers.exit",
+      "exitSha256": "f815e5cef1fbf48a740189c33697c24feba91354afc24e375cdc4f6031a0f4c8",
+      "exitCode": 0,
+      "seconds": 612.6303731,
+      "logModifiedAt": "2026-12-27T18:05:13.407Z",
+      "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+      "revisionAtStart": "fa9465d969e1085ff1c65e24cea8482db21e21dc",
+      "environment": {
+        "VITE_E2E_MOCK_CONTROL": "1",
+        "BOTSALES_E2E_RUNTIME": "preview",
+        "BOTSALES_E2E_WORKERS": "2"
+      },
+      "argv": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--forbid-only",
+        "--retries=0",
+        "tests[/\\\\]frontend\\.spec\\.ts$",
+        "tests[/\\\\]ui-bot-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-catalog-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-customers-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-dashboard-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-finance-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-fulfillment-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-inbox-parity\\.spec\\.ts$",
+        "tests[/\\\\]ui-integrations-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-inventory-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-remaining-tables\\.spec\\.ts$",
+        "tests[/\\\\]ui-knowledge-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-notifications-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-operations-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-orders-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-procurement-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui028-w25-reports-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-workspace-layout\\.spec\\.ts$",
+        "tests[/\\\\]ui-master-resources\\.spec\\.ts$",
+        "tests[/\\\\]ui-finance-management\\.spec\\.ts$",
+        "tests[/\\\\]ui-consent-management\\.spec\\.ts$",
+        "tests[/\\\\]pilot-shipping-exceptions\\.spec\\.ts$",
+        "tests[/\\\\]p1-commerce-inventory\\.spec\\.ts$",
+        "--reporter=list"
+      ],
+      "passed": {
+        "chromium": 104,
+        "firefox": 104
+      },
+      "selectedOutput": [
+        "ok   9 [chromium] › tests\\p1-commerce-inventory.spec.ts:161:1 › R67 keeps outstanding stock in transit after a partial receipt and records the shortage (4.1s)",
+        "ok  11 [chromium] › tests\\pilot-shipping-exceptions.spec.ts:51:1 › R63 queries server filters and verifies unknown commands without replay at phone width (2.2s)",
+        "ok   5 [chromium] › tests\\frontend.spec.ts:87:1 › all canonical routes render inside the real React demo application (43.1s)",
+        "ok  15 [chromium] › tests\\frontend.spec.ts:136:1 › switching shops cancels a delayed request and loads only the new shop scope (5.0s)",
+        "ok  17 [chromium] › tests\\frontend.spec.ts:154:1 › role changes remove restricted navigation and the route guard explains denied access (914ms)",
+        "ok  79 [chromium] › tests\\ui-master-resources.spec.ts:111:1 › C05 an unknown warehouse creation keeps the draft and prevents a second request (1.7s)",
+        "ok 113 [firefox] › tests\\p1-commerce-inventory.spec.ts:161:1 › R67 keeps outstanding stock in transit after a partial receipt and records the shortage (4.5s)",
+        "ok 115 [firefox] › tests\\pilot-shipping-exceptions.spec.ts:51:1 › R63 queries server filters and verifies unknown commands without replay at phone width (2.5s)",
+        "ok 103 [firefox] › tests\\frontend.spec.ts:87:1 › all canonical routes render inside the real React demo application (1.2m)",
+        "ok 118 [firefox] › tests\\frontend.spec.ts:136:1 › switching shops cancels a delayed request and loads only the new shop scope (5.3s)",
+        "ok 120 [firefox] › tests\\frontend.spec.ts:154:1 › role changes remove restricted navigation and the route guard explains denied access (958ms)",
+        "ok 178 [firefox] › tests\\ui-master-resources.spec.ts:111:1 › C05 an unknown warehouse creation keeps the draft and prevents a second request (1.3s)"
+      ]
+    }
+  },
+  "limits": "Tổng hợp từ nhật ký cục bộ và báo cáo ngoài Git. Mỗi bước dùng cùng lần verify. Kết quả trình duyệt chỉ áp dụng cho các ca được chọn. S17 vẫn IN_PROGRESS. Không kết luận về CI trên GitHub, API thật, nhà cung cấp, thiết bị, phát hành hay nghiệm thu người dùng."
+}

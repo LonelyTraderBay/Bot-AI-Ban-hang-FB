@@ -1,0 +1,53 @@
+{
+  "taskId": "FE004",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE004/S01-pr54-revalidation-20261203.json",
+    "sha256": "ab4738d01853d9dfe515637aa2e087c11409b71fd503314b8d7abead48f2bf85"
+  },
+  "changedSources": [
+    "scripts/check-boundaries.mjs"
+  ],
+  "action": "Đọc graph/import và full typecheck hiện tại; chọn lỗi cần sửa, map module/api/model/ui/public entry.",
+  "expected": "Có lỗi/quan hệ thật và scope hẹp; không chia mọi file theo mẫu một cách máy móc. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "TypeScript kiểm toàn bộ ứng dụng và các gói hợp đồng, token. Bộ kiểm import đọc 125 tệp và 1.083 import, không báo lỗi. Router ghép các module qua điểm vào công khai. Phần thay đổi chỉ chuyển nơi ghi báo cáo khi kiểm trước push.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "source-only",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE004.S01 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "da77a7cc404d19e9128ab6ce1428d1cc4872b97d3316fe08cb192e6b1b7574b1"
+    },
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    }
+  ],
+  "sourceSnapshotSha256": "ee46e3a8227dc31c8310047051518043fa0b90fe692f473f8ec73ce3b2780e89",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}

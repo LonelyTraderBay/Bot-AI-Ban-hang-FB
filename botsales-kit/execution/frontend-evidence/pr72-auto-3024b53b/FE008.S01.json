@@ -1,0 +1,53 @@
+{
+  "taskId": "FE008",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE008/S01-pr54-revalidation-20261203.json",
+    "sha256": "1c5fb4ca1f6cf95abd4cc568181d318fec514da957e981d4369eab69518f5586"
+  },
+  "changedSources": [
+    "scripts/test-domain.mjs"
+  ],
+  "action": "Lập dataset/scenario theo 67 routes/feature-catalog và canonical schema; dùng hai shops và role presets thật.",
+  "expected": "Quan hệ ID/tiền/trạng thái hợp lệ, dữ liệu tổng hợp và seed/clock/reset tái lập. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Các ca HTTP 21–24 và 28 đối chiếu 67 route, 64 tính năng, 7 bộ quyền và hai cửa hàng shop-demo, shop-second. Kiểm dữ liệu phân trang, tách cửa hàng và đặt lại dữ liệu, quyền, lỗi, khóa chống lặp, số thứ tự và đồng hồ cố định đều đạt. Trình mô phỏng kiểm cân đối sổ và không đọc chéo sản phẩm.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "synthetic-msw",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE008.S01 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "scripts/test-domain.mjs",
+      "sha256": "71fa728d51b1cc169273cafb20ca32f837c7929e7347708a94cec055503dd989"
+    },
+    {
+      "path": "apps/web/src/mocks/database.ts",
+      "sha256": "879d29e4aa18b835c768f741d4c238f953154dec306d32081487eab265fb8b4d"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    }
+  ],
+  "sourceSnapshotSha256": "b078bb0e561cbf42f0a15bbc5776c57e89174e68823299cddd06d38b78500425",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}

@@ -1,0 +1,54 @@
+{
+  "taskId": "FE004",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE004/S05-pr54-revalidation-20261203.json",
+    "sha256": "2391086b36ae15cb05dccaeb3261019dd3553e3aa274b18c05782483a7bea103"
+  },
+  "changedSources": [
+    "scripts/check-boundaries.mjs",
+    "scripts/check-source.mjs"
+  ],
+  "action": "Chạy full typecheck/lint/boundaries và source checker; review diff theo Change Budget.",
+  "expected": "Các cổng chạy trên full source; refactor chỉ phần liên quan, public behavior giữ đúng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Lint, typecheck, kiểm nguồn và ranh giới đều đạt. Không có vấn đề trong báo cáo nguồn hay import. So với 84238e20, ba script kiểm chỉ điều chỉnh nơi ghi báo cáo. Không thay đổi mã ứng dụng, hợp đồng hoặc tiêu chí kiểm. Build đạt, Vite cảnh báo có gói vượt 500 kB sau nén mã.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "source-only",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE004.S05 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    },
+    {
+      "path": "scripts/check-source.mjs",
+      "sha256": "4ed4404d297239087c5a3587fc225949583c176a7307278114360e72d794c530"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "da77a7cc404d19e9128ab6ce1428d1cc4872b97d3316fe08cb192e6b1b7574b1"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "22b17888cdfcb9b82602577a956ec7d3df7a86b62c5520428eeb484ec01b21cb",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}

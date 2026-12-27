@@ -1,0 +1,50 @@
+{
+  "checkpoint": "FE028.S02",
+  "kind": "artifact_review",
+  "utc": "2026-12-27T17:52:13.938Z",
+  "sourceRevision": "0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "dataSource": "source-only",
+  "reviewer": "Codex independent artifact reviewer",
+  "cwd": "D:\\BotSalesAI\\artifacts\\ci-p0-p2-a8b7b701-20261227\\src",
+  "command": "node ../auto-review/review.cjs FE028.S02 0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "platform": "win32 x64 Node v24.22.3 TypeScript 5.9.2",
+  "expected": "Review kiến trúc app/module/shared/transport/mock/public entry và cách thêm module/operation; ghi review thực. Không cycle/duplicate state/provider hoặc abstraction vô căn cứ; tự review không giả peer review. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": [
+    "Exact ID and path bijection across canonical manifest and generated routes.json, matrix and router. Source map keys and component owners match.",
+    "67 routes (63 shop and 4 global), 16 module entries, 26 implementation files, 65 exported page functions, 14 routes via re-exports.",
+    "Verified app composition R05/R06 InboxConversationPage -> InboxPage and R19 OrderPage -> OrderDetailPage. 3 wrappers total. All lazy bindings resolve through module public entries.",
+    "64 feature IDs match their route owners. 270 generated operations match OpenAPI ID, method, path and permission. Generated permissions agree with catalog.",
+    "Boundary gate: 125 app TS files, 1083 imports. Boundary fixtures: PASS 10/10 scenarios (allowed shared/public imports, alias, relative, app deep import, type-only, dynamic, unresolved, cycle, parser error).",
+    "Independent TypeScript AST review: 128 files including contract and token entries. No cycle or forbidden edge found in resolved local import/export and literal dynamic imports. App composes public entries.",
+    "One QueryClient, theme, router and session tree. SessionProvider reads Query data. Shell passes references via ScopeContext. FormFieldsDensityContext is presentational. Scoped keys include user, shop, permission version. Cancellation, stale response checks and stream teardown observed.",
+    "One fetch owner shared/api/client.ts and scoped EventSource in app/ScopeEvents.tsx. Vite defines __MOCK__ from demo mode. Mock imports reviewed: app/SessionProvider.tsx -> mocks/control.ts, app/router.tsx -> mocks/service.ts, main.tsx -> mocks/browser.ts.",
+    "Extend via approved owner, canonical contracts/permissions, regenerate clients and routes, public module entry, app composition, shared hooks and transport, MSW handlers and matching tests. No new provider or abstraction in the reviewed delta.",
+    "Only default boundaries.json destination changed. Positional report path retains precedence for fixtures. Empty or missing override retains evidence/. Gate logic and failure semantics unchanged. Set per-run absolute directories because shared overrides can collide."
+  ],
+  "checksByUnit": {
+    "routes": 67,
+    "feature ownership": 64,
+    "operation id/method/path/permission": 270,
+    "TS files for dependency review including contracts/tokens": 128,
+    "singleton placements": 12
+  },
+  "checksTotal": 541,
+  "failed": 0,
+  "result": "PASS",
+  "exit": 0,
+  "sourcePathsFrom": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S02.json",
+  "sourceFilesCount": 22,
+  "sourceSnapshotSha256": "50230f62c023f0c743db3729a28ac73b6775ae685cc7ab70ecd20b7407b205cc",
+  "changedSinceReceipt": [
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    }
+  ],
+  "proofSha256": [
+    "auto-p04-redirect.log 1c2b172457de45c838b5731b4995f51a4aa21b28f1b94dc7f2d28e5472d164ee",
+    "auto-redirect-proof/boundaries.json 93babae5830bc2750aba915eab2979688470fb2b37ab4d4bdb342e753ad21166"
+  ],
+  "limits": "Review of committed artifacts and linked local results only. No new browser run by reviewer. No UAT, hosted CI, full journey, security, backend, live provider or release claim. Static graph excludes external package internals and runtime state transitions."
+}
