@@ -1,0 +1,94 @@
+FE028.S02 | Rà soát kỹ thuật độc lập
+Nguồn Git  f9a23ba1341391683c9613cea367f54d707e9099
+Tree  3d5e539153bd75f643287d3ec8e708792c6e21be
+Thư mục  D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/src
+Lệnh  python -B ../validation/review68-h/review.py --revision f9a23ba1341391683c9613cea367f54d707e9099 --checkpoint FE028.S02
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+Người rà soát  Codex, độc lập với người tích hợp và đăng ký biên nhận
+
+Kết luận
+ĐẠT trong phạm vi rà soát tài liệu và mã nguồn. Đã rà soát 16 điểm vào module, ánh xạ 67 route, 64 feature, provider, trạng thái dùng chung và transport. Cổng kiến trúc kiểm 125 tệp TypeScript và 1.083 import với 10 tình huống đối chứng, không phát hiện lỗi trong phạm vi này.
+
+Yêu cầu từ botsales-kit/execution/frontend-plan.json
+Review kiến trúc app/module/shared/transport/mock/public entry và cách thêm module/operation; ghi review thực.
+Không cycle/duplicate state/provider hoặc abstraction vô căn cứ; tự review không giả peer review. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+
+1. Kiến trúc và phạm vi
+Theo botsales-kit/execution/frontend-plan.json dòng 5821–5827 và 5854–5856 cùng docs/18_CODING_STANDARDS.md dòng 34–42, app ghép các điểm vào công khai của module, module không nhập lẫn nhau, shared không phụ thuộc ngược vào app, module hay mock. Tại f9a23ba1, scripts/check-boundaries.mjs dòng 23–103 dùng cây cú pháp TypeScript để phân giải import tĩnh, type-only, đường dẫn tương đối, alias và import động có chuỗi cố định. Bước boundaries đạt với 125 tệp, 1.083 import, 10/10 tình huống đối chứng, không ghi nhận import vòng hoặc sai ranh giới. Đã đối chiếu SHA-256 của 125 tệp nguồn với bản sao chạy verify. Không suy rộng sang đích import được dựng động hoặc mọi trạng thái lúc chạy.
+Có 16 điểm vào modules/<tên>/index.tsx. Cả 67 route trong manifest khớp docs/route-implementation.json và docs/route-source-map.json về mã, tệp và tên thành phần. Có 64 mã feature. apps/web/src/app/router.tsx dòng 19–22 ghép Inbox với bảng tạo nháp đơn hàng qua điểm vào orders. Bộ FE022.VS01–04 và FE022.S05 là nơi kiểm các luồng liên quan. Việc đọc tên ca không xác nhận đã chạy trên trình duyệt.
+
+2. Trạng thái, provider và giao tiếp
+Từ apps/web/src, main.tsx dòng 21 và 41 có một nơi tạo QueryClient, một cây ThemeProvider, QueryClientProvider, SessionProvider và RouterProvider. app/SessionProvider.tsx dòng 18–26 dùng khóa session và xóa cache khi cần. shared/api/hooks.ts dòng 15–48 phân vùng theo người dùng, shop, phiên bản quyền và operation. app/ScopeEvents.tsx dòng 18–62 dùng SSE để làm mới cache và đóng stream khi dọn dẹp. Không thấy provider trùng hay một kho dữ liệu máy chủ thứ hai trong đường đi đã rà.
+shared/api/client.ts dòng 128 và 214 ghép API_BASE_PATH và gửi fetch cùng origin. mocks/handlers.ts dòng 14–16, 61 và 84 đăng ký đường dẫn từ hợp đồng, xử lý cursor lỗi và SSE riêng. Ba import mock ngoài thư mục mocks nằm ở main.tsx dòng 24, app/router.tsx dòng 87 và app/SessionProvider.tsx dòng 85. Chúng được chặn bằng cờ demo, phần điều khiển test còn cần cờ E2E. Không thấy module nghiệp vụ hay shared nhập mock. Phân tách đặt tại app, không thêm tầng trung gian cho từng màn hình.
+
+3. Thêm module hoặc operation
+Theo botsales-kit/docs/13_EXTENSION_AND_MIGRATION.md dòng 15 và docs/18_CODING_STANDARDS.md dòng 14, xác minh yêu cầu, nơi phụ trách, quyền, điều kiện và sự kiện. Cập nhật contracts/openapi.json, catalog và route-manifest trong Kit theo phạm vi được duyệt. Đồng bộ YAML và operation-index, kiểm contract. Chạy npm run generate từ BotSalesAI_Frontend. Dùng API chung, bổ sung hành vi mock, xuất module qua index, ghép tại router, cập nhật hai ánh xạ route, kiểm biên, luồng và di chuyển dữ liệu có liên quan.
+Danh sách FE028 có 224 mã operation, đều tồn tại trong 270 operation của hợp đồng hiện tại. Đã so cả 270 mã, phương thức và đường dẫn với packages/contracts/src/operations.json. Không coi 224 là toàn bộ API. Kit tại c44d8983 đạt 544/544 kiểm tra tĩnh. Bộ generator riêng tại f9a23ba1 đạt 7 ca. Không có thay đổi trong các tệp Kit giữa hai SHA.
+Hai lượt kiểm Kit ban đầu dừng vì thiếu yaml và công cụ biên dịch C++ cho PyYAML. Lượt dùng uv với Python 3.13 và --no-build đạt, xác nhận JSON và YAML tương đương, tham số đường dẫn và 398 schema trong phạm vi bộ kiểm. Lượt này không xác nhận toàn bộ đặc tả OpenAPI hoặc khả năng phục vụ của API thật.
+
+Nguồn và lịch sử
+A  75ddf0b43c6eb612ea2e7d1f1d7262b40b7e1189
+  execution/frontend-evidence/pr67-merge-ad1b9f78/FE028.S02.json
+  SHA-256 21add19add2a8a439282bcfd0fe36c2b8f69608ca622493c28cf2c1bb8bb8382
+  Khác nguồn tại c44d8983  apps/web/src/mocks/handlers.ts, tests/vertical-slices/fe022-flows.spec.ts
+B  15f4d197d7b384e10ce51733418a49075eb70455
+  execution/frontend-evidence/opt2-cb8b86e7/FE028.S02.json
+  SHA-256 1a71ee7808f79c9534bdda7b33201c9e928a26a05d0b746d15b81a9b2e540b91
+  Khác nguồn tại c44d8983  apps/web/package.json, package-lock.json
+Đã kiểm liên kết biên nhận và log của cả hai nhánh. A là main, có cùng Git tree với mốc 60fa9472 trong bản xem trước. B là nhánh PR 68. Đã hợp nhất đường dẫn từ hai nguồn và tính lại mã băm từ Git. Không dùng kết quả lịch sử thay cho phép kiểm đang ghi.
+Tập 22 nguồn, SHA-256  c587550ce7e14764d7b62c26eff9c4e9871049ed6456ee50561d369a62cb1a0b
+Các tệp kiểm thử liên quan  tests/vertical-slices/fe022-flows.spec.ts
+
+Kiểm tra bản dựng f9a23ba1
+Smoke dùng máy chủ cục bộ và phiên trả HTTP 503 giả lập. Chromium và Firefox đều hiện thông báo lỗi và nút thử lại, không quan sát fallback demo, lỗi trang hay đăng ký service worker. Kiểm tra ngoài origin ghi 0 yêu cầu HTTP và 0 byte nhận, không chứng minh tường lửa cấp hệ điều hành. 40 tệp dist và 193 tệp đầu vào không đổi giữa hai lần đo. Log build ghi tên và kích thước, mã băm dist được đo sau build. Trong bản sao kiểm tra có ba báo cáo sinh lại, gồm thay đổi thời điểm, số import ở boundaries và transcript ở domain-tests. Không sửa ba báo cáo này trong repo đang ghép.
+Bản dựng vẫn có mẫu nhập samples/products.csv. Không thấy năm dấu hiệu dùng cho test trong 35 tệp JS. Báo cáo Gitleaks dùng stdin, đối chứng dương trả 1 và âm trả 0, kiểm đúng 40 tệp theo kích thước và SHA-256 với 0 phát hiện. Phạm vi này chưa đủ để kết luận không có bí mật nào.
+Lệnh quét được ghi  gitleaks stdin --no-banner --no-color --redact=100 --exit-code=1 --log-level=error < file
+Thư mục quét  D:\BotSalesAI\artifacts\b68-final-verify\dist-audit
+Mã thoát tổng hợp  0
+SHA-256 kết quả quét  68ed0c909edaf34c5d4c35a48b1fe25b68ddc284e3101596db4647b8c8d89908
+
+Bằng chứng bổ trợ
+Lệnh và kết quả ứng dụng được gắn đúng SHA thực thi. Chỉ thay đổi tests/ci-partitions.test.mjs, S17 và log kiểm kê giữa c44d8983 và f9a23ba1. Các bản ghi từ c44d8983 bổ trợ cho phần không thay đổi. Verify tại f9a23ba1 đạt 12/12 bước, 317 ca Vitest và 123 kiểm tra domain. Đối chiếu npm audit --audit-level=low tại SHA này cho kết quả 0 phát hiện trong báo cáo gói phụ thuộc. Không coi đây là kiểm tra toàn bộ bảo mật. Kiểm tra điều kiện môi trường bằng seed rồi setup và check ở f9a23ba1 cho thấy SHA-256 tệp .env.local tổng hợp không đổi và worker khớp tệp MSW đã cài. Tác vụ kiểm kê chỉ dùng --list. Tại c44d8983 cộng thay đổi sau đó commit e607b0a0, 14 ca Node đạt và hai trình duyệt đều có 802/802 mục phân vùng. Test bỏ giới hạn 15 giây của tiến trình con nhưng vẫn giữ 60 giây của test cùng tín hiệu hủy. Các tên tệp Playwright trong bảng nguồn không tự chứng minh các ca đó đã chạy. Danh sách dưới đây ghi cả lệnh lỗi có liên quan.
+b68-final-verify/npm-ci | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe ci
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 cfcc4d2e4d2aca5a5b311926ab6d6da29a6ba3d8b61a155931fe4488f9bea0a1
+b68-final-verify/seed | f9a23ba1 | exit 0 | python -B ../merge-pr68-df5ff74b/validation/setup-check.py seed
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 ade9666b13b2f295b285f2d4a7891ed95deffce662ed772084edb187b017f75a
+b68-final-verify/setup | f9a23ba1 | exit 0 | npm.cmd --script-shell=powershell.exe run setup
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 9d3652ed6ef6150f7acfd2c2de8b11906d1a3b06f28bbe215940bcbe7e2ed911
+b68-final-verify/check | f9a23ba1 | exit 0 | python -B ../merge-pr68-df5ff74b/validation/setup-check.py check
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 0da2f7efccd3c68119fa65b323bf0461079f3a558ffbf5bf39f6cc63344a0bde
+b68-final-verify/doctor | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe run doctor
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 1170ed7c593a587d0bd4e80eb2e079b739ef7847765cdee729ec041e74fdb5c5
+b68-final-verify/audit | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe audit --audit-level=low --json
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 b4f43556ce8d70db6adc9415be958acec1e88f2b7999e596a7f73bef3e9c3c89
+b68-final-verify/generator | f9a23ba1 | exit 0 | node --test tests/contracts/generator.test.mjs
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 d2f0bc7b2a44e477f5b9486b4875befa00a39cca2e81365d46f9ebc6c5195a06
+b68-final-verify/verify | f9a23ba1 | exit 0 | npm.cmd --script-shell=cmd.exe run verify
+  cwd D:/BotSalesAI/artifacts/b68-final-verify/src/BotSalesAI_Frontend
+  stdout SHA-256 8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377
+b68-kit/contracts | c44d8983 | exit 1 | python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+b68-kit/contracts-uv | c44d8983 | exit 1 | uv run --no-project --with-requirements scripts/requirements-validation.txt python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+b68-kit/contracts-313 | c44d8983 | exit 0 | uv run --python 3.13 --no-project --no-build --with-requirements scripts/requirements-validation.txt python -B scripts/validate_contracts.py
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 8681656f0bb784806ce37230316b21bacc20eb7052b2c6df335922c1b5fbb253
+b68-kit/kit-check | c44d8983 | exit 0 | node scripts/validate-kit.mjs
+  cwd D:/BotSalesAI/artifacts/b68-kit/src/botsales-kit
+  stdout SHA-256 3f970d1aeead00eee8083ec04fd57feae22f1fdfecb85da10f011887281846ba
+b68-final-verify/smoke | f9a23ba1 | exit 0 | node production-guard/production-smoke.cjs
+  cwd D:/BotSalesAI/artifacts/b68-final-verify
+  stdout SHA-256 42ab9a9bb044bcd519d96d09f9565783a21e8799e18c487bd56ae7e018e97296
+
+Giới hạn
+Rà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành.
+Biên nhận, stderr, dữ liệu kiểm tra và đầu ra gốc nằm ngoài kho. Xem bản tóm tắt đi kèm để đối chiếu từng mã băm và thời điểm chạy.

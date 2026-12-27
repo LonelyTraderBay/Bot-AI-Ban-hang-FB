@@ -1,0 +1,68 @@
+{
+  "taskId": "FE022",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:26:19.201696+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S02.json",
+    "sha256": "944f322431b0ce7d305aa05b5b3d0d56754ae2c816ca8be9a5cc3c9c60f1988c"
+  },
+  "expected": "Module không import module khác; shared không chứa logic điều phối nghiệp vụ. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Trên clone H, bước boundaries của verify exit 0: kiểm AST import của 125 tệp, 1.083 import, 10/10 tình huống đối chứng; không ghi nhận vi phạm trong phạm vi bộ kiểm. Trong ba diff shared so với cha merge 75dd đã rà, không thấy bổ sung điều phối quy trình nghiệp vụ. Ba thay đổi gồm debounce lookup, tùy chọn xóa dữ liệu khi bị từ chối, và type assertion customerId.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "941a8fb6de373f772504577023e974173bf098789384082700ecfab150be4564"
+    }
+  ],
+  "sourceSnapshotSha256": "9ac1306d2279bcac06daf39a8271a24376f1860ace087c6b697d43c33e57056a",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+  "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Kiểm AST import có giới hạn và rà nguồn ba diff shared so với 75dd; không chứng minh mọi import dựng động, toàn bộ shared hay các trạng thái runtime. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "verify-current-20261002"
+}

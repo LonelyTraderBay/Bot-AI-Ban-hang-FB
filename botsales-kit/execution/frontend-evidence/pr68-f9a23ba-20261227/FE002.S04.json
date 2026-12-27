@@ -1,0 +1,108 @@
+{
+  "taskId": "FE002",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:23:05.216668+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE002.S04.json",
+    "sha256": "b8ff37ba954185e64756613502a6c5cac358aa71276e251d4ea64d05a34baf7a"
+  },
+  "expected": "Node/dependencies/lock/worker được kiểm trên máy thực; setup không ghi đè env đã có. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Trên clone H, npm ci, setup và doctor exit 0; hash fixture .env.local tổng hợp trước/sau setup trùng 7e97431a4d1266a1968a669b585d176e09dc77e26fd3912509879801892eff57; worker MSW được đối chiếu SHA-256 3e3b8fd4d49f22241f1782e15474251074ab5e9ad129fdffc8a3192630941ccc.",
+  "command": "npm.cmd --script-shell=powershell.exe run setup",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "source-only",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": ".env.example",
+      "sha256": "4c84f5adbfd1214e497f7a0712695dbd48f9e4da2933ce69a8277a64a347f149"
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "cde76ca04e048c3eba070a2c0dfcf5b723cf6014eab177157096b924f24ec4ca"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "botsales-kit/contracts/events.schema.json",
+      "sha256": "7b67ae36fabe0b22978fbb47e897b635ca4b7518b7599eee486d3a1af23f18fc"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.yaml",
+      "sha256": "2b0be6e595c3cb416f442b8f9d85cd6f62e38ec21eb6b980eca70a29f4ae00a4"
+    },
+    {
+      "path": "botsales-kit/contracts/operation-index.json",
+      "sha256": "b0de2eea6abf78e9f28696703309dc720ccac441c28cb687dfe86e031e7215a3"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "botsales-kit/fixtures/finance-golden.json",
+      "sha256": "9aa02b481a76bc49c923fcbed5d4b1e14ee135d06058c8487fc8ceb7106f681d"
+    },
+    {
+      "path": "botsales-kit/fixtures/statement-formats.json",
+      "sha256": "08a0259a2ceafb00b4e81ebe9fa19987c77f1ded0b2116fc902d772e2ba95cc2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "scripts/generate.mjs",
+      "sha256": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/tools.mjs",
+      "sha256": "df9bb454ec2a12f2cee7729187df9e244836132ff21c39e3b69767fc313db2ef"
+    }
+  ],
+  "sourceSnapshotSha256": "b5bf2b5044fcfe065ce0ba03c6820126092be11d9c92738a83ab11848c8d25ac",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/setup.stdout.log",
+  "logSha256": "9d3652ed6ef6150f7acfd2c2de8b11906d1a3b06f28bbe215940bcbe7e2ed911",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Một fixture .env.local tổng hợp trên clone H; không suy toàn bộ cấu hình hay secrets thực; không xác nhận backend/provider thật, CI hosted hoặc nghiệm thu. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Một fixture .env.local tổng hợp được kiểm; không suy ra mọi cấu hình hoặc secrets thực đã được kiểm. Không xác nhận backend, provider, CI hosted, thiết bị hay nghiệm thu. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở đường dẫn validation cục bộ.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "setup"
+}

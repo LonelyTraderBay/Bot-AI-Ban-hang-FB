@@ -1,0 +1,120 @@
+{
+  "taskId": "FE020",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:26:19.201696+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-fe020-f03-20261227/FE020.S04.json",
+    "sha256": "0e8b1fe01e423dcfec679a37c1009063a4257253eb987ddbd8ee94d7a49097b9"
+  },
+  "expected": "Ca hợp lệ/không hợp lệ kiểm behavior thực, không chỉ snapshots; action gửi đúng operation/body/version và scope. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Trên c44, đã đối chiếu 6 liên kết case với report/receipt thật (chromium: 3, firefox: 3). Các assertion được ánh xạ: Batch valid/stale decisions; Bounded delegation payload and paused state; Work-item permitted actions.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "apps/web/src/mocks/fulfillment.ts",
+      "sha256": "95e3bc0fb55193ef48f86f4386a15686ecc1372ad2969053411f09f711ddc5eb"
+    },
+    {
+      "path": "apps/web/src/mocks/procurement.ts",
+      "sha256": "ebb52ca3f76ce64cc1c65aba249bd7e7ce2894ed72f9dbff3f350a3665b701be"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "53549dc76667cfc5d5d3b11e0b7db9dd0d446220473953c88fb9ffc276bbbca1"
+    },
+    {
+      "path": "apps/web/src/modules/operations/approval-batch.tsx",
+      "sha256": "7d2513ae924a468c6c526c633ef35c495b6af8432f0907cfeca1280d35ea216e"
+    },
+    {
+      "path": "apps/web/src/modules/operations/approvals.tsx",
+      "sha256": "26a3b20f6928571f5bbf9a29b884aca22532f02e7789a1a414efc9e53418014c"
+    },
+    {
+      "path": "apps/web/src/modules/operations/index.tsx",
+      "sha256": "0bdbc4ac3ac64da3049c63213c54d1080b2119760414d81d199a188c5a0d6ca8"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "94685f3bc9c2878adbbd3980dcd3153713d91d3761ed604de1fa293cb692c3fc"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/tests/order-customer-name.test.tsx",
+      "sha256": "2715d5de32a64c59f71a410f8d709445038fc44a7391643a00dc4398478abba6"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "3f7ac4f635e9ed01fe31d21a18946d48a9ae0442e846e3d7f0f7e9a1721d6d27"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "6f5cb924e38b57d4cf1e249b3f730bb250079871810b69a692981e7e7401957f"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/fe020.spec.ts",
+      "sha256": "4adf88a78ce13878ba281d9f115e0d8d0dd853f52765046e7e884032f25ee11f"
+    },
+    {
+      "path": "tests/frontend-completeness.spec.ts",
+      "sha256": "c1105a010186fb6b0ebc45a778d6075b6b7580a25a6cf0e2e54e39deac730776"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "3f1a5f64abfdc5784aac2ad1b453362e313a4c271d775aca1db08b02fcac9c30"
+    },
+    {
+      "path": "tests/ui-popup-spacing.spec.ts",
+      "sha256": "2f8a6101ac6465568247a2c01df6576d896418adef82d4c08bb4b80224898b9b"
+    }
+  ],
+  "sourceSnapshotSha256": "2d0bdbe71fef31ead6d3f15cdb0293025538414143193c8e18e70b4d10d3d9a6",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+  "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Chỉ các assertion và runtime cục bộ được liên kết tại c44; không suy toàn bộ tiêu chí, API/provider thật, CI hosted, UAT hay nghiệm thu. Verify chạy trên H. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Tái xác minh delta frontend synthetic/MSW. Các tiêu chí ngoài delta kế thừa previousEvidence. Verify không chạy Playwright. Fixture chậm không tái hiện lỗi CI và không chứng minh nguyên nhân. Không nhận API thật, hosted CI sau sửa, FE-G05/manual/speech, bảo mật toàn diện, UAT hay nghiệm thu. Raw logs/report/trace ở validation ngoài repo cần chuyển riêng.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "verify-current-20261002"
+}

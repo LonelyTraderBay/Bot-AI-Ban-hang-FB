@@ -1,0 +1,72 @@
+{
+  "taskId": "FE022",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:26:19.201696+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/FE022.S01.json",
+    "sha256": "cfd9840e54771cdd2ce4fbee35abd245a390c9dde1ffd612e4833fd6435db80a"
+  },
+  "expected": "Không thiếu feature UI; mỗi route/feature có test/case hoặc gap đã giải thích. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu tĩnh tại H: 67 route trong ba bảng khớp ID/path/nguồn; 64 feature duy nhất có 87 dòng liên kết, mỗi dòng ghi case và gap. Trạng thái canonical của 64 feature là APPROVED_SCOPE_NOT_IMPLEMENTED. Trên c44, đã đối chiếu 4 liên kết case với report/receipt thật (chromium: 2, firefox: 2). Các assertion được ánh xạ: Canonical route/feature matrix with cases or recorded gaps; React demo iterates canonical routes.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:\\BotSalesAI\\artifacts\\b68-final-verify\\src\\BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node.js v24.22.3",
+    "dataSource": "synthetic-msw",
+    "details": "Node theo doctor H; npm version không được receipt tự ghi. Cwd/env thực theo receipt; clone guard là xác nhận của điều phối viên."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "941a8fb6de373f772504577023e974173bf098789384082700ecfab150be4564"
+    }
+  ],
+  "sourceSnapshotSha256": "2a2e29d93d44649d58bf0cc3bcb90c23c98bd701dda35739cd08d41157c75348",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/verify.stdout.log",
+  "logSha256": "8a09a1bf61a1aada0e46ce690c9b6dcad70f72ca416a51d81a5b960bbe683377",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Tài liệu tĩnh tại H và tham chiếu lịch sử; không phải bằng chứng 67 route hoặc 64 feature đã chạy tại H, được nghiệm thu, có backend/provider thật hay đã triển khai đầy đủ. Chỉ các assertion và runtime cục bộ được liên kết tại c44; không suy toàn bộ tiêu chí, API/provider thật, CI hosted, UAT hay nghiệm thu. Verify chạy trên H. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nGiới hạn lịch sử cha A: Chỉ tái xác minh kỹ thuật theo các source/spec đã ghi và giữ bằng chứng parent cho tiêu chí lịch sử; không suy là toàn bộ 796 ca, ma trận 67 route-role, API/provider thật, CI hosted, screen-reader, thiết bị thật hay UAT/nghiệm thu. Runtime theo source/config và group receipt, không phải telemetry từng request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng.",
+  "commandId": "verify-current-20261002"
+}

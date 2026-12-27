@@ -1,0 +1,87 @@
+{
+  "taskId": "FE028",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T11:40:40.472640+00:00",
+  "sourceRevision": "f9a23ba1341391683c9613cea367f54d707e9099",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE028.S01.json",
+    "sha256": "92a845e8f207affd6c0d1606995a3d888104ae250b6006878a39019296e59f43"
+  },
+  "expected": "Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đã rà đủ FE-G01–09 và điều kiện hoàn thành trong phạm vi thay đổi. Verify 12/12 trên f9a23ba1. Lượt c44d8983 có 1.054 ca tập trung và 6 ca built-demo đạt, đối chiếu riêng 2 sự kiện stdout. FE-G05 còn phần thủ công và FE-G09 chưa có chấp thuận người dùng. Chưa kết luận phát hành.",
+  "command": "python -B ../validation/review68-h/review-gates.py --revision f9a23ba1341391683c9613cea367f54d707e9099 --checkpoint FE028.S01",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr68-df5ff74b\\src",
+  "reviewer": "Codex, independent technical artifact reviewer",
+  "environment": {
+    "name": "Windows 11 AMD64 Python 3.13.18",
+    "dataSource": "source-only",
+    "details": "Môi trường do review manifest ghi nhận; không suy thêm runtime."
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "tests/ci-partitions.test.mjs",
+      "sha256": "6c7b4f9fb5abf68ae2244988b43085b19d1bf31c7b90c610760ad39826ec088a"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "d075a799924ae7a2a1c09c49bac3fbcfd3d034a1b17ae00b5a8c8640a17f8ad7"
+    }
+  ],
+  "sourceSnapshotSha256": "97b78193e85253d82c96ce55c3222fe1a5580e35425849f4e09baf23b96777cd",
+  "logFile": "execution/frontend-evidence/pr68-f9a23ba-20261227/review/FE028.S01.txt",
+  "logSha256": "cecaaa5272d57083659bc7e505e487fb7bc59b2ddb7cb541dc378c6d5cb6b64f",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/manifest.json",
+    "sha256": "eb500cc53399e94f3701ea366d20ca1f7572ebba6631f2cbc6c0b423700d7aa5"
+  },
+  "scopeLimits": "Rà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành. Chỉ tái xác minh kỹ thuật phần delta; nội dung khác giữ theo evidence cha A/B và giới hạn lịch sử. Không coi các lượt local là UAT, release, API/provider thật hay CI hosted.\nRà soát kỹ thuật dựa trên Git và biên nhận cục bộ phân biệt theo hai SHA, giới hạn ở phần ghép có thay đổi. Không chạy lại ứng dụng hay Playwright. Không xác nhận toàn bộ trình duyệt, API thật, hệ thống Backend, CI, bảo mật toàn diện, thao tác thủ công, UAT, nghiệm thu hoặc phát hành.\nGiới hạn lịch sử cha A: Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.\nGiới hạn lịch sử cha B: Kiểm lại phần chịu ảnh hưởng trên React/MSW và công cụ cục bộ. Giữ previousEvidence cho phần ngoài thay đổi. S17 vẫn IN_PROGRESS. Chưa xác minh toàn bộ UI, thiết bị, phát âm, API thật, hosted CI, phát hành hay nghiệm thu người dùng."
+}
