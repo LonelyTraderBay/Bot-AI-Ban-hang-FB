@@ -44,7 +44,7 @@ export function classifyPath(file) {
     if (file.startsWith(frontend + '/')) return 'Frontend';
     if (file.startsWith(backend + '/')) return 'Backend';
     if (file.startsWith(kit + '/')) return 'Kit';
-    if (/^(\.github|scripts)\//.test(file) || ['.gitattributes', '.gitignore', '.editorconfig'].includes(file)) {
+    if (/^(\.github|\.githooks|scripts)\//.test(file) || ['.gitattributes', '.gitignore', '.editorconfig'].includes(file)) {
         return 'CI và công cụ repo';
     }
     return 'Khác';
@@ -119,7 +119,7 @@ export function buildPlan(changeSet, { fileExists = () => true } = {}) {
 
     if (hasCategory('CI và công cụ repo')) {
         const tests = [...new Set([
-            'check-repository-hygiene', 'require-success', 'pre-push-check', 'pre-push-evidence',
+            'check-repository-hygiene', 'require-success', 'pre-push-check', 'pre-push-evidence', 'git-hooks', 'watch-ci',
         ].map(name => '.github/scripts/' + name + '.test.mjs').concat(
             files.filter(file => file.startsWith('.github/scripts/') && file.endsWith('.test.mjs')),
         ))].filter(fileExists);

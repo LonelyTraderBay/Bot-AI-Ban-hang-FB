@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+reject() {
+    echo "pre-push: $1" >&2
+    exit 1
+}
+
+# Git runs this hook at the worktree root. Keep nested test repositories independent.
+local_vars=$(git rev-parse --local-env-vars)
+unset $local_vars
+
+case "$(git rev-parse --show-object-format)" in
+    sha1) zero=$(printf '%040d' 0) ;;
+    sha256) zero=$(printf '%064d' 0) ;;
+    *) reject 'Định dạng SHA không được hỗ trợ.' ;;
+esac
+head=
+while read -r source sha destination old extra || [ -n "$source" ]; do
+    case "$destination" in
+        refs/heads/main) reject 'Không đẩy trực tiếp hoặc xóa main.' ;;
+        refs/heads/*) git check-ref-format "$destination" || reject 'Tên nhánh đích không hợp lệ.' ;;
+        *) reject 'Chỉ hỗ trợ đẩy nhánh.' ;;
+    esac
+    [ "${#old}" = "${#zero}" ] && [ -z "$extra" ] || reject 'Dữ liệu nhánh không hợp lệ.'
+    case "$old" in *[!0-9a-f]*) reject 'SHA không hợp lệ.' ;; esac
+    case "$source" in
+        '(delete)')
+            [ "$sha" = "$zero" ] && [ "$old" != "$zero" ] || reject 'Lệnh xóa nhánh không hợp lệ.'
+            continue ;;
+        HEAD) ;;
+        refs/heads/*)
+            actual=$(git show-ref --hash --verify "$source") || reject 'Nhánh nguồn không hợp lệ.'
+            [ "$sha" = "$actual" ] || reject 'SHA không khớp với nhánh nguồn.' ;;
+        *) reject 'Chỉ hỗ trợ nhánh hoặc HEAD.' ;;
+    esac
+    [ -n "$head" ] || head=$(git rev-parse --verify HEAD)
+    [ "$head" = "$sha" ] || reject 'Hãy checkout đúng commit cần đẩy.'
+done
+
+[ -n "$head" ] || exit 0
+changes=$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+[ -z "$changes" ] || reject 'Worktree còn thay đổi. Hãy commit hoặc cất thay đổi trước khi đẩy.'
+exec node .github/scripts/pre-push-check.mjs
