@@ -1,0 +1,63 @@
+FE028.S05 — Bàn giao kỹ thuật cục bộ và căn cứ cập nhật tiến độ
+Thời điểm UTC  2026-12-27T06:29:07.4958784Z
+Người rà soát  Codex, độc lập với người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src
+HEAD  6ee7a76c026790b798f1c486419fc8f2ecd1fb50
+Tree  a2a5006673b038489954b0ffef550efaace33cff
+Nền kiểm  Windows, Node v24.22.3, npm 11.17.0, Playwright 1.63.0 theo ../snapshot-checks/snapshot-after.receipt.json
+
+KẾT LUẬN
+ĐẠT về nội dung bàn giao và bằng chứng kỹ thuật cho FE028.S05 tại snapshot này. Không thấy lỗi chặn việc lập biên nhận mới trong phạm vi Frontend mô phỏng. Biên nhận cũ vẫn STALE trên snapshot. Chưa cập nhật hoặc xác nhận xong ledger tích hợp, chưa nghiệm thu hay chứng nhận phát hành. Các kết quả dưới đây chỉ gắn với cây Git nêu trên.
+
+1. TIÊU CHÍ VÀ NGUỒN — ĐẠT về truy vết
+Căn cứ botsales-kit/execution/frontend-plan.json dòng 5847–5849 và 5854–5856. frontend-progress.json cùng thư mục dòng 1318 trỏ tới execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S05.json trong kit. Biên nhận có SHA-256 c0c0964ce33f7087a1e4ba7bb3b99003881af2e6e448dbbe0a78adfbceff2c5c. Log verification.json cùng thư mục khớp logSha256. Ba trong 11 tệp nguồn đã đổi, SHA-256 mới trong BotSalesAI_Frontend/ như sau.
+  package-lock.json  3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412
+  README.md  f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a
+  docs/FRONTEND_SCOPE.md  e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa
+Nội dung bàn giao cũ ở botsales-kit/execution/frontend-evidence/FE028/handoff.md dòng 11–21 và SESSION_HANDOFF.md có mốc tháng 10. Tôi chỉ dùng chúng làm tham chiếu lịch sử. Xem README.md của Frontend dòng 39–72, 105–121, docs/FRONTEND_SCOPE.md dòng 3–17, 35–53, docs/KNOWN_GAPS.md dòng 24–25, 48 và hai bản review-FE028-S02.txt, review-FE028-S03.txt cạnh báo cáo này để tiếp quản. Từ root Frontend chạy npm ci, npm run setup, npm run doctor, npm run dev cho demo. Tải lại trang khởi tạo lại dữ liệu mô phỏng trong bộ nhớ. npm run build:demo và npm run preview dùng dist-demo. npm run build dùng dist. API thật cần backend phù hợp, tài khoản, quyền và hạ tầng riêng.
+
+2. MÃ NGUỒN VÀ DIFF — ĐẠT về giới hạn snapshot
+../snapshot-identity.json khớp HEAD/tree và hai cha Git. Sau đây là số đường dẫn khác nhau theo git diff --name-only và SHA-256 trên byte gốc của git diff --no-ext-diff --binary --full-index <cha> HEAD tại CWD.
+  Cha thứ nhất cb8b86e7321f19dd9a094de2135e9e9a5ad8956f, 118 tệp
+  337d637ddf07ca44e96a0c159c7420c17c2ddffd882fe282aec82da841f8670f
+  Cha thứ hai ad1b9f78911ec5544b0aad8199de8f8ab54887c1, 297 tệp
+  9d67638d755c76a6f0ecf711ba4237bb71cbf4c9867d0f340dcd3e0bb46183d5
+Hai mốc so sánh cùng một cây, không cộng số tệp. So với cha thứ nhất, thay đổi liên quan gồm manifest và lockfile FE/BE, tài liệu và bằng chứng, chú thích workflow CI, phần kiểm fixture con trỏ ở tests/fe016.spec.ts và phần chờ chọn sản phẩm, xác minh ID/link ở tests/fe017.spec.ts. Không có diff apps/web/src so với cha đó. So với cha thứ hai có mã ứng dụng FE/BE, kiểm thử, đầu ra và hợp đồng từ nhánh còn lại. Đây là rà soát việc bàn giao và xác minh tích hợp, không phải phê duyệt riêng từng dòng của cả hai nhánh.
+Chỉ có bốn đầu ra tracked khác HEAD khi rà soát. Ba tệp BotSalesAI_Frontend/evidence/{boundaries,domain-tests,source-check}.json khác checkedAt. botsales-kit/evidence/kit-validation.json khác generatedAt. Ngoài ra có 35 đường dẫn chưa theo dõi trong evidence Frontend. Không gán các đầu ra sinh lúc chạy cho commit. ../snapshot-regression/relevant-source-hashes-after.json và phép so từng tệp hiện có xác nhận 99/99 đầu vào liên quan khớp trước/sau. S17-current-evidence.json ở BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/ có SHA-256 498e80f0a5a61218116dbfa34b4101e5b35e95df9351c10e0bb052550966293a, vẫn IN_PROGRESS.
+
+3. TỆP DỰNG VÀ MÃ BĂM — ĐẠT trong phạm vi tệp cục bộ
+Từ BotSalesAI_Frontend/apps/web/, tính SHA-256 của từng tệp, xếp theo đường dẫn tương đối dùng dấu / theo thứ tự mặc định JavaScript. Mỗi dòng gồm mã băm hex chữ thường, hai khoảng trắng, đường dẫn và LF. SHA-256 của chuỗi UTF-8 ghép tất cả các dòng như sau.
+  dist/  40 tệp, không có mockServiceWorker.js
+  93c11995e26dd0de5da942ec42850c615c755944847877517ee49c31161303a3
+  dist-demo/  52 tệp, có mockServiceWorker.js
+  1fc3049a7782fe1dab38aa4f05851ff744b94b04e896d37ddb9bc4ad339a0f61
+Các mã này định danh tệp khi rà soát sau lần dựng demo phục vụ kiểm thử. Chưa đối chiếu byte với bản GitHub hoặc với từng lần dựng trước. Không dùng bản demo để phát hành.
+Các tệp chỉ mục dưới validation/ được sử dụng trong lần đối chiếu này có SHA-256
+  snapshot-checks/snapshot-after.receipt.json  906de5cc0260c17eed73aa5e339bbdaa166d8d1abd1bc6d4df341f6f6ae4521f
+  snapshot-regression/coverage37.receipt.json  114f961aca6c8e4b35cb725ae92b01c404572268bdcab7486dc8c60e6552fdfb
+  snapshot-supplement/coverage37-after-v2.receipt.json  63e83b938b0495c3696b1c400d23c891694f1229bab1be502cf880a8b3b01288
+  snapshot-backend-kit/SHA256SUMS.txt  c38e8914621711f927d6b4de19c5b9a9b8d6e87e4dee305c67e7409b2723dac2
+
+4. KẾT QUẢ KIỂM THỬ — ĐẠT trong phạm vi được ghi
+Lượt rà soát đọc log và kết quả gốc đã tạo. Tại CWD chạy git rev-parse, git status --short, git diff, node - để so tệp, phân tích JSON và đối chiếu SHA-256, node botsales-kit/scripts/progress.mjs status. Các lệnh đọc trả mã 0. Không chạy lại bộ kiểm thử. Phép đối chiếu bao gồm 259 lần so mã băm, có tệp được tham chiếu nhiều lần, 0 lệch. Trong bốn thư mục trên, 30 biên nhận lệnh có exit_code đều ghi 0 và stdout/stderr khớp, bao gồm các lệnh liệt kê ca. Lệnh liệt kê không được tính là chạy ca kiểm thử.
+  Frontend, từ BotSalesAI_Frontend/. npm ci, setup, doctor, npm audit --audit-level=low --json, npm.cmd --script-shell=cmd.exe run verify, npm.cmd --script-shell=cmd.exe run build:demo đạt. Audit báo 0. Verify đạt 12/12 bước gồm 307/307 Vitest, 125 tệp, 1.080 import, 10/10 tình huống kiểm ranh giới. Validator S17 ghi 287 bản ghi, 182 dòng coverage và 463 mã băm. FE016 và FE017 có 78 ca đạt trong snapshot-checks. Không cộng chồng các lần lặp.
+  Phạm vi FE028.S05 theo receipt cha. Đã so ID từng ca trong inventory với kết quả Playwright gốc. Mỗi trình duyệt Chromium và Firefox đủ 3/3 ca tests/built-demo-regression.spec.ts và 10/10 ca tests/frontend.spec.ts. Tổng 26 lượt đạt ở hai trình duyệt. Lệnh, CWD Frontend và báo cáo gốc dưới validation/ như sau.
+  node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --retries=0 --reporter=line,json
+  snapshot-regression/pr66-built-demo.playwright.json  8a24165fb49548551ca2a81c58080c3cad7cb2fd3329148bffe581c39825bd96
+  node node_modules/@playwright/test/cli.js test --test-list D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-supplement/02-commerce-security.test-list.txt --retries=0 --max-failures=1 --reporter=line,json
+  snapshot-supplement/02-commerce-security.playwright.json  7538b81f9eaae529e51f22cf0b87ed15379923fa78ef7fd3e5654e938e9309c0
+  Theo runtime-by-spec-v2.md, trên mỗi trình duyệt ba ca của tệp đầu chạy với demo đã dựng. Tệp sau gồm một ca xem trước, sáu ca dev/demo, hai ca Vite live với API giả và một ca Vite live với request bị chặn. Mô tả runtime dựa trên nguồn, cấu hình và biên nhận, không có telemetry mạng cho mọi yêu cầu.
+  Phạm vi liên quan rộng hơn. coverage37-after-v2 thay kết luận sơ bộ về độ phủ và runtime. So ID gốc trong 28 tệp liên quan với inventory và tập đạt của 11 nhóm chạy, có đủ 260/260 ca riêng biệt trên mỗi trình duyệt. Trong đó năm nhóm bổ sung đóng phần thiếu 121 ca Chromium và 177 ca Firefox. Con số 520 đã gồm hai tệp S05. Đây không phải mọi ca toàn repo hay sự chấp nhận tự động của 37 checkpoint.
+  Backend từ BotSalesAI_Backend/. npm ci và npm audit --include=dev --audit-level=high --json đạt, audit báo 0. npm.cmd --script-shell=cmd.exe run verify đạt, 47 ca đạt, 0 lỗi, 0 bỏ qua. Kit từ botsales-kit/. node scripts/validate-kit.mjs đạt 544/544 phép kiểm tĩnh. Đã đối chiếu 18 mục trong snapshot-backend-kit/SHA256SUMS.txt. Kết quả riêng này không thay kiểm thử tích hợp sản phẩm.
+
+5. TIẾN ĐỘ, QUYỀN VÀ HÀNH ĐỘNG TIẾP — ĐẠT về tính trung thực của hồ sơ, còn cập nhật ledger
+botsales-kit/execution/plan.json, progress.json và tasks/ của toàn sản phẩm không đổi so với cả hai cha. Hai SHA-256 lần lượt là
+  c8891f11430bc476d8c8e86609b4b96987ea180d8d7018c768245c123e294d16
+  23f3034ff445b069843cd6e5eda52f4cf471e2efa10d899a9bcfd7387efa31ed
+Tại snapshot trước ghi biên nhận mới, progress.mjs status cho 3/140 bước còn hiệu lực, 28 nhiệm vụ STALE, 0 BLOCKED, bước kế tiếp FE001.S04. Đối chiếu 37 bước lệch đầu vào trực tiếp. Không cộng điểm từ tài liệu, số ca hoặc kết quả kiểm ranh giới. Người tích hợp cần ghi biên nhận theo đúng loại và phụ thuộc, kèm log, lệnh và mã băm. Sau đó kiểm tra validate, status, report, thay đổi cuối và kiểm tra trước push. Bản review này không sửa ledger, không tuyên bố đã xong bước đó hoặc thay bằng chứng còn thiếu ở bước khác.
+Yêu cầu hiện hành cho phép người điều phối push và merge theo quy trình repo. Lệnh cấm tự ý hành động trong tiêu chí cũ không phủ nhận ủy quyền trực tiếp này. Tôi không push, merge hay deploy. Sau khi đưa thay đổi lên GitHub, cần kiểm CI trên SHA thật của PR và main trước khi báo kết quả. Không có quyền triển khai hoặc nghiệm thu thay người dùng.
+
+6. RỦI RO VÀ GIỚI HẠN
+PostgreSQL tích hợp tại máy NOT_RUN theo snapshot-backend-kit/summary.json vì không có hệ cô lập phù hợp. Chưa xác minh CI GitHub, API hoặc provider thật, thiết bị thật, trình đọc màn hình, UAT của người dùng, triển khai hoặc phát hành trong lần này. Giữ S17 IN_PROGRESS. Không dùng kết quả của snapshot cục bộ để thay kết quả trên commit hợp nhất thật. Các giới hạn này ngăn tuyên bố nghiệm thu rộng hơn, không chặn việc lập biên nhận kỹ thuật FE028.S05 cho Frontend mô phỏng.

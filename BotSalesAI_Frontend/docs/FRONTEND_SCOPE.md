@@ -20,14 +20,14 @@ Công việc và thứ tự kỹ thuật lấy từ [plan §16](FRONTEND_UI_IMPR
 
 | Vai trò | Nguồn có hiệu lực |
 |---|---|
-| Quy tắc chung | `AI_RULES.md` nguyên bản; giữ cả bản root/kit byte-identical |
+| Quy tắc chung | Giữ nguyên từng byte của hai bản Universal [Frontend](../AI_RULES.md) và [Kit](../../botsales-kit/AI_RULES.md). Xem [quy trình Codex](../../docs/QUY_TRINH_CODEX.md) khi làm việc trong repo. |
 | Phạm vi và chính sách tự thực hiện | File này; quyết định 04/10/2026 |
 | Task FE001–FE028 / ledger | `../botsales-kit/execution/frontend-plan.json` / `frontend-progress.json` |
 | Quy trình và tiêu chí FE-G01..09 | `../botsales-kit/execution/FRONTEND_PLAN_GUIDE.md` |
 | Bản đọc sinh tự động | `../botsales-kit/IMPLEMENTATION_PLAN.md`, `frontend-tasks/FE*.md`, `FRONTEND_PROGRESS.md`, `frontend-progress-report.json` |
 | Backlog UI + kiến trúc bổ sung | [FRONTEND_UI_IMPROVEMENT_PLAN §16](FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan), cùng backlog UI hiện có; không tạo ledger chép tay |
 | Quy tắc/UI workflow | [FRONTEND_SPACING_STANDARD v1.29](FRONTEND_SPACING_STANDARD.md#unified-workflow), SPC-001–075; nguồn normative duy nhất. [Shared catalog](../apps/web/src/shared/ui/README.md) giải thích CURRENT/TARGET API, không nguồn rule/scale mới. |
-| Bằng chứng thực / tiếp tục | `evidence/REPORT.md`, `docs/CONTINUE_FRONTEND.md`; luôn đối chiếu source/artifact hashes |
+| Bằng chứng thực / tiếp tục | Đối chiếu [bằng chứng](../evidence/REPORT.md) với mã băm của nguồn và bản dựng. Xem [UI §16.6](FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) và chạy `node botsales-kit/scripts/progress.mjs status` từ gốc repo cho FE. [CONTINUE_FRONTEND](CONTINUE_FRONTEND.md) là bản lưu tháng 10/2026. |
 | Audit toàn bộ tài liệu | Mục 12 của kế hoạch UI và inventory từng file trong `evidence/frontend-scope-automation-audit-20261004/` |
 
 ## 3. AI tự làm đến bàn giao, không có bước chờ người dùng giữa chừng

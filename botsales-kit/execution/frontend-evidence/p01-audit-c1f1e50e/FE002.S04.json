@@ -1,0 +1,114 @@
+{
+  "taskId": "FE002",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T13:20:16.7070973Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE002.S04.json",
+    "sha256": "f537317a0188d35c6e015c7f039fc1064bc82065d8ee7f63893ffbb0e397c570"
+  },
+  "changedSources": [
+    "package-lock.json",
+    "apps/web/package.json"
+  ],
+  "expected": "Node/dependencies/lock/worker được kiểm trên máy thực; setup không ghi đè env đã có. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Setup sinh 15 đầu ra cho 270 thao tác và 67 tuyến. Cấu hình hiện có, worker MSW và tệp khóa giữ nguyên nội dung. Cả 9 mục trong doctor đều đạt.",
+  "command": "npm.cmd --script-shell=powershell.exe run setup",
+  "commandId": "setup",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Kiểm tại BotSalesAI_Frontend. Số kiểm tra và số lỗi tính theo lệnh chính. Xem verification.json cho kết quả bổ sung và giới hạn.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "scopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+  "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+  "evidenceSections": [
+    "staticReview.checks.FE002.S04",
+    "local.commands.setup",
+    "local.kept",
+    "supplemental.doctor-fe"
+  ],
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "cde76ca04e048c3eba070a2c0dfcf5b723cf6014eab177157096b924f24ec4ca"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "4c84f5adbfd1214e497f7a0712695dbd48f9e4da2933ce69a8277a64a347f149"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "scripts/generate.mjs",
+      "sha256": "e6764874cc7c3117c3af26c7984159ed48e435a2a60d899772d8dfb625b0ac6c"
+    },
+    {
+      "path": "scripts/tools.mjs",
+      "sha256": "df9bb454ec2a12f2cee7729187df9e244836132ff21c39e3b69767fc313db2ef"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.yaml",
+      "sha256": "38aa83912abe512f97c6abd5c9477c4e41365b17a89f8787c5ba824886990911"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "botsales-kit/contracts/operation-index.json",
+      "sha256": "b0de2eea6abf78e9f28696703309dc720ccac441c28cb687dfe86e031e7215a3"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "botsales-kit/contracts/events.schema.json",
+      "sha256": "7b67ae36fabe0b22978fbb47e897b635ca4b7518b7599eee486d3a1af23f18fc"
+    },
+    {
+      "path": "botsales-kit/fixtures/statement-formats.json",
+      "sha256": "08a0259a2ceafb00b4e81ebe9fa19987c77f1ded0b2116fc902d772e2ba95cc2"
+    },
+    {
+      "path": "botsales-kit/fixtures/finance-golden.json",
+      "sha256": "9aa02b481a76bc49c923fcbed5d4b1e14ee135d06058c8487fc8ceb7106f681d"
+    }
+  ],
+  "sourceSnapshotSha256": "d3e35f0fe14bc16e499125beda7c8faf32e0035508ab78a09639a858c21b7c25"
+}

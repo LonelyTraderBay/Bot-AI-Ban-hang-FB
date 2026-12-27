@@ -1,0 +1,110 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T10:41:03.296520+00:00",
+  "sourceRevision": "b6ec1e12095991eb15443f00d130341850f840bf",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-c05-20261227/FE001.S04.json",
+    "sha256": "4f37fdc8b9efaaa944b8877c95e772cd1aa8deabd8d4c6d500010605dd1a906f"
+  },
+  "changedSources": [
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "oldSha256": "6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0",
+      "currentSha256": "f8b5a56f55c9b888250aafbd5b9dc71e70f3a4a97bd9b4f3c43712fee53c78ab"
+    }
+  ],
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "FE002 có mục tiêu, bảy đường dẫn, người phụ trách, giới hạn và tiêu chí V0–V4, độc lập với Backend thật. 11 lượt kiểm qua FE001 và FE002 bao phủ 10 tệp riêng biệt. S17 giữ IN_PROGRESS, 297 bản ghi, 182 mục phạm vi, 463 mã băm nguồn, 73 giới hạn. Một check mới FE020.F03 và log của sáu lượt chạy dev/MSW đã đối chiếu. Verify bổ trợ không thay artifact review.",
+  "command": "python -B ../../merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+  "reviewer": "Codex, independent reviewer of FE020.F03 source and S17",
+  "environment": {
+    "name": "Windows 11 AMD64 Python 3.13.18",
+    "dataSource": "source-only",
+    "details": "Review độc lập source tại ready-src revision b6ec; verify bổ trợ chạy tại snapshot riêng."
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "f8b5a56f55c9b888250aafbd5b9dc71e70f3a4a97bd9b4f3c43712fee53c78ab"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/measure-routes.mjs",
+      "sha256": "27919cb768d66159b06e7961511430327edbdfe85b403677b3abbeede6c8949e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": ".node-version",
+      "sha256": "474505894c819df312c25285f3f15f9200f04b072dcb70cbea3ad42e9f5b6f35"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT.md",
+      "sha256": "6706cad52781a8eede36831dfd18aa0764f62c92a52fa3eae055afd08264b3a4"
+    }
+  ],
+  "sourceSnapshotSha256": "8a7fc73126f02f99f75072cb09f82f1f6f9e26cff0e6409d37c75e7aa96a874a",
+  "logFile": "execution/frontend-evidence/pr67-fe020-f03-20261227/review/review-FE001-S04.txt",
+  "logSha256": "84d8aeca68d42a9559b5e6d060dedb281f8c9a738b26e23f6e9c99ecc7a1f3ec",
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-fe020-f03-20261227/manifest.json",
+    "sha256": "23bc5308318122184c20d06b4afe9a05075c4b8c2acd75bb75908ca5005ff879"
+  },
+  "scopeLimits": "Tái xác minh delta frontend synthetic/MSW. Các tiêu chí ngoài delta kế thừa previousEvidence. Verify không chạy Playwright. Fixture chậm không tái hiện lỗi CI và không chứng minh nguyên nhân. Không nhận API thật, hosted CI sau sửa, FE-G05/manual/speech, bảo mật toàn diện, UAT hay nghiệm thu. Raw logs/report/trace ở validation ngoài repo cần chuyển riêng."
+}

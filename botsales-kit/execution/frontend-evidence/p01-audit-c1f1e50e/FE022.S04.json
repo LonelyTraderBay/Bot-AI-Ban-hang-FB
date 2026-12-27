@@ -1,0 +1,85 @@
+{
+  "taskId": "FE022",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T13:36:50.2891012Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE022.S04.json",
+    "sha256": "1b78f5ff9458ee9075fa4682af6395863b0e6bf291d60eb999e01b72fc38df94"
+  },
+  "changedSources": [
+    "package-lock.json"
+  ],
+  "expected": "Các bước/expected state hợp lệ được chứng minh bằng browser và requests thật tới MSW. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Chrome và Firefox thực hiện bốn luồng qua API mô phỏng. Nhóm Chromium 3/9 kiểm việc dừng xử lý khi chưa biết kết quả và ngăn gửi lại lệnh bàn giao.",
+  "command": "node node_modules/@playwright/test/cli.js test tests/fe021.spec.ts tests/vertical-slices/fe022-flows.spec.ts tests/states/fe023.spec.ts tests/security.spec.ts tests/artifacts/demo-preview.spec.ts tests/ui012-keyboard.spec.ts tests/ui-marketing-chart-ticks.spec.ts --retries=0 --reporter=line,json",
+  "commandId": "pr66-interactive",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Kiểm tại BotSalesAI_Frontend. Số kiểm tra và số lỗi tính theo lệnh chính. Xem verification.json cho kết quả bổ sung và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 92,
+  "failed": 0,
+  "scopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+  "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+  "evidenceSections": [
+    "staticReview.checks.FE022.S04",
+    "local.commands.interactive",
+    "local.playwright.interactive",
+    "local.playwright.shard3"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "795177187783f282dfb9d56e2e28252d898656bbc0a92031578df3161bb0eb0d"
+    },
+    {
+      "path": "tests/fe018.spec.ts",
+      "sha256": "1ba0ebb4649b7938d778a21a0aa98f87bbdd5c532a291f1e973b7a9cca94af8c"
+    },
+    {
+      "path": "tests/fe015.spec.ts",
+      "sha256": "d642057909a253a87b0f0f7797051244fef44a7dbf4b2bb4c4536a8ddce74610"
+    },
+    {
+      "path": "tests/states/route-role-command-unknown-master-actions.spec.ts",
+      "sha256": "2917e736833b3e0493b68978a8f4de4c6cb899c7f352e6adcafae34b9ab6b436"
+    }
+  ],
+  "sourceSnapshotSha256": "9eeb4539e2a71b675f343e457145edf2fca290a25317c35347e2d899d77cc7e4"
+}

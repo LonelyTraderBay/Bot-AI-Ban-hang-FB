@@ -1,0 +1,498 @@
+{
+  "checkpoints": [
+    "FE001.S01",
+    "FE001.S03",
+    "FE001.S04",
+    "FE003.S02",
+    "FE025.S04",
+    "FE025.S05",
+    "FE026.S05",
+    "FE027.S03",
+    "FE027.S05",
+    "FE028.S01",
+    "FE028.S03",
+    "FE028.S04",
+    "FE028.S05"
+  ],
+  "updatedTasks": [
+    "FE001",
+    "FE003",
+    "FE025",
+    "FE026",
+    "FE027",
+    "FE028"
+  ],
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "baseline": {
+    "head": "c1f1e50eec77e19fedf63b1f8a54a7934e02d01b",
+    "branch": "codex/tai-lieu-codex-ke-hoach-ci",
+    "tree": "8c4e25224b9d737d6fdc2a848434d7251dca44f7",
+    "inputs": "Cây Git ghi 13 tài liệu, ba tệp YAML chỉ bổ sung chú thích và S17 trên HEAD trước khi tạo biên nhận. Cây này loại trừ báo cáo tự sinh. Mã ứng dụng, bộ kiểm, hợp đồng và tệp khóa không thay đổi."
+  },
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree 8c4e25224b9d737d6fdc2a848434d7251dca44f7 (chưa commit)",
+  "scopeLimits": "Chỉ xác minh Frontend với dữ liệu mô phỏng. S17 giữ IN_PROGRESS. FE-G06 chưa đạt. Chưa xác minh CI trên GitHub, API thật, thiết bị thật, nghiệm thu người dùng hay quyền phát hành.",
+  "conclusion": "Chưa đủ điều kiện phát hành. FE-G06 CHƯA ĐẠT. PASS của biên nhận chỉ áp dụng cho công việc đối chiếu hoặc lệnh được ghi, không đại diện cho cả chín tiêu chí.",
+  "evidencePolicy": "Các lệnh chạy tại BotSalesAI_Frontend. Trường sha256 của mỗi lệnh băm nhật ký thô. Tên pr66 là mã lệnh trong frontend-command-map.json. Không chạy lại PR hay GitHub Actions. Các mã SHA-256 của nhật ký, báo cáo Playwright và ảnh dùng để đối chiếu bản lưu cục bộ khi có. Không kèm tệp thô.",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Chạy cục bộ trong BotSalesAI_Frontend. Số kiểm tra và lỗi chỉ tính lệnh chính. Xem verification.json cho phạm vi, kết quả audit và giới hạn.",
+    "dataSource": "synthetic-msw",
+    "shell": "npm_config_script_shell=cmd.exe",
+    "runtime": "BOTSALES_E2E_RUNTIME=preview và BOTSALES_E2E_WORKERS=3 cho kiểm kê và kiểm trình duyệt. Cấu hình built-demo dùng một worker. Một số ca dùng máy chủ dev riêng theo thiết lập của bộ kiểm."
+  },
+  "beforeNote": "Kiểm tra trên cùng HEAD trước khi cập nhật S17. --list chỉ kiểm kê, không phải số ca đã chạy. Hai lệnh --list dùng riêng nhóm 9/9 của từng trình duyệt.",
+  "before": {
+    "npm-ci": {
+      "command": "npm ci --prefer-offline",
+      "start": "2026-12-26T12:25:59.0898414Z",
+      "finish": "2026-12-26T12:26:25.4053039Z",
+      "seconds": 26.32,
+      "exitCode": 0,
+      "sha256": "40eb79b5115b9a28900d8fb477f07d1a6b6c883f40a0809bd32dea8587a9c7a4"
+    },
+    "setup": {
+      "command": "npm.cmd --script-shell=cmd.exe run setup",
+      "start": "2026-12-26T12:30:34.5985730Z",
+      "finish": "2026-12-26T12:30:34.9777856Z",
+      "seconds": 0.38,
+      "exitCode": 0,
+      "sha256": "6e6d716a585d8c53e67c19fbe67260c257788643c20b2e0088cd9ca6b960f655"
+    },
+    "doctor-fe": {
+      "command": "npm.cmd --script-shell=cmd.exe run doctor",
+      "start": "2026-12-26T12:43:55.6263859Z",
+      "finish": "2026-12-26T12:43:55.8248705Z",
+      "seconds": 0.2,
+      "exitCode": 0,
+      "sha256": "5459e3a04ffaaf74efc8583479ec1893bfdf6384cd84754794174ef648cadc17"
+    },
+    "ls-fe": {
+      "command": "npm.cmd ls --depth=0",
+      "start": "2026-12-26T12:43:56.5017599Z",
+      "finish": "2026-12-26T12:43:56.8782537Z",
+      "seconds": 0.38,
+      "exitCode": 0,
+      "sha256": "71fd882847c2b52b420d2763f14e885be04b5cab5e4f32c7f51cbc98490aef5d"
+    },
+    "inventory-chromium": {
+      "command": "node scripts/run-ci-e2e.mjs chromium 9/9 --list",
+      "start": "2026-12-26T12:36:55.6199817Z",
+      "finish": "2026-12-26T12:36:59.6670117Z",
+      "seconds": 4.05,
+      "exitCode": 0,
+      "sha256": "adfb59bf6bbfc1ff6eff3054ab7d0f60828419a8a2a658de498d7fe08bcb6809",
+      "project": "chromium",
+      "shard": "9/9",
+      "inventory": 796,
+      "selected": 98,
+      "workers": 3
+    },
+    "inventory-firefox": {
+      "command": "node scripts/run-ci-e2e.mjs firefox 9/9 --list",
+      "start": "2026-12-26T12:37:07.3342288Z",
+      "finish": "2026-12-26T12:37:10.5957602Z",
+      "seconds": 3.26,
+      "exitCode": 0,
+      "sha256": "878ddfe5a25fa58461714e903a4bb29d53a6f994107d9468bd7ca1661291bf55",
+      "project": "firefox",
+      "shard": "9/9",
+      "inventory": 796,
+      "selected": 114,
+      "workers": 3
+    },
+    "audit-fe": {
+      "command": "npm.cmd audit --audit-level=low --json",
+      "start": "2026-12-26T12:42:26.0985466Z",
+      "finish": "2026-12-26T12:42:28.1617139Z",
+      "seconds": 2.06,
+      "exitCode": 1,
+      "sha256": "ff2f6cc1928bc2a7c16f607aa7b9cd4071f09c3487ae40e4ad3227e3a121bf5c",
+      "result": "FAIL",
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 3,
+        "critical": 0,
+        "total": 3
+      },
+      "packages": [
+        "es-toolkit",
+        "jsdom",
+        "parse5"
+      ]
+    }
+  },
+  "local": {
+    "commands": {
+      "verify": {
+        "id": "verify-current-20261002",
+        "command": "npm.cmd --script-shell=cmd.exe run verify",
+        "start": "2026-12-26T12:44:22.0613903Z",
+        "finish": "2026-12-26T12:46:00.0054869Z",
+        "seconds": 97.94,
+        "exitCode": 0,
+        "sha256": "b90814ea043a1083f584f6aa05195963543852a28064dc855bc0db0582fef987"
+      },
+      "demo": {
+        "id": "pr66-build-demo",
+        "command": "npm.cmd --script-shell=cmd.exe run build:demo",
+        "start": "2026-12-26T12:46:00.0292608Z",
+        "finish": "2026-12-26T12:46:07.6757679Z",
+        "seconds": 7.65,
+        "exitCode": 0,
+        "sha256": "926a8a477ded7229c76871ec95219e38b1e8f7fe72d752d70858002f5777ed57"
+      },
+      "shard": {
+        "id": "pr66-chromium-9",
+        "command": "node scripts/run-ci-e2e.mjs chromium 9/9",
+        "start": "2026-12-26T12:46:24.2567058Z",
+        "finish": "2026-12-26T12:48:48.8494380Z",
+        "seconds": 144.59,
+        "exitCode": 0,
+        "sha256": "298eb175a2076c7d91ef14c2a39431056a12d9175998ff854270408da9a0d96a"
+      },
+      "built": {
+        "id": "pr66-built-demo",
+        "command": "node node_modules/@playwright/test/cli.js test --config playwright.built-demo.config.ts --retries=0 --reporter=line,json",
+        "start": "2026-12-26T12:48:48.8563642Z",
+        "finish": "2026-12-26T12:52:23.6033394Z",
+        "seconds": 214.75,
+        "exitCode": 0,
+        "sha256": "4d0338c7b50e0f990b7b327cc2e6d0f0ada492a01fb144b9c44ed56408562d48"
+      },
+      "interactive": {
+        "id": "pr66-interactive",
+        "command": "node node_modules/@playwright/test/cli.js test tests/fe021.spec.ts tests/vertical-slices/fe022-flows.spec.ts tests/states/fe023.spec.ts tests/security.spec.ts tests/artifacts/demo-preview.spec.ts tests/ui012-keyboard.spec.ts tests/ui-marketing-chart-ticks.spec.ts --retries=0 --reporter=line,json",
+        "start": "2026-12-26T12:52:23.6097156Z",
+        "finish": "2026-12-26T12:53:54.6435965Z",
+        "seconds": 91.03,
+        "exitCode": 0,
+        "sha256": "000328e33fb477ea2e9f57abd3c7db7e9f3fe330d0b8483d268f00ea081203c1"
+      }
+    },
+    "verifySteps": [
+      {
+        "script": "generate:check",
+        "exitCode": 0,
+        "seconds": 0.25656739999999995
+      },
+      {
+        "script": "test:visual-tokens",
+        "exitCode": 0,
+        "seconds": 6.398432699999999
+      },
+      {
+        "script": "test:source",
+        "exitCode": 0,
+        "seconds": 19.3835734
+      },
+      {
+        "script": "boundaries",
+        "exitCode": 0,
+        "seconds": 1.851167300000001
+      },
+      {
+        "script": "lint",
+        "exitCode": 0,
+        "seconds": 2.7654710000000016
+      },
+      {
+        "script": "typecheck",
+        "exitCode": 0,
+        "seconds": 3.9670737000000007
+      },
+      {
+        "script": "test:domain",
+        "exitCode": 0,
+        "seconds": 38.6367733
+      },
+      {
+        "script": "test",
+        "exitCode": 0,
+        "seconds": 8.108575099999987
+      },
+      {
+        "script": "test:ui-composition",
+        "exitCode": 0,
+        "seconds": 76.8308162
+      },
+      {
+        "script": "build",
+        "exitCode": 0,
+        "seconds": 9.026407299999992
+      },
+      {
+        "script": "test:layout",
+        "exitCode": 0,
+        "seconds": 97.15589840000001
+      },
+      {
+        "script": "test:evidence",
+        "exitCode": 0,
+        "seconds": 0.35850590000000376
+      }
+    ],
+    "verifySummary": {
+      "domain": {
+        "status": "PASS",
+        "simulatorChecks": 92,
+        "networkChecks": 31,
+        "networkHandlers": 270,
+        "passed": 123,
+        "operations": 106,
+        "node": "v24.22.3",
+        "typescript": "5.9.2"
+      },
+      "vitest": {
+        "files": 35,
+        "passed": 301
+      },
+      "S17": {
+        "validatorTests": 11,
+        "records": 284,
+        "coverageRows": 182,
+        "sourceFingerprints": 460,
+        "status": "IN_PROGRESS"
+      },
+      "boundaries": {
+        "files": 125,
+        "imports": 1080,
+        "fixtures": 10,
+        "issues": 0
+      }
+    },
+    "builds": {
+      "head": "c1f1e50eec77e19fedf63b1f8a54a7934e02d01b",
+      "startedAt": "2026-12-26T12:46:07.8379761Z",
+      "finishedAt": "2026-12-26T12:46:24.2434396Z",
+      "prod": {
+        "files": 40,
+        "sha256": "a28a33cf8379f8d2596b7dd35e14cf09634bf4ce66c49fea57c2d2ff487643fd"
+      },
+      "demo": {
+        "files": 52,
+        "sha256": "b73c9b1b5f80a1ef7ac89aec83901ad266d45b6c820d9b17e3cccfca096c90d3"
+      },
+      "repeatProd": {
+        "files": 40,
+        "sha256": "a28a33cf8379f8d2596b7dd35e14cf09634bf4ce66c49fea57c2d2ff487643fd"
+      },
+      "repeatDemo": {
+        "files": 52,
+        "sha256": "b73c9b1b5f80a1ef7ac89aec83901ad266d45b6c820d9b17e3cccfca096c90d3"
+      },
+      "productionLog": "557771db52e0fb08b45f4aec62408de4d2d4dc52b1ae15c8f8dc4825b8f5e255",
+      "demoLog": "a590c24fbaf44dcbbab5c7c37daf753f7f22a60c0d7ee9a6079417ff3defa3ff",
+      "method": "SHA-256 của các dòng đường dẫn tương đối:sha256. Đổi dấu phân cách thành /, dùng hex thường, sắp xếp theo thứ tự mã UTF-16 và nối bằng LF, UTF-8, không có LF cuối.",
+      "production": "npm.cmd --script-shell=cmd.exe run build, không đặt VITE_E2E_MOCK_CONTROL. Lần đầu trong verify.",
+      "demoMode": "npm.cmd --script-shell=cmd.exe run build:demo với VITE_E2E_MOCK_CONTROL=1 cả hai lần. Chưa thử demo khi bỏ biến này.",
+      "repeatExitCodes": {
+        "production": 0,
+        "demo": 0
+      }
+    },
+    "playwright": {
+      "shard": {
+        "workers": 3,
+        "passed": 98,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "retries": 0,
+        "byProject": {
+          "chromium": 98
+        },
+        "reportSha256": "fc51e0dd1e99ff2b1212e67b97e1894d3f81576320fecdf5d56a6f0ebdb6cf46"
+      },
+      "built": {
+        "workers": 1,
+        "passed": 6,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "retries": 0,
+        "byProject": {
+          "chromium-built-demo": 3,
+          "firefox-built-demo": 3
+        },
+        "reportSha256": "1a9ce07c8aedfe8fdc8d7aee62dbd819dff5cd3b49cc3ad8c62eabfdd4bb19e6"
+      },
+      "interactive": {
+        "workers": 3,
+        "passed": 92,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "retries": 0,
+        "byProject": {
+          "chromium": 46,
+          "firefox": 46
+        },
+        "reportSha256": "68927f6677e38b5713799864848caf9e91182c2bccf2017d4093c80886cdb8fb",
+        "byFile": {
+          "artifacts/demo-preview.spec.ts": 6,
+          "fe021.spec.ts": 28,
+          "security.spec.ts": 8,
+          "states/fe023.spec.ts": 10,
+          "ui-marketing-chart-ticks.spec.ts": 6,
+          "ui012-keyboard.spec.ts": 24,
+          "vertical-slices/fe022-flows.spec.ts": 10
+        }
+      }
+    },
+    "coverage": "Các nhóm shard, built và interactive có phần trùng nhau. Không cộng để suy ra số ca duy nhất. Chromium dùng kênh Google Chrome. Không chạy toàn bộ 796 ca của từng trình duyệt.",
+    "builtDemo": {
+      "method": "Dấu vân tay riêng của tests/built-demo-regression.spec.ts theo thứ tự localeCompare. Với mỗi tệp, băm lần lượt đường dẫn tương đối dùng /, byte 0, nội dung và byte 0.",
+      "browsers": [
+        {
+          "browser": "chromium",
+          "version": "159.0.8154.113",
+          "sessionStatus": 200,
+          "workerStatus": 200,
+          "pageErrors": 0,
+          "apiWrites": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        },
+        {
+          "browser": "firefox",
+          "version": "155.0",
+          "sessionStatus": 200,
+          "workerStatus": 200,
+          "pageErrors": 0,
+          "apiWrites": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        }
+      ],
+      "routes": [
+        {
+          "browser": "chromium",
+          "width": 390,
+          "routes": 67,
+          "issues": 0,
+          "pageErrors": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        },
+        {
+          "browser": "chromium",
+          "width": 1440,
+          "routes": 67,
+          "issues": 0,
+          "pageErrors": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        },
+        {
+          "browser": "firefox",
+          "width": 390,
+          "routes": 67,
+          "issues": 0,
+          "pageErrors": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        },
+        {
+          "browser": "firefox",
+          "width": 1440,
+          "routes": 67,
+          "issues": 0,
+          "pageErrors": 0,
+          "artifactSha256": "cfaf92b20f4eb0cf48d9a5bb6b1418548e31b3b18fd7e018654076d7e87113e4"
+        }
+      ]
+    },
+    "performance": {
+      "initialLimitKiB": 500,
+      "perFileLimitKiB": 200,
+      "largestGzipBytes": 104226,
+      "samples": [
+        {
+          "group": "shard",
+          "project": "chromium",
+          "sessionStatus": 200,
+          "initialRouteGzipBytes": 509548,
+          "datasetId": "FE025-LARGE-CUSTOMERS-1000-V1",
+          "pageLimit": 20,
+          "total": 1004,
+          "hasMore": true,
+          "domRowsIncludingHeader": 21
+        },
+        {
+          "group": "interactive",
+          "project": "chromium",
+          "sessionStatus": 200,
+          "initialRouteGzipBytes": 509548,
+          "datasetId": "FE025-LARGE-CUSTOMERS-1000-V1",
+          "pageLimit": 20,
+          "total": 1004,
+          "hasMore": true,
+          "domRowsIncludingHeader": 21
+        },
+        {
+          "group": "interactive",
+          "project": "firefox",
+          "sessionStatus": 200,
+          "initialRouteGzipBytes": 509548,
+          "datasetId": "FE025-LARGE-CUSTOMERS-1000-V1",
+          "pageLimit": 20,
+          "total": 1004,
+          "hasMore": true,
+          "domRowsIncludingHeader": 21
+        }
+      ],
+      "note": "Đo JS trong apps/web/dist-demo/assets bằng gzip. Vite vẫn cảnh báo tệp trên 500 kB sau khi rút gọn, trước khi nén gzip."
+    }
+  },
+  "staticReview": {
+    "reviewedAt": "2026-12-26T12:54:14.657Z",
+    "method": "Codex đối chiếu Git, tài liệu phạm vi, mã nguồn, lệnh, báo cáo, số liệu và ảnh chụp cục bộ. Báo cáo các mốc trước đây vẫn là bằng chứng lịch sử.",
+    "overview": [
+      {
+        "group": "shard",
+        "project": "chromium",
+        "screenshotSha256": "905a9c4bf164360f5122d3769f0a3218dc2c762603202297fc25daae03a9f8c3"
+      },
+      {
+        "group": "interactive",
+        "project": "chromium",
+        "screenshotSha256": "905a9c4bf164360f5122d3769f0a3218dc2c762603202297fc25daae03a9f8c3"
+      },
+      {
+        "group": "interactive",
+        "project": "firefox",
+        "screenshotSha256": "41944ef2acfcc3b2b0c62e0ccc5aee05ac4af3938b0efca72234df53c879fba0"
+      }
+    ],
+    "checks": {
+      "FE001.S01": "Đã đối chiếu AGENTS ở gốc, Frontend và kit với Git. Thay đổi trên nhánh riêng từ c1f1e50e gồm 13 tài liệu, chú thích trong ba tệp YAML và hồ sơ S17. Không đổi mã ứng dụng hay tệp khóa.",
+      "FE001.S03": "Đã đối chiếu REPORT, KNOWN_GAPS và package.json. Số liệu audit cũ thuộc mốc khác. Lần này verify đạt, audit Frontend trả mã 1 với ba mục high.",
+      "FE001.S04": "Giới hạn thay đổi ở tài liệu, chú thích và hồ sơ liên quan. Không đổi tuyến hay API. S17 chỉ đổi bốn mã băm và thời điểm ghi nhận. Bộ kiểm S17 đạt 11/11 ca, đối chiếu 284 bản ghi, 182 dòng phạm vi và 460 mã băm. S17 giữ IN_PROGRESS.",
+      "FE003.S02": "Đã đối chiếu FE-G01–09 với FRONTEND_PLAN_GUIDE, FRONTEND_SCOPE và các bước verify. Tách dữ liệu MSW, kiểm trình duyệt cục bộ, phần chưa kiểm và lỗi phụ thuộc.",
+      "FE025.S04": "Nhóm Chromium 9/9 chạy axe trên 67 tuyến, kiểm liên kết bỏ qua điều hướng, bàn phím, tiêu điểm và bố cục ở khung hẹp. Chưa kiểm trình đọc màn hình và thao tác thủ công.",
+      "FE025.S05": "Bản demo kiểm thử phục vụ 67 tuyến ở 390 và 1.440 px trên Chrome và Firefox. Cả 268 lượt kiểm đều không ghi nhận tràn khung ngoài hay lỗi trang. Phạm vi hiệu năng có ở local.performance.",
+      "FE026.S05": "Dựng hai lần mỗi loại theo cùng tệp khóa. SHA-256 trùng giữa hai lần dựng production 40 tệp và giữa hai lần dựng demo kiểm thử 52 tệp. Chưa triển khai hoặc hoàn tác trên máy chủ.",
+      "FE027.S03": "Ảnh Tổng quan của Playwright ghi rõ Shop mẫu, khách mẫu và tài khoản mẫu. MSW trả HTTP 200 cho /api/v2/session. Chỉ lưu số liệu và mã băm, không kèm ảnh, nội dung phản hồi hay nhật ký thô.",
+      "FE027.S05": "Đã kiểm hiển thị trên bản demo và các luồng tương tác được chọn, gồm báo cáo, phân quyền và biểu mẫu có thay đổi. Đây là kết quả kiểm thử tự động. Người dùng chưa nghiệm thu.",
+      "FE028.S01": "Đã đối chiếu đủ chín tiêu chí với hồ sơ hiện có. PASS của biên nhận chỉ xác nhận việc rà soát. FE-G06 CHƯA ĐẠT do audit trả mã 1. Các phần chưa xác minh được ghi riêng tại gateChecks.",
+      "FE028.S03": "Đối chiếu hướng dẫn cài, dựng và chạy kiểm thử trong README với lệnh thực tế và cấu hình Chrome, Firefox. README nêu tải lại để đặt lại dữ liệu mẫu, /api/v2 và API_PROXY_TARGET cho dev:live. Chưa kiểm tích hợp thật.",
+      "FE028.S04": "Đã đối chiếu bản dựng, mốc Git, môi trường Windows, tiêu chí và giới hạn. FE-G06 chưa đạt, còn thiếu kiểm chứng thủ công và CI từ xa. Chưa đủ bằng chứng đề nghị phát hành hoặc xác nhận nghiệm thu.",
+      "FE028.S05": "Đã đối chiếu đầu vào, mã băm bản dựng, kết quả và rủi ro. Chỉ cập nhật các biên nhận Frontend chịu ảnh hưởng. Tách xử lý phụ thuộc theo P0 trước khi đo CI, không đổi sổ theo dõi toàn sản phẩm."
+    }
+  },
+  "levels": {
+    "V0": "Đối chiếu quy định, tài liệu, Git và danh sách tệp đã đổi.",
+    "V1": "Xác minh mã băm S17 và 12 bước verify.",
+    "V2": "Đối chiếu gói dùng chung, hợp đồng, trình mô phỏng và kiểm thử HTTP.",
+    "V3": "Dựng lại cả hai bản trên Windows và chạy các nhóm trình duyệt ghi tại local.playwright.",
+    "V4": "Giới hạn ở audit thư viện, luồng bảo mật Frontend và phân trang mẫu. FE-G06 chưa đạt."
+  },
+  "gateChecks": {
+    "FE-G01": "ĐẠT tại máy. npm ci theo khóa hiện hữu, setup, doctor và npm ls thành công. npm còn cảnh báo allowScripts cho esbuild và MSW. Không tạo lại tệp khóa.",
+    "FE-G02": "ĐẠT. verify kiểm mã sinh, lint, typecheck và giới hạn import trên 125 tệp. Đủ 10 ca kiểm quy tắc import.",
+    "FE-G03": "ĐẠT trong phạm vi mô phỏng. 92 ca mô phỏng, 31 ca mạng và 301 ca Vitest đạt. Không kết nối dịch vụ thật.",
+    "FE-G04": "CHƯA XÁC MINH đầy đủ. Kiểm hiển thị 67 tuyến ở hai chiều rộng trên hai trình duyệt. Chưa chạy lại toàn bộ ma trận vai trò, trạng thái và tính năng.",
+    "FE-G05": "CHƯA XÁC MINH đầy đủ. Đã kiểm axe, bàn phím và tiêu điểm trong nhóm Chromium 9/9. Chưa kiểm thủ công, trình đọc màn hình hay thu phóng nguyên bản. S17 giữ IN_PROGRESS.",
+    "FE-G06": "CHƯA ĐẠT. npm audit --audit-level=low --json trả mã 1, báo 3 mục high gồm es-toolkit, parse5 và jsdom qua parse5. Cần xử lý phụ thuộc và kiểm lại theo P0. Kết quả kiểm giao diện không xóa lỗi này.",
+    "FE-G07": "ĐẠT trong phạm vi thử. Bản demo dùng giới hạn gzip 500 KiB cho tuyến đầu và 200 KiB cho mỗi tệp JS. Danh sách 1.004 khách mẫu hiển thị 20 bản ghi ở trang đầu. Chưa đo tải Backend.",
+    "FE-G08": "CHƯA XÁC MINH đầy đủ. Hai bản dựng tái lập. Kiểm bundle production không thấy worker hay các dấu hiệu dữ liệu mẫu đã chọn. Chưa thử mạng production với API thật, demo thông thường hoặc CI trên GitHub.",
+    "FE-G09": "CHƯA XÁC MINH đầy đủ. Đã kiểm các luồng mô phỏng được chọn và đối chiếu hướng dẫn. Chưa có nghiệm thu người dùng cho lần này."
+  }
+}

@@ -1,0 +1,62 @@
+
+Running 2 tests using 1 worker
+
+
+
+[1/2] [chromium] › tests\c05-race-control.spec.ts:16:1 › C05 controls delivery of refetch version 2 and verifies stale submit plus both reconciliations
+[chromium] › tests\c05-race-control.spec.ts:16:1 › C05 controls delivery of refetch version 2 and verifies stale submit plus both reconciliations
+WAREHOUSE_RESPONSE GET 200 -
+
+WAREHOUSE_RESPONSE PATCH 200 "1"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL v2 detail held; clicking Save against v1 baseline
+
+WAREHOUSE_RESPONSE PATCH 412 "1"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL stale Save returned 412 and opened reconciliation
+
+WAREHOUSE_RESPONSE PATCH 200 "2"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+WAREHOUSE_RESPONSE PATCH 200 "3"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL second reconciliation and final save completed
+
+
+
+[2/2] [firefox] › tests\c05-race-control.spec.ts:16:1 › C05 controls delivery of refetch version 2 and verifies stale submit plus both reconciliations
+[firefox] › tests\c05-race-control.spec.ts:16:1 › C05 controls delivery of refetch version 2 and verifies stale submit plus both reconciliations
+WAREHOUSE_RESPONSE GET 200 -
+
+WAREHOUSE_RESPONSE PATCH 200 "1"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL v2 detail held; clicking Save against v1 baseline
+
+WAREHOUSE_RESPONSE PATCH 412 "1"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL stale Save returned 412 and opened reconciliation
+
+WAREHOUSE_RESPONSE PATCH 200 "2"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+WAREHOUSE_RESPONSE PATCH 200 "3"
+
+WAREHOUSE_RESPONSE GET 200 -
+
+CONTROL second reconciliation and final save completed
+
+  2 passed (22.0s)

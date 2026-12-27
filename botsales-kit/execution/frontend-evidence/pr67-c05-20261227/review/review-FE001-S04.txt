@@ -1,0 +1,65 @@
+FE001.S04 — Rà soát độc lập hồ sơ sau thay đổi C05
+UTC  2026-12-27T09:44:57.663616+00:00
+Người rà soát  Codex, độc lập với người sửa C05 và người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src
+HEAD  fa9e534da3abcc9bcbea8047211fa6a3fa857df5
+Tree  15a88dd01dfcd294a2314145e3a90011421d88c3
+Parent  e307d12e8caa752db9ae7ec81ca8d742c8d76f14
+Lệnh  python -B ../validation/c05-fe001-review/review.py
+
+KẾT LUẬN
+ĐẠT về nội dung FE001.S04. Điều kiện bắt đầu FE002, phạm vi thay đổi, người phụ trách và cách kiểm tra đều có nguồn. Phạm vi Frontend dùng API mô phỏng, không yêu cầu Backend thật. Biên nhận đang đăng ký cần thay bằng biên nhận mới có liên kết đến lịch sử.
+Kỳ vọng theo frontend-plan.json dòng 110–114
+Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.
+
+1. Điều kiện bắt đầu và giới hạn thay đổi
+Đối chiếu botsales-kit/execution/frontend-plan.json dòng 40–58, 71–76, 110–114, 126–128, 139–157, 167–175 và 228–230 cùng frontend-progress.json dòng 11 và 58. FE001 tiếp nhận nguồn và xác lập phạm vi. FE002 tái lập công cụ cùng các gói phụ thuộc, chỉ phụ thuộc FE001. Codex phụ trách cả hai. Hai mục không chỉ định routeId hay operationId. Đây là thứ tự của kế hoạch, chưa xác nhận FE002 hoàn thành.
+FE001.AC01–03 yêu cầu phạm vi mock nhất quán, đối chiếu đúng nguồn và bảo toàn thay đổi. Phạm vi FE001 gồm docs/PROJECT_CONTEXT.md, docs/FRONTEND_SCOPE.md, docs/KNOWN_GAPS.md trong Frontend và botsales-kit/execution/SESSION_HANDOFF.md.
+FRONTEND_PLAN_GUIDE.md dòng 27 và 33–40 cùng SESSION_HANDOFF.md dòng 43–51 ghi Definition of Ready và Change Budget. FE002 có một mục tiêu, bảy tệp thuộc BotSalesAI_Frontend đã khớp HEAD.
+package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md
+Chỉ một người ghi lockfile. Ghi nhận mã băm trước và sau cài đặt trong bản sao cô lập. Bảo toàn thay đổi ngoài phạm vi. FE002.AC01–03 yêu cầu cài sạch từ lockfile, chạy doctor hoặc nêu lý do bị chặn, bảo vệ bí mật trong tệp môi trường, mẫu và log.
+Theo BotSalesAI_Frontend/AI_RULES.md dòng 132 và 148–152, V0 đối chiếu nguồn, quyền và Git. V1 kiểm manifest, phiên bản, setup và doctor. V2 kiểm lockfile, phạm vi ghi, import, contract và MSW. V3 kiểm cài sạch, build và luồng React với API tổng hợp khi có ảnh hưởng. V4 tập trung vào rủi ro lộ bí mật qua gói, biến môi trường và log. Đây là tiêu chí lựa chọn kiểm tra.
+
+2. Nguồn và lịch sử
+Git sạch trước và sau. git diff --check 8cda52e5 fa9e534d đạt. Biên nhận đã đăng ký tại frontend-progress.json dòng 41
+execution/frontend-evidence/pr67-r19-clock-20261227/FE001.S04.json
+SHA-256 biên nhận 2c12e0157425db84364b2ae555fc068c50ac58d88835e149b17ca431ec16caf4
+SHA-256 báo cáo trước 7776a295433b52907c700a600fa3d932596b977ee6ad9fccf39fb60d84ca73d5
+Đã đối chiếu 10 liên kết previousEvidence và log. 16/17 nguồn giữ nguyên. Chỉ S17 thay đổi.
+SHA-256 S17 trước 2f13559740729ca8578b5bfcfcfcca190eb4fe11fa1d8d84f8f449192ea97b18
+SHA-256 S17 mới   6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0
+SHA-256 tập 17 nguồn mới e45b8fbb0a95536daefb1a792f334f608a453b72b1aca4f252b034f17c83fee9
+Bốn bước FE010.S05, FE015.S02, FE015.S04, FE015.S05 cùng ghim test C05 cũ. Cần tái xác minh riêng. Lần rà soát này không sửa tracker.
+
+3. S17 và bằng chứng C05
+Đã so BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json với e307d12e. S17 vẫn IN_PROGRESS. Giữ nguyên 291 bản ghi trước, 182 dòng phạm vi, 73 giới hạn và 462 mã băm khác. Chỉ thêm 5 bản ghi tại dòng 3501–3560, cập nhật thời gian và mã băm của BotSalesAI_Frontend/tests/ui-master-resources.spec.ts. Đã đối chiếu đủ 296 log và 463 nguồn.
+SHA-256 test cũ d3c061616b63cd4cd282df03a4f79ccc960f5b9015fcafbef473276b58a038b7
+SHA-256 test mới 8ed9dbd295371b7845c177b3672360eca0303061d689325a46b4884e18b42311
+Thí nghiệm trên bản sao 8cda52e5 dùng fixture riêng để giữ phản hồi phiên bản 2 rồi gửi lưu với phiên bản 1. Cả hai trình duyệt thấy HTTP 412, thực hiện hai lần đối chiếu và lưu thành công. Bản gốc đạt 10/10 tại máy này. Thí nghiệm cho thấy một cách tái hiện xung đột, chưa xác định nguyên nhân lỗi CI.
+Bản tích hợp 8cda52e5 cộng thay đổi sau đó commit e307d12e đạt 6/6 tại tên tệp thật, ba lần mỗi trình duyệt. Bài này chờ cảnh báo cập nhật trên dev/MSW, không tự chứng minh nhánh 412. Trong bản sao kiểm tra bốn spec và phân đoạn, chỉ test C05 khác trong 617 tệp nguồn đã đối chiếu.
+Bốn spec đạt 39/39 trên mỗi trình duyệt với MSW, mặc định dev và một ca tài chính dùng bản demo preview. Firefox 6/9 đạt 133/133. Mặc định preview, C05 và một số bài chọn dev. Kiểm tra tài nguyên phiên có khởi chạy máy chủ live cục bộ. Kế hoạch khớp từng byte với artifact GitHub 17966486859, SHA-256 73bfb95d8eca8904a4bae94fed10a2574cbc5e29191070bd52e4fe8ae7a9cf78. Kết quả CI gốc vẫn là 116 đạt, 1 lỗi và 16 bỏ qua. Các lượt cục bộ dưới đây không có ca bỏ qua, bất ổn hay thử lại.
+
+controlled-412   2/2   1 worker   exit 0   SHA-256 biên nhận 2c7cdf12b6fdbf24b13360b3e0cd8ac107f38371fe7be1e212b669e04572a481
+  SHA-256 stdout 8ba3842b3e316d68ecd0aa733b833e3b2a7491ec3038407440c8fc99077d81ad
+  SHA-256 JSON   6100c027ea4e91b967ee566f3505ff1ff013fda2edcb7a23f13a24780a013af0
+c05   6/6   1 worker   exit 0   SHA-256 biên nhận 7c54c583e3d65e41d03c379eeb1b772c2967de743e6c102955f4f20345d943bf
+  SHA-256 stdout 365b016eead609d33f63e793d5fe816f372529c2591b8e834576b794c0cf35a8
+  SHA-256 JSON   0f5b0497ca5297d8e06dd73e5c93535376a05465f3c8418e78cf8d2be4ba2310
+four-chromium   39/39   2 worker   exit 0   SHA-256 biên nhận 061702b4820552fff23298e2669b91b47f5ad27d410327a3bc5c6f72ac565b87
+  SHA-256 stdout 523606a01f1fd6e85037377d448b16f1ad8987fbc2faa8782c0021867dd4f252
+  SHA-256 JSON   3bca84957eed69e0f4be75d5f1cfd157deda86308f7518da102a9d4ce0926928
+four-firefox   39/39   2 worker   exit 0   SHA-256 biên nhận 933a79faf358fe45547fc63ca11a9031edb27f84ea1ba957410548915386b70c
+  SHA-256 stdout bde0c399c26fecebbf5b4c31d0c6d42916885639c728d8b5061b757671d20fe3
+  SHA-256 JSON   03eafbe1558c6882fd49ef038d8afa28f1361b07f2bc02813498078a54d099db
+shard-firefox-6   133/133   3 worker   exit 0   SHA-256 biên nhận 11e7a5b423e8a07aa0599322012fd9acbf2ebd8e20ee23505259d81bb133d7c6
+  SHA-256 stdout 2af1b7b46241ab33907a1aae03d54ece4cc26710a97bebaa85159085e68dbaaa
+  SHA-256 JSON   cf993b907df4dafc13aa9ce62aeff3f751ba1c3bfc4c0ae0a77bb3222222e690
+original   10/10   1 worker   exit 0   SHA-256 biên nhận 7d96f0dc20f8d0de8ed296cf69911c34ad7650a654c4fea1e430f8f40ae532af
+  SHA-256 stdout 2d8fbf0f2a02e0ab887b15b43f828bef1e850744570e9f37f4e37615afaa77f8
+  SHA-256 JSON   3554eade56ef9d580e8b9dbe85a7e489fbad2e2a8bbe3b3bc1a1510669f50ed0
+
+4. Giới hạn
+Các log C05 mới đều khớp stdout, lệnh, thư mục chạy, mã thoát và SHA-256 JSON. Biên nhận lệnh, JSON Playwright, trace, fixture 412 và bản sao thử nghiệm nằm ngoài kho. Xem manifest.json và review.py cùng thư mục với báo cáo này.
+Rà soát chỉ đọc nguồn và bằng chứng có sẵn. Không chạy lại ứng dụng, doctor hoặc test. Không dùng kết quả npm run verify của fa9e534d để kết luận. Chưa xác nhận Backend, API thật, CI sau sửa, kiểm tra thủ công, UAT, chấp thuận của chủ sở hữu hay quyền phát hành.

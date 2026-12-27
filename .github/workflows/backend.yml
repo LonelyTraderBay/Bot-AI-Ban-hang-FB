@@ -45,6 +45,7 @@ jobs:
             BotSalesAI_Backend/test-results/backend/npm-audit.json
             BotSalesAI_Backend/test-results/backend/object-storage-ci.txt
           if-no-files-found: error
+      # Cả PR và main đều phải kiểm tra gói ứng viên của đúng SHA đang chạy.
       - name: Build and verify the release candidate at the checkout SHA
         shell: bash
         run: |
@@ -77,6 +78,7 @@ jobs:
           bash scripts/verify-postgres.sh --release "$extracted" "${manifest_digest%% *}" > "$archive.runtime.json"
           archive_digest=$(sha256sum "$archive")
           node scripts/release-dependency-evidence.mjs --verify-candidate "$archive" "$GITHUB_SHA" "${archive_digest%% *}" > "$archive.verified.json"
+      # Chỉ tải gói đã kiểm tra lên từ main ngoài sự kiện PR. Bước này không triển khai ứng dụng.
       - name: Upload the verified release candidate
         if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

@@ -1,0 +1,38 @@
+FE028.S02 — Kiến trúc và cách mở rộng
+Thời điểm UTC  2026-12-27T05:24:30.4621284Z
+Người rà soát  Codex, độc lập với người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD rà soát  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src
+HEAD  6ee7a76c026790b798f1c486419fc8f2ecd1fb50
+Tree  a2a5006673b038489954b0ffef550efaace33cff
+Các đường dẫn dưới đây tính từ BotSalesAI_Frontend/ trừ khi ghi rõ botsales-kit/ hoặc ../snapshot-checks/ từ CWD.
+
+KẾT LUẬN
+ĐẠT về nội dung rà soát FE028.S02. Không tìm thấy chu trình import, lớp trạng thái máy chủ hoặc provider trùng lặp, hay lớp trung gian không có nhu cầu cụ thể trong phạm vi kiểm. Không có lỗi chặn việc lập biên nhận mới. Kết luận là đánh giá kiến trúc theo mã nguồn và bằng chứng cục bộ, không phải chứng minh mọi trạng thái lúc chạy.
+
+TIÊU CHÍ VÀ KẾT QUẢ
+1. Đúng đầu vào — ĐẠT cho lần rà soát mới. botsales-kit/execution/frontend-plan.json dòng 5823–5825, 5854–5856 và frontend-progress.json cùng thư mục dòng 1294. Biên nhận execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S02.json trong kit khớp mã băm đã đăng ký 92aedbce4b154e0cf5195906e43674b4a9f48aeed0bc74f9d2141f1570aece37, log verification.json cùng thư mục khớp. Biên nhận cũ STALE do 2/16 đường dẫn nay đổi, package-lock.json và apps/web/package.json. Không lấy kết quả Playwright cũ làm kết quả của HEAD này.
+2. Ranh giới và chu trình — ĐẠT. botsales-kit/docs/18_CODING_STANDARDS.md dòng 34–46, docs/FRONTEND_SCOPE.md dòng 14–17 và scripts/check-boundaries.mjs dòng 16–39, 46–110 xác định import nội bộ qua đường dẫn tương đối và alias. Bộ kiểm duyệt AST cho import, export, import kiểu và dynamic import chuỗi cố định, phát hiện lỗi parse, cạnh sai tầng, import nội bộ module từ app và chu trình qua DFS. Bản vừa sinh ghi 125 tệp TS/TSX, 1.080 import, 0 lỗi, 10/10 tình huống kiểm luật đạt. Lượt đọc riêng không phát hiện dynamic import có đối số tính toán trong tập TS/TSX này. Kết luận giới hạn ở cây source ứng dụng, không bao gồm mọi phụ thuộc bên thứ ba.
+3. App, module, shared và public entry — ĐẠT. Có 16 điểm vào modules/<tên>/index.tsx. apps/web/src/app/router.tsx dòng 19–22 ghép Inbox với ConversationDraftPanel qua public entry orders. Hai module không phải import nhau. Dòng 93–205 ánh xạ đủ 67 ID của route-manifest.json. modules/inbox/index.tsx dòng 84–116 và modules/catalog/index.tsx dòng 34–50 gọi shared/api/hooks.ts qua useApi và sử dụng useScope. Bộ kiểm không thấy shared phụ thuộc app, modules hoặc mocks.
+4. Trạng thái và provider — ĐẠT theo phạm vi đã kiểm. Dưới apps/web/src/, main.tsx dòng 21, 41 tạo một QueryClient và một cây ThemeProvider, QueryClientProvider, SessionProvider, RouterProvider. app/router.tsx dòng 198 tạo router. shared/ui/theme.ts dòng 4 tạo theme. Từng điểm khởi tạo trên chỉ xuất hiện một lần khi đối chiếu TS/TSX. app/SessionProvider.tsx dòng 12–32, 98–101 dùng cache chung và xóa phiên. app/Shell.tsx dòng 114–136, 199 truyền ngữ cảnh shop lấy từ phiên và truy vấn. shared/api/hooks.ts dòng 22, 37, 155–167 phân tách khóa theo user, shop và phiên bản quyền. app/ScopeEvents.tsx dòng 18–24 làm mất hiệu lực truy vấn để đọc lại. Trạng thái mở bộ lọc, độ rộng cột, tìm kiếm ở Inbox và Catalog có mục đích hiển thị cục bộ. Không thấy cache máy chủ thứ hai trong luồng này. Chưa quan sát động mọi chuyển đổi trạng thái.
+5. Transport và mock — ĐẠT. shared/api/client.ts dòng 128, 155–158, 214 dùng hợp đồng, kiểm idempotency và gọi fetch cùng origin. app/ScopeEvents.tsx dùng operationUrl cho SSE. mocks/handlers.ts dòng 14, 41, 82 xử lý yêu cầu tổng hợp ở biên HTTP. Chỉ thấy ba điểm nạp mock từ phía ứng dụng, tại main.tsx dòng 23–25, app/SessionProvider.tsx dòng 82–90 và app/router.tsx dòng 84–92. Mỗi điểm có điều kiện __MOCK__, điều khiển E2E còn yêu cầu VITE_E2E_MOCK_CONTROL. Router truyền callback mô phỏng cho trang đơn hàng chỉ trong demo. Không phát hiện import mock trong module nghiệp vụ hay shared. Vite giới hạn __MOCK__ theo mode demo.
+6. Mở rộng và lý do dùng lớp hiện có — ĐẠT. Theo botsales-kit/docs/13_EXTENSION_AND_MIGRATION.md dòng 15, bắt đầu từ nhu cầu được duyệt, chủ sở hữu, contract, quyền và sự kiện. Bổ sung operationId trong OpenAPI, cập nhật route-manifest nếu cần, đồng bộ đầu ra kit bằng công cụ sở hữu. scripts/generate.mjs dòng 84–97, 184, 235–245, 284–287 kiểm ID và sinh kiểu, đường dẫn và route. Dùng npm run generate, npm run generate:check, mở public entry trong module, ghép ở router, dùng client/hook hiện có và mô phỏng qua handler. Kiểm boundary, type, quyền và luồng liên quan bằng verify và ca trình duyệt. Tập 224 operationId trong thẻ FE028 đều tồn tại trong 270 operation đã sinh. Đây không phải bằng chứng kiểm hành vi toàn bộ 270 operation. Không thấy lý do thêm framework, kho trạng thái, client hoặc lớp ghép module khác.
+
+DẤU VẾT KIỂM TRA
+git rev-parse HEAD 'HEAD^{tree}', git status --short và node - (đọc Git HEAD, tệp hiện có và log, so SHA-256 và nội dung, không ghi vào snapshot) trả mã 0 tại CWD rà soát. Lệnh kiểm xác nhận mã kế hoạch, biên nhận cũ và log cũ khớp, xác định các đầu vào đã đổi, so 67 route trong router và manifest, kiểm các provider và so dấu hiệu mock trong hai thư mục build.
+Git có ba đầu ra do verify tạo lại. Đối chiếu riêng từng tệp JSON với HEAD, chỉ trường checkedAt khác. SHA-256 của bản làm việc trong evidence/ là
+  boundaries.json    170dce6b72babdcca004da4d118539e71dd0e73f3df0fe37b95aaca7a0f081e7
+  domain-tests.json  4b6f2c4330d144c1c4ff4e67a14d3634e51db1273f819d228135945d14df888d
+  source-check.json  3f309aea59c057f3eb4c78480589baa4ad23b8ba22ffa1fb5cc7c56980e11cd3
+Không nhận thời điểm tái sinh là nội dung commit. Dữ liệu đầu vào của biên nhận và các tệp mã ứng dụng được xem xét khớp HEAD.
+Tôi đọc kết quả do người chạy kiểm thử cung cấp, không chạy lại bộ kiểm thử. Lệnh dưới đây chạy từ BotSalesAI_Frontend/. Đối chiếu exit_code và SHA-256 của cả stdout và stderr với ../snapshot-checks/<tên>.receipt.json. Mã 0 cho các lệnh được liệt kê. SHA-256 ở đây của <tên>.stdout.log.
+  frontend-verify  npm.cmd --script-shell=cmd.exe run verify
+  02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7
+  12/12 bước hoàn tất, 307/307 Vitest. S17 còn IN_PROGRESS. Trình kiểm tra S17 ghi 287 bản ghi, 182 dòng coverage và 463 dấu vân tay nguồn.
+  fe016-fe017  node node_modules/@playwright/test/cli.js test tests/fe016.spec.ts tests/fe017.spec.ts --project=chromium --project=firefox --retries=0 --max-failures=1 --reporter=line,json
+  d8c96e28237dd6a7963384c4e9c849c7eab739bb37a51c49b4796b3492c74599
+  Kết quả fe016-fe017.playwright.json ghi 78 đạt, 0 bỏ qua, 0 bất ngờ, 0 flaky. Phạm vi hai tệp, không mở rộng thành mọi E2E hoặc nghiệm thu.
+
+GIỚI HẠN
+Đây là rà soát độc lập của một agent trên snapshot nêu trên. Không đại diện phê duyệt của con người. Không xác nhận API hoặc provider thật, Backend, staging, CI GitHub, phát hành, acceptance hay trạng thái các checkpoint khác. Không chỉnh sửa source hoặc ledger.

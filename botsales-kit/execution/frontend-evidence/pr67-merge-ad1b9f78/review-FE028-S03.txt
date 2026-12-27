@@ -1,0 +1,47 @@
+FE028.S03 — Hướng dẫn tái lập Frontend và giới hạn tích hợp
+Thời điểm UTC  2026-12-27T05:24:30.4289557Z
+Người rà soát  Codex, độc lập với người lập biên nhận
+Loại  artifact_review
+Phạm vi  FRONTEND_WITH_SYNTHETIC_MOCK_API
+CWD rà soát  D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src
+HEAD  6ee7a76c026790b798f1c486419fc8f2ecd1fb50
+Tree  a2a5006673b038489954b0ffef550efaace33cff
+Các đường dẫn dưới đây tính từ BotSalesAI_Frontend/ trừ khi ghi rõ botsales-kit/ hoặc ../snapshot-checks/ từ CWD.
+
+KẾT LUẬN
+ĐẠT về nội dung tài liệu bàn giao FE028.S03. Các lệnh, điều kiện dùng dữ liệu mẫu, cách nạp lại fixture và chuyển sang API cùng origin khớp cấu hình và mã nguồn. Có bằng chứng cài đặt và dựng tại máy. Không phát hiện lỗi chặn việc lập biên nhận mới. Chưa chứng minh tích hợp API thật hay thử thủ công từng thao tác từ README.
+
+TIÊU CHÍ VÀ KẾT QUẢ
+1. Đúng đầu vào — ĐẠT cho lần rà soát mới. botsales-kit/execution/frontend-plan.json dòng 5831–5833, 5854–5856 và frontend-progress.json cùng thư mục dòng 1302. Biên nhận execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S03.json trong kit khớp mã băm đã đăng ký 3f602770a6a110d52f903c7d16e4e9d86c1278d33e760a5d1bf77cd66075d861 và verification.json cùng thư mục khớp logSha256. Biên nhận cũ STALE do 4/18 đường dẫn đổi, package-lock.json, apps/web/package.json, README.md và docs/FRONTEND_SCOPE.md. Các kết quả E2E từ biên nhận đó không được gán cho snapshot mới.
+2. Chạy và thiết lập — ĐẠT về hướng dẫn và lệnh đã có bằng chứng. Từ BotSalesAI_Frontend/ trong repo đủ cả botsales-kit/, README.md dòng 39–53, 57–72 chỉ dẫn dùng Node 24, npm ci, npm run setup và npm run dev. package.json khai báo npm@11.17.0, scripts/setup.mjs dòng 2–9 kiểm Node 24, chạy generator, khởi tạo worker bằng gói MSW và chỉ sao chép .env.example khi chưa có .env.local. scripts/doctor.mjs dòng 3–7 kiểm môi trường. apps/web/package.json dòng 7–11 và apps/web/vite.config.ts dòng 25–47 xác định dev ở 127.0.0.1:5173 mode demo. Các log xác nhận ci, setup và doctor. Không khởi động một phiên dev tương tác riêng trong lượt rà soát.
+3. Build và xem trước — ĐẠT. Từ root Frontend, npm run build kiểm generator và kiểu rồi dựng apps/web/dist theo mode production. npm run build:demo dùng mode demo, xuất apps/web/dist-demo. npm run preview xem dist-demo ở 127.0.0.1:4173. Cấu hình Vite bỏ worker khỏi bản dựng ngoài demo và ngăn bật VITE_ENABLE_MOCKS=true ở production. Lệnh build đạt trong verify, lệnh build:demo có biên nhận riêng. Hai thư mục trong snapshot có index.html. Đối chiếu theo năm dấu hiệu trong tests/artifacts/demo-preview.spec.ts dòng 139–146, 35 tệp JS của dist không có dấu hiệu nào, không có mockServiceWorker.js. 46 tệp JS của dist-demo có 4/5 dấu hiệu và có worker. Đây là phép đọc tệp sau dựng tại máy, chưa chạy lại preview hoặc ca Playwright demo-preview trong lượt này.
+4. Đặt lại fixture — ĐẠT về tài liệu và cơ chế. README.md dòng 105–113 mô tả dữ liệu mẫu và cách tải lại trang để bỏ thay đổi mock. apps/web/src/mocks/database.ts dòng 2, 34–37 khởi tạo bản sao seed trong bộ nhớ. mocks/service.ts dòng 60 đặt lại DB, trạng thái tệp, lỗi và phiên mô phỏng. mocks/control.ts dòng 20–21 có lệnh reset cho kiểm thử. app/SessionProvider.tsx dòng 82–90 chỉ cung cấp điều khiển khi __MOCK__ và VITE_E2E_MOCK_CONTROL=1. Người chạy demo không cần dùng hook kiểm thử. Không tuyên bố tải lại xóa tùy chọn trình duyệt hay dữ liệu lưu ngoài DB trong bộ nhớ. Chưa thử thủ công quy trình reset từ đầu đến cuối.
+5. Đổi API, tách mock và UI — ĐẠT về hướng dẫn tích hợp. README.md dòng 115–121 và .env.example dòng 3 chỉ cách đặt API_PROXY_TARGET trong .env.local của root Frontend. Chạy npm run dev:live sau khi cấu hình. apps/web/vite.config.ts dòng 25–47 nạp biến từ root, dùng mode development, proxy /api đến đích cấu hình hoặc http://127.0.0.1:3000. Đổi đích proxy không đổi đường dẫn /api/v2 trên trình duyệt. Backend production cần phục vụ cùng origin theo hợp đồng. Nếu thay đường dẫn cơ sở, nguồn là servers trong botsales-kit/contracts/openapi.json, scripts/generate.mjs dòng 184, 235, 284 sinh API_BASE_PATH ở packages/contracts/src/generated.ts dòng 2. Không sửa tay đầu ra hoặc đưa bí mật vào VITE_*.
+   apps/web/src/shared/api/client.ts dòng 128, 214 ghép URL hợp đồng, fetch dùng credentials same-origin. app/ScopeEvents.tsx dòng 18–24 lấy URL sự kiện qua operationUrl. main.tsx dòng 22–37 khởi động worker ở demo và xử lý worker demo cũ khi ra khỏi demo. Hai điểm móc riêng app/SessionProvider.tsx dòng 82–90 và app/router.tsx dòng 84–92 đều có điều kiện __MOCK__. Không thấy module UI nghiệp vụ hoặc shared nạp mock. Không dùng import fixture để chuyển API.
+6. Gaps và giới hạn — ĐẠT về công bố. README.md dòng 3, 21–25, 113–121, docs/KNOWN_GAPS.md dòng 24–25, 48 và docs/FRONTEND_SCOPE.md dòng 3–17, 35–43, 47–53 tách kết quả lịch sử, MSW demo/test, hợp đồng API, xác thực OIDC và trách nhiệm phân quyền phía server. Các báo cáo cũ có số route, gate và test riêng theo phiên. Không dùng số đó để xác nhận bản mới, an toàn dữ liệu thật, tính đúng của giao dịch, provider, CI GitHub hay user acceptance.
+
+DẤU VẾT KIỂM TRA
+git rev-parse HEAD 'HEAD^{tree}', git status --short và node - (đọc Git HEAD, tệp hiện có và log, so SHA-256 và nội dung, không ghi vào snapshot) trả mã 0 tại CWD rà soát. Lệnh kiểm xác nhận mã kế hoạch, biên nhận cũ và log cũ khớp, xác định các đầu vào đã đổi, so 67 route trong router và manifest, kiểm các provider và so dấu hiệu mock trong hai thư mục build.
+Git có ba đầu ra do verify tạo lại. Đối chiếu riêng từng tệp JSON với HEAD, chỉ trường checkedAt khác. SHA-256 của bản làm việc trong evidence/ là
+  boundaries.json    170dce6b72babdcca004da4d118539e71dd0e73f3df0fe37b95aaca7a0f081e7
+  domain-tests.json  4b6f2c4330d144c1c4ff4e67a14d3634e51db1273f819d228135945d14df888d
+  source-check.json  3f309aea59c057f3eb4c78480589baa4ad23b8ba22ffa1fb5cc7c56980e11cd3
+Không nhận thời điểm tái sinh là nội dung commit. Dữ liệu đầu vào của biên nhận và các tệp mã ứng dụng được xem xét khớp HEAD.
+Tôi đọc kết quả do người chạy kiểm thử cung cấp, không chạy lại bộ kiểm thử. Lệnh dưới đây chạy từ BotSalesAI_Frontend/. Đối chiếu exit_code và SHA-256 của cả stdout và stderr với ../snapshot-checks/<tên>.receipt.json. Mã 0 cho các lệnh được liệt kê. SHA-256 ở đây của <tên>.stdout.log.
+  frontend-verify  npm.cmd --script-shell=cmd.exe run verify
+  02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7
+  12/12 bước hoàn tất, 307/307 Vitest. S17 còn IN_PROGRESS. Trình kiểm tra S17 ghi 287 bản ghi, 182 dòng coverage và 463 dấu vân tay nguồn.
+  fe016-fe017  node node_modules/@playwright/test/cli.js test tests/fe016.spec.ts tests/fe017.spec.ts --project=chromium --project=firefox --retries=0 --max-failures=1 --reporter=line,json
+  d8c96e28237dd6a7963384c4e9c849c7eab739bb37a51c49b4796b3492c74599
+  Kết quả fe016-fe017.playwright.json ghi 78 đạt, 0 bỏ qua, 0 bất ngờ, 0 flaky. Phạm vi hai tệp, không mở rộng thành mọi E2E hoặc nghiệm thu.
+  frontend-ci  npm ci
+  61b6d510e453bea2d2e21f6a82c57af1572eab94e8fe301f85ad14e277908d1a
+  frontend-setup  npm.cmd --script-shell=powershell.exe run setup
+  2361f083c6a6ef185d36f70c626735d3c8d3661006cf9410395781f8079e9855
+  frontend-doctor  npm.cmd --script-shell=powershell.exe run doctor
+  8dd33010347b77d2122cad5d653c0c3cd027d3b58e38ecfb771c3947b7538f13
+  frontend-build-demo  npm.cmd --script-shell=cmd.exe run build:demo
+  6561791129b44abd1ebff57b90ebec35b0f48eecf90be244922de262c7ef6ebc
+
+GIỚI HẠN
+Đây là rà soát tài liệu, mã nguồn, tệp dựng và kết quả kiểm thử đã ghi. Không xác nhận API thật, Backend, staging, triển khai, quyền phát hành hoặc các checkpoint khác. Không sửa source hoặc ledger.

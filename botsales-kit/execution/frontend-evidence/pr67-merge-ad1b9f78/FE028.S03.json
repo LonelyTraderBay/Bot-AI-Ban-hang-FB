@@ -1,0 +1,144 @@
+{
+  "taskId": "FE028",
+  "stepId": "S03",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T05:24:30.4289557Z",
+  "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE028.S03.json",
+    "sha256": "3f602770a6a110d52f903c7d16e4e9d86c1278d33e760a5d1bf77cd66075d861"
+  },
+  "expected": "Người tiếp quản tái lập được; tương lai nối API qua transport mà không import mocks vào UI. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Rà soát độc lập tài liệu run/setup/build/reset fixture và đổi API cùng origin với mã cấu hình hiện hành. Chưa kiểm API thật hoặc thao tác thủ công toàn bộ hướng dẫn.",
+  "command": "Rà soát độc lập bằng git rev-parse HEAD 'HEAD^{tree}', git status --short và node - đọc Git HEAD/tệp/log theo báo cáo review đính kèm",
+  "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src",
+  "reviewer": "Codex — người rà soát độc lập theo báo cáo",
+  "environment": {
+    "name": "Windows x64; Node v24.22.3",
+    "details": "Rà soát tại snapshot source 6ee7a76; kết quả build/test được dẫn lại theo log có hash và không dùng output sinh khác HEAD làm source đã commit.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 1,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "apps/web/src/mocks/database.ts",
+      "sha256": "879d29e4aa18b835c768f741d4c238f953154dec306d32081487eab265fb8b4d"
+    },
+    {
+      "path": "apps/web/src/mocks/service.ts",
+      "sha256": "15fa539222a9a43d514e5b816e2fd9e49020e5e13ffc06b7639e77b9ea2ec129"
+    },
+    {
+      "path": "apps/web/src/mocks/control.ts",
+      "sha256": "53b30ccf85357683a168a1fc8760a3f18a30a8aff5bbbbb61c7bf419389ac3cc"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "4c84f5adbfd1214e497f7a0712695dbd48f9e4da2933ce69a8277a64a347f149"
+    }
+  ],
+  "sourceSnapshotSha256": "fa2f6b567802bf0c3f947aae0b75e4845eeb1f3d5d07bbe43de37fbce42ae73f",
+  "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/review-FE028-S03.txt",
+  "logSha256": "67f8186bccf44e87b144c00b7027792cffec778a80da4eb225b13ed80e08e2b4",
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/built-demo-regression.spec.ts",
+    "tests/frontend.spec.ts"
+  ],
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/verification.json",
+    "sha256": "8e3057d77d0ba46d055dc163aa1cc4dc9171c9ea52e5a0f080582cb4c494676a"
+  },
+  "parentHistory": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/parent-history.json",
+    "sha256": "19a20c87220571b16e017ca5a911203609e80632291474b2b30af9cd40c0ba18"
+  },
+  "scopeLimits": "Rà soát theo nguồn và logs nêu trong báo cáo độc lập, không phải peer approval hay chứng minh mọi runtime. Không xác nhận API/provider thật, PostgreSQL local, CI hosted, screen-reader, thiết bị thật, UAT, owner acceptance hoặc release. FE-G05 human/speech NOT_RUN; S17 IN_PROGRESS. Raw logs lớn chỉ lưu tại validation cục bộ."
+}

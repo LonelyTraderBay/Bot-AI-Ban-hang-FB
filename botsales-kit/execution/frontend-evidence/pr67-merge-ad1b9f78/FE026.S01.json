@@ -1,0 +1,96 @@
+{
+  "taskId": "FE026",
+  "stepId": "S01",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T05:19:02.8965340Z",
+  "sourceRevision": "6ee7a76c026790b798f1c486419fc8f2ecd1fb50",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/perf-sync-c1f1e50e/FE026.S01.json",
+    "sha256": "ca30b65c0785f89b6bc89d19f9ed7ec62c66623e69ade4e2fd818dbc2af2433e"
+  },
+  "expected": "Artifact target/cấu hình/cwd xác định; không deployment hoặc dữ liệu thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Verify hiện hành đạt 12/12 bước, exit 0; các spec liên quan có 13/13 ID Chromium và 13/13 ID Firefox không retry. Ví dụ: the built demo artifact serves the React UI and synthetic API through preview; live mode reports an unavailable session API without enabling mock data.",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/snapshot-src/BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows x64; Node v24.22.3; npm 11.17.0; Playwright 1.63.0",
+    "details": "Các nhóm browser gồm dev/preview, live với API giả/chặn và kiểm tĩnh. Production v5 dùng dist và session 503 mô phỏng; demo MSW có bằng chứng riêng.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 38,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "tests/frontend.spec.ts",
+      "sha256": "a6fa31069a30d0abfa10babfbafcd6916bd8b3decb7bd90460caa0168a394ad5"
+    }
+  ],
+  "sourceSnapshotSha256": "5675c8265aae842bc0f667a76f5dfdbeec8c3f77dee98cc14403aad81b09f6b4",
+  "logFile": "execution/frontend-evidence/pr67-merge-ad1b9f78/frontend-verify.stdout.log",
+  "logSha256": "02cf91047d8d8bda9a4ade54d24bf06a894f69d253ffdf4df78f4a04000dafa7",
+  "specsVerified": [
+    "tests/artifacts/demo-preview.spec.ts",
+    "tests/frontend.spec.ts"
+  ],
+  "verificationManifest": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/verification.json",
+    "sha256": "8e3057d77d0ba46d055dc163aa1cc4dc9171c9ea52e5a0f080582cb4c494676a"
+  },
+  "caseIndex": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/case-index.json",
+    "sha256": "b070904b982f1fbcc08fc13b044733c3f9c8490130801eec00f0d38e07ec3702"
+  },
+  "parentHistory": {
+    "path": "execution/frontend-evidence/pr67-merge-ad1b9f78/parent-history.json",
+    "sha256": "19a20c87220571b16e017ca5a911203609e80632291474b2b30af9cd40c0ba18"
+  },
+  "scopeLimits": "Tái xác minh DELTA kỹ thuật theo bằng chứng và parent, không xác nhận API/provider thật, CI hosted, PostgreSQL local, thiết bị thật, UAT, release hay nghiệm thu. Runtime case theo source/config và group receipt, không phải telemetry mọi request. S17 giữ IN_PROGRESS; raw logs lớn chỉ ở validation cục bộ. Log build không có hash toàn dist tại lúc dựng; v5 chỉ kiểm ca 503 mô phỏng, không chứng minh cô lập mạng cấp OS hay vắng mọi secret/PII. SVG stdin thiếu ngữ cảnh đường dẫn; CSV mẫu có trong dist."
+}

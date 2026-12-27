@@ -227,7 +227,7 @@ test('R19 keeps a fresh quote valid after the order has been open past the quote
     await page.goto(server.url + '/s/shop-demo/orders/DH-1001');
     const issueQuote = page.getByRole('button', { name: 'Lấy báo giá hiện tại', exact: true });
     await expect(issueQuote).toBeVisible();
-    await page.clock.fastForward(16 * 60_000);
+    await page.clock.setSystemTime(await page.evaluate(() => Date.now()) + 16 * 60_000);
     const quoteResponse = page.waitForResponse(response =>
         response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/orders/DH-1001/quote'));
     await issueQuote.click();
@@ -244,7 +244,7 @@ test('R19 keeps a fresh quote valid after the order has been open past the quote
     await page.getByRole('button', { name: 'Mô phỏng khách đồng ý báo giá', exact: true }).click();
     const confirm = page.getByRole('button', { name: 'Xác nhận đơn & giữ hàng', exact: true });
     await expect(confirm).toBeEnabled();
-    await page.clock.fastForward(validityMs + 1_000);
+    await page.clock.setSystemTime(await page.evaluate(() => Date.now()) + validityMs + 1_000);
     await expect(expired).toBeVisible();
     await expect(confirm).toBeDisabled();
 });

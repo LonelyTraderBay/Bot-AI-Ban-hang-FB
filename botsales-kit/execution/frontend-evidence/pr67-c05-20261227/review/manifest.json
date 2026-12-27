@@ -1,0 +1,558 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "checksTotal": 1,
+  "failed": 0,
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "reviewer": "Codex, independent reviewer of C05 source and S17",
+  "startedUTC": "2026-12-27T09:44:55.176198+00:00",
+  "executedAt": "2026-12-27T09:44:57.674455+00:00",
+  "finishedUTC": "2026-12-27T09:44:57.785215+00:00",
+  "sourceRevision": "fa9e534da3abcc9bcbea8047211fa6a3fa857df5",
+  "tree": "15a88dd01dfcd294a2314145e3a90011421d88c3",
+  "parent": "e307d12e8caa752db9ae7ec81ca8d742c8d76f14",
+  "sourceRoot": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+  "environment": {
+    "name": "Windows 11 AMD64 Python 3.13.18",
+    "dataSource": "source-only"
+  },
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-r19-clock-20261227/FE001.S04.json",
+    "sha256": "2c12e0157425db84364b2ae555fc068c50ac58d88835e149b17ca431ec16caf4"
+  },
+  "previousReview": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-evidence/pr67-r19-clock-20261227/review-FE001-S04.txt",
+    "bytes": 9451,
+    "sha256": "7776a295433b52907c700a600fa3d932596b977ee6ad9fccf39fb60d84ca73d5"
+  },
+  "previousLedger": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-progress.json",
+    "bytes": 1268033,
+    "sha256": "34b487374f0868ccc7256e19a0476697e0f3eb88d5368307fb9f3e1a537d4981"
+  },
+  "script": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-fe001-review/review.py",
+    "bytes": 16074,
+    "sha256": "e217d71c014b8c07ddc7cf98445aedf0a5aeb20ae9d0adcf72edc4d2cf3d4f55"
+  },
+  "command": "python -B ../validation/c05-fe001-review/review.py",
+  "commands": [
+    {
+      "command": "git --no-optional-locks rev-parse HEAD HEAD^{tree} HEAD^",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}",
+        "HEAD^"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T09:44:55.176211+00:00",
+      "finishedUTC": "2026-12-27T09:44:55.215826+00:00",
+      "exit": 0,
+      "stdoutSha256": "6cbe8036880e7f989f3b58ae4ba1247b1a0e90f57be6a6d56c508eea473f847d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": "fa9e534da3abcc9bcbea8047211fa6a3fa857df5\n15a88dd01dfcd294a2314145e3a90011421d88c3\ne307d12e8caa752db9ae7ec81ca8d742c8d76f14"
+    },
+    {
+      "command": "git --no-optional-locks status --porcelain --untracked-files=all",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T09:44:55.215897+00:00",
+      "finishedUTC": "2026-12-27T09:44:55.328594+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    },
+    {
+      "command": "git --no-optional-locks diff --check 8cda52e5 fa9e534d",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--check",
+        "8cda52e5",
+        "fa9e534d"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T09:44:55.328632+00:00",
+      "finishedUTC": "2026-12-27T09:44:55.375882+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    },
+    {
+      "command": "python -B ../validation/c05-fe001-review/review.py",
+      "args": [
+        "python",
+        "-B",
+        "../validation/c05-fe001-review/review.py"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T09:44:55.375917+00:00",
+      "finishedUTC": "2026-12-27T09:44:57.674455+00:00",
+      "exit": 0,
+      "stdoutSha256": "288f3e1c6138c76bcd32139719d6c7913043ccddfba41e1ec578309c1e493ff8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git --no-optional-locks status --porcelain --untracked-files=all",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T09:44:57.675554+00:00",
+      "finishedUTC": "2026-12-27T09:44:57.771282+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    }
+  ],
+  "exit": 0,
+  "log": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-fe001-review/review-FE001-S04.txt",
+    "bytes": 8430,
+    "sha256": "288f3e1c6138c76bcd32139719d6c7913043ccddfba41e1ec578309c1e493ff8"
+  },
+  "stderr": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-fe001-review/review.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/measure-routes.mjs",
+      "sha256": "27919cb768d66159b06e7961511430327edbdfe85b403677b3abbeede6c8949e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": ".node-version",
+      "sha256": "474505894c819df312c25285f3f15f9200f04b072dcb70cbea3ad42e9f5b6f35"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT.md",
+      "sha256": "6706cad52781a8eede36831dfd18aa0764f62c92a52fa3eae055afd08264b3a4"
+    }
+  ],
+  "sourceSnapshotSha256": "e45b8fbb0a95536daefb1a792f334f608a453b72b1aca4f252b034f17c83fee9",
+  "s17": {
+    "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+    "sha256": "6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0",
+    "previousSha256": "2f13559740729ca8578b5bfcfcfcca190eb4fe11fa1d8d84f8f449192ea97b18",
+    "checks": 296,
+    "coverage": 182,
+    "fingerprints": 463,
+    "limits": 73,
+    "status": "IN_PROGRESS"
+  },
+  "test": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/tests/ui-master-resources.spec.ts",
+    "bytes": 18854,
+    "sha256": "8ed9dbd295371b7845c177b3672360eca0303061d689325a46b4884e18b42311"
+  },
+  "supportingRuns": [
+    {
+      "run": "controlled-412",
+      "s17Id": "pr67-c05-controlled-412-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/controlled-412.receipt.json",
+        "bytes": 1937,
+        "sha256": "2c7cdf12b6fdbf24b13360b3e0cd8ac107f38371fe7be1e212b669e04572a481"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/controlled-412.json",
+        "bytes": 8685,
+        "sha256": "6100c027ea4e91b967ee566f3505ff1ff013fda2edcb7a23f13a24780a013af0"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/controlled-412.stdout.log",
+        "bytes": 1616,
+        "sha256": "8ba3842b3e316d68ecd0aa733b833e3b2a7491ec3038407440c8fc99077d81ad"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/controlled-412.stderr.log",
+        "bytes": 328,
+        "sha256": "c627be966b447187df891907016dc09e074ca9376992e3c5ebfc301a4e7525b3"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/c05-race-control.spec.ts",
+        "--grep",
+        "controls delivery",
+        "--project=chromium",
+        "--project=firefox",
+        "--retries=0",
+        "--reporter=line,json"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\validation\\c05-experiment\\src\\BotSalesAI_Frontend",
+      "workers": 1,
+      "stats": {
+        "startTime": "2026-12-27T09:18:04.108Z",
+        "duration": 22041.787999999997,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "c05",
+      "s17Id": "pr67-c05-repeated-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integrate-8cda52e/c05.receipt.json",
+        "bytes": 1655,
+        "sha256": "7c54c583e3d65e41d03c379eeb1b772c2967de743e6c102955f4f20345d943bf"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integrate-8cda52e/c05.json",
+        "bytes": 9767,
+        "sha256": "0f5b0497ca5297d8e06dd73e5c93535376a05465f3c8418e78cf8d2be4ba2310"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integrate-8cda52e/c05.stdout.log",
+        "bytes": 1080,
+        "sha256": "365b016eead609d33f63e793d5fe816f372529c2591b8e834576b794c0cf35a8"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integrate-8cda52e/c05.stderr.log",
+        "bytes": 984,
+        "sha256": "18099a48160e9ae49957e51f271c183220ce1eb9a731dbfb3b450796e482fbf5"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/ui-master-resources.spec.ts",
+        "--grep",
+        "C05 warehouse conflicts",
+        "--project=chromium",
+        "--project=firefox",
+        "--repeat-each=3",
+        "--retries=0",
+        "--reporter=line,json"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src\\BotSalesAI_Frontend",
+      "workers": 1,
+      "stats": {
+        "startTime": "2026-12-27T09:19:41.800Z",
+        "duration": 65069.64,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "four-chromium",
+      "s17Id": "pr67-c05-four-chromium-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-chromium.receipt.json",
+        "bytes": 2153,
+        "sha256": "061702b4820552fff23298e2669b91b47f5ad27d410327a3bc5c6f72ac565b87"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-chromium.json",
+        "bytes": 896550,
+        "sha256": "3bca84957eed69e0f4be75d5f1cfd157deda86308f7518da102a9d4ce0926928"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-chromium.stdout.log",
+        "bytes": 6135,
+        "sha256": "523606a01f1fd6e85037377d448b16f1ad8987fbc2faa8782c0021867dd4f252"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-chromium.stderr.log",
+        "bytes": 657,
+        "sha256": "b7593a5f8b2f87d9aa1d2d8906284fa98c8bae3ed8436f59ffc301c7c2e7ed83"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/ui-master-resources.spec.ts",
+        "tests/fe010.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/ui-finance-management.spec.ts",
+        "--project=chromium",
+        "--workers=2",
+        "--retries=0",
+        "--reporter=line,json",
+        "--max-failures=1"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\validation\\c05-integration-check\\src\\BotSalesAI_Frontend",
+      "workers": 2,
+      "stats": {
+        "startTime": "2026-12-27T09:24:52.116Z",
+        "duration": 99851.907,
+        "expected": 39,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "four-firefox",
+      "s17Id": "pr67-c05-four-firefox-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-firefox.receipt.json",
+        "bytes": 2148,
+        "sha256": "933a79faf358fe45547fc63ca11a9031edb27f84ea1ba957410548915386b70c"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-firefox.json",
+        "bytes": 924967,
+        "sha256": "03eafbe1558c6882fd49ef038d8afa28f1361b07f2bc02813498078a54d099db"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-firefox.stdout.log",
+        "bytes": 6093,
+        "sha256": "bde0c399c26fecebbf5b4c31d0c6d42916885639c728d8b5061b757671d20fe3"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/four-firefox.stderr.log",
+        "bytes": 657,
+        "sha256": "23d2be86aae6e721791033450e5c06f9e104546cde10aef781dcc9ae242543cc"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/ui-master-resources.spec.ts",
+        "tests/fe010.spec.ts",
+        "tests/fe015.spec.ts",
+        "tests/ui-finance-management.spec.ts",
+        "--project=firefox",
+        "--workers=2",
+        "--retries=0",
+        "--reporter=line,json",
+        "--max-failures=1"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\validation\\c05-integration-check\\src\\BotSalesAI_Frontend",
+      "workers": 2,
+      "stats": {
+        "startTime": "2026-12-27T09:26:39.691Z",
+        "duration": 129937.757,
+        "expected": 39,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "shard-firefox-6",
+      "s17Id": "pr67-c05-firefox-6of9-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/shard-firefox-6.receipt.json",
+        "bytes": 1496,
+        "sha256": "11e7a5b423e8a07aa0599322012fd9acbf2ebd8e20ee23505259d81bb133d7c6"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/output/frontend/ci-firefox-6-e8fd6943-1da1-48a1-9290-9d437674b8cb.json",
+        "bytes": 959320,
+        "sha256": "cf993b907df4dafc13aa9ce62aeff3f751ba1c3bfc4c0ae0a77bb3222222e690"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/shard-firefox-6.stdout.log",
+        "bytes": 35562,
+        "sha256": "2af1b7b46241ab33907a1aae03d54ece4cc26710a97bebaa85159085e68dbaaa"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/shard-firefox-6.stderr.log",
+        "bytes": 817,
+        "sha256": "96ba7a9076d9a994554427b9b39492a0e3635517e18d9f935f0c71172507765f"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "scripts/run-ci-e2e.mjs",
+        "firefox",
+        "6/9"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\validation\\c05-integration-check\\src\\BotSalesAI_Frontend",
+      "workers": 3,
+      "stats": {
+        "startTime": "2026-12-27T09:29:17.511Z",
+        "duration": 288150.21699999995,
+        "expected": 133,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "original",
+      "s17Id": null,
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/original.receipt.json",
+        "bytes": 1986,
+        "sha256": "7d96f0dc20f8d0de8ed296cf69911c34ad7650a654c4fea1e430f8f40ae532af"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/original.json",
+        "bytes": 14350,
+        "sha256": "3554eade56ef9d580e8b9dbe85a7e489fbad2e2a8bbe3b3bc1a1510669f50ed0"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/original.stdout.log",
+        "bytes": 1779,
+        "sha256": "2d8fbf0f2a02e0ab887b15b43f828bef1e850744570e9f37f4e37615afaa77f8"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/original.stderr.log",
+        "bytes": 1640,
+        "sha256": "0710550a8b438cd0776781407d7e1291824c0a16c6c3f5f01745a484412160e0"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/ui-master-resources.spec.ts",
+        "--grep",
+        "C05 warehouse conflicts",
+        "--project=chromium",
+        "--project=firefox",
+        "--repeat-each=5",
+        "--retries=0",
+        "--reporter=line,json"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\validation\\c05-experiment\\src\\BotSalesAI_Frontend",
+      "workers": 1,
+      "stats": {
+        "startTime": "2026-12-27T09:11:06.966Z",
+        "duration": 106418.489,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "otherInputs": [
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/SESSION_HANDOFF.md",
+      "bytes": 11514,
+      "sha256": "83f219f5ca9209140680b7eccf8a29c781dec6352fb0ad0fc5f0f0e1559bb494"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/AI_RULES.md",
+      "bytes": 60609,
+      "sha256": "1662406d9ac9e63646130516ad6811934b2bd7f0a6b7d240403749200777f9e3"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/final-summary.json",
+      "bytes": 5254,
+      "sha256": "929000f83b248be098723c139a69a21b4ac154017948f72acdf296a5dfe81d73"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/baseline.json",
+      "bytes": 78523,
+      "sha256": "452be988d38b9533e131e9fecd7064c40a9f86f65a6fc7e333681ae3e15e3786"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-integration-check/ci-reference.plan.json",
+      "bytes": 6892,
+      "sha256": "73bfb95d8eca8904a4bae94fed10a2574cbc5e29191070bd52e4fe8ae7a9cf78"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-ci-trace/artifact-17966486859.zip",
+      "bytes": 37104260,
+      "sha256": "baddb98d60ccd97de821a3a53ae1d5aefdb29b741b8fd85a3baf5638d9109480"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/src/BotSalesAI_Frontend/tests/c05-race-control.spec.ts",
+      "bytes": 8191,
+      "sha256": "38e2ae842af3bd9b5e020f8b08d13b755035cae3b3ee5a6c5a4f948aab5d1343"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/export-receipt.json",
+      "bytes": 738,
+      "sha256": "7340299729e53062924bbfa598b77a57ce4f0fbf960bb2b4a05db2a9e90b1045"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/validation/c05-experiment/baseline-files.json",
+      "bytes": 78523,
+      "sha256": "452be988d38b9533e131e9fecd7064c40a9f86f65a6fc7e333681ae3e15e3786"
+    }
+  ],
+  "scopeLimits": "Source and evidence only. No reliance on npm verify in progress. No hosted CI, production API, release or user acceptance certified."
+}
