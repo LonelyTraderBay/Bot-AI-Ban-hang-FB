@@ -145,6 +145,30 @@ vẫn `IN_PROGRESS` với 301 bản ghi, 182 dòng bao phủ và 463 mã băm hi
 [FE001.S04](../botsales-kit/execution/frontend-evidence/pr72-ci-0ed65df1/FE001.S04.json) đạt,
 [kế hoạch FE dùng API mô phỏng](../botsales-kit/execution/frontend-progress-report.json) đạt 140/140 bước.
 
+## Dựng live và demo song song ngày 28/12/2026
+
+Theo [kế hoạch PR #72](superpowers/plans/2026-12-28-build-va-demo.md), đo riêng
+hai lệnh `npm run build` và `npm run build:demo` sau khi cài phụ thuộc.
+Dùng Git Bash trên Windows, Node 24.22.3, npm 11.17.0 và `CI=true`.
+Bản clone cách ly có cây Frontend và Kit trùng với `cd23857d`.
+
+| Cách dựng | Lượt 1 (giây) | Lượt 2 | Lượt 3 | Trung vị |
+| --- | ---: | ---: | ---: | ---: |
+| Tuần tự | 17,3648 | 17,0026 | 16,9634 | 17,0026 |
+| Song song | 9,6745 | 9,7257 | 11,8653 | 9,7257 |
+
+Trung vị giảm **42,8%** trên máy. Cả sáu lượt đều đạt, mỗi lượt kiểm mã sinh
+và kiểu dữ liệu hai lần. Đường dẫn và SHA-256 của cả 92 tệp đầu ra trùng nhau.
+Chỉ bản demo có `mockServiceWorker.js`. [Kiểm thử với npm mô phỏng](../.github/scripts/require-success.test.mjs)
+kiểm cả bốn tổ hợp thành công và thất bại của hai lệnh.
+
+Ở [mốc GitHub trước thay đổi](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52154047194/attempts/1),
+build chạy 76 giây, xong ở giây 84. Demo chờ máy 255 giây, chạy 224 giây và
+xong ở giây 563. Chromium, Firefox và toàn bộ Frontend lần lượt xong ở giây
+451, 503 và 592 kể từ khi tạo workflow. Khi đối chiếu trên [PR #72](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/pull/72),
+tách thời gian chờ máy khỏi thời gian chờ build bên trong job demo và so cả
+thời điểm kết thúc từng trình duyệt để phát hiện E2E bị chậm.
+
 [T1]: https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52111054297/attempts/1
 [B1]: https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52111054356/attempts/1
 [R1]: https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52111054580/attempts/1

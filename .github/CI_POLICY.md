@@ -41,14 +41,16 @@ Trong `BotSalesAI_Frontend/`, `npm run verify` gọi [run-verify.mjs](../BotSale
 
 Nhóm gặp lỗi dừng tại lệnh lỗi. Các nhóm khác chạy tiếp để thu kết quả. Chỉ khi cả ba nhóm đạt mới chạy `test:evidence`. Bất kỳ lỗi nào cũng làm `verify` thất bại.
 
-`build-artifacts` dựng live, demo và chuẩn bị worker song song với `verify`. Các job E2E có thể chuẩn bị trình duyệt ngay. Trước khi tải bản dựng, [wait-for-build.mjs](scripts/wait-for-build.mjs) chờ tối đa 15 phút để xác nhận danh sách nhất quán và đúng một job build thành công trong cùng lần thử. Tên [artifact](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) gắn run ID, attempt và SHA. Mỗi phần E2E dùng bản dựng chung và lưu báo cáo, trace riêng.
+`build-artifacts` chạy song song với `verify`. Sau `npm run setup`, cùng một máy chạy đồng thời `npm run build` và `npm run build:demo`. Chỉ lệnh demo nhận `VITE_E2E_MOCK_CONTROL=1`. CI đợi cả hai lệnh, ghi từng mã thoát và chỉ tải lên khi cả hai cùng đạt.
+
+Các job E2E và `built-demo` có thể cài trình duyệt ngay khi nhận máy. Trước khi tải bản dựng, [wait-for-build.mjs](scripts/wait-for-build.mjs) chờ tối đa 15 phút để xác nhận danh sách nhất quán và đúng một job build thành công trong cùng lần thử. Tên [artifact](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) gắn run ID, attempt và SHA. Mỗi phần E2E dùng bản dựng chung và lưu báo cáo, trace riêng.
 
 `verify` và hai job kiểm tra hệ điều hành lấy đầy đủ mã nguồn. Build và E2E dùng [sparse checkout](https://github.com/actions/checkout#fetch-only-the-root-files-and-github-and-src-folder) để loại các tệp PNG, JPEG và ZIP trong `BotSalesAI_Frontend/evidence/` cùng thư mục `botsales-kit/execution/frontend-evidence/`. Hai job tổng hợp Frontend chỉ định `.github/scripts` trong `sparse-checkout`.
 
 ### Trình duyệt và phân bổ test
 
 - **E2E** có 9 phần cho mỗi trình duyệt, mỗi phần dùng **3 worker** và kiểm tra khả năng đáp ứng của CPU. Dự án `chromium` dùng Google Chrome qua `channel: 'chrome'`. CI dùng `preview`, các ca cần mã nguồn dùng `dev` riêng. Cấu hình local mặc định dùng `dev` và một worker.
-- **Built demo** là một job riêng sau `build-artifacts`. CI đặt `BOTSALES_BUILT_DEMO_WORKERS=2` cho [run-ci-built-demo.mjs](../BotSalesAI_Frontend/scripts/run-ci-built-demo.mjs). Chrome và Firefox dùng chung máy chủ preview. Mỗi trình duyệt chạy tuần tự 3 ca trên một worker, tổng cộng 6 ca. Cấu hình Playwright mặc định dùng một worker.
+- **Built demo** chạy trong job riêng, giới hạn 15 phút gồm cả thời gian cài trình duyệt và chờ bản dựng. CI đặt `BOTSALES_BUILT_DEMO_WORKERS=2` cho [run-ci-built-demo.mjs](../BotSalesAI_Frontend/scripts/run-ci-built-demo.mjs). Chrome và Firefox dùng chung máy chủ preview. Mỗi trình duyệt chạy tuần tự 3 ca trên một worker, tổng cộng 6 ca. Cấu hình Playwright mặc định dùng một worker.
 - [run-ci-e2e.mjs](../BotSalesAI_Frontend/scripts/run-ci-e2e.mjs) chia danh sách hiện tại thành các phần không trùng, đối chiếu [danh sách chọn](https://playwright.dev/docs/test-cli#test-list) trước khi chạy và kiểm tra báo cáo JSON sau khi chạy. Mỗi ID phải đạt đúng một lần, không bỏ qua hay chạy lại. `--max-failures=1` dừng từng phần ngay khi phần đó gặp lỗi. `fail-fast: false` cho các phần khác tiếp tục.
 
 [ci-partitions.mjs](../BotSalesAI_Frontend/scripts/ci-partitions.mjs) ưu tiên nhóm có thời lượng dài và ước tính hàng đợi của từng worker. Chỉ sáu tệp trong `independentTestFiles` được chia theo từng ca. Job built demo chạy riêng nên `builtDemoReserved` là `false`. Danh sách Playwright phát hiện quyết định phạm vi, kể cả các ca mới chưa có số đo.

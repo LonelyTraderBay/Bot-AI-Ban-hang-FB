@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
 import { profiles, readAttemptJobs, requireSuccessfulJobs, requireSuccessfulNeeds, runGate } from './require-success.mjs';
 import { waitForBuild } from './wait-for-build.mjs';
@@ -159,6 +161,33 @@ test('the Chromium aggregate tolerates only its named downstream gate and still 
     assert.throws(() => requireSuccessfulJobs('chromium', payload, context), /only completed\/success/);
 });
 
+test('parallel browser builds isolate mock control and require both exit codes', () => {
+    const workflow = readFileSync(new URL('../workflows/frontend.yml', import.meta.url), 'utf8');
+    const build = workflow.match(/^  build-artifacts:[\s\S]*?(?=^  \S)/m)[0];
+    const script = build.match(/shell: bash\r?\n        run: \|\r?\n((?: {10}[^\r\n]+\r?\n)+)/)?.[1];
+    assert.ok(script && build.indexOf(script) < build.indexOf('uses: actions/upload-artifact'));
+    assert.doesNotMatch(build, /continue-on-error|if:|VITE_E2E_MOCK_CONTROL:/);
+    // Use Git Bash on Windows, never the WSL launcher.
+    const bash = process.platform === 'win32'
+        ? resolve(execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim(), '../../../bin/bash.exe')
+        : 'bash';
+    for (const [live, demo] of [[0, 0], [7, 0], [0, 9], [7, 9]]) {
+        const stub = `
+            unset VITE_E2E_MOCK_CONTROL
+            npm() {
+                echo "$* mock=\${VITE_E2E_MOCK_CONTROL-unset}"
+                if [[ "$2" == build ]]; then return ${live}; else return ${demo}; fi
+            }
+        `;
+        const result = spawnSync(bash, ['--noprofile', '--norc', '-eo', 'pipefail', '-c', stub + script.replaceAll('\r', '')],
+            { encoding: 'utf8', timeout: 10000 });
+        assert.equal(result.status, live || demo ? 1 : 0, result.error?.message || result.stderr);
+        assert.match(result.stdout, /^run build mock=unset$/m);
+        assert.match(result.stdout, /^run build:demo mock=1$/m);
+        assert.ok(result.stdout.includes(`live=${live} demo=${demo}`));
+    }
+});
+
 test('both workflows wire always-running gates to every producer and keep read-only permissions', () => {
     for (const [name, dependencies] of [['frontend', '[verify, build-artifacts, e2e, built-demo, chromium-gate]'], ['repository-hygiene', '[check]']]) {
         const workflow = readFileSync(new URL(`../workflows/${name}.yml`, import.meta.url), 'utf8');
@@ -195,25 +224,32 @@ test('both workflows wire always-running gates to every producer and keep read-o
     assert.doesNotMatch(verify, /build:demo|upload-artifact/);
     assert.ok(build);
     assert.doesNotMatch(build, /needs:/, 'Artifact preparation runs independently of full verification');
-    assert.match(build, /run: npm run build\r?\n/);
-    assert.match(build, /run: npm run build:demo/);
+    assert.match(build, /\n +npm run build &\r?\n/);
+    assert.match(build, /\n +VITE_E2E_MOCK_CONTROL=1 npm run build:demo &\r?\n/);
     assert.match(build, /frontend-build-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}-\$\{\{ github.sha \}\}/);
-    assert.doesNotMatch(browserJobs, /needs:/, 'Native preparation overlaps the independent build');
-    assert.match(browserJobs, /actions: read/);
-    assert.match(browserJobs, /node \.\.\/\.github\/scripts\/wait-for-build\.mjs/);
-    assert.ok(browserJobs.indexOf('npx playwright install') < browserJobs.indexOf('node ../.github/scripts/wait-for-build.mjs'));
-    assert.ok(browserJobs.indexOf('node ../.github/scripts/wait-for-build.mjs') < browserJobs.indexOf('uses: actions/download-artifact'));
     assert.ok(builtDemo);
-    assert.match(builtDemo, /needs: build-artifacts/);
+    for (const job of [browserJobs, builtDemo]) {
+        assert.doesNotMatch(job, /needs:/, 'Browser preparation overlaps the independent build');
+        assert.match(job, /permissions:\s+contents: read\s+actions: read\b/);
+        const install = job.indexOf('npx playwright install');
+        const wait = job.indexOf("- name: Require this attempt's successful build");
+        const download = job.indexOf('uses: actions/download-artifact');
+        const run = job.indexOf('run: node scripts/run-ci-');
+        assert.ok(install >= 0 && install < wait && wait < download && download < run);
+        assert.doesNotMatch(job.slice(wait, run), /^\s+if:/m, 'Build success must be mandatory');
+        const guard = job.slice(wait, download);
+        assert.match(guard, /env:\s+GITHUB_TOKEN: \$\{\{ github\.token \}\}\s+run: node \.\.\/\.github\/scripts\/wait-for-build\.mjs\r?\n/);
+        assert.match(guard, /- name: Download only this run's build/);
+        const artifact = job.slice(download, run);
+        assert.match(artifact, /actions\/download-artifact@[a-f0-9]{40}/);
+        assert.match(artifact, /github-token: \$\{\{ github\.token \}\}/);
+        assert.match(artifact, /run-id: \$\{\{ github\.run_id \}\}/);
+        assert.match(artifact, /name: frontend-build-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}-\$\{\{ github\.sha \}\}/);
+        assert.match(artifact, /path: BotSalesAI_Frontend\/apps\/web/);
+    }
     assert.match(builtDemo, /name: built demo \(both engines\)/);
     assert.match(builtDemo, /node scripts\/run-ci-built-demo\.mjs/);
     assert.doesNotMatch(browserJobs, /verify_built_demo|run-ci-built-demo/);
-    assert.match(browserJobs, /actions\/download-artifact@[a-f0-9]{40}/);
-    const download = browserJobs.match(/- name: Download only this run's build[\s\S]*?(?=\r?\n      - name:)/)?.[0];
-    assert.ok(download, 'Native E2E selects the exact current-run artifact through GitHub REST');
-    assert.match(download, /github-token: \$\{\{ github\.token \}\}/);
-    assert.match(download, /run-id: \$\{\{ github\.run_id \}\}/);
-    assert.match(browserJobs, /frontend-build-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}-\$\{\{ github.sha \}\}/);
     assert.match(browserJobs, /BOTSALES_E2E_WORKERS: '3'/);
     assert.match(browserJobs, /kind: 'browser-runner-capacity'/);
     assert.match(browserJobs, /workers > availableCpus/);

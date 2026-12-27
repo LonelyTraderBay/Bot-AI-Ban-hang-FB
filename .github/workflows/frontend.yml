@@ -67,12 +67,19 @@ jobs:
         run: npm install --global npm@11.17.0
       - run: npm ci
       - run: npm run setup
-      - name: Build the live artifact for browser regression
-        run: npm run build
-      - name: Build the demo once for this revision
-        env:
-          VITE_E2E_MOCK_CONTROL: '1'
-        run: npm run build:demo
+      - name: Build live and demo artifacts in parallel
+        shell: bash
+        run: |
+          npm run build &
+          live_pid=$!
+          VITE_E2E_MOCK_CONTROL=1 npm run build:demo &
+          demo_pid=$!
+          live=0
+          demo=0
+          wait "$live_pid" || live=$?
+          wait "$demo_pid" || demo=$?
+          echo "Build exit codes live=$live demo=$demo"
+          (( live == 0 && demo == 0 ))
       - name: Upload the current revision build and demo worker
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
@@ -251,12 +258,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  # Một job chạy cả hai trình duyệt. Mỗi trình duyệt giữ ba ca tuần tự trên một worker.
+  # Cài cả hai trình duyệt trong lúc dựng, chỉ tải bản dựng sau khi xác minh lần thử này.
   built-demo:
     name: built demo (both engines)
-    needs: build-artifacts
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     defaults:
       run:
         working-directory: BotSalesAI_Frontend
@@ -280,11 +289,6 @@ jobs:
       - name: Pin npm to the lockfile toolchain
         run: npm install --global npm@11.17.0
       - run: npm ci
-      - name: Download only this run's build
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: frontend-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
-          path: BotSalesAI_Frontend/apps/web
       - name: Use Ubuntu archive for browser dependencies
         run: |
           sudo sed -i 's|http://azure\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/apt-mirrors.txt
@@ -305,6 +309,17 @@ jobs:
             throw new Error(`Google Chrome ${version} is below the supported minimum 154`);
           }
           NODE
+      - name: Require this attempt's successful build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node ../.github/scripts/wait-for-build.mjs
+      - name: Download only this run's build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          name: frontend-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: BotSalesAI_Frontend/apps/web
       - name: Run both original serial built-demo suites
         run: node scripts/run-ci-built-demo.mjs
       - name: Upload both built-demo native reports and traces
