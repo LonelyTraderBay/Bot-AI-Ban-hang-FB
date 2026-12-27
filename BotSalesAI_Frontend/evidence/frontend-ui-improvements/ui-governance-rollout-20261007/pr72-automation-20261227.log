@@ -1,0 +1,15 @@
+PR #72 | Local automation | 2026-12-27 UTC | Times are log modification times.
+Source fingerprints at 81d416d5bd2bd81c6522a38db289153ab627543c cover three frontend report writers, repository-hygiene.yml and CI_POLICY.md.
+18:09:20  node --test ".github/scripts/*.test.mjs" on this commit, exit 0, 202/202 passed, 0 skipped.
+
+Earlier local runs during development, all exit 0. Browser selections overlap.
+17:46:00  test:source, boundaries, test:domain with BOTSALES_PRE_PUSH_EVIDENCE_DIR. Four temporary reports, originals byte-identical.
+          Source and boundary checks each covered 125 files. 67 routes, 1,083 imports, 10/10 boundary fixtures, 43/43 Node tests.
+          Mock typecheck passed. 123/123 mock checks passed (92 simulator, 31 network).
+17:50:10  generate:check passed for 15 outputs. Vitest passed 28/28 across contract-validation and api-client.
+17:50:37  Canonical demo routes passed 2/2 (one test per browser).
+17:52:10  Selector probe mapped 67 routes to 26 owners and selected 23 specs per browser.
+17:53:43  R16 inventory selection passed 16/16 across ui-inventory-layout and ui-remaining-tables (8 per browser).
+18:05:13  Selected Playwright suite using the demo API passed 208/208 (104 Chromium, 104 Firefox) with 2 workers and 0 retries.
+18:07:20  Repository tests passed 202/202. No violations across 2,112 links in 200 documents or 28,031 tracked paths.
+Scope excludes hosted CI, the full browser suite, production services and UI acceptance. S17 remains IN_PROGRESS.
