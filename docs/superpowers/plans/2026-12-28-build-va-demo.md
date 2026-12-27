@@ -40,3 +40,22 @@ workflow. Đo riêng thời gian chờ máy, chờ bản dựng và chạy demo 
 trùng các bước song song. So sánh thời điểm hoàn tất build, demo, mỗi trình duyệt
 và toàn bộ CI với mốc trên. Nếu E2E chậm hơn, kiểm tra nhóm kết thúc cuối và
 thời gian xếp hàng, điều chỉnh lịch chạy rồi đo lại.
+
+## 4. Điều chỉnh khi nhóm Chromium phải chờ máy
+
+Ở [lượt `4a2cb3cc`](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52158444692),
+demo xong ở giây 246 nhưng nhóm Chromium 7 đến giây 252 mới bắt đầu.
+Nhóm này kết thúc cuối ở giây 639, chậm hơn mốc Chromium cũ 188 giây.
+
+Thử [cách phân bổ mới](../../../.github/CI_POLICY.md#trình-duyệt-và-phân-bổ-test)
+để nhóm Chromium 1 có thể nhường máy sớm. Trong mô phỏng, thời lượng nhóm này
+giảm từ 253 xuống 46 giây, tám nhóm còn lại cần 278–281 giây. Giữ 9 nhóm mỗi
+trình duyệt và quy tắc gom tệp. Lệnh kiểm tra trong Frontend đạt 29/29 ca.
+
+```sh
+node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs
+```
+
+Đối chiếu đủ 802 ID mỗi trình duyệt. Tái xác minh S17, `FE001.S04`,
+`FE006.S05` và `FE028.S01`. Đo lại trên GitHub
+và ghi kết quả thực tế của cả hai trình duyệt cùng thời gian toàn lượt trên PR #72.

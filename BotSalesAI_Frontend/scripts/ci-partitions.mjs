@@ -34,10 +34,17 @@ export function collectedTests(report, project) {
     return tests;
 }
 
-export function partitionTests(tests, timing, total = 3, workers = 2, reserveBuiltDemo = true) {
+export function partitionBrowserTests(inventory, timings, project, workers) {
+    // With the demo starting early, one short Chrome shard can free a runner for a queued job.
+    const firstShardFactor = project === 'chromium' && workers === 3 ? 6 : 1;
+    return partitionTests(inventory, timings.projects[project], 9, workers, false, firstShardFactor);
+}
+
+export function partitionTests(tests, timing, total = 3, workers = 2, reserveBuiltDemo = true, firstShardFactor = 1) {
     if (!Number.isInteger(total) || total < 1 || total > tests.length) throw new Error('Invalid partition count.');
     if (!Number.isInteger(workers) || workers < 1 || workers > 4) throw new Error('Invalid worker count.');
     if (typeof reserveBuiltDemo !== 'boolean') throw new Error('Invalid built-demo ownership.');
+    if (!Number.isSafeInteger(firstShardFactor) || firstShardFactor < 1) throw new Error('Invalid first shard factor.');
     const groups = new Map();
     for (const test of tests) {
         // Other files retain their existing hook/order semantics.
@@ -59,10 +66,12 @@ export function partitionTests(tests, timing, total = 3, workers = 2, reserveBui
     const builtDemoSeconds = reserveBuiltDemo ? measuredBuiltDemoSeconds : 0;
     const partitions = Array.from({ length: total }, (_, index) => ({ seconds: index === 0 ? builtDemoSeconds * workers : 0,
         estimatedWallSeconds: index === 0 ? builtDemoSeconds : 0, groups: [], tests: [] }));
+    // Only placement uses the factor. Keep the original duration estimates in the plan.
+    const score = choice => choice.index === 0 ? choice.wall * firstShardFactor : choice.wall;
     for (const group of sorted) {
         const choices = partitions.map((partition, index) => ({ partition, index,
             wall: estimateWorkerQueue([...partition.groups, group], workers) + (index === 0 ? builtDemoSeconds : 0) }));
-        choices.sort((a, b) => a.wall - b.wall || a.partition.seconds - b.partition.seconds || a.index - b.index);
+        choices.sort((a, b) => score(a) - score(b) || a.partition.seconds - b.partition.seconds || a.index - b.index);
         const target = choices[0].partition;
         target.groups.push(group);
         target.tests.push(...group.tests);

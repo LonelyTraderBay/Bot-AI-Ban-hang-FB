@@ -3,7 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { collectedTests, partitionTests, requireExactTests, testList } from './ci-partitions.mjs';
+import { collectedTests, partitionBrowserTests, requireExactTests, testList } from './ci-partitions.mjs';
 import { frontendTestOutput } from './test-output.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,7 +24,7 @@ function collect(extra = []) {
 }
 const inventory = collect();
 const timings = JSON.parse(fs.readFileSync(new URL('./ci-timings.json', import.meta.url), 'utf8'));
-const partitions = partitionTests(inventory, timings.projects[project], 9, workers, false);
+const partitions = partitionBrowserTests(inventory, timings, project, workers);
 const selected = partitions[Number(shard[0]) - 1];
 // The list lives outside Playwright's outputDir, which the runner cleans on startup.
 fs.mkdirSync(path.dirname(output), { recursive: true });

@@ -361,7 +361,10 @@ test('required UI evidence and regression gates remain wired to root verify and 
         assert.deepEqual(shards.filter(m => m[1] === browser).map(([, , id, args]) => ({ id, args })),
             Array.from({ length: 9 }, (_, i) => ({ id: (i+1)+'-of-9', args: (i+1)+'/9' })));
     assert.doesNotMatch(e2eJob, /verify_built_demo|playwright\.built-demo|run-ci-built-demo/);
-    assert.match(driver, /partitionTests\(inventory, timings\.projects\[project\], 9, workers, false\)/);
+    assert.match(driver, /partitionBrowserTests\(inventory, timings, project, workers\)/);
+    const planner = fs.readFileSync(path.join(root, 'scripts/ci-partitions.mjs'), 'utf8');
+    assert.match(planner, /const firstShardFactor = project === 'chromium' && workers === 3 \? 6 : 1/);
+    assert.match(planner, /partitionTests\(inventory, timings\.projects\[project\], 9, workers, false, firstShardFactor\)/);
     assert.match(driver, /builtDemoReserved: false/);
     assert.match(builtDemoJob, /npx playwright install --with-deps chrome firefox/);
     assert.match(builtDemoJob, /name: Verify supported Google Chrome version[\s\S]*?major < 154/);
