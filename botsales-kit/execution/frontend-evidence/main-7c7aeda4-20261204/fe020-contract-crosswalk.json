@@ -1,0 +1,419 @@
+{
+  "task": "FE020",
+  "title": "Operations, phê duyệt và điều phối",
+  "routes": [
+    {
+      "id": "R37",
+      "path": "/s/:shopId/operations",
+      "component": "OperationsPage",
+      "lazyDeclaration": "../modules/operations",
+      "readPermission": "operations.read",
+      "readOperations": [
+        "getOperationsSummary",
+        "listWorkItems"
+      ],
+      "actions": [
+        {
+          "label": "claimWorkItem",
+          "operationId": "claimWorkItem",
+          "permission": "operations.claim"
+        },
+        {
+          "label": "updateWorkItem",
+          "operationId": "updateWorkItem",
+          "permission": "operations.manage"
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "path": "/s/:shopId/approvals",
+      "component": "ApprovalsPage",
+      "lazyDeclaration": "../modules/operations",
+      "readPermission": "approvals.read",
+      "readOperations": [
+        "listApprovals",
+        "getApproval",
+        "listPurchaseDelegations",
+        "listPurchaseDelegationReservations"
+      ],
+      "actions": [
+        {
+          "label": "decideApproval",
+          "operationId": "decideApproval",
+          "permission": "approvals.decide"
+        },
+        {
+          "label": "createPurchaseDelegation",
+          "operationId": "createPurchaseDelegation",
+          "permission": "procurement.delegation.manage"
+        },
+        {
+          "label": "updatePurchaseDelegation",
+          "operationId": "updatePurchaseDelegation",
+          "permission": "procurement.delegation.manage"
+        }
+      ]
+    },
+    {
+      "id": "R52",
+      "path": "/s/:shopId/operations/digests",
+      "component": "DigestsPage",
+      "lazyDeclaration": "../modules/operations",
+      "readPermission": "operations.read",
+      "readOperations": [
+        "listDigests",
+        "getOperationsSummary"
+      ],
+      "actions": [
+        {
+          "label": "controlAutomation",
+          "operationId": "controlAutomation",
+          "permission": "bot.pause"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "claimWorkItem",
+      "method": "POST",
+      "path": "/shops/{shopId}/work-items/{resourceId}/claim",
+      "permission": "operations.claim",
+      "request": "ClaimWorkRequest",
+      "response": "WorkItemResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+          "line": 97
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx",
+          "line": 69
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 48
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R37"
+      ]
+    },
+    {
+      "op": "controlAutomation",
+      "method": "POST",
+      "path": "/shops/{shopId}/automation-control",
+      "permission": "bot.pause",
+      "request": "ControlRequest",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/bot/index.tsx",
+          "line": 148
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 328
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/bot/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R52"
+      ]
+    },
+    {
+      "op": "createPurchaseDelegation",
+      "method": "POST",
+      "path": "/shops/{shopId}/purchase-delegations",
+      "permission": "procurement.delegation.manage",
+      "request": "PurchaseDelegationCreateRequest",
+      "response": "PurchaseDelegationResponse",
+      "status": 201,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 170
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "decideApproval",
+      "method": "POST",
+      "path": "/shops/{shopId}/approvals/{resourceId}/decision",
+      "permission": "approvals.decide",
+      "request": "ApprovalDecision",
+      "response": "ApprovalResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 28
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "getApproval",
+      "method": "GET",
+      "path": "/shops/{shopId}/approvals/{resourceId}",
+      "permission": "approvals.read",
+      "request": null,
+      "response": "ApprovalResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 27
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "getOperationsSummary",
+      "method": "GET",
+      "path": "/shops/{shopId}/operations-summary",
+      "permission": "operations.read",
+      "request": null,
+      "response": "OperationsSummaryResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/dashboard/index.tsx",
+          "line": 59
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 204
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/bot/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/dashboard/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/notifications/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R37",
+        "R52"
+      ]
+    },
+    {
+      "op": "listApprovals",
+      "method": "GET",
+      "path": "/shops/{shopId}/approvals",
+      "permission": "approvals.read",
+      "request": null,
+      "response": "ApprovalListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 25
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 169
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+          "line": 133
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "listDigests",
+      "method": "GET",
+      "path": "/shops/{shopId}/digests",
+      "permission": "operations.read",
+      "request": null,
+      "response": "DigestListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 326
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R52"
+      ]
+    },
+    {
+      "op": "listPurchaseDelegationReservations",
+      "method": "GET",
+      "path": "/shops/{shopId}/purchase-delegation-reservations",
+      "permission": "procurement.delegation.manage",
+      "request": null,
+      "response": "PurchaseDelegationReservationListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 163
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "listPurchaseDelegations",
+      "method": "GET",
+      "path": "/shops/{shopId}/purchase-delegations",
+      "permission": "procurement.read",
+      "request": null,
+      "response": "PurchaseDelegationListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 162
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+          "line": 134
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "listWorkItems",
+      "method": "GET",
+      "path": "/shops/{shopId}/work-items",
+      "permission": "operations.read",
+      "request": null,
+      "response": "WorkItemListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx",
+          "line": 68
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 46
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/notifications/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/exceptions.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R37"
+      ]
+    },
+    {
+      "op": "updatePurchaseDelegation",
+      "method": "PATCH",
+      "path": "/shops/{shopId}/purchase-delegations/{resourceId}",
+      "permission": "procurement.delegation.manage",
+      "request": "PurchaseDelegationUpdateRequest",
+      "response": "PurchaseDelegationResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx",
+          "line": 171
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/approvals.tsx"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R38"
+      ]
+    },
+    {
+      "op": "updateWorkItem",
+      "method": "POST",
+      "path": "/shops/{shopId}/work-items/{resourceId}/actions",
+      "permission": "operations.manage",
+      "request": "UpdateWorkRequest",
+      "response": "WorkItemResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx",
+          "line": 49
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R37"
+      ]
+    }
+  ],
+  "actionCapabilityVariants": []
+}

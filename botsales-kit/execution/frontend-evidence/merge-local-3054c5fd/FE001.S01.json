@@ -1,0 +1,52 @@
+{
+  "taskId": "FE001",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T13:26:42.275297+00:00",
+  "sourceRevision": "cdd32fb38e799f330a4da9b1582cc497b2cfb33c",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE001.S01.json",
+    "sha256": "b9f3b7ceeb116c80eb2d48cd1648919833d887cde7319bddef615641bce02999"
+  },
+  "action": "Đọc hướng dẫn có hiệu lực, xác minh cwd/Git root/revision/diff và quyền docs/implement của lượt hiện tại.",
+  "expected": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Checkout cdd32fb3 sạch, HEAD tách rời; đối chiếu với origin/main cục bộ 3054c5fd có 4 AGENTS và 114 tệp lịch sử. 117/118 blob trùng nhánh lưu, một tệp chỉ bỏ hai byte dòng trống cuối. Worktree r38-r42 có 42 mục và perf-67 có 205 mục chưa commit; chỉ kiểm trạng thái, không lưu nội dung. Trong năm nguồn FE001.S01 chỉ Frontend AGENTS thay đổi; next là FE001.S01 STALE.",
+  "command": "python -B D:\\BotSalesAI\\artifacts\\merge-local-3054c5fd\\s01-draft\\review.py",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-local-3054c5fd\\src",
+  "reviewer": "Codex (rà soát nguồn và baseline)",
+  "environment": {
+    "name": "Windows, Python 3.13.18, Node v24.22.3",
+    "details": "Review Git và nguồn chỉ đọc tại checkout; PYTHONUTF8=1, GIT_OPTIONAL_LOCKS=0; không chạy sản phẩm.",
+    "dataSource": "source-only"
+  },
+  "checksTotal": 7,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "ab0824fb72f04c29fed5d76711e6f76c23abacff0ba77eac1458a15ed3f873d2"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "faf2bcdef3445be64c6a735603e550461d88d8560c2043e38c148eb187a86c52",
+  "logFile": "execution/frontend-evidence/merge-local-3054c5fd/FE001.S01.review.log",
+  "logSha256": "f296cc322269a2cc1b58fb1871418221e3943036da864066f19fda570e37d9f3",
+  "scopeLimits": "Chỉ rà soát Git, hướng dẫn, đường dẫn và tracker cấu trúc ở máy cục bộ; không chạy verify hoặc browser, không xác nhận API/backend thật, CI hosted, UAT, nghiệm thu hay phát hành. 42/205 là số mục trạng thái tại thời điểm review, không phải đối chiếu byte nội dung. origin/main là ref cục bộ, không kiểm tra mạng. Review script nằm ngoài repo cần chuyển riêng. Giới hạn evidence trước đó: Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành."
+}

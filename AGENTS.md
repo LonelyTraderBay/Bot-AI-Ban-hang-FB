@@ -1,30 +1,34 @@
-# BotSales AI repository instructions
+# BotSales AI repository
 
-## Repository boundaries
+## Choose the workspace
 
-- This Git repository contains separate project areas; it is not a single npm workspace.
-- `.github/` contains repository-level workflows. Keep workflow paths, working directories, lockfile paths, and artifact paths aligned with the project each workflow runs.
-- `botsales-kit/` owns shared product contracts, design tokens, specifications, and its own planning/release tools. Treat its canonical source files as authoritative. `IMPLEMENTATION_PLAN.md` and other generated reports are outputs; update their source files and use the owning generator instead of editing generated output by hand.
-- `BotSalesAI_Frontend/` is the React/TypeScript npm workspace root. Keep its `package.json`, lockfile, Node/npm configuration, app, packages, scripts, tests, frontend docs, and evidence within that workspace unless the workspace itself is intentionally redesigned.
-- `BotSalesAI_Backend/` is the only workspace for backend implementation. Keep backend API and worker source, database schemas and migrations, fixtures, tests, scripts, dependencies, and backend-specific configuration there. Repository workflows stay in `.github/`, and canonical shared contracts stay in `botsales-kit/`. Follow [the backend workspace rules](BotSalesAI_Backend/AGENTS.md). Describe backend behavior as implemented only when supported by source and verification.
-- The root `README.md` is the entry point for this multi-project repository. Component READMEs describe their own workspace.
+[Frontend and Backend](README.md) are separate npm workspaces. Run npm in the owning workspace.
 
-## Working in a component
+Before investigating, check `git status` and read this file plus the nearest `AGENTS.md` for each affected path. Local rules take precedence within their scope.
 
-- Read this file and the nearest applicable `AGENTS.md` before changing a component. More specific instructions in `BotSalesAI_Frontend/AGENTS.md`, `BotSalesAI_Backend/AGENTS.md`, and `botsales-kit/AGENTS.md` govern work within those areas.
-- Keep package-local instructions and files needed to distribute either component with that component. In particular, do not relocate or remove package-local `AI_RULES.md` copies without updating the package's release, checksum, and validation process.
-- Before moving files, inspect all path consumers, generated artifacts, workflow filters, and package commands; update them together and preserve historical evidence as historical evidence.
-- Trước khi dọn bằng chứng, áp dụng [quy tắc lưu trữ Frontend](BotSalesAI_Frontend/evidence/README.md). Giữ các tệp mà CI, test, tracker và bộ kiểm checksum sử dụng. Chỉ chuyển dữ liệu lịch sử sau khi khôi phục thử và đối chiếu SHA-256.
-- Preserve existing staged, unstaged, and untracked work. Do not reset, clean, bulk-stage, or commit unrelated changes.
-- Verify structural changes with path/reference checks and the validators or generators owned by the affected component. Report which application checks were not run; static consistency checks are not application or backend verification.
+- [Frontend](BotSalesAI_Frontend/AGENTS.md) owns the React/TypeScript app and packages.
+- [Backend](BotSalesAI_Backend/AGENTS.md) owns all server, worker and database implementation.
+- [Kit](botsales-kit/AGENTS.md) owns shared specifications, contracts, design tokens, the frontend tracker and kit release tools.
+- Keep workflows in `.github/`. Match filters, working directories, lockfiles and artifacts to each workspace.
 
-## Tìm hiểu mã trước khi sửa
+## Protect existing work
 
-Áp dụng cho mọi lượt sửa mã, gồm sửa lỗi, thêm tính năng, refactor và thay đổi test, contract, cấu hình hay workflow có thể ảnh hưởng đến hành vi. Đọc `AGENTS.md` liên quan và kiểm tra `git status` trước khi khảo sát. Áp dụng quy trình dưới đây cùng các kiểm tra riêng của workspace.
+- Preserve staged, unstaged and untracked changes. Never reset, clean, bulk-stage or commit unrelated work.
+- Allow one writer per file or shared resource, including contracts and ledgers.
+- Keep instructions and distribution files package-local. Moving or removing `AI_RULES.md` requires release, checksum and validation updates.
+- Edit sources only. Regenerate derived files with their owning tools. Before moving files, trace and update references, generated outputs, workflow filters and package commands together.
+- Follow [evidence retention rules](BotSalesAI_Frontend/evidence/README.md) before cleanup. Keep CI, test, tracker and checksum inputs. Before moving historical evidence, test recovery and compare SHA-256 hashes. Preserve its original context.
 
-1. **Graphify xác định phạm vi trước khi sửa.** Bắt đầu bằng Graphify MCP với tên hàm, symbol hoặc đường dẫn trong workspace liên quan. Tìm nơi định nghĩa, nơi gọi hoặc import trực tiếp, các hàm được gọi và những nơi sử dụng gián tiếp có thể đổi hành vi. Lần theo quan hệ qua workspace nếu chạm shared API, contract, generator hoặc workflow. Ghi ngắn gọn file dự kiến sửa, file hoặc luồng có thể chịu ảnh hưởng và test liên quan, kèm đường dẫn hoặc `file:line` để đối chiếu.
-2. **Đối chiếu đồ thị với checkout hiện tại.** Mở mã, contract và test quyết định hành vi để xác nhận các quan hệ quan trọng. Khi MCP không khả dụng, thử Graphify CLI với chỉ mục của đúng checkout. Nếu chỉ mục cũ, thiếu hoặc không truy vấn được, cập nhật phần liên quan khi khả thi. Ghi rõ giới hạn và dùng Git, `rg` cùng mã hiện hành để hoàn tất phần xác minh còn thiếu. Nếu chưa đủ căn cứ cho một phần thay đổi, tiếp tục điều tra hoặc xử lý phần độc lập đã xác minh.
-3. **Karpathy chọn chỗ sửa và tiêu chí đạt.** Áp dụng Andrej Karpathy Skills (`karpathy-guidelines`) để xác định nguyên nhân, file hoặc symbol chịu trách nhiệm, giả định còn lại và thay đổi nhỏ nhất đáp ứng yêu cầu. Nêu hành vi cần giữ và ca kiểm chứng tương ứng. Tái sử dụng API hiện có khi phù hợp, giữ các thay đổi sẵn có của người dùng và để các chỉnh sửa ngoài phạm vi cho việc riêng.
-4. **Superpowers lập kế hoạch trước lần sửa đầu tiên.** Dùng `superpowers:writing-plans` để lập các bước theo thứ tự phụ thuộc. Mỗi việc ghi mục tiêu, file được sửa, giao diện hoặc hành vi phải giữ, lệnh kiểm tra và kết quả mong đợi. Với bản sửa nhỏ, ghi kế hoạch ngắn trong phiên. Với việc nhiều bước, lưu vào nơi dự án đang theo dõi công việc. Tái hiện lỗi bằng kiểm tra phù hợp trước khi sửa khi có thể. Với refactor, ghi kết quả kiểm tra ban đầu để so với sau sửa.
-5. **Superpowers phân việc và review từng bước.** Khi có công cụ subagent cho công việc triển khai, dùng `superpowers:subagent-driven-development` để giao từng việc có phạm vi và phép kiểm rõ ràng. Dùng `superpowers:dispatching-parallel-agents` khi các việc độc lập về dữ liệu và phạm vi ghi. Việc phụ thuộc chạy theo thứ tự. Chỉ một người hoặc agent được ghi vào cùng file, contract hoặc tài nguyên chia sẻ tại một thời điểm. Trưởng phiên giao đủ kết quả Graphify đã xác minh, quy định áp dụng, file được sửa và tiêu chí đạt. Agent triển khai gửi diff cùng kết quả test. Reviewer độc lập kiểm yêu cầu, chất lượng và rủi ro hồi quy trước khi tích hợp phần đó. Khi công cụ subagent không khả dụng, dùng `superpowers:executing-plans`, kiểm từng bước và ghi giới hạn của review.
-6. **Kiểm bản tích hợp cuối trước khi bàn giao.** Trưởng phiên đọc diff, xử lý phát hiện của reviewer hoặc lỗi kiểm thử, rồi áp dụng `superpowers:verification-before-completion`. Chạy lại ca kiểm mục tiêu và các kiểm tra của workspace chịu ảnh hưởng trên bản tích hợp. Với lỗi có thể tái hiện, xác nhận ca kiểm phát hiện lỗi cũ và đạt sau sửa. Báo rõ phạm vi ảnh hưởng, lệnh đã chạy, kết quả và phần chưa xác minh. Chỉ đánh dấu đạt đối với kiểm tra có kết quả kiểm chứng được.
+## Change code or behavior
+
+Use these steps for code and any behavior-affecting tests, contracts, configuration or workflows.
+
+1. Use the absolute checkout root as Graphify MCP `project_path`. Trace symbols, callers, imports and indirect consumers across workspaces. Compare the indexed commit with HEAD. Verify against source, local changes, contracts and tests. Record paths, affected flows and checks. If the graph, MCP, required delegation or review is unavailable, or impact is unclear, await user direction before editing, delegating or switching methods. Git and `rg` can support read-only investigation. Use CLI fallback or refresh the index only when authorized.
+2. Follow the personal Engineering Workflow where available. **Fast Path** covers verified low-risk local fixes. Plan inline, implement directly and assign one independent reviewer subagent. Otherwise use **Full Path**. Save the plan alongside existing plans with dependencies, behavior to preserve, test commands and expected results. Confirm unless approved or waived. Delegate sequentially with verified findings and acceptance criteria. Require a diff, test results and independent review per task. Parallelize independent reads only.
+3. Record a baseline before refactoring. For reproducible bugs, confirm the regression test fails before the fix and passes afterward. Independently review the integrated diff and rerun checks in every affected workspace after fixes.
+
+## Report results
+
+Check documentation links, paths and consistency. For structural edits, also check references and run workspace validators or generators. Report impact, commands, results, skipped checks and uncertainties. Static checks cannot prove runtime behavior.
+
+Before a push, run `node .github/scripts/pre-push-check.mjs` at the root.
