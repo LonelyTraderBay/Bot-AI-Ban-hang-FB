@@ -1,0 +1,100 @@
+{
+  "taskId": "FE023",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T13:36:50.2891012Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE023.S02.json",
+    "sha256": "fc3cf1f317a01bbfe0752c8cd06e9eeb4687a42623460fac7e4687f9b39d9709"
+  },
+  "changedSources": [
+    "package-lock.json"
+  ],
+  "expected": "Không spinner vô hạn, error thành empty success hoặc action rỗng. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Ca FE023 kiểm hiển thị trong lúc chờ, đường thử lại khi tải lỗi và trạng thái sau lưu trên Chrome và Firefox.",
+  "command": "node node_modules/@playwright/test/cli.js test tests/fe021.spec.ts tests/vertical-slices/fe022-flows.spec.ts tests/states/fe023.spec.ts tests/security.spec.ts tests/artifacts/demo-preview.spec.ts tests/ui012-keyboard.spec.ts tests/ui-marketing-chart-ticks.spec.ts --retries=0 --reporter=line,json",
+  "commandId": "pr66-interactive",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Kiểm tại BotSalesAI_Frontend. Số kiểm tra và số lỗi tính theo lệnh chính. Xem verification.json cho kết quả bổ sung và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 92,
+  "failed": 0,
+  "scopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+  "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+  "evidenceSections": [
+    "staticReview.checks.FE023.S02",
+    "local.commands.interactive",
+    "local.playwright.interactive"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "docs/route-state-role-matrix.json",
+      "sha256": "44b9d01024e6a9fba0cded444f38e638135c6722cd1b7ea67fb687fd7f04dde5"
+    },
+    {
+      "path": "apps/web/src/app/i18n.ts",
+      "sha256": "9747c7a8224bd5d209405d6b8d23322a2e7d70fe3147d84db80f24f12ca54a03"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "tests/states/generate-route-state-roles.mjs",
+      "sha256": "e03c4f3692d2f19934a06921a8d0e468e01c582d7e17dc7c80d664f29a18f014"
+    },
+    {
+      "path": "apps/web/tests/states/fe023-state.test.tsx",
+      "sha256": "dc06b9ac16112bfaf27c2f3545b093115c0c26ec6eeca23e986e40f0d178c67c"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "apps/web/src/app/SessionProvider.tsx",
+      "sha256": "213e7172c51b4d6750f584d855113fda7ac648c96c552c0d995d523b7c5b352a"
+    },
+    {
+      "path": "tests/states/fe023.spec.ts",
+      "sha256": "88f7353f3db709149b10fd4ec9e2bc62278ed98aacd419152b924766a7d83ab0"
+    },
+    {
+      "path": "tests/states/route-role-state-composition.spec.ts",
+      "sha256": "6b8da38d0dd9ac98c3ae56b3e55c156823fbc9ea8d8235611de7865622274966"
+    },
+    {
+      "path": "tests/states/route-role-ready-composition.spec.ts",
+      "sha256": "a87cda8e5912dabe4a30fcffb4f2a46acedc4412a4f8e3f323b36b30ec96e4ef"
+    },
+    {
+      "path": "tests/states/route-role-empty-list-composition.spec.ts",
+      "sha256": "80826c3ae1477c3b93d7ac25ff49a4cea0b08cff071b1253710ce954ae619714"
+    },
+    {
+      "path": "tests/states/route-role-capability-composition.spec.ts",
+      "sha256": "f8d76125b273dab4b4a116e3e5af8830a7ca9a953ce28c8b7849a195c1902beb"
+    }
+  ],
+  "sourceSnapshotSha256": "ab1475997cc90351c6f4674f9d021ec002581ae673c954d4808bdd1e541a434a"
+}

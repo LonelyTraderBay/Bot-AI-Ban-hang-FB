@@ -1,51 +1,75 @@
-# Chính sách CI: chỉ kết luận success được qua gate
+# Chính sách CI trên PR và main
+
+Xem [quy trình làm việc với Codex](../docs/QUY_TRINH_CODEX.md) để xác định phạm vi và kiểm tra trên máy. GitHub Actions chạy độc lập với các công cụ Codex cục bộ.
+
+## Cấu hình hiện hành
+
+Cả ba workflow chạy khi mở, mở lại hoặc cập nhật PR và khi push vào `main`. Không có bộ lọc đường dẫn. Push riêng lên nhánh tính năng không tạo thêm lượt CI trùng với PR. Lượt mới có thể hủy lượt cũ của cùng workflow và cùng ref. Backend còn cho phép chạy thủ công.
+
+| Workflow | Số job khi chạy đủ | Phạm vi |
+|---|---:|---|
+| [Frontend](workflows/frontend.yml) | 23 | `verify`, `build-artifacts`, 18 phần E2E, một job built demo và hai job tổng hợp |
+| [Repository hygiene](workflows/repository-hygiene.yml) | 3 | Kiểm tra độc lập trên Ubuntu và Windows, sau đó tổng hợp kết quả |
+| [Backend](workflows/backend.yml) | 1 | `verify backend (matrix and HTTP)` kiểm tra mã, dịch vụ và gói ứng viên |
+| **Tổng** | **27** | Ba workflow có mã lần chạy và số lần thử riêng |
+
+Frontend chạy `npm audit --audit-level=low`. Backend chạy `npm audit --include=dev --audit-level=high`, kiểm tra PostgreSQL, OIDC, quyền truy cập workspace và kho đối tượng. Trên cả PR và `main`, Backend đóng gói đúng SHA, kiểm tra checksum, phụ thuộc và chạy thử từ gói đã giải nén. Chỉ bước tải gói ứng viên đã kiểm tra lên GitHub yêu cầu `refs/heads/main` và sự kiện khác `pull_request`. Bước này không triển khai ứng dụng.
 
 ## Hợp đồng
 
-GitHub branch protection coi `success`, `skipped` và `neutral` là kết quả hợp lệ của required check. Repository bổ sung hai job tổng để từng producer bắt buộc phải thực sự có `status=completed` và `conclusion=success`.
+`require-success.mjs` đối chiếu `needs` với danh sách job từ Actions API của **cùng workflow, run ID và attempt**. Mỗi job bắt buộc phải có `status=completed` và `conclusion=success`. Các job tổng hợp dùng `if: ${{ always() }}` để kiểm tra cả khi một job trước đó lỗi hoặc bị bỏ qua.
 
-| Workflow | Producer phải thành công | Check tổng phải bắt buộc khi kích hoạt |
-|---|---|---|
-| `frontend` | `verify (source and build)`, `build (browser artifacts)`, Chromium 1..9-of-9, Firefox 1..9-of-9, built demo (both engines), `e2e (chromium all)` | `gate frontend (success only)` |
-| `repository-hygiene` | Ubuntu và Windows | `gate repository hygiene (success only)` |
+- `e2e (chromium all)` giữ tên cũ trong quy tắc bảo vệ nhánh. Job này kiểm đủ 21 job Frontend gồm verify, build, built demo, 9 phần Chromium và 9 phần Firefox. Chỉ `gate frontend (success only)` được phép còn chờ ở phía sau.
+- `gate frontend (success only)` kiểm lại 21 job trên và cả `e2e (chromium all)`.
+- `gate repository hygiene (success only)` kiểm riêng cả hai hệ điều hành trong chính lượt chạy của `repository-hygiene`.
 
-Các job tổng dùng `if: ${{ always() }}` và phụ thuộc đầy đủ các producer. `e2e (chromium all)` giữ tên required context cũ, kiểm source verify, build artifact, đủ mười tám browser shard và job built-demo riêng. `gate frontend (success only)` chờ thêm aggregate này rồi kiểm lại mọi producer. `require-success.mjs` kiểm cả `needs` và inventory từ Actions API của đúng run ID/attempt, bao gồm từng matrix child. Aggregate chỉ cho phép tên gate frontend xuất hiện như downstream chưa kết thúc; không miễn bất kỳ producer nào. Nó không lấy kết quả của workflow khác hoặc của lần thử cũ để thay cho job hiện tại.
-
-`skipped`, `neutral`, failure, cancelled, timeout, metadata thiếu/trùng, sai run/attempt, job lạ và lỗi API đều làm gate thất bại. API không trả đủ inventory hoặc workflow rerun một phần thiếu producer: dùng **Re-run all jobs**. Mỗi request API có timeout 30 giây; job tổng có giới hạn 5 phút. Quyền của gate chỉ gồm `contents: read`, `actions: read`; token không được ghi vào log.
-
-Nếu bỏ qua toàn workflow bằng thông điệp commit hoặc đổi tên check, check bắt buộc sẽ thiếu và merge phải bị chặn. Built demo có producer riêng sau build: ba bài mỗi engine chạy tuần tự một worker, có native JSON và exact-ID checks. Hai aggregate bắt buộc producer này completed/success. Gate kiểm kết luận job, không đòi mọi step tùy chọn chạy. Khi chuyển ma trận từ 8 sang 9, cập nhật ba required context Firefox từ 1/2/3-of-8 thành 1/2/3-of-9 sau khi toàn bộ CI của PR đã thành công; giữ đủ chín check/App binding, strict và mọi quy tắc bảo vệ khác. Hai aggregate bắt buộc cả chín Firefox và chín Chromium, bao gồm các partition không mang required context riêng.
+`skipped`, `neutral`, lỗi, hủy, hết giờ, thiếu hoặc trùng job, job lạ, sai lần thử và lỗi API đều khiến bước tổng hợp thất bại. Nếu chạy lại một phần khiến danh sách thiếu job, dùng **Re-run all jobs**. Mỗi yêu cầu API có tối đa 30 giây. Mỗi job tổng hợp có tối đa 5 phút và chỉ dùng `contents: read`, `actions: read`. Không ghi token vào log.
 
 ## Vòng commit, push và merge
 
-Hai aggregate frontend chỉ checkout `.github/scripts` bằng sparse checkout của action đã ghim SHA: script chỉ import Node built-ins và không cần npm/app/evidence. Source verify và hai nền tảng hygiene vẫn checkout đầy đủ; build/E2E chỉ bỏ qua archive đã khảo sát bằng non-cone sparse checkout;  check quyền, inventory API, run/attempt và điều kiện success giữ nguyên. [Tài liệu checkout chính thức](https://github.com/actions/checkout#fetch-only-the-root-files-and-github-and-src-folder) mô tả sparse checkout.
+Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. Chạy `npm run verify` khi chốt nhóm thay đổi Frontend trước push. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng. Xem [kiểm trước push](../README.md#kiểm-trước-push).
 
-Commit local không có hook chạy full verify/E2E. Kiểm diff, chạy lint/typecheck và test liên quan với thay đổi source; thay đổi CI chạy regression repository và hợp đồng workflow. Chạy `npm run verify` khi chốt một nhóm thay đổi frontend trước push; không chạy lại toàn bộ browser suite chỉ để ghi từng commit trung gian. Evidence source thay đổi vẫn phải được cập nhật bằng owning refresh tương ứng.
+Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Khuyến nghị chờ cả ba workflow thành công trên PR. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`. Kiểm tra riêng kết quả Backend vì quy tắc bảo vệ nhánh bên dưới chỉ liệt kê các check Frontend và repository hygiene.
 
-Gom commit cùng một công việc, push một lượt lên nhánh PR ngắn hạn. Cả hai workflow chạy khi PR mở/cập nhật và khi push vào `main`; feature push riêng không chạy thêm một bộ CI trùng. Mọi đường dẫn trong PR đều được kiểm, không có path filter. Push mới tự hủy run cũ của cùng PR. Sau merge vẫn kiểm toàn bộ trên SHA main thực tế.
+### Xác minh và bản dựng Frontend
 
-Browser suite dùng chín partition mỗi engine và mười tám job producer, hai worker mỗi runner. `scripts/ci-partitions.mjs` dùng longest-first và chọn partition theo ước lượng hàng đợi worker, với tie break cố định và native JSON durations trong `ci-timings.json` (baseline main `5f280e4f`, run `40184460484`, hybrid preview, hai worker và tám partition mỗi engine tại thời điểm đo). Lane 1 dự trù thêm built-demo tuần tự: wall time đã đo nhân số worker yêu cầu; hiện109s Chromium/142s Firefox, chỉ dùng phân tải. Discovery hiện tại quyết định coverage, kể cả test mới chưa có timing. Các file giữ hook/thứ tự; sáu file được chia từng test với parallel mode ngay trong file: hai bộ role-state/role-ready và route-error, UI61 consistency, composition layout, Toolbar layout. Danh sách đóng nằm ở `independentTestFiles`; mỗi test sở hữu page/context, clock/state/observation riêng. Regression kiểm tất cả file trong danh sách đều khai báo parallel mode; các file khác vẫn giữ nguyên hook/thứ tự. Mỗi ready test giữ cả nội dung và stale; không bật fullyParallel toàn suite.
+Trong `BotSalesAI_Frontend/`, `npm run verify` gọi [run-verify.mjs](../BotSalesAI_Frontend/scripts/run-verify.mjs). Sau khi `generate:check` đạt, ba nhóm chạy song song. Các lệnh trong từng nhóm chạy theo thứ tự.
 
-Để cập nhật timing, lấy đủ native JSON từ ZIP đã xác minh digest/CRC, lập `provenance.json` theo [bằng chứng timing](../BotSalesAI_Frontend/evidence/ci-speed-v3-20261024/TIMINGS.md), ghi đúng `partitions: 8` cho baseline hiện dùng (nguồn cũ mặc định3). Chạy `node scripts/update-ci-timings.mjs <verified-report-directory>` tại frontend. Generator chỉ nhận3,6,8 hoặc9 partition mỗi engine, đủ mọi shard, digest từng report, worker nguyên1..4 khớp provenance, mỗi ID/key current discovery passed đúng một lần trước khi ghi. Metadata giữ đúng worker/partition đã đo; thiếu/trùng/failed/stale phải lỗi và giữ nguyên output. Timing là gợi ý cân tải, không thay elapsed CI thực.
+1. `test:source` → `boundaries` → `lint` → `typecheck` → `test:domain` → `test` → `build`.
+2. `test:layout`.
+3. `test:visual-tokens` → `test:ui-composition`.
 
-CI v9 giữ hai worker mỗi browser runner; từng job ghi CPU/RAM thực và từ chối worker vượt CPU. Pilot3 worker/run40203495805 đã FAIL keyboard focus Firefox, nên không được nhận; không quy nguyên nhân riêng cho CPU khi chưa có telemetry. Pilot4 worker trước đó cũng bị loại. Local mặc định một; cấu hình cho phép số nguyên1..4. Cả hai config từ chối `test.only` trongCI; full `retain-on-failure` trace được giữ. Phép thử bỏ timeline screenshots không có lợi ích đo được nên không áp dụng. CI dùng `BOTSALES_E2E_RUNTIME=preview`; local mặc định `dev`. Global setup sở hữu preview và dev/cache riêng. Spec cần `/src/`, `/@fs/`, `/@vite/` hoặc optimizer cache vẫn khai báo `startDemoServer({ runtime: 'dev' })`, được regression kiểm. Borrower không dừng owner; MSW DB/role thuộc từngpage, cacheIsolationKey tạo server riêng, live luôn dev/process/cache riêng. Hai runtime và isolation đều có regression. Walk61 route và finance reflow/axe dùng built preview riêng; test cần source mock controls và live chunk failure vẫn dùng dev. Preview chỉ phục vụ kiểm artifact.
+Nhóm gặp lỗi dừng tại lệnh lỗi. Các nhóm khác chạy tiếp để thu kết quả. Chỉ khi cả ba nhóm đạt mới chạy `test:evidence`. Bất kỳ lỗi nào cũng làm `verify` thất bại.
 
-Ma trận loading tạo page/document mới cho mỗi route và đóng page trong `finally`, giữ đủ role/route/assertion theo contract. Cách này cô lập lifecycle của tab thay vì reload liên tiếp một tab Firefox; mọi pageerror vẫn được thu thập và phải rỗng. Client-fetch barrier đợi Shell/bootstrap sẵn sàng, giữ GET của operation khai báo trong contract, xác nhận query thực sự được gọi và UI loading hiển thị, rồi thả ngay để kiểm nội dung/404. `finally` luôn thả barrier; request ngoài phạm vi vẫn chạy. R33 tiếp tục không có trạng thái loading chặn nội dung: giữ snapshot của Shell hiển thị trong lúc refresh nền được giữ, rồi xác nhận refresh trả 200. Kiểm thêm title chuẩn để không nhận nhầm nội dung của route bootstrap. Không thêm API kiểm thử vào ứng dụng, không tăng timeout hoặc retry.
+`build-artifacts` dựng live, demo và chuẩn bị worker song song với `verify`. Các job E2E có thể chuẩn bị trình duyệt ngay. Trước khi tải bản dựng, [wait-for-build.mjs](scripts/wait-for-build.mjs) chờ tối đa 15 phút để xác nhận danh sách nhất quán và đúng một job build thành công trong cùng lần thử. Tên [artifact](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) gắn run ID, attempt và SHA. Mỗi phần E2E dùng bản dựng chung và lưu báo cáo, trace riêng.
 
-`run-ci-e2e.mjs` thu toàn inventory, lập chín partition không trùng, viết danh sách bằng [Playwright --test-list](https://playwright.dev/docs/test-cli#test-list) và đối chiếu selection trước khi chạy. Native JSON phải có đúng mọi ID đã chọn, mỗi test đúng một passed và worker khớp plan; skip/retry/thiếu đều lỗi. Log/artifact giữ inventory, selection, IDs, workers, trọng số và kết quả thực. Hiện561 test mỗi engine, cộng6 built-demo.
+`verify` và hai job kiểm tra hệ điều hành lấy đầy đủ mã nguồn. Build và E2E dùng [sparse checkout](https://github.com/actions/checkout#fetch-only-the-root-files-and-github-and-src-folder) để loại các tệp PNG, JPEG và ZIP trong `BotSalesAI_Frontend/evidence/` cùng thư mục `botsales-kit/execution/frontend-evidence/`. Hai job tổng hợp Frontend chỉ định `.github/scripts` trong `sparse-checkout`.
 
-`build-artifacts` chuẩn bị live/demo/worker độc lập với full `verify`; Native E2E chuẩn bị checkout/npm/browser cùng lúc với build và source verification. Trước download, wait-for-build.mjs đọc inventory đúng run/attempt với actions:read, đợi đăng ký, chạy build và đọc lại inventory khi số job báo cáo tạm thời khác số dòng trả về, trong cùng thời hạn tối đa 15 phút. Chỉ tải khi inventory nhất quán và có đúng một build producer completed/success. Lỗi API, metadata sai định dạng, identity sai/trùng và build kết thúc khác success đóng ngay. Mỗi request có giới hạn 30 giây. Artifact name vẫn buộc cùng run/attempt/SHA. Job built-demo riêng needs build-artifacts và chạy hai engine tuần tự. Hai aggregate vẫn bắt buộc cả verify, build, built-demo và mọi browser partition thành công trong cùng attempt. Artifact build/worker gắn run ID, attempt và SHA; browser jobs chỉ tải artifact cùng run đó bằng action ghim SHA, không rebuild riêng cho từng partition và không lấy build cũ. Verify tiếp tục chạy nguyên full source/build/audit/evidence; live build trong bước verify là chi phí lặp nhỏ để giữ nguyên lệnh kiểm chuẩn. Local `npm run test:e2e` vẫn setup/build bình thường. Build archive được giữ riêng một bản, browser artifacts giữ report/trace của từng partition. [GitHub artifact sharing](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) mô tả việc truyền artifact giữa job.
+### Trình duyệt và phân bổ test
 
-Thời gian tiết kiệm phải đo từ run thực; các ước tính timing chỉ phục vụ scheduling. Queue/cài browser, CPU contention và partition chậm nhất vẫn có thể chi phối. Không giảm bộ test, tăng retry/timeout hoặc bỏ Firefox để rút ngắn thời gian.
+- **E2E** có 9 phần cho mỗi trình duyệt, mỗi phần dùng **3 worker** và kiểm tra khả năng đáp ứng của CPU. Dự án `chromium` dùng Google Chrome qua `channel: 'chrome'`. CI dùng `preview`, các ca cần mã nguồn dùng `dev` riêng. Cấu hình local mặc định dùng `dev` và một worker.
+- **Built demo** là một job riêng sau `build-artifacts`. CI đặt `BOTSALES_BUILT_DEMO_WORKERS=2` cho [run-ci-built-demo.mjs](../BotSalesAI_Frontend/scripts/run-ci-built-demo.mjs). Chrome và Firefox dùng chung máy chủ preview. Mỗi trình duyệt chạy tuần tự 3 ca trên một worker, tổng cộng 6 ca. Cấu hình Playwright mặc định dùng một worker.
+- [run-ci-e2e.mjs](../BotSalesAI_Frontend/scripts/run-ci-e2e.mjs) chia danh sách hiện tại thành các phần không trùng, đối chiếu [danh sách chọn](https://playwright.dev/docs/test-cli#test-list) trước khi chạy và kiểm tra báo cáo JSON sau khi chạy. Mỗi ID phải đạt đúng một lần, không bỏ qua hay chạy lại. `--max-failures=1` dừng từng phần ngay khi phần đó gặp lỗi. `fail-fast: false` cho các phần khác tiếp tục.
 
-Mỗi shard dùng `--max-failures=1`: khi một bài FAIL, job trả lỗi sớm cùng trace để sửa ngay; các shard khác vẫn tiếp tục vì matrix giữ `fail-fast: false`. Lượt PASS vẫn phải chạy hết partition, và gate vẫn từ chối producer failure/skipped/cancelled. Điều này giảm thời gian chờ sau lỗi đầu tiên, không giảm coverage của một lượt thành công.
+[ci-partitions.mjs](../BotSalesAI_Frontend/scripts/ci-partitions.mjs) ưu tiên nhóm có thời lượng dài và ước tính hàng đợi của từng worker. Chỉ sáu tệp trong `independentTestFiles` được chia theo từng ca. Job built demo chạy riêng nên `builtDemoReserved` là `false`. Danh sách Playwright phát hiện quyết định phạm vi, kể cả các ca mới chưa có số đo.
+
+[ci-timings.json](../BotSalesAI_Frontend/scripts/ci-timings.json) dùng mốc `2b23ec2d`, run `40217030508`, attempt 1, 18 báo cáo, 9 phần mỗi trình duyệt và 3 worker. Khi cập nhật, lấy đủ báo cáo JSON từ ZIP đã xác minh digest và CRC, lập `provenance.json` theo [hướng dẫn timing](../BotSalesAI_Frontend/evidence/ci-speed-v3-20261024/TIMINGS.md) với số phần và worker thực tế. Chạy `node scripts/update-ci-timings.mjs <verified-report-directory>` từ Frontend. Công cụ nhận 3, 6, 8 hoặc 9 phần mỗi trình duyệt và từ 1 đến 4 worker. Trước khi ghi, công cụ đối chiếu SHA-256 của từng báo cáo JSON và số worker với `provenance.json`, so khớp toàn bộ ID với danh sách hiện tại và chỉ kiểm tra định dạng của `artifactDigest` vì digest và CRC của ZIP phải được xác minh riêng trước đó.
+
+Chỉ dùng thời lượng từng ca để phân tải. Đánh giá thời gian tiết kiệm bằng lượt CI đầy đủ trên GitHub, tính cả hàng đợi, cài đặt trình duyệt và phần chậm nhất. Giữ nguyên phạm vi, Firefox, số lần thử và thời hạn của từng ca.
 
 ## Branch protection của main
 
-Cấu hình khi kích hoạt gồm **9 check** từ GitHub Actions, App ID `15368`: giữ nguyên bảy check producer đang bắt buộc và thêm hai check tổng nêu trên. Áp dụng cả admin, nhánh phải cập nhật với main, bắt buộc PR, 0 ngoại lệ bypass, chặn force-push/xóa nhánh và bắt buộc giải quyết hết thảo luận review. Số approval bắt buộc là **0**, theo lựa chọn của người dùng cho repo hiện có một maintainer.
+Ngày 26/12/2026, API `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main` trả về `protected=true` tại `c1f1e50e`. Cả **9 check bắt buộc** thuộc GitHub Actions, App ID `15368`.
 
-Chỉ thêm hai check mới vào cấu hình GitHub sau khi chúng đã thực thi thành công trên SHA được push. Giữ nguyên bảy check cũ và các bảo vệ khác trong quá trình kích hoạt. Cấu hình GitHub là trạng thái máy chủ, không được tự nhận đã bật chỉ từ nội dung YAML hoặc tài liệu này; phải đọc lại API và đối chiếu tên check/App ID.
+| Nhóm | Tên check |
+|---|---|
+| Frontend | `verify (source and build)`, `e2e (chromium all)`, `gate frontend (success only)` |
+| Firefox | `e2e (firefox 1-of-9)`, `e2e (firefox 2-of-9)`, `e2e (firefox 3-of-9)` |
+| Repository hygiene | `repository-hygiene (ubuntu-latest)`, `repository-hygiene (windows-latest)`, `gate repository hygiene (success only)` |
 
-Mọi thay đổi vào main đi qua PR. Branch protection yêu cầu các gate mới cũng chặn PR từ nhánh chưa có wiring của gate; cập nhật nhánh với bản thay đổi CI trước khi merge.
+Các phần trình duyệt còn lại vẫn bắt buộc qua hai job tổng hợp Frontend. Bỏ qua cả workflow hoặc đổi tên check có thể khiến PR thiếu kết quả bắt buộc. Trước khi đổi tên, kiểm tra cấu hình trên GitHub và giữ đủ phạm vi bảo vệ.
+
+API chi tiết `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main/protection` trả về HTTP 403. Lần đọc này chưa xác nhận chế độ `strict`, áp dụng cho quản trị viên, số phê duyệt hoặc ngoại lệ hiện hành. Đối chiếu API khi cần quyết định dựa vào các trường này.
 
 ## Kiểm chứng và giới hạn
 
@@ -56,9 +80,23 @@ Mọi thay đổi vào main đi qua PR. Branch protection yêu cầu các gate m
 - Regression kiểm `skipped/neutral` tại từng producer, kể cả trường hợp `needs` gộp báo success; kiểm inventory và lỗi API; kiểm hai workflow giữ `always()` và quyền đọc.
 - S17 theo dõi workflow frontend. Cập nhật evidence bằng owning refresh với log, exit code và source hash thực; không sửa hash bằng tay để né validator.
 - Hosted CI phải được kiểm theo SHA/run/event/attempt, gồm kết luận hai gate và bằng chứng browser. CI hoặc kiểm chứng âm cố ý thất bại phải được ghi riêng, không gộp thành kết quả CI sản phẩm.
-- Gate và regression giả định code workflow/checker được tin cậy. Chúng không ngăn chủ repo có quyền Administration sửa chính sách hoặc một thay đổi cố ý sửa cả gate lẫn regression. Review độc lập hiện không bắt buộc; đây là ranh giới quản trị đã chọn, không phải chứng nhận chống sửa đổi bởi chủ repo.
+- Gate và regression giả định mã workflow và công cụ kiểm tra đáng tin cậy. Người có quyền quản trị có thể đổi chính sách. Review độc lập khi làm việc với Codex tuân theo [quy trình của dự án](../docs/QUY_TRINH_CODEX.md).
 
 Nguồn GitHub: [required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), [job dependencies và always()](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds), [jobs của một workflow attempt](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt).
+
+## Lịch sử cấu hình và bằng chứng
+
+Các ghi chép dưới đây giữ nguyên bối cảnh từng đợt đo và sửa lỗi. Các con số 25 hoặc 26 job, hai worker E2E, hai nhóm verify, cách dự trù built demo và tên check cũ chỉ áp dụng tại những mốc đó. Xem [cấu hình hiện hành](#cấu-hình-hiện-hành) khi vận hành.
+
+### Kích hoạt bảo vệ nhánh
+
+Quy trình kích hoạt yêu cầu giữ bảy check cũ và chỉ thêm hai check tổng hợp sau khi chạy thành công. Khi chuyển từ 8 lên 9 phần, ba tên Firefox `1/2/3-of-8` chuyển thành `1/2/3-of-9`. Bản ghi lúc kích hoạt nêu yêu cầu PR, cập nhật với main, áp dụng cho quản trị viên, 0 ngoại lệ, chặn force-push và xóa nhánh, giải quyết mọi thảo luận và 0 phê duyệt bắt buộc.
+
+### Các lần đo và sửa lỗi trước đây
+
+Mốc `5f280e4f`, run `40184460484` dùng 8 phần mỗi trình duyệt, 2 worker và dự trù 109 giây Chromium, 142 giây Firefox cho built demo ở phần đầu. Thử nghiệm 4 worker ở PR #15 bị loại vì 5 trong 16 job kiểm tra thất bại. Phép thử bỏ ảnh chụp timeline không cho thấy lợi ích nên vẫn giữ trace đầy đủ khi lỗi. Bộ test tại mốc 561 ca mỗi trình duyệt và 6 ca built demo có 1.128 lượt thực thi.
+
+Ma trận loading tạo page/document mới cho mỗi route và đóng page trong `finally`, giữ đủ role/route/assertion theo contract. Cách này cô lập lifecycle của tab thay vì reload liên tiếp một tab Firefox; mọi pageerror vẫn được thu thập và phải rỗng. Client-fetch barrier đợi Shell/bootstrap sẵn sàng, giữ GET của operation khai báo trong contract, xác nhận query thực sự được gọi và UI loading hiển thị, rồi thả ngay để kiểm nội dung/404. `finally` luôn thả barrier; request ngoài phạm vi vẫn chạy. R33 tiếp tục không có trạng thái loading chặn nội dung: giữ snapshot của Shell hiển thị trong lúc refresh nền được giữ, rồi xác nhận refresh trả 200. Kiểm thêm title chuẩn để không nhận nhầm nội dung của route bootstrap. Không thêm API kiểm thử vào ứng dụng, không tăng timeout hoặc retry.
 
 CI v6: bốn suite bổ sung có case độc lập được chia nhỏ để tránh một worker rảnh khi worker kia còn chạy cả file. Route-error chờ GET khởi tạo chuẩn của route bootstrap trả200/finished trước khi mở demo controls; giữ nguyên deadline DOM và mọi assertion lỗi/rỗng. Toolbar trên CI preview dùng built demo cho sáu ca render/interaction; hai ca /@fs vẫn dùng dev riêng. Local mặc định dev giữ nguyên. Server handles/cache là worker-local; cache dev có UUID riêng. Không tăng runner/worker, đổi context bảo vệ hoặc giảm coverage. Native timing chỉ là gợi ý phân tải, không phải cam kết elapsed.
 

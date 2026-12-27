@@ -1,0 +1,62 @@
+{
+  "taskId": "FE001",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T13:37:09.438Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree a0f24268253db907265bf99f923244ee55b45219 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/codex-docs-c1f1e50e/FE001.S01.json",
+    "sha256": "89738b5113cceeba39ff5a4c383df9d54177dfc60980d5d357acacc2f5298a3f"
+  },
+  "changedSources": [
+    "apps/web/package.json",
+    "package-lock.json"
+  ],
+  "expected": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đối chiếu HEAD c1f1e50e, cây 87857544 có 33 tệp thay đổi sẵn và cây kiểm thử a0f24268. Phần mới chỉ chạm manifest cùng tệp khóa của hai workspace và hồ sơ S17.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Kiểm tại BotSalesAI_Frontend. Số kiểm tra và số lỗi tính theo lệnh chính. Xem verification.json cho kết quả bổ sung và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/p01-audit-c1f1e50e/verification.json",
+  "logSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+  "evidenceSections": [
+    "staticReview.checks.FE001.S01",
+    "local.commands.verify",
+    "local.verifySteps",
+    "baseline"
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "e45e58b3bfe34b914fea1624d246a15c88dc0d1b0369d69f13bc2920ab653666"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "896d5547ea2449920a8f11c874f1af57de831df8c8e8b99d124d44e790a12bf5"
+}

@@ -77,13 +77,13 @@ async function seedInboxCursorFixture(page: import('@playwright/test').Page, new
             text: `UI002 message ${index + 1}`,
             createdAt: new Date(Date.parse('2026-09-29T10:00:00Z') + index * 1000).toISOString(),
         }));
-        db.conversations = db.conversations.filter(item => item.shopId !== 'shop-demo').concat(conversations);
+        db.conversations = db.conversations.filter(item => item.shopId !== 'shop-demo' || item.id === conversation.id).concat(conversations);
         db.messages = db.messages.filter(item => item.shopId !== 'shop-demo').concat(newestFirst ? messages.reverse() : messages);
         return {
             conversationCount,
             messageCount,
             targetConversationId,
-            seededConversationCount: db.conversations.filter(item => item.shopId === 'shop-demo').length,
+            seededConversationCount: db.conversations.filter(item => item.shopId === 'shop-demo' && item.id.startsWith('ui002-conversation-')).length,
         };
     }, newestFirst);
 }
@@ -659,14 +659,16 @@ test('UI002 Inbox search resets only the list cursor while a message page is ope
         if (response.status() === 422 && /\/conversations(?:\/[^/]+\/messages)?$/.test(new URL(response.url()).pathname)) invalidCursorResponses.push(response.url());
     });
 
-    await seedInboxCursorFixture(page);
+    const fixture = await seedInboxCursorFixture(page);
     await page.getByRole('textbox', { name: 'Tìm kiếm' }).fill('UI002');
     const firstList = page.waitForResponse(response => {
         const url = new URL(response.url());
         return response.request().method() === 'GET' && url.pathname.endsWith('/conversations') && url.searchParams.get('q') === 'UI002';
     });
     await page.getByRole('button', { name: 'Tìm kiếm', exact: true }).click();
-    expect((await firstList).status()).toBe(200);
+    const firstListResponse = await firstList;
+    expect(firstListResponse.status()).toBe(200);
+    expect((await firstListResponse.json()).page).toMatchObject({ total: fixture.conversationCount, hasMore: true });
     const pageTwoList = page.waitForResponse(response => {
         const url = new URL(response.url());
         return response.request().method() === 'GET' && url.pathname.endsWith('/conversations') && url.searchParams.get('cursor') === 'ui002-conversation-40';

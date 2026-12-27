@@ -5,6 +5,8 @@ Trang này dẫn tới nguồn có thẩm quyền cho từng phạm vi. Mốc đ
 | Nhóm | Nguồn cần đọc | Cách dùng |
 |---|---|---|
 | Quy định repo và CI | [AGENTS](../AGENTS.md), [chính sách CI](../.github/CI_POLICY.md), [vệ sinh repository](../REPOSITORY_HYGIENE.md) | Áp dụng đúng workspace và kiểm theo commit. |
+| Làm việc với Codex | [Quy trình Codex](QUY_TRINH_CODEX.md) | Phân biệt quy định repo, hướng dẫn cá nhân trong phiên và công cụ cục bộ. |
+| Tối ưu CI | [Kế hoạch ngày 26/12/2026](superpowers/plans/2026-12-26-toi-uu-ci.md) | Đối chiếu số đo với mô phỏng và tiêu chí quyết định từng thử nghiệm. |
 | Quy định UI | [Quy trình UI](../BotSalesAI_Frontend/docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), [catalog component](../BotSalesAI_Frontend/apps/web/src/shared/ui/README.md), [phạm vi Frontend](../BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md) | Lấy quy trình từ chuẩn UI và đối chiếu API đã triển khai trong catalog. |
 | Hợp đồng, quyền và thiết kế | [OpenAPI](../botsales-kit/contracts/openapi.json), [route manifest](../botsales-kit/contracts/route-manifest.json), [danh mục tính năng](../botsales-kit/contracts/feature-catalog.json), [phân quyền](../botsales-kit/contracts/permission-catalog.json), [token](../botsales-kit/design/tokens.json) | Dùng làm đầu vào cho mã, kiểm thử và generator. [Chỉ mục Kit](../botsales-kit/DOCUMENT_INDEX.md) dẫn tới đặc tả chi tiết. |
 | Kế hoạch Frontend | [Kế hoạch FE](../botsales-kit/execution/frontend-plan.json), [ledger FE](../botsales-kit/execution/frontend-progress.json), [command map](../botsales-kit/execution/frontend-command-map.json) | Đọc dependency và checkpoint trong nguồn. Xem [bản kế hoạch sinh](../botsales-kit/IMPLEMENTATION_PLAN.md) và [báo cáo FE](../botsales-kit/execution/FRONTEND_PROGRESS.md). |

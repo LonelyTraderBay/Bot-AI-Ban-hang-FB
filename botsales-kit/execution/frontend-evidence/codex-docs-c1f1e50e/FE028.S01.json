@@ -1,0 +1,91 @@
+{
+  "taskId": "FE028",
+  "stepId": "S01",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-26T12:54:14.657Z",
+  "sourceRevision": "HEAD c1f1e50eec77e19fedf63b1f8a54a7934e02d01b + tree 8c4e25224b9d737d6fdc2a848434d7251dca44f7 (chưa commit)",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr66-vite-semver/FE028.S01.json",
+    "sha256": "7b4b8501bd16bb2f3d066a5a5aa34dc9cbad9f4f3a8c21fdc49cdaf083fbdab7"
+  },
+  "changedSources": [
+    "README.md",
+    "docs/FRONTEND_SCOPE.md"
+  ],
+  "expected": "Tất cả mandatory frontend gates có evidence; missing không tự chuyển N/A. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đã đối chiếu đủ chín tiêu chí với hồ sơ hiện có. PASS của biên nhận chỉ xác nhận việc rà soát. FE-G06 CHƯA ĐẠT do audit trả mã 1. Các phần chưa xác minh được ghi riêng tại gateChecks.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, PowerShell 7.6.9, Node 24.22.3, npm 11.17.0",
+    "details": "Chạy cục bộ trong BotSalesAI_Frontend. Số kiểm tra và lỗi chỉ tính lệnh chính. Xem verification.json cho phạm vi, kết quả audit và giới hạn.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "scopeLimits": "Chỉ xác minh Frontend với dữ liệu mô phỏng. S17 giữ IN_PROGRESS. FE-G06 chưa đạt. Chưa xác minh CI trên GitHub, API thật, thiết bị thật, nghiệm thu người dùng hay quyền phát hành.",
+  "logFile": "execution/frontend-evidence/codex-docs-c1f1e50e/verification.json",
+  "logSha256": "7ec1722a1717442a66f847eaed0d6fef531633eca9c2b967cca5b954b2dc6f41",
+  "evidenceSections": [
+    "staticReview.checks.FE028.S01",
+    "local.commands.verify",
+    "gateChecks",
+    "before.audit-fe",
+    "local.verifySummary"
+  ],
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44ebf3016d5667d685dc69f83c800cd65e13dc473c88cfe12a12cfb0bd93024e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f75761c0343317d78cc1100d32ff4f3c645a920e51e9091681cbea9b63c1a33a"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "docs/KNOWN_GAPS.md",
+      "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "tests/route-role-matrix.spec.ts",
+      "sha256": "8223b1e4d802fe115ba14481b8b718fd9eb6e0f03566bbe52ea1a16d7ae0242a"
+    },
+    {
+      "path": "tests/artifacts/demo-preview.spec.ts",
+      "sha256": "157a81c8d986ec80e8ab70d6da8165612ea4f5001fdd61a86b4ec7f215a9fcb6"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    }
+  ],
+  "sourceSnapshotSha256": "f15ed3595eb651b0145fe557dc2c51b69af47f8bf65fb58b12a92b0eb449f3a2"
+}
