@@ -1,6 +1,6 @@
 # BotSales AI Backend
 
-Workspace triển khai API và công việc nền. [Kế hoạch triển khai](BACKEND_PLAN.md) theo dõi phạm vi và tiến độ. [Quy định workspace](AGENTS.md) ghi quyền sở hữu tệp.
+Workspace triển khai API và công việc nền. [Kế hoạch triển khai](BACKEND_PLAN.md) theo dõi phạm vi và tiến độ. [Quy định workspace](AGENTS.md) ghi quyền sở hữu tệp. Khi dùng Codex, đọc thêm [hướng dẫn cấp repo](../docs/QUY_TRINH_CODEX.md) trước khi sửa.
 
 ## Cài và chạy
 
