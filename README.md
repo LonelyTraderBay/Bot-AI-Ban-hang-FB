@@ -44,7 +44,42 @@ Lượt kiểm chạy trên nội dung hiện có trong worktree. Lệnh kiểm 
 
 Thay đổi Frontend chọn kiểm mã sinh, lint, kiểu dữ liệu và unit test. Các tệp Playwright còn tồn tại trong diff được chạy trên Chromium và Firefox. Thay đổi Backend chọn lint, build và unit test. Thay đổi chỉ gồm tài liệu hoặc bằng chứng lịch sử dùng bộ kiểm Git và checksum.
 
-Đây là bước kiểm cục bộ. Workflow GitHub Actions vẫn chạy đầy đủ trên PR và trên `main`. [Chính sách CI](.github/CI_POLICY.md)
+### Kết hợp với kiểm tra đầy đủ Frontend
+
+Khi kế hoạch chọn đủ bộ kiểm Frontend, thêm `--verify-frontend` để chạy cả `npm run verify` trong cùng lượt.
+
+```bash
+node .github/scripts/pre-push-check.mjs --verify-frontend
+```
+
+Trong cùng tiến trình, lệnh có thể dùng lại kết quả của `generate:check`, `lint`, `typecheck` và `test`. Cả `verify` và bước tương ứng phải đạt. Nếu thiếu bằng chứng hoặc lệnh, đầu vào hay môi trường thay đổi, bước đó chạy lại. Không lưu kết quả giữa các lượt.
+
+Khi sửa `BotSalesAI_Frontend/scripts/run-verify.mjs`, đối chiếu lại bốn bước và định dạng kết quả trước khi cập nhật SHA-256 `runnerHash` trong [pre-push-check.mjs](.github/scripts/pre-push-check.mjs).
+
+`npm run verify` ghi lại ba báo cáo Git đang theo dõi trong `BotSalesAI_Frontend/evidence/` gồm `source-check.json`, `boundaries.json` và `domain-tests.json`, cùng nhật ký `logs/mock-typecheck.log`. Kiểm tra `git status` trước khi chạy, sao lưu thay đổi cần giữ ngoài worktree và xem `git diff` sau đó.
+
+### Bật Git hook riêng cho worktree (tùy chọn)
+
+Kiểm tra cấu hình hiện có từ gốc repository.
+
+```bash
+git config --local --bool --get extensions.worktreeConfig
+git config --show-origin --get-all core.hooksPath
+git rev-parse --git-path hooks
+```
+
+Chỉ bật khi lệnh đầu trả `true`, lệnh thứ hai không có giá trị (mã thoát 1) và thư mục ở lệnh cuối không có hook nào ngoài tệp mẫu `*.sample`. Nếu chưa đủ điều kiện, chạy lệnh kiểm thủ công và giữ nguyên cấu hình chung. Không đặt `core.hooksPath` ở cấp toàn cục hoặc cấp repository.
+
+```bash
+git config --worktree core.hooksPath .githooks
+```
+
+- [pre-commit](.githooks/pre-commit) kiểm khoảng trắng của thay đổi đã stage và chạy kiểm tra vệ sinh repository.
+- [pre-push](.githooks/pre-push) chạy lệnh mặc định với mốc `origin/main` trên máy. Commit đẩy lên phải khớp `HEAD` và worktree phải sạch, kể cả tệp chưa theo dõi. Hook chặn đẩy trực tiếp hoặc xóa `main` và chặn đẩy hoặc xóa tag. Nếu chỉ xóa nhánh khác, hook bỏ qua bộ kiểm.
+
+Để tắt, chạy `git config --worktree --unset core.hooksPath` nếu giá trị vẫn là `.githooks` đã đặt ở trên.
+
+GitHub Actions vẫn phải chạy đầy đủ trên PR và trên `main`. Xem [quy trình Codex](docs/QUY_TRINH_CODEX.md) và [chính sách CI](.github/CI_POLICY.md).
 
 ## Giữ repository sạch
 
