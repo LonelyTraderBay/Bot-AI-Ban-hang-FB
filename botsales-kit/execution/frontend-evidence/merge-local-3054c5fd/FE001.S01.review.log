@@ -1,0 +1,173 @@
+FE001.S01 — review nguồn và baseline (chỉ đọc)
+Command: python -B D:\BotSalesAI\artifacts\merge-local-3054c5fd\s01-draft\review.py
+Cwd: D:\BotSalesAI\artifacts\merge-local-3054c5fd\src
+Environment overrides: PYTHONUTF8=1; GIT_OPTIONAL_LOCKS=0
+StartedUTC: 2026-12-27T13:26:40.367108+00:00
+FinishedUTC: 2026-12-27T13:26:42.275297+00:00
+ExitCode: 0
+ReviewScriptSHA256: 9f9816bb592fb9748e3b89c66d114b6d24d31f1fff85acd3fa8daa78a24fb658
+Không chạy verify, browser, backend hoặc CI trong lượt review này.
+
+{
+  "type": "FE001.S01 read-only artifact review",
+  "sourceRevision": "cdd32fb38e799f330a4da9b1582cc497b2cfb33c",
+  "tree": "c0697891007179c1b4be28a95b9720045b9f3a0a",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-local-3054c5fd\\src",
+  "nodeVersion": "v24.22.3",
+  "checks": [
+    {
+      "check": "Checkout",
+      "observed": {
+        "cwd": "D:\\BotSalesAI\\artifacts\\merge-local-3054c5fd\\src",
+        "gitRoot": "D:\\BotSalesAI\\artifacts\\merge-local-3054c5fd\\src",
+        "head": "cdd32fb38e799f330a4da9b1582cc497b2cfb33c",
+        "tree": "c0697891007179c1b4be28a95b9720045b9f3a0a",
+        "branch": "detached",
+        "statusEntries": 0,
+        "index": "rỗng",
+        "localOriginMainRef": "3054c5fdf3ff31ba5737c3cceea675b734cccfe4"
+      }
+    },
+    {
+      "check": "Lịch sử merge",
+      "observed": {
+        "main": "3054c5fdf3ff31ba5737c3cceea675b734cccfe4",
+        "a07": "a88104ea4e3b4aa6801afa8004dee5c3bb8442eb",
+        "a07Merge": "e26d934d2c24e1a87a957c4efbaf4a2ce0ac304d",
+        "archive": "9ce3833766d6b849628c681b73c5afeb45bb7c41",
+        "archiveMerge": "8b280d65b220b55aed2f87f612aeb39cd5892011",
+        "headIsFollowup": true,
+        "a07MergeTreeEqualsMain": true
+      }
+    },
+    {
+      "check": "Diff và provenance",
+      "observed": {
+        "modifiedInstructionFiles": 4,
+        "addedHistoricalFiles": 114,
+        "identicalBlobsFromArchive": 117,
+        "exception": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-followup-main-7c7aeda4.md",
+        "exceptionBeforeSha256": "21610231d5f6aa817389fb9f4ee37b7c1dc17685e45033fd5f6bad56de2dbd79",
+        "exceptionAfterSha256": "d108954c770fd981a37ba23407876ef6ba64d3df9e012aa4e88852c86dbf1a13",
+        "exceptionChange": "bỏ đúng CRLF cuối, hai byte; bản gốc còn trong lịch sử"
+      }
+    },
+    {
+      "check": "Hướng dẫn và phạm vi",
+      "observed": {
+        "instructionFilesRead": 4,
+        "relativeLinkTargets": 56,
+        "missingRelativeLinkTargets": 0,
+        "sourcePathsChecked": 11,
+        "frontendVerifyScript": "node scripts/run-verify.mjs",
+        "planSha256": "81abc3cbe447c6eff046cf3ad5857d76f01b0f111bc2c639fcba874fcdb902d0",
+        "scope": "Theo chỉ dẫn phiên và kế hoạch: xử lý lỗi, merge commit và dọn nhánh sau xác minh; lượt này chỉ review và tạo draft ngoài src."
+      }
+    },
+    {
+      "check": "Baseline FE001.S01",
+      "observed": {
+        "action": "Đọc hướng dẫn có hiệu lực, xác minh cwd/Git root/revision/diff và quyền docs/implement của lượt hiện tại.",
+        "expected": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+        "previousEvidence": {
+          "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE001.S01.json",
+          "sha256": "b9f3b7ceeb116c80eb2d48cd1648919833d887cde7319bddef615641bce02999"
+        },
+        "previousLogSha256": "91d0abeffcdc2fbdc052b7480b2bcd3728fd598e044b0f7d5910efb0140e1f98",
+        "sourceFiles": [
+          {
+            "path": "docs/FRONTEND_SCOPE.md",
+            "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+          },
+          {
+            "path": "AGENTS.md",
+            "sha256": "ab0824fb72f04c29fed5d76711e6f76c23abacff0ba77eac1458a15ed3f873d2"
+          },
+          {
+            "path": "apps/web/package.json",
+            "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+          },
+          {
+            "path": "package-lock.json",
+            "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+          },
+          {
+            "path": "scripts/run-verify.mjs",
+            "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+          }
+        ],
+        "changedSource": "BotSalesAI_Frontend/AGENTS.md",
+        "sourceSnapshotSha256": "faf2bcdef3445be64c6a735603e550461d88d8560c2043e38c148eb187a86c52",
+        "s17Sha256": "0a5465ef3f6cdb3fc34da52e43ca5ec0463f2f7ef6406b59b8b1398b7882ba01",
+        "s17Status": "IN_PROGRESS",
+        "s17UnchangedFromMain": true
+      }
+    },
+    {
+      "check": "CLI chỉ đọc",
+      "observed": {
+        "validateExit": 0,
+        "nextExit": 0,
+        "statusExit": 0,
+        "next": "FE001.S01",
+        "nextStatus": "STALE",
+        "reason": "Changed source AGENTS.md",
+        "verifiedSteps": 0,
+        "totalSteps": 140,
+        "note": "validate kiểm cấu trúc, không chạy sản phẩm"
+      }
+    },
+    {
+      "check": "Worktree khác",
+      "observed": {
+        "r38-r42": {
+          "entries": 42,
+          "codes": {
+            " M": 12,
+            " D": 4,
+            "??": 26
+          },
+          "statusSha256": "33499bcbbfc845119b1b673916ae0fe1620b908a813b8b96ebc3b13ebc0b304a"
+        },
+        "perf-67": {
+          "entries": 205,
+          "codes": {
+            " M": 99,
+            "??": 106
+          },
+          "statusSha256": "72eed1d034c2465b1c03bf80c7f855b18a52c3a30bddc9d4c0d922864447be10"
+        },
+        "limit": "Chỉ đối chiếu trạng thái Git đầu/cuối, không lưu tên tệp và không băm nội dung thay đổi."
+      }
+    }
+  ],
+  "expected": "Có baseline thực và thay đổi sẵn có; không nhận việc code chỉ vì mở kế hoạch. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/p01-audit-c1f1e50e/FE001.S01.json",
+    "sha256": "b9f3b7ceeb116c80eb2d48cd1648919833d887cde7319bddef615641bce02999"
+  },
+  "previousScopeLimits": "Kiểm cục bộ trên Frontend với API mô phỏng. S17 giữ IN_PROGRESS. Chưa chạy CI trên GitHub, kiểm API thật, thiết bị thật, trình đọc màn hình hoặc triển khai trong đợt này. Chưa có nghiệm thu người dùng hay quyền phát hành.",
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "ab0824fb72f04c29fed5d76711e6f76c23abacff0ba77eac1458a15ed3f873d2"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    }
+  ],
+  "sourceSnapshotSha256": "faf2bcdef3445be64c6a735603e550461d88d8560c2043e38c148eb187a86c52"
+}
