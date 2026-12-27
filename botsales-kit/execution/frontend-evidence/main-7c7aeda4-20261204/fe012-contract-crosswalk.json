@@ -1,0 +1,692 @@
+{
+  "task": "FE012",
+  "title": "Báo giá, xác nhận và đơn hàng",
+  "routes": [
+    {
+      "id": "R17",
+      "path": "/s/:shopId/orders",
+      "component": "OrdersPage",
+      "lazyDeclaration": "../modules/orders",
+      "readPermission": "orders.read",
+      "readOperations": [
+        "listOrders"
+      ],
+      "actions": []
+    },
+    {
+      "id": "R18",
+      "path": "/s/:shopId/orders/new",
+      "component": "NewOrderPage",
+      "lazyDeclaration": "../modules/orders",
+      "readPermission": "orders.write",
+      "readOperations": [
+        "listCustomers",
+        "listProducts",
+        "getShop",
+        "listPromotions"
+      ],
+      "actions": [
+        {
+          "label": "Tính dự toán",
+          "operationId": "estimateOrderDraft",
+          "permission": "orders.write"
+        },
+        {
+          "label": "Tạo đơn nháp",
+          "operationId": "createOrder",
+          "permission": "orders.write"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "path": "/s/:shopId/orders/:orderId",
+      "component": "OrderPage",
+      "readPermission": "orders.read",
+      "readOperations": [
+        "getOrder",
+        "getCommand"
+      ],
+      "actions": [
+        {
+          "label": "Lưu đơn nháp",
+          "operationId": "updateOrderDraft",
+          "permission": "orders.write"
+        },
+        {
+          "label": "Lấy báo giá",
+          "operationId": "quoteOrder",
+          "permission": "orders.write"
+        },
+        {
+          "label": "Xác nhận giữ hàng",
+          "operationId": "confirmOrder",
+          "permission": "orders.confirm"
+        },
+        {
+          "label": "Bàn giao shipment sau đóng gói",
+          "operationId": "handoverShipment",
+          "permission": "fulfillment.handover"
+        },
+        {
+          "label": "Hủy đơn",
+          "operationId": "cancelOrder",
+          "permission": "orders.write"
+        },
+        {
+          "label": "Tạo yêu cầu đổi trả có kiểm hàng",
+          "operationId": "createReturnCase",
+          "permission": "orders.return"
+        },
+        {
+          "label": "Ghi nhận đã thu tiền",
+          "operationId": "payOrder",
+          "permission": "finance.post"
+        },
+        {
+          "label": "Ghi nhận hoàn tiền",
+          "operationId": "refundOrder",
+          "permission": "finance.refund"
+        }
+      ]
+    },
+    {
+      "id": "R43",
+      "path": "/s/:shopId/returns",
+      "component": "ReturnsPage",
+      "lazyDeclaration": "../modules/orders",
+      "readPermission": "orders.read",
+      "readOperations": [
+        "listReturnCases",
+        "getReturnCase"
+      ],
+      "actions": [
+        {
+          "label": "createReturnCase",
+          "operationId": "createReturnCase",
+          "permission": "orders.return"
+        },
+        {
+          "label": "inspectReturn",
+          "operationId": "inspectReturn",
+          "permission": "inventory.adjust"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "cancelOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/{orderId}/cancel",
+      "permission": "orders.write",
+      "request": "VersionedReason",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 138
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "confirmOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/{orderId}/confirm",
+      "permission": "orders.confirm",
+      "request": "ConfirmOrder",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 137
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "createOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders",
+      "permission": "orders.write",
+      "request": "OrderDraft",
+      "response": "OrderResponse",
+      "status": 201,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 39
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "createReturnCase",
+      "method": "POST",
+      "path": "/shops/{shopId}/returns",
+      "permission": "orders.return",
+      "request": "ReturnCaseCreate",
+      "response": "ReturnCaseResponse",
+      "status": 201,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 29
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19",
+        "R43"
+      ]
+    },
+    {
+      "op": "estimateOrderDraft",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/estimate",
+      "permission": "orders.write",
+      "request": "OrderDraft",
+      "response": "OrderDraftEstimateResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 57
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "getCommand",
+      "method": "GET",
+      "path": "/shops/{shopId}/commands/{commandId}",
+      "permission": "jobs.read",
+      "request": null,
+      "response": "CommandResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/app/CommandRecovery.tsx",
+          "line": 27
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/operations/command-details.tsx",
+          "line": 38
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/shared/api/hooks.ts",
+          "line": 139
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/app/CommandRecovery.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/operations/command-details.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/hooks.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "getOrder",
+      "method": "GET",
+      "path": "/shops/{shopId}/orders/{orderId}",
+      "permission": "orders.read",
+      "request": null,
+      "response": "OrderResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+          "line": 275
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 65
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 126
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 32
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "getReturnCase",
+      "method": "GET",
+      "path": "/shops/{shopId}/returns/{resourceId}",
+      "permission": "orders.read",
+      "request": null,
+      "response": "ReturnCaseResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 35
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R43"
+      ]
+    },
+    {
+      "op": "getShop",
+      "method": "GET",
+      "path": "/shops/{shopId}",
+      "permission": null,
+      "request": null,
+      "response": "ShopResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/app/Shell.tsx",
+          "line": 117
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/workspace/shop-settings.tsx",
+          "line": 28
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/app/ScopeEvents.tsx",
+        "BotSalesAI_Frontend/apps/web/src/app/Shell.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/workspace/shop-settings.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/hooks.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "handoverShipment",
+      "method": "POST",
+      "path": "/shops/{shopId}/shipments/{resourceId}/handover",
+      "permission": "fulfillment.handover",
+      "request": "VersionRequest",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+          "line": 271
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "inspectReturn",
+      "method": "POST",
+      "path": "/shops/{shopId}/returns/{resourceId}/inspect",
+      "permission": "inventory.adjust",
+      "request": "ReturnInspection",
+      "response": "ReturnCaseResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 30
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R43"
+      ]
+    },
+    {
+      "op": "listCustomers",
+      "method": "GET",
+      "path": "/shops/{shopId}/customers",
+      "permission": "customers.read",
+      "request": null,
+      "response": "CustomerListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+          "line": 60
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+          "line": 244
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 36
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/workspace/privacy.tsx",
+          "line": 109
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/workspace/privacy.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts",
+        "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "listOrders",
+      "method": "GET",
+      "path": "/shops/{shopId}/orders",
+      "permission": "orders.read",
+      "request": null,
+      "response": "OrderListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+          "line": 92
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+          "line": 252
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+          "line": 269
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 50
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 28
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/customers/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/fulfillment/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/use-conversation-draft.ts",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/client.type-contracts.ts",
+        "BotSalesAI_Frontend/apps/web/src/shared/api/event-invalidation.ts",
+        "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R17"
+      ]
+    },
+    {
+      "op": "listProducts",
+      "method": "GET",
+      "path": "/shops/{shopId}/products",
+      "permission": "catalog.read",
+      "request": null,
+      "response": "ProductListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/catalog/index.tsx",
+          "line": 52
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx",
+          "line": 97
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/finance/management.tsx",
+          "line": 259
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/inbox/index.tsx",
+          "line": 648
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx",
+          "line": 195
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/knowledge/index.tsx",
+          "line": 30
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/knowledge/template-fields.tsx",
+          "line": 32
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/conversation-draft-panel.tsx",
+          "line": 31
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 37
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+          "line": 29
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/catalog/imports.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/catalog/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/finance/management.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/inbox/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/inventory/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/knowledge/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/knowledge/template-fields.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/conversation-draft-panel.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/procurement/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/shared/model/list-return.ts"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "listPromotions",
+      "method": "GET",
+      "path": "/shops/{shopId}/promotions",
+      "permission": "catalog.read",
+      "request": null,
+      "response": "PromotionListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx",
+          "line": 27
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/inbox/index.tsx",
+          "line": 710
+        },
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 38
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/catalog/promotions.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/inbox/index.tsx",
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx"
+      ],
+      "inPlan": false,
+      "manifestRoutes": [
+        "R18"
+      ]
+    },
+    {
+      "op": "listReturnCases",
+      "method": "GET",
+      "path": "/shops/{shopId}/returns",
+      "permission": "orders.read",
+      "request": null,
+      "response": "ReturnCaseListResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx",
+          "line": 21
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/returns.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R43"
+      ]
+    },
+    {
+      "op": "payOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/{orderId}/pay",
+      "permission": "finance.post",
+      "request": "PaymentRequest",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 139
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "quoteOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/{orderId}/quote",
+      "permission": "orders.write",
+      "request": null,
+      "response": "OrderQuoteResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 135
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "refundOrder",
+      "method": "POST",
+      "path": "/shops/{shopId}/orders/{orderId}/refund",
+      "permission": "finance.refund",
+      "request": "RefundRequest",
+      "response": "CommandResponse",
+      "status": 202,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx",
+          "line": 140
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/index.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    },
+    {
+      "op": "updateOrderDraft",
+      "method": "PATCH",
+      "path": "/shops/{shopId}/orders/{orderId}",
+      "permission": "orders.write",
+      "request": "OrderDraftPatch",
+      "response": "OrderResponse",
+      "status": 200,
+      "typed": [
+        {
+          "file": "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx",
+          "line": 40
+        }
+      ],
+      "sourceText": [
+        "BotSalesAI_Frontend/apps/web/src/modules/orders/draft-form.tsx"
+      ],
+      "inPlan": true,
+      "manifestRoutes": [
+        "R19"
+      ]
+    }
+  ],
+  "actionCapabilityVariants": []
+}

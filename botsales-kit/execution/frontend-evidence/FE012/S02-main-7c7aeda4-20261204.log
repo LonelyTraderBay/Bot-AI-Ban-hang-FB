@@ -1,0 +1,726 @@
+{
+  "taskId": "FE012",
+  "stepId": "S02",
+  "kind": "test_run",
+  "result": "PASS",
+  "expected": "Luồng happy path có payload/request và thay đổi state mock quan sát được; dữ liệu trả đúng schema và totals từ API. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "R17 filters and paging use canonical query inputs. R18 emits current estimate and draft shapes. R19 quote and warehouse fallback wait on the matching APIs. The R43 inspection records partial accepted return. Native main CI separately confirms an ordinary cancel request and the dashboard invalidation.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "BotSalesAI_Frontend",
+  "executedAt": "2026-12-04T09:08:40.192Z",
+  "sourceRevision": "7c7aeda4f0e10d387a985e690d03d321bd7d535d",
+  "reviewer": "Codex current source and native browser criterion review",
+  "environment": {
+    "name": "Windows local Chromium and Firefox, independent GitHub Actions Ubuntu Chromium and Firefox",
+    "dataSource": "synthetic-msw",
+    "details": "Local built-demo preview with immutable input and build hashes. Source fixtures explicitly selecting dev keep their own isolated server."
+  },
+  "checksTotal": 32,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "f0e54ec3cf455a14d79cdadfb4aa6e4ec6091c7a7d832251c83c958a8d4e3e4e"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/contracts/openapi.json",
+      "sha256": "2b42ca16944ba26496b0b7b6a35479b995d8b6dd26edb47f57eb7ae222ff22d3"
+    },
+    {
+      "path": "packages/contracts/src/operations.json",
+      "sha256": "affd3aa38bea8fdcff8c7e36c8482235973d95a253bf09758413fe08b43b0947"
+    },
+    {
+      "path": "apps/web/src/modules/orders/index.tsx",
+      "sha256": "700e93a6ad78421a3ada8fd854ca15d580ba8adc5786668a1c0e5ada1444b91a"
+    },
+    {
+      "path": "apps/web/src/modules/orders/draft-form.tsx",
+      "sha256": "3ad86ba58680bc09b2ff1815ea2d82a1867e43ae149e92e8eb1f06d69d7d1804"
+    },
+    {
+      "path": "apps/web/src/modules/orders/returns.tsx",
+      "sha256": "dbb432fea00ac23552af851bb31651b278d5b3a381f4d5836796a38dc54a32be"
+    },
+    {
+      "path": "apps/web/src/mocks/orders.ts",
+      "sha256": "12816479df04a02354ea99a971e3fde00c05c503a73bcd9bfb0bace79a926803"
+    },
+    {
+      "path": "apps/web/src/mocks/fulfillment.ts",
+      "sha256": "95e3bc0fb55193ef48f86f4386a15686ecc1372ad2969053411f09f711ddc5eb"
+    },
+    {
+      "path": "apps/web/src/mocks/shipping-policy.ts",
+      "sha256": "382c33e879c7179dc717c42b71b4ed0f476f1ca261fda1d850d57eac61de62d3"
+    },
+    {
+      "path": "apps/web/src/shared/api/hooks.ts",
+      "sha256": "fc478eb280e6502e019ffa4843fb3c3aa14ef4122a5d99dcdc2c5b62f48636bd"
+    },
+    {
+      "path": "apps/web/src/app/CommandRecovery.tsx",
+      "sha256": "785222072c8d0d290084da46047be4dd8a3194c62b2dffc95eca7fc5efcf8971"
+    },
+    {
+      "path": "botsales-kit/contracts/permission-catalog.json",
+      "sha256": "144ff0315d2510e2a0c55df1d3eaa82730bf6b7b678461d548229939d2e29acd"
+    },
+    {
+      "path": "apps/web/src/shared/model/scope.tsx",
+      "sha256": "88a37274969d7c5884461deaf35b19998a127bc6cd3c80f1e252f3d4858a40cd"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "tests/session/demo-controls.ts",
+      "sha256": "b9611c7110aaf1b4ec2a5ea050a0162da356a393d98c5d3914cd9b4298c6e2a3"
+    },
+    {
+      "path": "tests/fe012.spec.ts",
+      "sha256": "c7ff3011012bb160dbaf78ac16a477b352c640d57fa5f70a27e491b9a678532a"
+    },
+    {
+      "path": "tests/ui-order-parity.spec.ts",
+      "sha256": "5dad93ea5c2dfcd3f3f90f4f7902bd34dbc2497a56eea8c372c9f62b070225f7"
+    },
+    {
+      "path": "tests/fe012-source-map.test.mjs",
+      "sha256": "dee72e517513f7b029193276beee84be93d27e4abc99d617dedf61ac4a696f9b"
+    },
+    {
+      "path": "tests/data-sync-cross-page.spec.ts",
+      "sha256": "2c521e794c0e0451d0bc9ee07526bab3384bda5384dd51b31df2823a18e91665"
+    }
+  ],
+  "scopeLimits": [
+    "Quote/approval version, amount and resubmit behaviors are tested via synthetic HTTP. R18 now reads promotions. The draft form uses canonical existing address choices. This mapping does not prove a custom HTTP 428 UI fixture unless separately bound to an exact passing case."
+  ],
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "logFile": "execution/frontend-evidence/FE012/S02-main-7c7aeda4-20261204.log",
+  "logSha256": "04074d5b71d0356c9bedd66e1b90316ad3a4edc0122fdb286f032332a2ffbc3d",
+  "sourceSnapshotSha256": "c3421e5884ec8c1f333232bedb9b8328014b035b8be42ac7ce631f629592fbec",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "browserEvidence": [
+    {
+      "file": "fe012.spec.ts",
+      "title": "^(?:FE012\\.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity|FE012 canonical customer address choice resumes a recorded customer quote after reopening before explicit confirmation|FE012\\.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation|FE012\\.AC04 return inspection loads the current case and applies accepted partial quantity to mock stock and refund)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "22a3e277578a5616c14f-94d3eac428f3b612a772",
+            "file": "fe012.spec.ts",
+            "line": 36,
+            "title": "FE012.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4937
+          },
+          {
+            "id": "22a3e277578a5616c14f-a7624c9ae30b6d2aeeb0",
+            "file": "fe012.spec.ts",
+            "line": 94,
+            "title": "FE012 canonical customer address choice resumes a recorded customer quote after reopening before explicit confirmation",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012 canonical customer address choice resumes a recorded customer quote after reopening before explicit confirmation"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 6057
+          },
+          {
+            "id": "22a3e277578a5616c14f-1eb544b5f541672eec77",
+            "file": "fe012.spec.ts",
+            "line": 134,
+            "title": "FE012.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3954
+          },
+          {
+            "id": "22a3e277578a5616c14f-fe79142f17c0cee98c5a",
+            "file": "fe012.spec.ts",
+            "line": 313,
+            "title": "FE012.AC04 return inspection loads the current case and applies accepted partial quantity to mock stock and refund",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC04 return inspection loads the current case and applies accepted partial quantity to mock stock and refund"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2838
+          }
+        ],
+        "firefox": [
+          {
+            "id": "22a3e277578a5616c14f-09d7a823c78a8c77e615",
+            "file": "fe012.spec.ts",
+            "line": 36,
+            "title": "FE012.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC01 searchable customer and product pickers submit contract-shaped draft and reject fractional quantity"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 6861
+          },
+          {
+            "id": "22a3e277578a5616c14f-76359efaf22da0413b08",
+            "file": "fe012.spec.ts",
+            "line": 94,
+            "title": "FE012 canonical customer address choice resumes a recorded customer quote after reopening before explicit confirmation",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012 canonical customer address choice resumes a recorded customer quote after reopening before explicit confirmation"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 6740
+          },
+          {
+            "id": "22a3e277578a5616c14f-79558d28261cc3a412b8",
+            "file": "fe012.spec.ts",
+            "line": 134,
+            "title": "FE012.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC01 editing lines invalidates quote and customer consent; a new quote is required before confirmation"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4790
+          },
+          {
+            "id": "22a3e277578a5616c14f-5f6d240499e84c57acc5",
+            "file": "fe012.spec.ts",
+            "line": 313,
+            "title": "FE012.AC04 return inspection loads the current case and applies accepted partial quantity to mock stock and refund",
+            "titlePath": [
+              "fe012.spec.ts",
+              "FE012.AC04 return inspection loads the current case and applies accepted partial quantity to mock stock and refund"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3469
+          }
+        ]
+      }
+    },
+    {
+      "file": "ui-order-parity.spec.ts",
+      "title": "^(?:R17 keeps dense desktop rows and primary order information on mobile|R17 retains each tab’s page history while paging the other tab|R18 shows products and leaves the draft submission within reach on mobile|R19 links to its conversation and reveals and copies the full server order ID|R19 cancelled order keeps the total card compact and shows each reference once|R19 keeps a fresh quote valid after the order has been open past the quote lifetime|R19 groups preparation navigation and uses the existing warehouse read permission|R19 uses a readable warehouse fallback when its saved warehouse is unavailable|R18 focuses the visible control for a server field error and preserves the draft|R17 sends both state filters to the API, restores them from the URL and clears them together|R18 estimates current inputs through the API and removes an obsolete estimate without saving)$",
+      "expected": {
+        "chromium": [
+          {
+            "id": "c13da555a3830eefc4b9-bb9b50a7263382d48abc",
+            "file": "ui-order-parity.spec.ts",
+            "line": 11,
+            "title": "R17 keeps dense desktop rows and primary order information on mobile",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 keeps dense desktop rows and primary order information on mobile"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3626
+          },
+          {
+            "id": "c13da555a3830eefc4b9-e778869bea8f61f79af7",
+            "file": "ui-order-parity.spec.ts",
+            "line": 40,
+            "title": "R17 retains each tab’s page history while paging the other tab",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 retains each tab’s page history while paging the other tab"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2223
+          },
+          {
+            "id": "c13da555a3830eefc4b9-e3906dcd167a602efee9",
+            "file": "ui-order-parity.spec.ts",
+            "line": 97,
+            "title": "R18 shows products and leaves the draft submission within reach on mobile",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 shows products and leaves the draft submission within reach on mobile"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3068
+          },
+          {
+            "id": "c13da555a3830eefc4b9-1143294a69d31459a3c3",
+            "file": "ui-order-parity.spec.ts",
+            "line": 123,
+            "title": "R19 links to its conversation and reveals and copies the full server order ID",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 links to its conversation and reveals and copies the full server order ID"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3618
+          },
+          {
+            "id": "c13da555a3830eefc4b9-19c3737274cd8c8638de",
+            "file": "ui-order-parity.spec.ts",
+            "line": 165,
+            "title": "R19 cancelled order keeps the total card compact and shows each reference once",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 cancelled order keeps the total card compact and shows each reference once"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 1955
+          },
+          {
+            "id": "c13da555a3830eefc4b9-11514d1f35378cbaaeda",
+            "file": "ui-order-parity.spec.ts",
+            "line": 221,
+            "title": "R19 keeps a fresh quote valid after the order has been open past the quote lifetime",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 keeps a fresh quote valid after the order has been open past the quote lifetime"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 1735
+          },
+          {
+            "id": "c13da555a3830eefc4b9-f98f895c27db19e08db3",
+            "file": "ui-order-parity.spec.ts",
+            "line": 248,
+            "title": "R19 groups preparation navigation and uses the existing warehouse read permission",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 groups preparation navigation and uses the existing warehouse read permission"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2445
+          },
+          {
+            "id": "c13da555a3830eefc4b9-22efa398eb73e00a854a",
+            "file": "ui-order-parity.spec.ts",
+            "line": 274,
+            "title": "R19 uses a readable warehouse fallback when its saved warehouse is unavailable",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 uses a readable warehouse fallback when its saved warehouse is unavailable"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 1349
+          },
+          {
+            "id": "c13da555a3830eefc4b9-4257e876307a34c4b5d9",
+            "file": "ui-order-parity.spec.ts",
+            "line": 296,
+            "title": "R18 focuses the visible control for a server field error and preserves the draft",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 focuses the visible control for a server field error and preserves the draft"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4126
+          },
+          {
+            "id": "c13da555a3830eefc4b9-a2d98e7053c9db3ca71f",
+            "file": "ui-order-parity.spec.ts",
+            "line": 324,
+            "title": "R17 sends both state filters to the API, restores them from the URL and clears them together",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 sends both state filters to the API, restores them from the URL and clears them together"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4766
+          },
+          {
+            "id": "c13da555a3830eefc4b9-a21c59b8c5931f927830",
+            "file": "ui-order-parity.spec.ts",
+            "line": 353,
+            "title": "R18 estimates current inputs through the API and removes an obsolete estimate without saving",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 estimates current inputs through the API and removes an obsolete estimate without saving"
+            ],
+            "engine": "chromium",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 5059
+          }
+        ],
+        "firefox": [
+          {
+            "id": "c13da555a3830eefc4b9-92ef64815c6388e3ea8f",
+            "file": "ui-order-parity.spec.ts",
+            "line": 11,
+            "title": "R17 keeps dense desktop rows and primary order information on mobile",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 keeps dense desktop rows and primary order information on mobile"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2956
+          },
+          {
+            "id": "c13da555a3830eefc4b9-72a4fa53f745b16ef3df",
+            "file": "ui-order-parity.spec.ts",
+            "line": 40,
+            "title": "R17 retains each tab’s page history while paging the other tab",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 retains each tab’s page history while paging the other tab"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2747
+          },
+          {
+            "id": "c13da555a3830eefc4b9-ec6a71b5d8f0249240c6",
+            "file": "ui-order-parity.spec.ts",
+            "line": 97,
+            "title": "R18 shows products and leaves the draft submission within reach on mobile",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 shows products and leaves the draft submission within reach on mobile"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 3184
+          },
+          {
+            "id": "c13da555a3830eefc4b9-51586c8b613a490ed185",
+            "file": "ui-order-parity.spec.ts",
+            "line": 123,
+            "title": "R19 links to its conversation and reveals and copies the full server order ID",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 links to its conversation and reveals and copies the full server order ID"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4030
+          },
+          {
+            "id": "c13da555a3830eefc4b9-57425713222401225ec3",
+            "file": "ui-order-parity.spec.ts",
+            "line": 165,
+            "title": "R19 cancelled order keeps the total card compact and shows each reference once",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 cancelled order keeps the total card compact and shows each reference once"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2510
+          },
+          {
+            "id": "c13da555a3830eefc4b9-aaae62ba804481abc878",
+            "file": "ui-order-parity.spec.ts",
+            "line": 221,
+            "title": "R19 keeps a fresh quote valid after the order has been open past the quote lifetime",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 keeps a fresh quote valid after the order has been open past the quote lifetime"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2209
+          },
+          {
+            "id": "c13da555a3830eefc4b9-a418bc6f25536bee31fe",
+            "file": "ui-order-parity.spec.ts",
+            "line": 248,
+            "title": "R19 groups preparation navigation and uses the existing warehouse read permission",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 groups preparation navigation and uses the existing warehouse read permission"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 2571
+          },
+          {
+            "id": "c13da555a3830eefc4b9-ccd9803dc82aa211f29c",
+            "file": "ui-order-parity.spec.ts",
+            "line": 274,
+            "title": "R19 uses a readable warehouse fallback when its saved warehouse is unavailable",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R19 uses a readable warehouse fallback when its saved warehouse is unavailable"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 1779
+          },
+          {
+            "id": "c13da555a3830eefc4b9-0672e5d57e630e57be65",
+            "file": "ui-order-parity.spec.ts",
+            "line": 296,
+            "title": "R18 focuses the visible control for a server field error and preserves the draft",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 focuses the visible control for a server field error and preserves the draft"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4449
+          },
+          {
+            "id": "c13da555a3830eefc4b9-6e3c1e2149b882f8c098",
+            "file": "ui-order-parity.spec.ts",
+            "line": 324,
+            "title": "R17 sends both state filters to the API, restores them from the URL and clears them together",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R17 sends both state filters to the API, restores them from the URL and clears them together"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 6138
+          },
+          {
+            "id": "c13da555a3830eefc4b9-f83ab6d9fb3162690acb",
+            "file": "ui-order-parity.spec.ts",
+            "line": 353,
+            "title": "R18 estimates current inputs through the API and removes an obsolete estimate without saving",
+            "titlePath": [
+              "ui-order-parity.spec.ts",
+              "R18 estimates current inputs through the API and removes an obsolete estimate without saving"
+            ],
+            "engine": "firefox",
+            "status": "expected",
+            "expectedStatus": "passed",
+            "outcomes": [
+              "passed"
+            ],
+            "durationMs": 4549
+          }
+        ]
+      }
+    }
+  ],
+  "hostedCases": [
+    {
+      "engine": "chromium",
+      "shard": 6,
+      "job": 144844950293,
+      "file": "data-sync-cross-page.spec.ts",
+      "line": 199,
+      "title": "cancelled order updates dashboard count without SSE",
+      "id": "810200a1568162ff95ca-79d01a08cda742ba8b93",
+      "titlePath": [
+        "data-sync-cross-page.spec.ts",
+        "cancelled order updates dashboard count without SSE"
+      ],
+      "status": "expected",
+      "expectedStatus": "passed",
+      "outcomes": [
+        "passed"
+      ],
+      "durationMs": 3719,
+      "run": 47274528394,
+      "nativeMember": "ci-chromium-6-57c9db06-c342-4b00-beae-afa538b4fe6a.json",
+      "archiveSha256": "f03dc7c15e1c9466de014cd2f13e169a33008a9e2bb6e7797a3d2cc609fadfdb",
+      "nativeReportSha256": "743040d2441d8ad322d67cfd821c0e1ca40e078c73726c07ca7e534b0309918c",
+      "jobUrl": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47274528394/job/144844950293"
+    },
+    {
+      "engine": "firefox",
+      "shard": 6,
+      "job": 144844950407,
+      "file": "data-sync-cross-page.spec.ts",
+      "line": 199,
+      "title": "cancelled order updates dashboard count without SSE",
+      "id": "810200a1568162ff95ca-3e1f1fbf3b571709ea35",
+      "titlePath": [
+        "data-sync-cross-page.spec.ts",
+        "cancelled order updates dashboard count without SSE"
+      ],
+      "status": "expected",
+      "expectedStatus": "passed",
+      "outcomes": [
+        "passed"
+      ],
+      "durationMs": 4199,
+      "run": 47274528394,
+      "nativeMember": "ci-firefox-6-49625423-832e-441f-9250-066318b6326a.json",
+      "archiveSha256": "85b540fc9dcf247bd7a34f6c5c24c9215dc0d5b7ce9f8fc24f7fc30e731ce6b5",
+      "nativeReportSha256": "95e18473befefe0cd728706f7407f5ef850c9dd02f9e4209918f3d46e4bd219b",
+      "jobUrl": "https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/47274528394/job/144844950407"
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/fe012-browser-cases.json",
+      "sha256": "f5f90d3f519a6cbf8dfdc6a6a62885c63611271760108235778805087c3e63e4"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/fe012-hosted-native-cases.json",
+      "sha256": "6e3741ea5bdaf98d78636d75c3df86dc95e69d4e60aa74bfa35adf47b0d23b56"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/fe012-contract-crosswalk.json",
+      "sha256": "b6e7a130a72cd72f6c021011fa87ccac80e3674e5ef3b3d77a4c0a275deb2203"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/source-map.log",
+      "sha256": "f237e4b461be5ee128ed8996247f8ea215daa9975f0b6653815cfbc459b8f8f9"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/local-verify-summary.json",
+      "sha256": "0954c8f98efe22343ac6394be2a92335a174d84c7097c53cb02327cba2dd8e41"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/local-verify.log",
+      "sha256": "5d56f3fe89fe898f47dff83ef51e2c8defbb52e3e3919321450e1c30c47be59c"
+    },
+    {
+      "path": "execution/frontend-evidence/main-7c7aeda4-20261204/demo-build.log",
+      "sha256": "f12d438a6010edabc2ee114a0991b7859584e6adb3f763461a24514cae3da9bb"
+    }
+  ],
+  "limits": [
+    "Synthetic mock scope. Separate real backend/provider, manual speech and owner acceptance require their own evidence."
+  ]
+}

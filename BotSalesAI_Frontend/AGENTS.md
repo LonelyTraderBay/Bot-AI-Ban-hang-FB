@@ -1,24 +1,34 @@
-# BotSales AI — Frontend
-Đọc AI_RULES.md nguyên bản, docs/FRONTEND_SCOPE.md, docs/PROJECT_CONTEXT.md,
-../botsales-kit/docs/02_ARCHITECTURE.md, 06_API_AND_REALTIME.md, 18_CODING_STANDARDS.md.
-Chỉ source React/TS tại apps/web; không port prototype HTML.
-Nguồn chuẩn: ../botsales-kit/contracts/openapi.json, ../botsales-kit/contracts/route-manifest.json và ../botsales-kit/design/tokens.json.
-Chạy npm run generate:check; không sửa packages/*/src/generated* bằng tay.
-Frontend-only không hoàn thành các gate backend/staging trong tracker toàn dự án.
-Không ghi tăng execution/progress.json của kit khi chưa đủ bằng chứng nguyên task.
-Mục tiêu hiện hành: frontend với mock API tổng hợp đủ nghiệm thu; phạm vi và tự động hóa theo docs/FRONTEND_SCOPE.md.
-Nguồn việc FE là frontend-plan.json; IMPLEMENTATION_PLAN.md là bản sinh để đọc. Backlog UI bổ sung theo docs/FRONTEND_UI_IMPROVEMENT_PLAN.md.
-Mọi UI mới/sửa phải đọc và áp dụng [quy trình UI duy nhất](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow), chuẩn v1.29 SPC-001–075. Quy định chi tiết nằm tại nguồn này; không lập checklist, spacing map hoặc quy trình cạnh tranh trong module/skill. Không được bỏ gate, che FAIL/UNKNOWN hoặc ghi DONE thiếu bằng chứng; `npm run verify` bao gồm validator hash/coverage evidence và workflow Frontend ở repo cha.
-Đọc [shared catalog CURRENT/TARGET](apps/web/src/shared/ui/README.md) trước khi chọn/mở rộng API. TARGET mô tả invariant/tiêu chí kiểm; phải đối chiếu source/tests để xác định phần đã triển khai. Công việc, dependency và trạng thái nằm duy nhất ở [kế hoạch §16](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan); kết quả/hash/giới hạn ở [evidence hiện hành](evidence/REPORT.md).
-Khi chọn mẫu thiết kế ở bước 3, tra [mẫu hồi quy theo loại giao diện](docs/FRONTEND_SPACING_STANDARD.md#verified-ui-patterns).
-Theo workflow, ghi contract/baseline/owner/consumer impact trong evidence của task trước source edit; áp dụng source gates, render/hành vi và phương pháp native resize/zoom theo impact. `npm run verify` gọi layout, visual-token, composition và UI layout-binding regression checks. Source PASS không thay browser proof. Strict FAIL/UNKNOWN hoặc phép thử bắt buộc NOT_RUN không đóng UI. Không tự miễn gate, generic style override, success giả hoặc dùng lịch sử migration để che bằng chứng thiếu.
-Task chuẩn: ../botsales-kit/execution/frontend-plan.json; ledger: ../botsales-kit/execution/frontend-progress.json. Tracker mặc định dùng FE001–FE028.
-../botsales-kit/execution/plan.json, progress.json và tasks/T*.md là kế hoạch toàn sản phẩm ngoài scope, giữ nguyên và chỉ đọc.
-Áp dụng AI_RULES.md nguyên bản; Production-Ready/Enterprise-Grade Frontend chỉ được đề nghị sau các gate FE-G01..09 có bằng chứng.
-Một MUI/Query/Router; module không import module khác. MSW chỉ trong chế độ demo.
-Đọc evidence/REPORT.md trước tuyên bố kết quả build; không nhận test chưa chạy là PASS. S17 evidence validator là required `verify` gate; local workflow success không tự thành hosted CI/branch protection evidence.
-Quyết định 04/10/2026: AI tự triển khai/kiểm thử/tái xác minh/bàn giao trong scope, không chờ owner/manual/hosted CI giữa chừng; người dùng nghiệm thu cuối.
-Không tự ghi owner acceptance, screen-reader PASS, hosted CI PASS hoặc tăng điểm chỉ vì đổi kế hoạch. Lỗi thực phải sửa và ghi evidence; không giấu bằng trạng thái DONE.
+# BotSales AI frontend
 
+## Scope
 
-Người dùng đã chốt review và yêu cầu tiếp tục triển khai quy định UI/shared API theo dependency đến khi hoàn thiện. Tiếp tục source theo plan §16.6, giữ nguyên mọi thay đổi sẵn có trong working tree, không sửa Backend/full-product tracker hoặc ghi acceptance thiếu evidence. S03–S08 chỉ đóng theo phạm vi đã chứng minh; không coi các chỉ dẫn next S06 hoặc “S03–S20 chưa triển khai” trong snapshot cũ là current.
+Follow the [repository rules](../AGENTS.md), original [AI_RULES.md](AI_RULES.md) and [frontend scope](docs/FRONTEND_SCOPE.md). Read [project context](docs/PROJECT_CONTEXT.md) and kit guides on [architecture](../botsales-kit/docs/02_ARCHITECTURE.md), [API and realtime](../botsales-kit/docs/06_API_AND_REALTIME.md) and [coding standards](../botsales-kit/docs/18_CODING_STANDARDS.md).
+
+Unless deliberately redesigning this workspace, keep its manifest, lockfile, Node/npm configuration, packages, scripts, tests, docs and evidence here.
+
+- Build React/TypeScript in `apps/web`. Never port prototype HTML.
+- Use one MUI theme, Query client and Router. Feature modules must not import one another.
+- Use MSW only for demos and tests with labeled synthetic data. Exclude mocks from production.
+
+Use canonical [OpenAPI](../botsales-kit/contracts/openapi.json), [routes](../botsales-kit/contracts/route-manifest.json) and [tokens](../botsales-kit/design/tokens.json). Run `npm run generate:check`. Never hand-edit `packages/*/src/generated*`.
+
+## Progress
+
+Use the [FE001–FE028 plan](../botsales-kit/execution/frontend-plan.json) and [ledger](../botsales-kit/execution/frontend-progress.json). Only verified checkpoints earn credit. Revalidate stale tasks in dependency order with whole-task evidence. Never claim progress from plan edits. Leave backend and [full-product records](../botsales-kit/AGENTS.md#sources-and-outputs) untouched.
+
+Changes here affect the `FE001.S01` checksum. Revalidate with kit tools. Never hand-edit the ledger or rewrite past receipts.
+
+## UI changes
+
+- Use only the [UI workflow](docs/FRONTEND_SPACING_STANDARD.md#unified-workflow) v1.29, SPC-001–075. No competing checklists, spacing maps or trackers.
+- Resume assigned UI and shared API work at [§16.6](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#ui-rollout-status) in [§16 dependency order](docs/FRONTEND_UI_IMPROVEMENT_PLAN.md#steel-plan). Ignore historical next steps. S03–S08 cover only their verified scope.
+- Read the [shared catalog](apps/web/src/shared/ui/README.md) before choosing or extending APIs. Verify CURRENT against source and tests. TARGET defines required invariants. Consult [verified patterns](docs/FRONTEND_SPACING_STANDARD.md#verified-ui-patterns) at step 3.
+- Before editing source, record the contract, baseline, owner and consumer impact in task evidence. Never use generic style overrides. Check source, browser rendering, behavior and native resize/zoom as applicable. Source checks cannot replace browser tests.
+
+## Verification and handoff
+
+Run `npm run verify` locally. [CI](../.github/workflows/frontend.yml) also requires it. It checks layout and binding, visual tokens, composition, shared API consumers and S17 evidence hashes and coverage. Never waive gates. Strict `FAIL`, `UNKNOWN` or required `NOT_RUN` blocks UI completion. Record, fix and retest failures.
+
+Read [results and limits](evidence/REPORT.md) before reporting builds. Propose Production-Ready or Enterprise-Grade Frontend only with [FE-G01 through FE-G09 evidence](../botsales-kit/execution/FRONTEND_PLAN_GUIDE.md).
+
+Implement, retest and prepare handoff without waiting for backend, owner, manual device tests or hosted CI. Require direct evidence for screen-reader results, hosted CI and branch protection. Mock results cannot verify backend/provider integration or staging. Only the user accepts final delivery.
