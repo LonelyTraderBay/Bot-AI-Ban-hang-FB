@@ -1,0 +1,382 @@
+{
+  "taskId": "FE001",
+  "stepId": "S04",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "checksTotal": 1,
+  "failed": 0,
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "expected": "Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "FE002 có mục tiêu, bảy đường dẫn, người phụ trách, giới hạn và tiêu chí V0–V4, độc lập với Backend thật. 11 lượt kiểm qua FE001 và FE002 bao phủ 10 tệp riêng biệt. S17 giữ IN_PROGRESS, 297 bản ghi, 182 mục phạm vi, 463 mã băm nguồn, 73 giới hạn. Một check mới FE020.F03 và log của sáu lượt chạy dev/MSW đã đối chiếu.",
+  "reviewer": "Codex, independent reviewer of FE020.F03 source and S17",
+  "startedUTC": "2026-12-27T10:41:01.427202+00:00",
+  "executedAt": "2026-12-27T10:41:03.296520+00:00",
+  "finishedUTC": "2026-12-27T10:41:03.377052+00:00",
+  "sourceRevision": "b6ec1e12095991eb15443f00d130341850f840bf",
+  "tree": "3ab2e62c9c5a79cb7e97053c21b5aa4a5791c933",
+  "parent": "96c4e5090441e625de232c33e5c5899b7e12a6c2",
+  "sourceRoot": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src",
+  "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+  "environment": {
+    "name": "Windows 11 AMD64 Python 3.13.18",
+    "dataSource": "source-only"
+  },
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr67-c05-20261227/FE001.S04.json",
+    "sha256": "4f37fdc8b9efaaa944b8877c95e772cd1aa8deabd8d4c6d500010605dd1a906f"
+  },
+  "previousReview": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-evidence/pr67-c05-20261227/review/review-FE001-S04.txt",
+    "bytes": 8430,
+    "sha256": "288f3e1c6138c76bcd32139719d6c7913043ccddfba41e1ec578309c1e493ff8"
+  },
+  "previousLedger": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-progress.json",
+    "bytes": 1269367,
+    "sha256": "35755ac118b0df5af71c2ebb1b0bd5f9cf47ba5fd3a7cf035022afc0d84af82a"
+  },
+  "script": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py",
+    "bytes": 17498,
+    "sha256": "b7160c317e049417f70d48bd003eddad2b025bfe527547a42f0a996906d4f745"
+  },
+  "command": "python -B ../../merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py",
+  "commands": [
+    {
+      "command": "git --no-optional-locks rev-parse HEAD HEAD^{tree} HEAD^",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}",
+        "HEAD^"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T10:41:01.427212+00:00",
+      "finishedUTC": "2026-12-27T10:41:01.454457+00:00",
+      "exit": 0,
+      "stdoutSha256": "60ae2b05449def0544a4f2657ee1ddac022a6ea55e59fa1612bac77db9766147",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": "b6ec1e12095991eb15443f00d130341850f840bf\n3ab2e62c9c5a79cb7e97053c21b5aa4a5791c933\n96c4e5090441e625de232c33e5c5899b7e12a6c2"
+    },
+    {
+      "command": "git --no-optional-locks status --porcelain --untracked-files=all",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T10:41:01.454506+00:00",
+      "finishedUTC": "2026-12-27T10:41:01.528819+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    },
+    {
+      "command": "git --no-optional-locks diff --check df5ff74b b6ec1e12",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--check",
+        "df5ff74b",
+        "b6ec1e12"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T10:41:01.528885+00:00",
+      "finishedUTC": "2026-12-27T10:41:01.564185+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    },
+    {
+      "command": "python -B ../../merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py",
+      "args": [
+        "python",
+        "-B",
+        "../../merge-pr68-df5ff74b/validation/fe020-fe001-review/review.py"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T10:41:01.564216+00:00",
+      "finishedUTC": "2026-12-27T10:41:03.296520+00:00",
+      "exit": 0,
+      "stdoutSha256": "84d8aeca68d42a9559b5e6d060dedb281f8c9a738b26e23f6e9c99ecc7a1f3ec",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git --no-optional-locks status --porcelain --untracked-files=all",
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src",
+      "startedUTC": "2026-12-27T10:41:03.297205+00:00",
+      "finishedUTC": "2026-12-27T10:41:03.371957+00:00",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed": ""
+    }
+  ],
+  "exit": 0,
+  "log": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-fe001-review/review-FE001-S04.txt",
+    "bytes": 7243,
+    "sha256": "84d8aeca68d42a9559b5e6d060dedb281f8c9a738b26e23f6e9c99ecc7a1f3ec"
+  },
+  "stderr": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-fe001-review/review.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/FRONTEND_UI_IMPROVEMENT_PLAN.md",
+      "sha256": "c16d4dcea85612c4dd5fdf685e9fca1aaf0c399611f9cc471f705d12159356d7"
+    },
+    {
+      "path": "docs/FRONTEND_SCOPE.md",
+      "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+    },
+    {
+      "path": "botsales-kit/execution/FRONTEND_PLAN_GUIDE.md",
+      "sha256": "8db3c9ce508c806b38ec215a7bbe41941854e8c03d05cd3994d0a662029c3148"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "f8b5a56f55c9b888250aafbd5b9dc71e70f3a4a97bd9b4f3c43712fee53c78ab"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S18-main-10671e37.json",
+      "sha256": "bae0e0ce4ee3e668d9029edb6b1a9c8c4d5f7542c7755f3270a2cbcf0b56a4b6"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S19-current-evidence-main-10671e37.json",
+      "sha256": "16333e60d163e70eb4ced215942c80a235d9b454fada5c2b88461e52ae40b2e3"
+    },
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S20-handoff-main-10671e37.md",
+      "sha256": "519c5e1ea381e0cf6519f6411b8577a7ba2173e291adcba6dc0e7db40bee8d0b"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "scripts/measure-routes.mjs",
+      "sha256": "27919cb768d66159b06e7961511430327edbdfe85b403677b3abbeede6c8949e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": ".node-version",
+      "sha256": "474505894c819df312c25285f3f15f9200f04b072dcb70cbea3ad42e9f5b6f35"
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT.md",
+      "sha256": "6706cad52781a8eede36831dfd18aa0764f62c92a52fa3eae055afd08264b3a4"
+    }
+  ],
+  "sourceSnapshotSha256": "8a7fc73126f02f99f75072cb09f82f1f6f9e26cff0e6409d37c75e7aa96a874a",
+  "s17": {
+    "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+    "sha256": "f8b5a56f55c9b888250aafbd5b9dc71e70f3a4a97bd9b4f3c43712fee53c78ab",
+    "previousSha256": "6698ed551fc5fc177b67f0511b925d35c09e93e38792d3b8cd47a57d81a3a1b0",
+    "checks": 297,
+    "coverage": 182,
+    "fingerprints": 463,
+    "limits": 73,
+    "status": "IN_PROGRESS",
+    "addedChecks": 1,
+    "addedLog": {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/fe020-f03-repeated-20261227.log",
+      "bytes": 919,
+      "sha256": "3c49f247126792b95740de4584db398814209dfd5118baec224bb1ce23a97c42"
+    }
+  },
+  "test": {
+    "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/tests/fe020.spec.ts",
+    "bytes": 46319,
+    "sha256": "1a546b5a128e41f68a05e5ab39594faf18b09bcc7bf5349196bc9eca50910b61"
+  },
+  "supportingRuns": [
+    {
+      "run": "focused-final",
+      "s17Id": "fe020-f03-repeated-20261227",
+      "receipt": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/focused-final.receipt.json",
+        "bytes": 1551,
+        "sha256": "a5ff8f5e177e98228deab28d85e10af11567f659acf0944291731d926691b32d"
+      },
+      "report": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/focused-final.json",
+        "bytes": 9588,
+        "sha256": "84e9daf23cf8ab24b5dbe710c7820d3886e8d631b5c4bfdbf7cfd16ebcaf89cd"
+      },
+      "stdout": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/focused-final.stdout.log",
+        "bytes": 919,
+        "sha256": "3c49f247126792b95740de4584db398814209dfd5118baec224bb1ce23a97c42"
+      },
+      "stderr": {
+        "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/focused-final.stderr.log",
+        "bytes": 1303,
+        "sha256": "21cd366343df941093c49cd0bfd563c17f5e0455c6c17f130f8ebc66e3cfcc8b"
+      },
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/fe020.spec.ts",
+        "--grep",
+        "FE020.F03 operations exception filter",
+        "--project=chromium",
+        "--project=firefox",
+        "--workers=1",
+        "--repeat-each=3",
+        "--retries=0",
+        "--reporter=line,json"
+      ],
+      "cwd": "D:\\BotSalesAI\\artifacts\\merge-pr67-ad1b9f78\\ready-src\\BotSalesAI_Frontend",
+      "workers": 1,
+      "stats": {
+        "startTime": "2026-12-27T10:33:42.771Z",
+        "duration": 45774.820999999996,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "runtime": "dev",
+      "dataSource": "synthetic MSW",
+      "sourceBase": "df5ff74bc1cd3cac13bc03b690e6aa9371616922",
+      "sourceWithTestCommit": "96c4e5090441e625de232c33e5c5899b7e12a6c2"
+    }
+  ],
+  "writeScopeReviewed": {
+    "FE001": [
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/docs/PROJECT_CONTEXT.md",
+        "bytes": 8961,
+        "sha256": "6706cad52781a8eede36831dfd18aa0764f62c92a52fa3eae055afd08264b3a4"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/docs/FRONTEND_SCOPE.md",
+        "bytes": 10358,
+        "sha256": "e73c444a0dae26219fce9763d6bc58ca611e4fb82746002968402ad4eadf25fa"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/docs/KNOWN_GAPS.md",
+        "bytes": 21529,
+        "sha256": "95c74c61559336cfdbecdb8d23aec2d24cf48c1e3c4366b546e12952e78915db"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/SESSION_HANDOFF.md",
+        "bytes": 11514,
+        "sha256": "83f219f5ca9209140680b7eccf8a29c781dec6352fb0ad0fc5f0f0e1559bb494"
+      }
+    ],
+    "FE002": [
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/package.json",
+        "bytes": 2731,
+        "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/apps/web/package.json",
+        "bytes": 1175,
+        "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/package-lock.json",
+        "bytes": 225491,
+        "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/.node-version",
+        "bytes": 7,
+        "sha256": "474505894c819df312c25285f3f15f9200f04b072dcb70cbea3ad42e9f5b6f35"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/scripts/setup.mjs",
+        "bytes": 1110,
+        "sha256": "fbb997823edc1f1d2cd6ee9438b0240a2672a3bb808f5160512b8280ac6284aa"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/scripts/doctor.mjs",
+        "bytes": 940,
+        "sha256": "6cef97a1835f551138c4b1fefc1a334e76479bb70b0b5495c04f7dc993b9c27e"
+      },
+      {
+        "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/docs/PROJECT_CONTEXT.md",
+        "bytes": 8961,
+        "sha256": "6706cad52781a8eede36831dfd18aa0764f62c92a52fa3eae055afd08264b3a4"
+      }
+    ]
+  },
+  "otherInputs": [
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/SESSION_HANDOFF.md",
+      "bytes": 11514,
+      "sha256": "83f219f5ca9209140680b7eccf8a29c781dec6352fb0ad0fc5f0f0e1559bb494"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/BotSalesAI_Frontend/AI_RULES.md",
+      "bytes": 60609,
+      "sha256": "1662406d9ac9e63646130516ad6811934b2bd7f0a6b7d240403749200777f9e3"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/final-summary.json",
+      "bytes": 4930,
+      "sha256": "8ffed57239c72b67153f0b459b299287d236dc93b89b0980eaed787a22ce47ea"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr68-df5ff74b/validation/fe020-focus/final-integrity.json",
+      "bytes": 536,
+      "sha256": "7223498ed7712af359644d9f841a106ee2da3176bee1f2ac748567e843f2f129"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-evidence/pr67-c05-20261227/FE001.S04.json",
+      "bytes": 5105,
+      "sha256": "4f37fdc8b9efaaa944b8877c95e772cd1aa8deabd8d4c6d500010605dd1a906f"
+    },
+    {
+      "path": "D:/BotSalesAI/artifacts/merge-pr67-ad1b9f78/ready-src/botsales-kit/execution/frontend-evidence/pr67-c05-20261227/manifest.json",
+      "bytes": 24991,
+      "sha256": "9213b7d1fac2f0a74260dde54e984684cb8a4e0166cd2d3edb60417c5bbe4431"
+    }
+  ],
+  "scopeLimits": "Independent read-only source and evidence review. No fresh setup, doctor, verify, broader suite, hosted CI, real Backend, API, release or user acceptance certified. No claim of reproducing the original Firefox failure."
+}
