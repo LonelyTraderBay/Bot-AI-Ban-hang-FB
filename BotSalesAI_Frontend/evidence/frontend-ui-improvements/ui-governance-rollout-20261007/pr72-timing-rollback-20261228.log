@@ -1,0 +1,84 @@
+PR #72 source c7f127c256e6b4506e3c4f6a4b1d8bea73909f9d
+Rollback restored baseline ci-timings.json after three hosted runs were slower.
+Local selector verification only; this does not establish E2E runtime or real API behavior.
+$ node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs
+✔ every test-level partition owner explicitly declares parallel mode and is split by case (6.5014ms)
+✔ duration partitions cover every discovered test once, keeping ordinary files together (0.6841ms)
+✔ missing, duplicate, skipped and retried results cannot masquerade as complete coverage (0.3589ms)
+✔ the serial built-demo wall budget follows the native worker queue without dropping coverage (0.1633ms)
+✔ invalid built-demo measurements fail closed instead of changing the selected coverage (0.1486ms)
+✔ a separate built-demo owner removes the native reserve without editing historical measurements or losing IDs (0.3027ms)
+✔ the first shard can finish early without inflating timing or breaking file ownership (20.3677ms)
+✔ invalid demo ownership and invalid historical timing remain errors for separate jobs (0.2083ms)
+✔ four-worker scheduling reserves the serial demo wall time without losing native cases (0.2606ms)
+✔ an ordinary file stays one worker group even when its summed duration could fill two workers (0.1287ms)
+✔ parallel hook chunks retain native discovery order after longest-first selection (0.1835ms)
+✔ native file-order tails are modeled instead of dividing total duration by worker count (0.0799ms)
+✔ discovery errors, wrong projects, duplicate IDs and empty inventories fail closed (0.2278ms)
+✔ multi-project discovery keeps both built engines and rejects any unlisted project (0.1913ms)
+chromium: 802/802 tests, partitions 18/126/87/76/100/64/115/111/105
+firefox: 802/802 tests, partitions 98/59/121/90/69/92/76/88/109
+✔ real Playwright selectors cover the current Chrome/Firefox inventories exactly once (9351.5019ms)
+✔ Amount consumers declare wrapping outside DataTable columns and keep table money unbroken (68.5621ms)
+✔ the shared catalog covers every public React component and supporting Column type (52.1847ms)
+✔ SPC-067 covers discovered public Shared APIs without a fixed export count (0.8589ms)
+✔ every public React API has a direct rendered contract test (1.4574ms)
+✔ catalog declaration lines and stated JSX counts match resolved source symbols (109.6456ms)
+✔ every shared React export has a resolved production consumer or an explicit zero-use lifecycle decision (74.7203ms)
+✔ required UI evidence and regression gates remain wired to root verify and the active parent workflow (1.4745ms)
+✔ composition prop allowlists match the TypeScript owners exactly (0.2442ms)
+✔ QueryState uses only the approved inline and section pending profiles (0.3419ms)
+✔ QueryState consumers reserve section loading for primary content and keep every other state inline by default (77.0702ms)
+✔ body modes, placement roles and geometry keys match the TypeScript contracts (1.5376ms)
+✔ Panel geometry and DataTable columns remain closed public contracts (4.9286ms)
+✔ shared component and composition props expose no arbitrary layout/style escape hatch (0.2128ms)
+✔ layout role types, runtime values, consumers and ownership documentation stay closed (2736.5735ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9434.9556
+
+Initial rollback check, same command and same revision.
+✔ every test-level partition owner explicitly declares parallel mode and is split by case (47.8752ms)
+✔ duration partitions cover every discovered test once, keeping ordinary files together (0.6993ms)
+✔ missing, duplicate, skipped and retried results cannot masquerade as complete coverage (0.3374ms)
+✔ the serial built-demo wall budget follows the native worker queue without dropping coverage (0.1487ms)
+✔ invalid built-demo measurements fail closed instead of changing the selected coverage (0.1398ms)
+✔ a separate built-demo owner removes the native reserve without editing historical measurements or losing IDs (0.2772ms)
+✔ the first shard can finish early without inflating timing or breaking file ownership (20.1159ms)
+✔ invalid demo ownership and invalid historical timing remain errors for separate jobs (0.1699ms)
+✔ four-worker scheduling reserves the serial demo wall time without losing native cases (0.2503ms)
+✔ an ordinary file stays one worker group even when its summed duration could fill two workers (0.1299ms)
+✔ parallel hook chunks retain native discovery order after longest-first selection (0.163ms)
+✔ native file-order tails are modeled instead of dividing total duration by worker count (0.0749ms)
+✔ discovery errors, wrong projects, duplicate IDs and empty inventories fail closed (0.2378ms)
+✔ multi-project discovery keeps both built engines and rejects any unlisted project (0.2016ms)
+chromium: 802/802 tests, partitions 18/126/87/76/100/64/115/111/105
+firefox: 802/802 tests, partitions 98/59/121/90/69/92/76/88/109
+✔ real Playwright selectors cover the current Chrome/Firefox inventories exactly once (13248.6869ms)
+✔ Amount consumers declare wrapping outside DataTable columns and keep table money unbroken (64.2147ms)
+✔ the shared catalog covers every public React component and supporting Column type (51.696ms)
+✔ SPC-067 covers discovered public Shared APIs without a fixed export count (5.4195ms)
+✔ every public React API has a direct rendered contract test (10.9706ms)
+✔ catalog declaration lines and stated JSX counts match resolved source symbols (456.303ms)
+✔ every shared React export has a resolved production consumer or an explicit zero-use lifecycle decision (87.5474ms)
+✔ required UI evidence and regression gates remain wired to root verify and the active parent workflow (37.1989ms)
+✔ composition prop allowlists match the TypeScript owners exactly (0.2611ms)
+✔ QueryState uses only the approved inline and section pending profiles (0.3704ms)
+✔ QueryState consumers reserve section loading for primary content and keep every other state inline by default (65.763ms)
+✔ body modes, placement roles and geometry keys match the TypeScript contracts (1.1644ms)
+✔ Panel geometry and DataTable columns remain closed public contracts (4.8299ms)
+✔ shared component and composition props expose no arbitrary layout/style escape hatch (0.2262ms)
+✔ layout role types, runtime values, consumers and ownership documentation stay closed (4372.4962ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18273.4794
