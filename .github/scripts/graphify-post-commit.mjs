@@ -4,13 +4,17 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-const root = realpathSync.native(path.resolve(import.meta.dirname, '../..'));
+const args = process.argv.slice(2);
+const worktree = args[0]?.startsWith('--worktree=') ? args.shift().slice('--worktree='.length) : undefined;
+const root = realpathSync.native(worktree ?? path.resolve(import.meta.dirname, '../..'));
+const toolDir = path.dirname(process.execPath);
+const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', root, ...args],
+    { cwd: toolDir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const [checkout, gitDir, head] = git('rev-parse', '--show-toplevel', '--absolute-git-dir', 'HEAD').trimEnd().split('\n');
 const state = path.join(gitDir, 'graphify-post-commit');
 const lock = state + '.lock';
 const pending = state + '.pending';
-const output = 'graphify-out';
+const output = path.join(root, 'graphify-out');
 const manifest = output + '/manifest.json';
 
 function affectsGraph(file) {
@@ -48,8 +52,21 @@ function update() {
         throw new Error('Manifest Graphify không hợp lệ.');
     }
     const sha = git('rev-parse', 'HEAD').trim();
-    const result = spawnSync('sh', ['-c', 'exec graphify update .'], {
-        encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true, timeout: 300_000,
+    const directory = root.split(path.sep).join('/');
+    const command = [
+        'executable=$(command -v graphify) || exit 127',
+        'case "$executable" in /*|[a-zA-Z]:/*) ;; *) executable="$(pwd -P)/$executable";; esac',
+        'cd -- "$1" && exec "$executable" update .',
+    ].join('\n');
+    const env = { ...process.env };
+    const pathKey = process.platform === 'win32' ? Object.keys(env).find(key => key.toUpperCase() === 'PATH') : 'PATH';
+    if (pathKey && env[pathKey] !== undefined) {
+        env[pathKey] = env[pathKey].split(path.delimiter)
+            .filter(dir => dir && (process.platform !== 'win32' || path.isAbsolute(dir) || !/^[a-z]:/i.test(dir)))
+            .map(dir => path.resolve(toolDir, dir)).join(path.delimiter);
+    }
+    const result = spawnSync('sh', ['-c', command, 'graphify', directory], {
+        cwd: toolDir, env, encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true, timeout: 300_000,
     });
     const error = result.error?.message ?? result.stderr?.trim().split('\n').at(-1) ?? '';
     log(sha + ' graphify update . ' + (result.status === 0 ? 'OK' : 'exit ' + result.status + ' ' + error));
@@ -100,8 +117,10 @@ function drain() {
 }
 
 try {
-    if (realpathSync.native(checkout) !== root || realpathSync.native('.') !== root) throw new Error('Sai worktree Graphify.');
-    if (process.argv[2] === '--update') {
+    if (realpathSync.native(checkout) !== root || (worktree === undefined && realpathSync.native('.') !== root)) {
+        throw new Error('Sai worktree Graphify.');
+    }
+    if (args[0] === '--update') {
         drain();
     } else {
         const changed = git('diff-tree', '--root', '--diff-merges=first-parent', '--no-renames',
@@ -109,8 +128,8 @@ try {
         if (changed.split('\0').some(affectsGraph)) {
             checkIndex();
             mkdirSync(pending, { recursive: true });
-            const worker = spawn(process.execPath, [import.meta.filename, '--update'], {
-                detached: true, stdio: 'ignore', windowsHide: true,
+            const worker = spawn(process.execPath, [import.meta.filename, '--worktree=' + root, '--update'], {
+                cwd: toolDir, detached: true, stdio: 'ignore', windowsHide: true,
             });
             worker.on('error', error => log(error.message));
             worker.unref();

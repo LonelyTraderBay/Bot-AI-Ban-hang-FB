@@ -20,8 +20,8 @@ const stateLabels = {
 const noExternalDiff = ['--no-ext-diff', '--no-textconv', '--no-renames'];
 
 function git(root, args) {
-    return execFileSync('git', args, {
-        cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
+    return execFileSync('git', ['--no-replace-objects', '-C', path.resolve(root), ...args], {
+        cwd: path.dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
     });
 }
 
@@ -355,7 +355,11 @@ export function createFrontendRunner(root, spawn = spawnCheck) {
 function spawnCheck(check, root, env, onOutput) {
     let executable = check.tool === 'node' ? process.execPath : check.tool;
     let args = check.args;
-    if (check.tool === 'npm') {
+    let cwd = path.resolve(root, check.cwd ?? '.');
+    if (check.tool === 'git') {
+        args = ['--no-replace-objects', '-C', cwd, ...args];
+        cwd = path.dirname(process.execPath);
+    } else if (check.tool === 'npm') {
         if (process.env.npm_execpath && existsSync(process.env.npm_execpath)) {
             executable = process.execPath;
             args = [process.env.npm_execpath, ...check.args];
@@ -366,7 +370,7 @@ function spawnCheck(check, root, env, onOutput) {
         }
     }
     const result = spawnSync(executable, args, {
-        cwd: path.resolve(root, check.cwd ?? '.'),
+        cwd,
         stdio: onOutput ? ['inherit', 'pipe', 'inherit'] : 'inherit', windowsHide: true, env,
         maxBuffer: 64 * 1024 * 1024,
     });
@@ -381,7 +385,13 @@ function spawnCheck(check, root, env, onOutput) {
 
 async function main() {
     const start = performance.now();
-    const options = parseArguments(process.argv.slice(2));
+    const args = process.argv.slice(2);
+    const installed = args[0]?.startsWith('--worktree=');
+    const worktree = installed ? args.shift().slice('--worktree='.length) : process.cwd();
+    if (!worktree) throw new Error('Thiếu đường dẫn worktree.');
+    const approvedHead = installed ? /^--approved-head=([0-9a-f]{40}|[0-9a-f]{64})$/.exec(args.shift() ?? '')?.[1] : undefined;
+    if (installed && !approvedHead) throw new Error('Thiếu SHA được duyệt cho bộ kiểm đã cài.');
+    const options = parseArguments(args);
     if (options.help) {
         console.log('node .github/scripts/pre-push-check.mjs [--base REF] [--plan] [--verify-frontend]');
         console.log('--base REF   Mốc Git để tính merge base, mặc định origin/main đã có trên máy.');
@@ -389,8 +399,23 @@ async function main() {
         console.log('--verify-frontend   Giữ để tương thích. Frontend tự chạy npm run verify khi có thay đổi liên quan.');
         return;
     }
-    const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).trim();
+    const root = git(worktree, ['rev-parse', '--show-toplevel']).trim();
+    const verifyHead = () => {
+        if (approvedHead && git(root, ['rev-parse', '--verify', 'HEAD']).trim() !== approvedHead) {
+            throw new Error('HEAD không còn khớp SHA đã duyệt của bộ hook.');
+        }
+    };
+    const verifyCheckout = () => {
+        if (!approvedHead) return;
+        verifyHead();
+        if (git(root, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none'])) {
+            throw new Error('Worktree còn thay đổi. Hãy commit hoặc cất thay đổi trước khi đẩy.');
+        }
+        verifyHead();
+    };
+    verifyCheckout();
     const changeSet = collectChanges(root, options.base);
+    if (approvedHead && changeSet.head !== approvedHead) throw new Error('HEAD thay đổi khi chọn bộ kiểm.');
     const plan = buildPlan(changeSet, { root, fileExists: file => existsSync(path.join(root, file)) });
     reportPlan(changeSet, plan);
     if (options.plan) {
@@ -399,7 +424,13 @@ async function main() {
     }
 
     const { checkEvidence } = await import('./pre-push-evidence.mjs');
-    const runCommand = createFrontendRunner(root);
+    const runCommand = createFrontendRunner(root, (check, ...spawnArgs) => {
+        const runsCheckoutCode = check.tool === 'node' || check.tool === 'npm';
+        if (runsCheckoutCode) verifyCheckout();
+        const ok = spawnCheck(check, ...spawnArgs);
+        if (runsCheckoutCode) verifyHead();
+        return ok;
+    });
     let artifactRoot;
     const run = check => {
         if (check.tool === 'hygiene') {
@@ -432,6 +463,7 @@ async function main() {
         return runCommand(check, env);
     };
     const result = runChecks(plan, run);
+    verifyHead();
     console.log('Kết quả kiểm cục bộ ' + result.passed.length + ' đạt, ' +
         result.failed.length + ' lỗi, ' + result.skipped.length + ' bỏ qua. Tổng thời gian ' +
         ((performance.now() - start) / 1000).toFixed(2) + ' s. CI đầy đủ chạy trên PR và main.');

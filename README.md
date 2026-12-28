@@ -32,23 +32,23 @@ Frontend dùng API mock trong chế độ demo. Tài liệu và trạng thái Ba
 
 ## Kiểm trước push
 
-**Khi hook đã bật, chỉ cần `git push`.** Git chạy bộ kiểm một lần trước khi gửi commit. Để xem trước danh sách tệp và lệnh mà không chạy kiểm tra, dùng `node .github/scripts/pre-push-check.mjs --plan` từ gốc repo với Node.js 24.
+**Khi đã duyệt HEAD cho bộ hook, chỉ cần `git push`.** Git chạy bộ kiểm một lần trước khi gửi commit. Để xem trước danh sách tệp và lệnh mà không chạy kiểm tra, dùng `node .github/scripts/pre-push-check.mjs --plan` từ gốc repo với Node.js 24.
 
 ### Bật Git hook riêng cho worktree (tùy chọn)
 
-Bản clone mới chưa tự bật hook. Chạy lệnh cài một lần ở gốc worktree cần dùng.
+Bản clone mới chưa tự bật hook. Từ gốc worktree đã kiểm tra, duyệt nội dung commit hiện tại rồi truyền SHA đầy đủ của commit đó. Bộ cài dùng nội dung Git của SHA đã duyệt để lưu hook và các script điều phối trong thư mục Git riêng của worktree.
 
 ```bash
-node .github/scripts/install-git-hooks.mjs
+node .github/scripts/install-git-hooks.mjs --approve="<SHA đã duyệt>"
 ```
 
-Kiểm tra bằng `git config --show-scope --show-origin --get-all core.hooksPath`. Kết quả cần có đúng một giá trị `.githooks` ở phạm vi `worktree`. Bộ cài có thể chạy lại. Nếu Git chưa tách cấu hình theo worktree, bộ cài chỉ tự bật `extensions.worktreeConfig` ở repo đơn giản có một worktree. Khi phát hiện xung đột cấu hình hoặc hook riêng, bộ cài dừng và báo lý do. Giữ nguyên cấu hình cũ.
+Kiểm tra bằng `git config --show-scope --show-origin --get-all core.hooksPath`. Kết quả cần có đúng một đường dẫn tuyệt đối tới `botsales-hooks/<SHA>/.githooks` ở phạm vi `worktree`. Lệnh có thể chạy lại và nâng cấp cấu hình `.githooks` cũ của dự án. Khi cần đẩy một SHA mới, duyệt SHA đó và chạy lại lệnh trước khi push vì bộ kiểm có thể chạy mã từ checkout. Nếu Git chưa tách cấu hình theo worktree, bộ cài chỉ tự bật `extensions.worktreeConfig` ở repo đơn giản có một worktree. Khi có cấu hình hoặc hook riêng, bộ cài giữ nguyên và báo lý do.
 
 **Khi chưa bật hook**, chạy `node .github/scripts/pre-push-check.mjs` một lần trước khi đẩy. Lệnh dùng tổ tiên chung của `HEAD` và `origin/main` hiện có trên máy. Có thể truyền `--base <ref>` khi kiểm thủ công. Ngoài diff đã commit, lệnh tính cả thay đổi đã stage, chưa stage và tệp chưa được Git theo dõi.
 
 - [pre-commit](.githooks/pre-commit) kiểm khoảng trắng trong diff đã stage và quy tắc vệ sinh repository.
 - [post-commit](.githooks/post-commit) chạy nền `graphify update .` cho commit có mã hoặc cấu hình được nhận diện, khi worktree đã có chỉ mục hợp lệ. Hook bỏ qua Markdown thuần và kho bằng chứng, không mở tiến trình theo dõi. Lỗi không làm hỏng commit. Xem thông báo lúc commit và nhật ký lần cập nhật gần nhất tại đường dẫn do `git rev-parse --git-path graphify-post-commit.log` trả về. Đối chiếu SHA bằng `graph_stats` theo [quy trình Codex](docs/QUY_TRINH_CODEX.md).
-- [pre-push](.githooks/pre-push) yêu cầu commit đẩy lên khớp `HEAD` và worktree sạch, kể cả tệp chưa theo dõi. Hook chặn đẩy trực tiếp hoặc xóa `main`, chặn đẩy hoặc xóa tag. Nếu chỉ xóa nhánh khác, hook bỏ qua bộ kiểm.
+- [pre-push](.githooks/pre-push) yêu cầu commit đẩy lên khớp `HEAD`, SHA này đã được duyệt và worktree sạch, kể cả tệp chưa theo dõi. Hook chặn đẩy trực tiếp hoặc xóa `main`, chặn đẩy hoặc xóa tag. Nếu chỉ xóa nhánh khác, hook bỏ qua bộ kiểm.
 
 Để tắt, chỉ chạy `git config --worktree --unset core.hooksPath` khi đã xác nhận giá trị và phạm vi như trên.
 

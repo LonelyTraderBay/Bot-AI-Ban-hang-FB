@@ -44,7 +44,8 @@ export function inspectEntries(entries) {
 }
 
 export function checkRepository(root, { requireClean = false } = {}) {
-    const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+    const git = args => execFileSync('git', ['--no-replace-objects', '-C', path.resolve(root), ...args],
+        { cwd: path.dirname(process.execPath), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
     const entries = parseIndex(git(['ls-files', '--stage', '-z']));
     const violations = inspectEntries(entries);
     if (requireClean && git(['status', '--porcelain=v1', '-z', '--untracked-files=all']).length)
@@ -55,8 +56,9 @@ export function checkRepository(root, { requireClean = false } = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     try {
         const args = process.argv.slice(2);
-        if (args.some(arg => arg !== '--require-clean')) throw new Error('Supported option: --require-clean');
-        const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+        const worktree = args[0]?.startsWith('--worktree=') ? args.shift().slice('--worktree='.length) : undefined;
+        if (worktree === '' || args.some(arg => arg !== '--require-clean')) throw new Error('Supported option: --require-clean');
+        const root = worktree ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
         const result = checkRepository(root, { requireClean: args.includes('--require-clean') });
         console.log(JSON.stringify(result, null, 2));
         if (result.status !== 'PASS') process.exitCode = 1;

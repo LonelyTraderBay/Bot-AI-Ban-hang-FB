@@ -286,6 +286,32 @@ function repository(t) {
     return { root, git, put };
 }
 
+test('managed pre-push rejects stale approval and dirty worktree before planning checks', t => {
+    const { root, git, put } = repository(t);
+    const approved = git('rev-parse', 'HEAD');
+    git('commit', '--allow-empty', '-qm', 'next revision');
+    const bundle = path.join(root, '.git', 'fixture-bundle');
+    mkdirSync(bundle);
+    const runner = path.join(bundle, 'pre-push-check.mjs');
+    copyFileSync(cliPath, runner);
+    copyFileSync(new URL('./check-repository-hygiene.mjs', import.meta.url),
+        path.join(bundle, 'check-repository-hygiene.mjs'));
+    const run = sha => spawnSync(process.execPath,
+        [runner, '--worktree=' + root, '--approved-head=' + sha], { cwd: bundle, encoding: 'utf8' });
+    const stale = run(approved);
+    assert.ifError(stale.error);
+    assert.equal(stale.status, 1);
+    assert.match(stale.stderr, /HEAD không còn khớp SHA đã duyệt/);
+    assert.equal(stale.stdout, '');
+
+    put('name before.md', 'unstaged\n');
+    const dirty = run(git('rev-parse', 'HEAD'));
+    assert.ifError(dirty.error);
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /Worktree còn thay đổi/);
+    assert.equal(dirty.stdout, '');
+});
+
 test('Git distinguishes committed rename paths, overlapping staged/unstaged edits and untracked files', t => {
     const { root, git, put } = repository(t);
     const before = git('rev-parse', 'HEAD');

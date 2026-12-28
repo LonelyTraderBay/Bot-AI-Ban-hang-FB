@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
-    chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
+    chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync,
     symlinkSync, utimesSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,6 +9,15 @@ import path from 'node:path';
 import test from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { buildPlan, classifyPath } from './pre-push-check.mjs';
+
+const hooks = ['pre-commit', 'post-commit', 'pre-push'];
+const copiedScripts = [
+    '.github/scripts/check-repository-hygiene.mjs',
+    '.github/scripts/graphify-post-commit.mjs',
+    '.github/scripts/pre-push-evidence.mjs',
+    'BotSalesAI_Frontend/scripts/validate-ui-evidence.mjs',
+    'botsales-kit/scripts/planning-fingerprints.mjs',
+];
 
 function repository(t) {
     const temp = realpathSync(tmpdir());
@@ -29,27 +38,32 @@ function repository(t) {
     git('init', '-q', '-b', 'topic');
     mkdirSync(path.join(cwd, '.github/scripts'), { recursive: true });
     mkdirSync(path.join(cwd, '.githooks'));
-    for (const hook of ['pre-commit', 'post-commit', 'pre-push']) {
+    for (const hook of hooks) {
         const file = path.join(cwd, '.githooks', hook);
         copyFileSync(new URL('../../.githooks/' + hook, import.meta.url), file);
         chmodSync(file, 0o755);
     }
-    for (const script of ['check-repository-hygiene.mjs', 'graphify-post-commit.mjs', 'install-git-hooks.mjs']) {
-        copyFileSync(new URL('./' + script, import.meta.url), path.join(cwd, '.github/scripts', script));
+    for (const relative of [...copiedScripts, '.github/scripts/install-git-hooks.mjs']) {
+        const file = path.join(cwd, relative);
+        mkdirSync(path.dirname(file), { recursive: true });
+        copyFileSync(new URL('../../' + relative, import.meta.url), file);
     }
     put('.github/scripts/pre-push-check.mjs', [
         "import { appendFileSync } from 'node:fs';",
-        "appendFileSync('.git/calls', 'x');",
+        "import path from 'node:path';",
+        "const root = process.argv[2].slice('--worktree='.length);",
+        "appendFileSync(path.join(root, '.git/calls'), 'x');",
         'if (process.env.GIT_DIR || process.env.GIT_INDEX_FILE) process.exit(9);',
         'process.exitCode = Number(process.env.CHECK_STATUS);',
     ].join('\n'));
     put('.git/calls', '');
     put('source.txt', 'base\n');
     git('add', '-f', '.');
+    git('update-index', '--chmod=+x', '--', ...hooks.map(hook => '.githooks/' + hook));
     git('-c', 'commit.gpgSign=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'base');
     const run = (name, input = '', checkStatus = 0) => {
         put('.git/hook-input', input);
-        const result = spawnSync('git', ['-c', 'core.hooksPath=.githooks', 'hook', 'run', '--to-stdin=.git/hook-input', name], {
+        const result = spawnSync('git', ['hook', 'run', '--to-stdin=.git/hook-input', name], {
             cwd, encoding: 'utf8', env: { ...env, GIT_DIR: '.git', GIT_INDEX_FILE: path.join(cwd, '.git/index'), CHECK_STATUS: checkStatus },
         });
         assert.ifError(result.error);
@@ -64,7 +78,20 @@ function command({ cwd, env }, program, ...args) {
     return result;
 }
 
-const install = fixture => command(fixture, process.execPath, '.github/scripts/install-git-hooks.mjs');
+const head = fixture => command(fixture, 'git', 'rev-parse', 'HEAD').stdout.trim();
+const install = (fixture, sha = head(fixture)) =>
+    command(fixture, process.execPath, '.github/scripts/install-git-hooks.mjs', '--approve=' + sha);
+const configuredHooks = fixture => command(fixture, 'git', 'config', '--worktree', '--get-all', 'core.hooksPath').stdout.trim();
+
+function installedHooks(fixture) {
+    const gitDir = realpathSync.native(command(fixture, 'git', 'rev-parse', '--absolute-git-dir').stdout.trim());
+    const sha = head(fixture);
+    const expected = path.join(gitDir, 'botsales-hooks', sha, '.githooks');
+    assert(path.isAbsolute(configuredHooks(fixture)));
+    assert.equal(path.normalize(configuredHooks(fixture)), expected);
+    assert.equal(readFileSync(path.join(expected, '../approved-head'), 'utf8'), sha + '\n');
+    return expected;
+}
 
 function windowsAlias(cwd) {
     const alias = path.join(path.dirname(cwd), path.basename(cwd).toUpperCase());
@@ -74,10 +101,11 @@ function windowsAlias(cwd) {
 }
 
 test('Windows installer accepts another spelling of the same worktree', { skip: process.platform !== 'win32' }, t => {
-    const { cwd, env, git } = repository(t);
-    const result = install({ cwd: windowsAlias(cwd), env });
+    const { cwd, env } = repository(t);
+    const fixture = { cwd: windowsAlias(cwd), env };
+    const result = install(fixture);
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(git('config', '--worktree', '--get-all', 'core.hooksPath'), '.githooks');
+    installedHooks(fixture);
 });
 
 test('installer enables only this checkout once and Git enforces the hook on real local pushes', t => {
@@ -90,7 +118,7 @@ test('installer enables only this checkout once and Git enforces the hook on rea
         const result = install(fixture);
         assert.equal(result.status, 0, result.stderr);
         assert.equal(git('config', '--local', '--get-all', 'extensions.worktreeConfig'), 'true');
-        assert.equal(git('config', '--worktree', '--get-all', 'core.hooksPath'), '.githooks');
+        installedHooks(fixture);
         assert.equal(command(fixture, 'git', 'config', '--local', '--get-all', 'core.hooksPath').status, 1);
     }
     assert.equal(readFileSync(path.join(fixture.cwd, '.git/hooks/post-commit.graphify.disabled'), 'utf8'), 'disabled');
@@ -107,6 +135,70 @@ test('installer enables only this checkout once and Git enforces the hook on rea
     assert.equal(pushed.status, 0, pushed.stderr);
     assert.equal(git('ls-remote', '--heads', '.git/remote'), git('rev-parse', 'HEAD') + '\trefs/heads/topic');
     assert.equal(calls(), 'xx');
+
+    const previousHooks = installedHooks(fixture);
+    const previousHead = head(fixture);
+    git('-c', 'commit.gpgSign=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
+        'commit', '--allow-empty', '-qm', 'next reviewed revision');
+    assert.match(push('topic').stderr, /HEAD chưa được duyệt/);
+    assert.equal(calls(), 'xx');
+    assert.equal(install(fixture, previousHead).status, 1);
+    assert.equal(path.normalize(configuredHooks(fixture)), previousHooks);
+    const updated = install(fixture);
+    assert.equal(updated.status, 0, updated.stderr);
+    assert.notEqual(installedHooks(fixture), previousHooks);
+    assert.equal(readFileSync(path.join(previousHooks, '../approved-head'), 'utf8'), previousHead + '\n');
+    assert.equal(push('topic').status, 0);
+    assert.equal(calls(), 'xxx');
+});
+
+test('installer requires approval and upgrades the legacy path using only approved Git blobs', t => {
+    const fixture = repository(t);
+    const { cwd, git, put } = fixture;
+    const missing = command(fixture, process.execPath, '.github/scripts/install-git-hooks.mjs');
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /--approve/);
+    assert.equal(configuredHooks(fixture), '');
+
+    const installer = '.github/scripts/install-git-hooks.mjs';
+    const source = readFileSync(path.join(cwd, installer), 'utf8');
+    put(installer, source + '\n// uncommitted draft\n');
+    const staleInstaller = install(fixture);
+    assert.equal(staleInstaller.status, 1);
+    assert.match(staleInstaller.stderr, /Bộ cài đang chạy không khớp/);
+    assert.equal(configuredHooks(fixture), '');
+    put(installer, source);
+
+    git('config', '--local', 'extensions.worktreeConfig', 'true');
+    git('config', '--worktree', 'core.hooksPath', '.githooks');
+    const changed = '.github/scripts/pre-push-check.mjs';
+    put(changed, '// uncommitted draft\n');
+    const result = install(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    const bundle = path.dirname(installedHooks(fixture));
+    for (const relative of [...copiedScripts, changed, ...hooks.map(hook => '.githooks/' + hook)]) {
+        const approved = command(fixture, 'git', 'show', 'HEAD:' + relative);
+        assert.equal(approved.status, 0, approved.stderr);
+        assert.equal(readFileSync(path.join(bundle, relative), 'utf8'), approved.stdout, relative);
+    }
+    assert.equal(readFileSync(path.join(cwd, changed), 'utf8'), '// uncommitted draft\n');
+    writeFileSync(path.join(bundle, changed), '// changed snapshot\n');
+    const refused = install(fixture);
+    assert.equal(refused.status, 1);
+    assert.match(refused.stderr, /không khớp/);
+    assert.equal(readFileSync(path.join(bundle, changed), 'utf8'), '// changed snapshot\n');
+});
+
+test('installer leaves a linked storage directory untouched', t => {
+    const fixture = repository(t);
+    const outside = path.join(fixture.cwd, '.git/fixture-storage');
+    mkdirSync(outside);
+    symlinkSync(outside, path.join(fixture.cwd, '.git/botsales-hooks'), 'junction');
+    const result = install(fixture);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Thư mục Git hook không hợp lệ/);
+    assert.equal(configuredHooks(fixture), '');
+    assert.deepEqual(readdirSync(outside), []);
 });
 
 test('installer checks a fresh clone and refuses extra hooks even on a repeated run', t => {
@@ -115,7 +207,7 @@ test('installer checks a fresh clone and refuses extra hooks even on a repeated 
     git('clone', '-q', '--no-local', '.', clone.cwd);
     const result = install(clone);
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(git('-C', clone.cwd, 'config', '--worktree', '--get-all', 'core.hooksPath'), '.githooks');
+    installedHooks(clone);
     writeFileSync(path.join(clone.cwd, '.githooks/post-checkout'), 'custom');
     assert.match(install(clone).stderr, /post-checkout/);
     rmSync(path.join(clone.cwd, '.githooks/post-checkout'));
@@ -135,7 +227,7 @@ test('installer keeps a linked worktree independent and refuses shared configura
     git('config', '--local', 'extensions.worktreeConfig', 'true');
     const installed = install(linked);
     assert.equal(installed.status, 0, installed.stderr);
-    assert.equal(git('-C', linked.cwd, 'config', '--worktree', '--get-all', 'core.hooksPath'), '.githooks');
+    assert(!installedHooks(linked).startsWith(linked.cwd + path.sep));
     assert.equal(command(fixture, 'git', 'config', '--get-all', 'core.hooksPath').status, 1);
     git('config', '--worktree', 'core.hooksPath', 'personal');
     assert.equal(install(fixture).status, 1);
@@ -268,6 +360,32 @@ test('post-commit skips prose and evidence and never initializes or follows an e
     assert(!existsSync(path.join(outside, 'runs')));
 });
 
+test('post-commit locates the Graphify executable before moving to the checkout', async t => {
+    const { cwd, gitDir, env, head, put } = graphFixture(t);
+    const bundle = path.dirname(installedHooks({ cwd, env }));
+    const pathKey = Object.keys(env).find(key => key.toUpperCase() === 'PATH');
+    const trustedBin = path.relative(path.dirname(process.execPath), path.join(gitDir, 'bin')).split(path.sep).join('/');
+    const systemPath = env[pathKey].split(path.delimiter).slice(1);
+    if (process.platform === 'win32') {
+        const gitTools = command({ cwd, env }, 'git', '--exec-path').stdout.trim();
+        systemPath.push(path.resolve(gitTools, '../../../usr/bin'));
+    }
+    env[pathKey] = ['', trustedBin, ...systemPath].join(path.delimiter);
+    mkdirSync(path.join(cwd, 'graphify-out'));
+    put('graphify-out/graph.json', '{}');
+    put('graphify-out/manifest.json', '{"a":{}}');
+    delete env.GRAPHIFY_OUT;
+    delete env.GRAPHIFY_FORCE;
+    // Provide the relative PATH directly so Git for Windows cannot rewrite it in the parent shell.
+    const result = command({ cwd: bundle, env }, process.execPath,
+        path.join(bundle, '.github/scripts/graphify-post-commit.mjs'), '--worktree=' + cwd);
+    assert.equal(result.status, 0, result.stderr);
+    const log = path.join(gitDir, 'graphify-post-commit.log');
+    await waitFor(() => existsSync(log) && !existsSync(path.join(gitDir, 'graphify-post-commit.lock')));
+    assert.match(readFileSync(log, 'utf8'), / OK\n$/);
+    assert.equal(readFileSync(path.join(cwd, 'graphify-out/runs'), 'utf8').trim(), head());
+});
+
 test('post-commit detaches in a linked worktree and catches commits made during an update', async t => {
     const { cwd, gitDir, head, commit, put, env } = graphFixture(t, true);
     const out = path.join(cwd, 'graphify-out');
@@ -304,7 +422,10 @@ test('post-commit detaches in a linked worktree and catches commits made during 
 });
 
 test('pre-commit checks only the index, preserving whitespace and hygiene failures', t => {
-    const { git, put, run } = repository(t);
+    const fixture = repository(t);
+    const { git, put, run } = fixture;
+    const result = install(fixture);
+    assert.equal(result.status, 0, result.stderr);
     put('source.txt', 'bad \n');
     git('add', 'source.txt');
     put('source.txt', 'good\n');
@@ -320,11 +441,14 @@ test('pre-commit checks only the index, preserving whitespace and hygiene failur
 });
 
 test('pre-push validates all updates, runs once for HEAD and propagates failure', t => {
-    const { git, put, run, calls } = repository(t);
+    const fixture = repository(t);
+    const { git, put, run, calls } = fixture;
     git('branch', 'old');
     git('-c', 'commit.gpgSign=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
         'commit', '--allow-empty', '-qm', 'topic');
     const head = git('rev-parse', 'HEAD');
+    const result = install(fixture, head);
+    assert.equal(result.status, 0, result.stderr);
     const zero = '0'.repeat(head.length);
     const update = 'refs/heads/topic ' + head + ' refs/heads/topic ' + zero + '\n';
     const deletion = '(delete) ' + zero + ' refs/heads/old ' + head + '\n';

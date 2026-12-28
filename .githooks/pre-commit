@@ -1,5 +1,9 @@
 #!/bin/sh
 set -eu
 
-git diff --cached --check --no-ext-diff --no-textconv --no-renames --
-exec node .github/scripts/check-repository-hygiene.mjs
+worktree=$(pwd -P)
+bundle=$(CDPATH='' cd -P -- "${0%/*}/.." && pwd -P)
+cd -- "$bundle"
+checkout=$(git -C "$worktree" rev-parse --show-toplevel)
+git -C "$worktree" diff --cached --check --no-ext-diff --no-textconv --no-renames --
+exec node .github/scripts/check-repository-hygiene.mjs --worktree="$checkout"
