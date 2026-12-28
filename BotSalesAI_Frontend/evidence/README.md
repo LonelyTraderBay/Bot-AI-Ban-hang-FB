@@ -2,6 +2,10 @@
 
 Tra kết quả mới nhất ở [báo cáo hiện hành](REPORT.md). Khi tra một lần chạy cũ, tìm đường dẫn trong [danh mục ngày 15/12/2026](ARCHIVE-20261215.csv). Mỗi dòng ghi đường dẫn từ gốc repo, số byte, SHA-256 của tệp gốc và tên gói lưu trữ.
 
+## Hồ sơ theo commit
+
+- [R38 và R42 với API thật tại `026c646b`](frontend-ui-improvements/ui-governance-rollout-20261007/S17-r38-r42-api-that-main-026c646b.md) ghi lại bốn ca Chromium và Firefox ngày 05/12/2026.
+
 ## Đợt ngày 15/12/2026
 
 Đã lưu riêng 230 tệp, tổng cộng 401,31 MiB, gồm 124 ZIP, 70 log và 36 mã thoát. Danh mục giữ cả lần kiểm thử thất bại. Kết quả trong báo cáo cũ chỉ áp dụng cho phiên bản đã đo.
