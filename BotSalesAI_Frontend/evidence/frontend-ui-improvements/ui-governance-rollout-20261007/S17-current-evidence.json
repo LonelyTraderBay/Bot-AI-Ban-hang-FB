@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "step": "S17",
   "scope": "Governance ledger with current source fingerprints after the CI dependency and selector fixes. Existing command records are historical snapshots, including the prior UI pass; current CI/dependency validation is documented in evidence/ci-push-unblock-20261110. Does not close owner, screen-reader, native zoom or hosted acceptance. UI follow-up 20261110 records current source and limited local demo checks; earlier checks remain historical snapshots. S17 is not UI acceptance. Remaining tables and names 20261110: current synthetic demo results cover the affected routes and bounded lookup behavior; prior records remain historical. PR 20 CI correction 20261111: retained actor ID and updated accessible selectors; select values wrap under text stress. Hosted and native acceptance remain separate. Accessibility follow-up 20261111 records selected native zoom, text resize and service-case results; screen-reader and physical mobile acceptance remain open. Inbox follow-up: desktop native text-only initially found clipped conversation list text; final runs retest after wrapping. Shared dialog heading follow-up 20261111 fixes its accessible name; browser semantics and selected reflow checks are not a screen-reader speech verdict. Two named S17 tables received a scoped mobile reflow on 20261112; the remaining tables and acceptance stay open. Data synchronization follow-up 20261112 updates changed source fingerprints; scoped baseline, tests and limitations are in evidence/data-sync-20261112. S17 remains IN_PROGRESS. Module structure follow-up 20261113 updates only impacted fingerprints; scoped baseline and verification are in evidence/module-structure-20261113. S17 remains IN_PROGRESS. Data synchronization follow-up 20261113 updates impacted source fingerprints; current behavioral evidence is in evidence/data-sync-followup-20261113. S17 remains IN_PROGRESS. Return, approval and receipt synchronization follow-up 20261113 updates affected fingerprints; evidence is in evidence/data-sync-return-receipt-20261113. S17 remains IN_PROGRESS. Pilot shipping and exception queue 20261120 refreshes fingerprints for the affected routes and contracts. See evidence/pilot-shipping-exceptions-20261120/REPORT.md for the scoped mock checks. S17 remains IN_PROGRESS. P1 commerce and inventory routes R64-R67 on 20261120 refresh the affected source fingerprints. Scoped results are in evidence/p1-promotion-payments-inventory-20261120/REPORT.md. BE-05 R32 on 2026-11-21 refreshes the workspace consumer fingerprint after scoped Firefox HTTPS live checks on desktop and at 390px. Results and scope are in BotSalesAI_Backend/BACKEND_PLAN.md, Kết quả kiểm BE-05. Prior S17 checks remain historical. BE-06 on 2026-11-21 refreshes the scoped command recovery consumer fingerprints after a Firefox HTTPS live response-loss test at desktop and 390px. Baseline, exact scope and local outcomes are tracked in BotSalesAI_Backend/BACKEND_PLAN.md, Ket qua kiem BE-06. Dependency update for GHSA-6jcc-5g8w-32mx refreshes three fingerprints after a clean install, a clean npm audit and the FE023 Vietnamese localization checks. Merge reconciliation combined existing branch records and source fingerprints; the fingerprint values were checked against the integrated tree. All command and coverage records remain historical snapshots; no additional test result or acceptance is claimed by this reconciliation.",
-  "recordedAt": "2026-12-28T05:07:59.146194Z",
+  "recordedAt": "2026-12-28T05:30:15.727140Z",
   "status": "IN_PROGRESS",
   "checks": [
     {
@@ -3664,6 +3664,18 @@
         "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-firefox-timing-20261228.log",
         "sha256": "6c7302f9aa96d0b98273cf1a72ed81673b7103bdd55cad1f0d94af0771dc8a51"
       }
+    },
+    {
+      "id": "pr72-marketing-response-20261228",
+      "command": "node node_modules/@playwright/test/cli.js test tests/ui-dashboard-layout.spec.ts --grep \"shared standalone Stats retain their boundary\" --project=chromium --project=firefox --workers=1 --retries=0",
+      "expected": "Local focused Playwright test passed on Chromium and Firefox, 2/2 with local demo and synthetic data. A separate temporary 6500ms delayed-response probe also passed 2/2 on both browsers and was removed from the committed source. This does not establish hosted CI or real API behavior.",
+      "observed": "Local focused Playwright test passed on Chromium and Firefox, 2/2 with local demo and synthetic data. A separate temporary 6500ms delayed-response probe also passed 2/2 on both browsers and was removed from the committed source. This does not establish hosted CI or real API behavior.",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": {
+        "path": "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-marketing-response-20261228.log",
+        "sha256": "2c165456142d5b8b0e964ce48929d0d554d7ddbc916bcdf60c1ac2de92244af3"
+      }
     }
   ],
   "coverage": [
@@ -5195,7 +5207,7 @@
     "BotSalesAI_Frontend/tests/ui-composition-positive-ancestry.spec.ts": "edc0c3dd3745c100a8d3718376d837913b5a60a113eb7f29cc5a029263974685",
     "BotSalesAI_Frontend/tests/ui-consent-management.spec.ts": "9ac81627564da12fd68942eba791112f52a8e05e29e87fcdaf51b6cfe583baa4",
     "BotSalesAI_Frontend/tests/ui-customers-layout.spec.ts": "03f9f9534b92aabcad87508f530b4e6881ca17548063ee8c474f2f94bc287e45",
-    "BotSalesAI_Frontend/tests/ui-dashboard-layout.spec.ts": "733c1b55aaa7c47700d22229801da7ec2a13ea8095674c21bb26f3930ac73fe2",
+    "BotSalesAI_Frontend/tests/ui-dashboard-layout.spec.ts": "803884dd26281ad31c3eda8dc82aa0accc05f1dc8b67b915fd009197b6c88835",
     "BotSalesAI_Frontend/tests/ui-density-layout.spec.ts": "e55879df1bb53bd3480612026511d535a431b340ff2a2d718c0aa56d82aceebd",
     "BotSalesAI_Frontend/tests/ui-entry-scope.test.mjs": "34855f434ee80ada00c0969f6949c1c268ccfae9c798c66d5d8c67675bb81cb1",
     "BotSalesAI_Frontend/tests/ui-evidence-validator.test.mjs": "af7ffc03ec97691f04a634f4b53a815d12509f272389252e9152ba4ded4530df",
