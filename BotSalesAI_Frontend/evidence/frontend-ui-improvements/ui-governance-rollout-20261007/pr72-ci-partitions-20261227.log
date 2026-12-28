@@ -1,0 +1,59 @@
+Local checkout D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend
+HEAD 76c333d2312ad4d95524a8e787a1171eb8f55473 with regenerated ci-timings.json, Node v24.22.3, Playwright 1.63.0, preview, 3 workers
+Historical timings from GitHub Actions run 52117756851 attempt 1, 18 native JSON reports.
+$ node scripts/update-ci-timings.mjs D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/timing-input
+{"generated":"native-ci-timings","revision":"a8b7b7016016db818908781f5462f262e0661efb","runId":52117756851,"reports":18,"counts":{"chromium":802,"firefox":802},"builtDemoSeconds":{"chromium":129.792,"firefox":167.337},"outputSha256":"59583a3c7b76b512dff060f2ab73b59204f9a0cd51ad323e6ad09b0a0d8f4eaf"}
+
+$ node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs
+2026-12-27T15:19:58.135Z to 2026-12-27T15:20:07.854Z, exit 0
+✔ every test-level partition owner explicitly declares parallel mode and is split by case (6.4852ms)
+✔ duration partitions cover every discovered test once, keeping ordinary files together (0.6578ms)
+✔ missing, duplicate, skipped and retried results cannot masquerade as complete coverage (0.3286ms)
+✔ the serial built-demo wall budget follows the native worker queue without dropping coverage (0.1534ms)
+✔ invalid built-demo measurements fail closed instead of changing the selected coverage (0.1357ms)
+✔ a separate built-demo owner removes the native reserve without editing historical measurements or losing IDs (0.2787ms)
+✔ invalid demo ownership and invalid historical timing remain errors for separate jobs (0.1069ms)
+✔ four-worker scheduling reserves the serial demo wall time without losing native cases (0.3088ms)
+✔ an ordinary file stays one worker group even when its summed duration could fill two workers (0.0895ms)
+✔ parallel hook chunks retain native discovery order after longest-first selection (0.2473ms)
+✔ native file-order tails are modeled instead of dividing total duration by worker count (0.1102ms)
+✔ discovery errors, wrong projects, duplicate IDs and empty inventories fail closed (0.2429ms)
+✔ multi-project discovery keeps both built engines and rejects any unlisted project (0.189ms)
+chromium: 802/802 tests, partitions 119/90/87/105/70/108/62/48/113
+firefox: 802/802 tests, partitions 98/59/121/90/69/92/76/88/109
+✔ real Playwright selectors cover the current Chrome/Firefox inventories exactly once (9614.2927ms)
+✔ Amount consumers declare wrapping outside DataTable columns and keep table money unbroken (61.0006ms)
+✔ the shared catalog covers every public React component and supporting Column type (51.2933ms)
+✔ SPC-067 covers discovered public Shared APIs without a fixed export count (0.8152ms)
+✔ every public React API has a direct rendered contract test (1.4435ms)
+✔ catalog declaration lines and stated JSX counts match resolved source symbols (107.9292ms)
+✔ every shared React export has a resolved production consumer or an explicit zero-use lifecycle decision (73.6303ms)
+✔ required UI evidence and regression gates remain wired to root verify and the active parent workflow (1.3414ms)
+✔ composition prop allowlists match the TypeScript owners exactly (0.2145ms)
+✔ QueryState uses only the approved inline and section pending profiles (0.2923ms)
+✔ QueryState consumers reserve section loading for primary content and keep every other state inline by default (61.7727ms)
+✔ body modes, placement roles and geometry keys match the TypeScript contracts (1.0708ms)
+✔ Panel geometry and DataTable columns remain closed public contracts (4.521ms)
+✔ shared component and composition props expose no arbitrary layout/style escape hatch (0.2068ms)
+✔ layout role types, runtime values, consumers and ownership documentation stay closed (2947.0899ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9674.2494
+
+Local discovery only. All inventory and shard commands exited 0.
+$ node node_modules/@playwright/test/cli.js test --project=chromium --list --reporter=json
+$ node scripts/run-ci-e2e.mjs chromium N/9 --list (N = 1 through 9)
+chromium: 802 distinct IDs selected once, 0 missing, 0 duplicate, 0 extra. Missing timing keys 38 -> 0, affected tests 176 -> 0.
+$ node node_modules/@playwright/test/cli.js test --project=firefox --list --reporter=json
+$ node scripts/run-ci-e2e.mjs firefox N/9 --list (N = 1 through 9)
+firefox: 802 distinct IDs selected once, 0 missing, 0 duplicate, 0 extra. Missing timing keys 38 -> 0, affected tests 176 -> 0.
+No local browser runs or hosted CI speed measurements.
+
+Separate GitHub evidence on 2026-12-27
+PR #72 job "verify backend (matrix and HTTP)" succeeded in run 52128832711 attempt 1 at 76c333d2312ad4d95524a8e787a1171eb8f55473.
+main a8b7b7016016db818908781f5462f262e0661efb retained all 9 required checks and added "verify backend (matrix and HTTP)" (10 total).

@@ -27,9 +27,9 @@ Frontend chạy `npm audit --audit-level=low`. Backend chạy `npm audit --inclu
 
 ## Vòng commit, push và merge
 
-Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. Chạy `npm run verify` khi chốt nhóm thay đổi Frontend trước push. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng. Xem [kiểm trước push](../README.md#kiểm-trước-push).
+Kiểm diff, lint, kiểu dữ liệu và test liên quan trước khi chốt thay đổi mã. Với thay đổi CI, chạy các test quy tắc repository và hợp đồng workflow. [Bộ kiểm trước push](../README.md#kiểm-trước-push) tự chạy `npm run verify` theo workspace bị ảnh hưởng. Khi đã bật hook, để `git push` chạy bộ kiểm một lần. Nếu nguồn bằng chứng thay đổi, tạo lại bằng công cụ quản lý bằng chứng tương ứng.
 
-Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Khuyến nghị chờ cả ba workflow thành công trên PR. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`. Kiểm tra riêng kết quả Backend vì quy tắc bảo vệ nhánh bên dưới chỉ liệt kê các check Frontend và repository hygiene.
+Gom commit cùng công việc trên nhánh PR ngắn hạn. Mọi thay đổi vào `main` đi qua PR. Chờ cả ba workflow thành công trên PR trước khi merge. Sau merge, kiểm lại toàn bộ CI trên SHA thực tế của `main`.
 
 ### Xác minh và bản dựng Frontend
 
@@ -41,39 +41,43 @@ Trong `BotSalesAI_Frontend/`, `npm run verify` gọi [run-verify.mjs](../BotSale
 
 Nhóm gặp lỗi dừng tại lệnh lỗi. Các nhóm khác chạy tiếp để thu kết quả. Chỉ khi cả ba nhóm đạt mới chạy `test:evidence`. Bất kỳ lỗi nào cũng làm `verify` thất bại.
 
-`build-artifacts` dựng live, demo và chuẩn bị worker song song với `verify`. Các job E2E có thể chuẩn bị trình duyệt ngay. Trước khi tải bản dựng, [wait-for-build.mjs](scripts/wait-for-build.mjs) chờ tối đa 15 phút để xác nhận danh sách nhất quán và đúng một job build thành công trong cùng lần thử. Tên [artifact](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) gắn run ID, attempt và SHA. Mỗi phần E2E dùng bản dựng chung và lưu báo cáo, trace riêng.
+`build-artifacts` chạy song song với `verify`. Sau `npm run setup`, cùng một máy chạy đồng thời `npm run build` và `npm run build:demo`. Chỉ lệnh demo nhận `VITE_E2E_MOCK_CONTROL=1`. CI đợi cả hai lệnh, ghi từng mã thoát và chỉ tải lên khi cả hai cùng đạt.
+
+Các job E2E và `built-demo` có thể cài trình duyệt ngay khi nhận máy. Trước khi tải bản dựng, [wait-for-build.mjs](scripts/wait-for-build.mjs) chờ tối đa 15 phút để xác nhận danh sách nhất quán và đúng một job build thành công trong cùng lần thử. Tên [artifact](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) gắn run ID, attempt và SHA. Mỗi phần E2E dùng bản dựng chung và lưu báo cáo, trace riêng.
 
 `verify` và hai job kiểm tra hệ điều hành lấy đầy đủ mã nguồn. Build và E2E dùng [sparse checkout](https://github.com/actions/checkout#fetch-only-the-root-files-and-github-and-src-folder) để loại các tệp PNG, JPEG và ZIP trong `BotSalesAI_Frontend/evidence/` cùng thư mục `botsales-kit/execution/frontend-evidence/`. Hai job tổng hợp Frontend chỉ định `.github/scripts` trong `sparse-checkout`.
 
 ### Trình duyệt và phân bổ test
 
 - **E2E** có 9 phần cho mỗi trình duyệt, mỗi phần dùng **3 worker** và kiểm tra khả năng đáp ứng của CPU. Dự án `chromium` dùng Google Chrome qua `channel: 'chrome'`. CI dùng `preview`, các ca cần mã nguồn dùng `dev` riêng. Cấu hình local mặc định dùng `dev` và một worker.
-- **Built demo** là một job riêng sau `build-artifacts`. CI đặt `BOTSALES_BUILT_DEMO_WORKERS=2` cho [run-ci-built-demo.mjs](../BotSalesAI_Frontend/scripts/run-ci-built-demo.mjs). Chrome và Firefox dùng chung máy chủ preview. Mỗi trình duyệt chạy tuần tự 3 ca trên một worker, tổng cộng 6 ca. Cấu hình Playwright mặc định dùng một worker.
+- **Built demo** chạy trong job riêng, giới hạn 15 phút gồm cả thời gian cài trình duyệt và chờ bản dựng. CI đặt `BOTSALES_BUILT_DEMO_WORKERS=2` cho [run-ci-built-demo.mjs](../BotSalesAI_Frontend/scripts/run-ci-built-demo.mjs). Chrome và Firefox dùng chung máy chủ preview. Mỗi trình duyệt chạy tuần tự 3 ca trên một worker, tổng cộng 6 ca. Cấu hình Playwright mặc định dùng một worker.
 - [run-ci-e2e.mjs](../BotSalesAI_Frontend/scripts/run-ci-e2e.mjs) chia danh sách hiện tại thành các phần không trùng, đối chiếu [danh sách chọn](https://playwright.dev/docs/test-cli#test-list) trước khi chạy và kiểm tra báo cáo JSON sau khi chạy. Mỗi ID phải đạt đúng một lần, không bỏ qua hay chạy lại. `--max-failures=1` dừng từng phần ngay khi phần đó gặp lỗi. `fail-fast: false` cho các phần khác tiếp tục.
 
 [ci-partitions.mjs](../BotSalesAI_Frontend/scripts/ci-partitions.mjs) ưu tiên nhóm có thời lượng dài và ước tính hàng đợi của từng worker. Chỉ sáu tệp trong `independentTestFiles` được chia theo từng ca. Job built demo chạy riêng nên `builtDemoReserved` là `false`. Danh sách Playwright phát hiện quyết định phạm vi, kể cả các ca mới chưa có số đo.
 
-[ci-timings.json](../BotSalesAI_Frontend/scripts/ci-timings.json) dùng mốc `2b23ec2d`, run `40217030508`, attempt 1, 18 báo cáo, 9 phần mỗi trình duyệt và 3 worker. Khi cập nhật, lấy đủ báo cáo JSON từ ZIP đã xác minh digest và CRC, lập `provenance.json` theo [hướng dẫn timing](../BotSalesAI_Frontend/evidence/ci-speed-v3-20261024/TIMINGS.md) với số phần và worker thực tế. Chạy `node scripts/update-ci-timings.mjs <verified-report-directory>` từ Frontend. Công cụ nhận 3, 6, 8 hoặc 9 phần mỗi trình duyệt và từ 1 đến 4 worker. Trước khi ghi, công cụ đối chiếu SHA-256 của từng báo cáo JSON và số worker với `provenance.json`, so khớp toàn bộ ID với danh sách hiện tại và chỉ kiểm tra định dạng của `artifactDigest` vì digest và CRC của ZIP phải được xác minh riêng trước đó.
+Chỉ với Chromium dùng 3 worker, bộ chia nhân thời gian dự kiến của nhóm 1 với 6 khi so điểm để xếp ca. Nhóm này nhận ít việc hơn để có thể sớm nhường máy cho job đang đợi. Hệ số không làm thay đổi `seconds`, `estimatedWallSeconds` hay dữ liệu lịch sử. GitHub quyết định thứ tự cấp máy, nên nhóm 1 có thể không bắt đầu trước.
+
+[ci-timings.json](../BotSalesAI_Frontend/scripts/ci-timings.json) dùng mốc `a8b7b701`, lượt chạy `52117756851`, lần thử 1. Có 18 báo cáo, gồm 9 phần cho Chromium và 9 phần cho Firefox, mỗi phần dùng 3 worker. Mỗi trình duyệt chạy đủ 802 ca. Mốc `2b23ec2d` (lượt chạy `40217030508`, lần thử 1) chỉ dùng để đối chiếu lịch sử. Khi cập nhật, lấy đủ báo cáo JSON từ ZIP đã xác minh digest và CRC, lập `provenance.json` theo [hướng dẫn timing](../BotSalesAI_Frontend/evidence/ci-speed-v3-20261024/TIMINGS.md) với số phần và worker thực tế. Chạy `node scripts/update-ci-timings.mjs <verified-report-directory>` từ Frontend. Công cụ nhận 3, 6, 8 hoặc 9 phần mỗi trình duyệt và từ 1 đến 4 worker. Trước khi ghi, công cụ đối chiếu SHA-256 của từng báo cáo JSON và số worker với `provenance.json`, so khớp toàn bộ ID với danh sách hiện tại và chỉ kiểm tra định dạng của `artifactDigest` vì digest và CRC của ZIP phải được xác minh riêng trước đó.
 
 Chỉ dùng thời lượng từng ca để phân tải. Đánh giá thời gian tiết kiệm bằng lượt CI đầy đủ trên GitHub, tính cả hàng đợi, cài đặt trình duyệt và phần chậm nhất. Giữ nguyên phạm vi, Firefox, số lần thử và thời hạn của từng ca.
 
 ## Branch protection của main
 
-Ngày 26/12/2026, API `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main` trả về `protected=true` tại `c1f1e50e`. Cả **9 check bắt buộc** thuộc GitHub Actions, App ID `15368`.
+Ngày 27/12/2026, khi `main` ở `a8b7b701`, API `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main/protection` xác nhận **10 check bắt buộc** của GitHub Actions, App ID `15368`. Nhánh PR phải cập nhật với `main` trước khi merge (`strict=true`). Quy tắc áp dụng cả cho quản trị viên (`enforce_admins.enabled=true`). Số phê duyệt bắt buộc là 0.
 
 | Nhóm | Tên check |
 |---|---|
 | Frontend | `verify (source and build)`, `e2e (chromium all)`, `gate frontend (success only)` |
 | Firefox | `e2e (firefox 1-of-9)`, `e2e (firefox 2-of-9)`, `e2e (firefox 3-of-9)` |
 | Repository hygiene | `repository-hygiene (ubuntu-latest)`, `repository-hygiene (windows-latest)`, `gate repository hygiene (success only)` |
+| Backend | `verify backend (matrix and HTTP)` |
 
 Các phần trình duyệt còn lại vẫn bắt buộc qua hai job tổng hợp Frontend. Bỏ qua cả workflow hoặc đổi tên check có thể khiến PR thiếu kết quả bắt buộc. Trước khi đổi tên, kiểm tra cấu hình trên GitHub và giữ đủ phạm vi bảo vệ.
-
-API chi tiết `GET /repos/LonelyTraderBay/Bot-AI-Ban-hang-FB/branches/main/protection` trả về HTTP 403. Lần đọc này chưa xác nhận chế độ `strict`, áp dụng cho quản trị viên, số phê duyệt hoặc ngoại lệ hiện hành. Đối chiếu API khi cần quyết định dựa vào các trường này.
 
 ## Kiểm chứng và giới hạn
 
 - Regression local/Ubuntu/Windows: `node --test .github/scripts/check-repository-hygiene.test.mjs .github/scripts/require-success.test.mjs`.
+- Kiểm bộ chọn trước push, Git hook và trình theo dõi CI trên cả hai hệ điều hành bằng `node --test .github/scripts/pre-push-check.test.mjs .github/scripts/git-hooks.test.mjs .github/scripts/watch-ci.test.mjs`.
 - Trên Ubuntu và Windows, `repository-hygiene` kiểm thêm API, bản phân phối token, quy tắc Universal và các trường hợp sai lệch biên nhận bằng `node --test .github/scripts/document-sources.test.mjs .github/scripts/check-document-links.test.mjs .github/scripts/pre-push-evidence.test.mjs`. Kiểm cấu trúc FE bằng `node botsales-kit/scripts/progress.mjs validate`.
 - Từ gốc repo, `node .github/scripts/check-document-links.mjs` kiểm đường dẫn nội bộ trong Markdown một dòng theo danh sách tệp trong Git index. Khi chạy local, đích mới cần có trong index. Bỏ qua nguồn trong kho bằng chứng và thư mục reference, URL ngoài repo và tên mục sau dấu `#`.
 - Kiểm Kit bằng `python -B botsales-kit/scripts/test_release_sync.py` và chạy `generate-theme.py`, `prototype/build.py`, `sync-release.py` của Kit với `--check`. Kiểm phát hành đầy đủ dùng chín hợp đồng lịch sử theo [UPGRADE](../botsales-kit/UPGRADE.md) khi có bản gốc cục bộ. CI không tự tải bản lưu này.
@@ -91,6 +95,10 @@ Các ghi chép dưới đây giữ nguyên bối cảnh từng đợt đo và s�
 ### Kích hoạt bảo vệ nhánh
 
 Quy trình kích hoạt yêu cầu giữ bảy check cũ và chỉ thêm hai check tổng hợp sau khi chạy thành công. Khi chuyển từ 8 lên 9 phần, ba tên Firefox `1/2/3-of-8` chuyển thành `1/2/3-of-9`. Bản ghi lúc kích hoạt nêu yêu cầu PR, cập nhật với main, áp dụng cho quản trị viên, 0 ngoại lệ, chặn force-push và xóa nhánh, giải quyết mọi thảo luận và 0 phê duyệt bắt buộc.
+
+Ngày 26/12/2026, API nhánh tại `c1f1e50e` ghi nhận 9 check bắt buộc. Lần đọc cấu hình bảo vệ chi tiết khi đó trả về HTTP 403.
+
+Ngày 27/12/2026, job `verify backend (matrix and HTTP)` thành công trên PR #72 tại `76c333d2` ([lượt chạy 52128832711](https://github.com/LonelyTraderBay/Bot-AI-Ban-hang-FB/actions/runs/52128832711/attempts/1), lần thử 1). Sau khi đối chiếu tên job với [workflow Backend](workflows/backend.yml), quy tắc bảo vệ `main` được bổ sung check này và giữ nguyên 9 check cũ.
 
 ### Các lần đo và sửa lỗi trước đây
 

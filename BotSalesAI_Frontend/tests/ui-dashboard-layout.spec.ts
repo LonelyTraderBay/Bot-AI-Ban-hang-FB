@@ -249,8 +249,17 @@ test('shared standalone Stats retain their boundary and long values on every aff
     for (const route of ['operations', 'finance', 'finance/profit-loss', 'finance/ledger', 'finance/trial-balance', 'finance/balance-sheet', 'reports/marketing']) {
         for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 1000 });
+            const marketingDefaults = route === 'reports/marketing'
+                ? page.waitForResponse(response => {
+                    const url = new URL(response.url());
+                    return response.request().method() === 'GET'
+                        && url.pathname === '/api/v2/shops/shop-demo/marketing-summary'
+                        && !url.searchParams.has('fromDate');
+                })
+                : null;
             await page.goto(new URL(`/s/shop-demo/${route}`, server.url).toString());
-            if (route === 'reports/marketing') {
+            if (marketingDefaults) {
+                expect((await marketingDefaults).status()).toBe(200);
                 await expect(page).toHaveURL(url => ['fromDate', 'toDate', 'bucket'].every(key => url.searchParams.has(key)));
             }
             await expect(page.locator('main h1')).toBeVisible();

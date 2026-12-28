@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { collectedTests, independentTestFiles, partitionTests, requireExactTests, testList } from '../scripts/ci-partitions.mjs';
+import { collectedTests, independentTestFiles, partitionBrowserTests, partitionTests, requireExactTests, testList } from '../scripts/ci-partitions.mjs';
 import { frontendTestOutput } from '../scripts/test-output.mjs';
 
 const row = (id, file, title = id) => ({ id, file, title, key: `${file} › ${title}` });
@@ -84,6 +84,28 @@ test('a separate built-demo owner removes the native reserve without editing his
     assert.deepEqual(measured, before);
     requireExactTests(tests, separate.flatMap(p => p.tests));
     assert.ok(separate.every(p => p.seconds === p.groups.reduce((sum, g) => sum + g.seconds, 0)));
+});
+
+test('the first shard can finish early without inflating timing or breaking file ownership', () => {
+    const files = Array.from({ length: 147 }, (_, i) => [i + '.spec.ts', 20]);
+    const tests = files.flatMap(([file]) => [row(file + '-a', file), row(file + '-b', file)]);
+    const measured = { files: Object.fromEntries(files), tests: {}, builtDemoSeconds: 138 };
+    const plan = partitionTests(tests, measured, 9, 3, false, 6);
+    assert.equal(plan[0].estimatedWallSeconds, 20);
+    assert.equal(plan[0].seconds, 60);
+    assert.ok(plan.slice(1).every(p => p.estimatedWallSeconds === 120));
+    assert.equal(plan.flatMap(p => p.groups).length, files.length);
+    requireExactTests(tests, plan.flatMap(p => p.tests));
+    assert.deepEqual(plan, partitionTests(tests, measured, 9, 3, false, 6));
+    const timings = { projects: { chromium: measured, firefox: measured } };
+    assert.deepEqual(partitionBrowserTests(tests, timings, 'chromium', 3), plan);
+    for (const workers of [1, 2, 3, 4]) {
+        const expected = partitionTests(tests, measured, 9, workers, false);
+        assert.deepEqual(partitionBrowserTests(tests, timings, 'firefox', workers), expected);
+        if (workers !== 3) assert.deepEqual(partitionBrowserTests(tests, timings, 'chromium', workers), expected);
+    }
+    for (const factor of [0, -1, 1.2, NaN, Infinity, '6', null])
+        assert.throws(() => partitionTests(tests, measured, 9, 3, false, factor), /Invalid first shard factor/);
 });
 
 test('invalid demo ownership and invalid historical timing remain errors for separate jobs', () => {
@@ -171,7 +193,7 @@ test('real Playwright selectors cover the current Chrome/Firefox inventories exa
     try {
         const results = await Promise.allSettled(['chromium', 'firefox'].map(async project => {
             const inventory = await collect(project);
-            const partitions = partitionTests(inventory, timings.projects[project], 9, 3, false);
+            const partitions = partitionBrowserTests(inventory, timings, project, 3);
             const executed = [];
             for (const [index, partition] of partitions.entries()) {
                 const list = path.join(output, `${project}-${index}.txt`);

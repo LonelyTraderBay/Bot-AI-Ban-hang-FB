@@ -1,0 +1,53 @@
+{
+  "taskId": "FE004",
+  "stepId": "S03",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE004/S03-r59-r49-20261205.json",
+    "sha256": "4f7d61a52ba7c2b03fc196eac2deeb3df702463869b90cecd455ff5cd3ce5631"
+  },
+  "changedSources": [
+    "scripts/check-boundaries.mjs"
+  ],
+  "action": "Tách trách nhiệm phần đang sửa: app composition, module local logic và shared không nghiệp vụ.",
+  "expected": "Không module X import Y, shared import app/modules/mocks hoặc cycle/SDK lọt vào web. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Bộ kiểm 1.083 import không phát hiện vòng lặp hay quan hệ vượt ranh giới module. Hai ca hợp lệ cho phép dùng shared và điểm vào công khai. Kiểm bố cục thành phần UI trên 132 tệp không có phát hiện. Phần thay đổi không thêm import vào ứng dụng.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "source-only",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE004.S03 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/src/shared/ui/components.tsx",
+      "sha256": "251123558d4c5844e0310e942ee6267f24f97a0258601a24002908b420853457"
+    },
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    }
+  ],
+  "sourceSnapshotSha256": "73cec19a017e8a8b237e8250b65f89b4c38ec9a53324e30f4d03c7be6ddeb609",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}

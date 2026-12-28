@@ -1,0 +1,9 @@
+#!/bin/sh
+# The index belongs to this worktree. Never inherit a redirected Git or Graphify target.
+worktree=$(pwd -P) || exit 0
+bundle=$(CDPATH='' cd -P -- "${0%/*}/.." && pwd -P) || exit 0
+cd -- "$bundle" || exit 0
+local_vars=$(git -C "$worktree" rev-parse --local-env-vars) || exit 0
+unset $local_vars GRAPHIFY_OUT GRAPHIFY_FORCE
+checkout=$(git -C "$worktree" rev-parse --show-toplevel) || exit 0
+node .github/scripts/graphify-post-commit.mjs --worktree="$checkout" || :

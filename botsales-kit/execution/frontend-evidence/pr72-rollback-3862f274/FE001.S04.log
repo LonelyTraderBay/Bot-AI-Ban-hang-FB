@@ -1,0 +1,56 @@
+{
+  "checkpoint": "FE001.S04",
+  "kind": "artifact_review",
+  "utc": "2026-12-28T06:34:27.001614+00:00",
+  "sourceRevision": "3862f274f68199437793baf7e4e3e042713e5c49",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "dataSource": "source-only",
+  "reviewer": "Codex independent artifact reviewer",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src",
+  "command": "python -B ../ff7-review/review-s04.py --revision 3862f274f68199437793baf7e4e3e042713e5c49",
+  "environment": {
+    "name": "Windows-11-10.0.26300-SP0 Python 3.13.18",
+    "dataSource": "source-only",
+    "details": "Git blob checks at 3862f274 and FE001.S04 history, validated S17 report."
+  },
+  "platform": "Windows-11-10.0.26300-SP0 Python 3.13.18",
+  "expected": "Chọn mục tiêu frontend đầu tiên, scope file, API/route và các mức V0–V4 cần chạy; ghi Change Budget. Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": [
+    "Definition of Ready confirmed for FE002 after FE001 only. Codex owns the reproducible toolchain and dependency setup. No assigned operationId or routeId and no live backend prerequisite.",
+    "Single lockfile writer, isolated clean install and before/after hashes under the seven-file Change Budget in SESSION_HANDOFF.md line 50. Keep existing stack. Do not put secrets in templates or logs. Files: package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md.",
+    "V0 baseline and ownership. V1 Node 24.19.0 pin, npm@11.17.0, setup and doctor with blocking failures. V2 lock/manifest alignment, imports and packaged MSW worker. V3 isolated npm ci, React build and browser checks as affected. V4 frontend risks only, including bundle secrets, shop isolation and repeat submissions. These are criteria, not a new install or runtime test.",
+    "All 25 linked FE001.S04 receipts, log hashes and declared snapshot digests agree. All 18 source files match Git at the registered receipt revision 9a87ef8a6c280d329ad3b270f29faa1c89a11713. Only S17 changed since that snapshot.",
+    "Within FE001 and FE002, only FE001.S04 has a changed input. All other FE001 and FE002 source references agree. This review does not update the ledger or re-award task completion.",
+    "Only S17 and its new log differ from c7f127c256e6b4506e3c4f6a4b1d8bea73909f9d. 1 updated fingerprints, 463 current hashes verified, 306 original check records retained. 307 log references across 304 unique paths verified.",
+    "S17 remains IN_PROGRESS, 182 coverage rows including 8 open, 73 limits. S18 to S20 remain historical at 10671e37b9b6b97fb38dadf5d6a851f0961a30f1."
+  ],
+  "checksByUnit": {
+    "readiness review": 1,
+    "source files rechecked at previous receipt and current revision": 18,
+    "S04 receipt and log links": 25,
+    "S17 fingerprints": 463,
+    "S17 log references": 307
+  },
+  "checksTotal": 814,
+  "failed": 0,
+  "result": "PASS",
+  "exit": 0,
+  "exitCode": 0,
+  "sourcePathsFrom": "execution/frontend-evidence/pr72-command-9a87ef8a/FE001.S04.json",
+  "sourceFilesCount": 18,
+  "sourceSnapshotSha256": "7748c1c79a929802b21e87a17c4c42cdf3d9d0ad2bbdc405dc467be9f1c43d4f",
+  "changedSinceReceipt": [
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "fd6b617e377e8dd3689f37f570681169ffd28575848943ea9171cbcf9ba7ab6c"
+    }
+  ],
+  "proofSha256": [
+    "execution/frontend-evidence/pr72-command-9a87ef8a/FE001.S04.json 0983ec8c8b9b805253737bd32caa7a7e06749ba17f7c14de20dcd307c69326e7",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-timing-rollback-20261228.log ded9b24b2cb5cb2a390540d006017061f7d17e87a8edc7322e9c0306c9604342",
+    "ff7-s17-after.log 17450eb87df9605c842432f256eb860e5c706affbe88c011b3ca4ea7c1d205a2",
+    "ff7-s17-after.exit 5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "review-s04.py 3d9cd43662c3fab80d95c134acd7f87a10c5ee9ef3480a15630592c6f0db4e02"
+  ],
+  "limits": "Readiness and provenance only. Earlier receipts were validated as linked metadata and retained logs. Not every historic working-tree snapshot is reconstructible from its revision alone. No fresh install, full verify, browser, hosted CI, backend, production, UI or user acceptance claim."
+}

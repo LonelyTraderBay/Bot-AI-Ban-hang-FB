@@ -12,7 +12,8 @@ Hai bản Universal `AI_RULES.md` nằm ở [Frontend](../BotSalesAI_Frontend/AI
 
 ## Trước khi sửa hoặc giao triển khai
 
-1. Kiểm quyền và công cụ thực sự gọi được trong phiên. Chọn worktree của PR khi xử lý PR và checkout `main` khi yêu cầu áp dụng cho `main`. Tại checkout đã chọn, xác nhận thư mục gốc, nhánh, commit và các thay đổi cần giữ.
+1. Kiểm quyền đọc, ghi, truy cập GitHub và phân việc cần cho yêu cầu. Xem danh sách skill và công cụ MCP của phiên, đọc `SKILL.md` liên quan và thử truy vấn chỉ đọc đúng đích. Chỉ báo đã dùng những gì thực sự chạy được. Không hỏi lại quyền đã cấp trong cùng phạm vi.
+2. Chọn worktree của PR khi xử lý PR và checkout `main` khi yêu cầu áp dụng cho `main`. Tại checkout đã chọn, xác nhận thư mục gốc, nhánh, commit và các thay đổi cần giữ.
 
    ```sh
    git rev-parse --show-toplevel
@@ -23,9 +24,10 @@ Hai bản Universal `AI_RULES.md` nằm ở [Frontend](../BotSalesAI_Frontend/AI
    git diff
    ```
 
-2. Mọi lệnh Graphify MCP dùng `project_path` là đường dẫn tuyệt đối từ `git rev-parse --show-toplevel` của checkout đã chọn. Dùng `graph_stats` để đối chiếu commit của chỉ mục với `HEAD` tại cùng worktree. Khi đổi worktree, kiểm lại thư mục gốc, nhánh, `HEAD`, trạng thái Git và `graph_stats`. Nếu chỉ mục lệch `HEAD`, xác nhận lại đúng đích và kiểm `graph_stats` sau khi cập nhật trong phạm vi được phép.
-3. Dùng `get_node` hoặc `query_graph` tìm tệp hay symbol, `get_neighbors` xem phụ thuộc, `affected` lần ngược nơi gọi. Tăng độ sâu khi cần. Đối chiếu mã, hợp đồng, test và workflow với Git và `rg`, kể cả phần thay đổi từ khi lập chỉ mục, đã stage, chưa stage và tệp chưa được theo dõi. Kiểm lại quan hệ suy đoán, kết quả bị cắt hoặc thiếu dữ liệu. Chỉ mục chỉ chứa mã có thể bỏ sót Markdown.
-4. Dùng Karpathy (`karpathy-guidelines`) nêu yêu cầu hoặc nguyên nhân đã xác minh, giả định, tệp, luồng ảnh hưởng và tiêu chí đo được. Dùng Ponytail (`full`) sửa nguyên nhân, ưu tiên mã dự án, thư viện chuẩn, tính năng nền tảng rồi thư viện đã cài. Giải thích phần bổ sung, giữ kiểm tra dữ liệu, xử lý lỗi và khả năng truy cập.
+3. Nếu chỉ sửa lời văn, kiểm liên kết và nguồn tham chiếu rồi chuyển đến bước 6. Khi phân tích tác động tới mã hoặc hành vi, mọi lệnh Graphify MCP dùng `project_path` tuyệt đối từ `git rev-parse --show-toplevel`. Đổi worktree thì làm lại bước 2 và gọi lại `graph_stats`. Nếu đường dẫn sai, sửa đích truy vấn trước khi tiếp tục.
+4. Đối chiếu commit trong `graph_stats` với `HEAD` và kiểm cả thay đổi cục bộ. Nếu đã bật [hook của worktree](../README.md#kiểm-trước-push), `post-commit` chạy nền `graphify update .` khi có thay đổi mã hoặc cấu hình được nhận diện và chỉ mục đã tồn tại. Chờ lượt đang chạy xong rồi kiểm lại SHA. Khi có lỗi, xem thông báo lúc commit và tệp do `git rev-parse --git-path graphify-post-commit.log` chỉ ra. Nếu đồ thị còn lệch hoặc thiếu mã liên quan, cập nhật đúng chỉ mục khi được phép rồi kiểm lại `graph_stats` và truy vấn MCP. Không bật tiến trình theo dõi hay dựng lại toàn bộ sau mỗi commit. Phiên chỉ đọc giữ nguyên chỉ mục và báo phần còn thiếu.
+5. Dùng `get_node` hoặc `query_graph` tìm tệp hay symbol, `get_neighbors` xem phụ thuộc, `affected` lần ngược nơi gọi. Tăng độ sâu khi cần. Đối chiếu mã, hợp đồng, test và workflow với Git và `rg`, kể cả phần thay đổi từ khi lập chỉ mục, đã stage, chưa stage và tệp chưa được theo dõi. Kiểm lại quan hệ suy đoán, kết quả bị cắt hoặc thiếu dữ liệu. Chỉ mục chỉ chứa mã có thể bỏ sót Markdown.
+6. Dùng Karpathy (`karpathy-guidelines`) nêu yêu cầu hoặc nguyên nhân đã xác minh, giả định, tệp, luồng ảnh hưởng và tiêu chí đo được. Dùng Ponytail (`full`) sửa nguyên nhân, ưu tiên mã dự án, thư viện chuẩn, tính năng nền tảng rồi thư viện đã cài. Giải thích phần bổ sung, giữ kiểm tra dữ liệu, xử lý lỗi và khả năng truy cập.
 
 ## Khi phiên áp dụng quy tắc cá nhân Fast Path và Full Path
 
@@ -43,8 +45,28 @@ Chỉ trưởng phiên phân việc. Mỗi lúc chỉ một người hoặc agen
 - Với log lớn hoặc nhiều tệp, dùng trực tiếp Context Mode. `ctx_execute` lọc dữ kiện, `ctx_batch` gom lượt đọc độc lập. Để tra nhiều lần, dùng `ctx_index` một lần rồi `ctx_search`. Khi cần, dùng `ctx_resume` sau khi rút gọn ngữ cảnh và kiểm lại nguồn đã đổi. Không lồng RTK, không lập chỉ mục bí mật hoặc vượt quyền.
 - `ctx-doctor` chẩn đoán lỗi, `ctx-stats` báo số liệu sử dụng. `ctx-upgrade` nâng cấp công cụ. `ctx_purge` xóa dữ liệu đã lập chỉ mục. Chỉ nâng cấp hoặc xóa khi người dùng yêu cầu rõ.
 
+### Ngân sách token cho đầu ra công cụ
+
+Mốc tham khảo cho mỗi lượt đọc là 300 token để kiểm trạng thái, 500 cho một danh sách ca hoặc kết quả CI và 1.500 để lần theo một lỗi hay phụ thuộc. Mở rộng khi cần xem đầy đủ lỗi, diff hoặc bằng chứng. Không cắt phép kiểm hay bỏ qua dữ liệu thiếu để đạt mốc.
+
+Khi có số đo, so sánh đầu ra cho cùng câu hỏi, đầu vào và bộ đếm. Mục tiêu giảm ít nhất 30% số token đưa vào ngữ cảnh, tính bằng `(1 − sau / trước) × 100%`. Chưa đo thì ghi rõ. Không suy ra tổng token hoặc chi phí cả phiên.
+
+Mẫu Playwright `--list` dùng checkout `76c333d2` với `BotSalesAI_Frontend/scripts/ci-timings.json` đã cập nhật (SHA-256 `59583a3c7b76b512dff060f2ab73b59204f9a0cd51ad323e6ad09b0a0d8f4eaf`). Trước khi tóm tắt, đối chiếu SHA, mã băm, số lượng và tập ID của 9 nhóm mỗi trình duyệt. Mỗi trình duyệt có 802 ID duy nhất, không thiếu khóa thời lượng, không lỗi liệt kê.
+
+Đo riêng bước liệt kê bằng `tiktoken 0.14.0` với `o200k_base`. Khi rút gọn JSON và giữ mã băm danh sách ID đã sắp xếp, Chromium giảm từ 129.863 xuống 149 token và Firefox từ 130.030 xuống 148.
+
 ## Kiểm tra và bàn giao
 
 Áp dụng Superpowers `verification-before-completion` cho từng việc và bản tích hợp. Khi có thể, tái hiện lỗi rồi kiểm lại sau sửa. Chạy lại phép kiểm của workspace trên bản cuối, đọc kết quả và mã thoát. Báo tệp, luồng ảnh hưởng, lệnh, kết quả thực, mô phỏng, lỗi còn mở và phần chưa chạy.
 
-Xem [kiểm trước push](../README.md#kiểm-trước-push) và [chính sách CI](../.github/CI_POLICY.md). GitHub Actions không phụ thuộc công cụ Codex trên máy. Kết quả cục bộ không xác nhận CI của một commit. Không tự push, merge hoặc triển khai.
+Không tự push, merge hoặc triển khai. Khi được phép đẩy, [kiểm tra hook của worktree](../README.md#kiểm-trước-push). Dùng `node .github/scripts/pre-push-check.mjs --plan` nếu cần xem trước. Khi hook đã bật, để `git push` chạy bộ kiểm một lần. Chỉ chạy lệnh thủ công bỏ `--plan` khi chưa bật hook.
+
+GitHub Actions không phụ thuộc công cụ Codex trên máy. Kết quả cục bộ không xác nhận CI của một commit. Xem [chính sách CI](../.github/CI_POLICY.md).
+
+Từ gốc repo, dùng biến môi trường `GITHUB_TOKEN` hoặc `GH_TOKEN` có quyền chỉ đọc Actions. Không in giá trị token.
+
+```sh
+node .github/scripts/watch-ci.mjs <40-hex-sha> [--main] [--watch]
+```
+
+Thay `<40-hex-sha>` bằng SHA đầy đủ. Mặc định lệnh kiểm một lần cho PR. Thêm `--main` cho lượt push lên `main` và `--watch` để chờ tối đa một giờ. Mã thoát `0` khi đủ ba workflow đạt, `1` khi có workflow kết thúc không thành công, `2` khi chưa thể xác nhận, gồm cả sai đầu vào, thiếu quyền hoặc hết thời gian chờ.

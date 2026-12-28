@@ -1,0 +1,124 @@
+{
+  "taskId": "FE028",
+  "stepId": "S02",
+  "kind": "artifact_review",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T17:52:13.938Z",
+  "sourceRevision": "0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr68-f9a23ba-20261227/FE028.S02.json",
+    "sha256": "b829d08ed14dd986649a1807872dd28f5b828c316cca5acf647b541941631e4b"
+  },
+  "changedSources": [
+    "scripts/check-boundaries.mjs"
+  ],
+  "action": "Review kiến trúc app/module/shared/transport/mock/public entry và cách thêm module/operation; ghi review thực.",
+  "expected": "Không cycle/duplicate state/provider hoặc abstraction vô căn cứ; tự review không giả peer review. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Rà soát 128 tệp TypeScript không phát hiện vòng lặp hay import bị cấm. Ứng dụng dùng chung QueryClient, theme, router và phiên. HTTP qua shared/api/client.ts, SSE theo cửa hàng. Khi mở rộng cần cập nhật hợp đồng, quyền, mã sinh, điểm vào module, router, MSW và kiểm thử tương ứng.",
+  "command": "node ../auto-review/review.cjs FE028.S02 0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "cwd": "D:\\BotSalesAI\\artifacts\\ci-p0-p2-a8b7b701-20261227\\src",
+  "exitCode": 0,
+  "reviewer": "Codex independent artifact reviewer",
+  "environment": {
+    "name": "win32 x64 Node v24.22.3 TypeScript 5.9.2",
+    "dataSource": "source-only",
+    "details": "Rà soát tại 0bc37139. Đã đối chiếu lại tại 3024b53b, toàn bộ tệp trong sourceFiles giữ nguyên nội dung."
+  },
+  "checksTotal": 541,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "apps/web/package.json",
+      "sha256": "eef7910fee32183a73472c0a647a1a4e3e1a480f76b079ad42a0187097c27aec"
+    },
+    {
+      "path": "apps/web/src/app/ScopeEvents.tsx",
+      "sha256": "f4eaa4d731645a61378358d6c16db19ae53a0d2cead0f540d85fb81a4de3e076"
+    },
+    {
+      "path": "apps/web/src/app/router.tsx",
+      "sha256": "6d03c0b07edd1e502e2c0edea9582acc0154bc0a1af1853d959519eb6ef4df13"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "89d8f0ffbd85d0743cea319e47da714c8650ce0d59a28df9f11b789aa096c523"
+    },
+    {
+      "path": "apps/web/src/mocks/handlers.ts",
+      "sha256": "09df0d64c6bb89f725773f0dad9a736c1d2c063118d01d44cf813d2b11d2dc9a"
+    },
+    {
+      "path": "apps/web/src/shared/api/client.ts",
+      "sha256": "7b354da2d3c1434410a25a89f1e1fae695acb3342f1ba89a03c3cadca5cc9384"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "955536cb28fff2f60751eb65111b7562572bc2f81a0f08952e337ce8219c456c"
+    },
+    {
+      "path": "botsales-kit/contracts/feature-catalog.json",
+      "sha256": "0b3f6c8a1fa8739d7ecd53937d40bfe54559c4d8e274e27bb7c4542171b654b0"
+    },
+    {
+      "path": "botsales-kit/contracts/route-manifest.json",
+      "sha256": "5c88685178b373ac698a181e345570cac0917a7316f5426b724ab2d8126ca532"
+    },
+    {
+      "path": "botsales-kit/docs/13_EXTENSION_AND_MIGRATION.md",
+      "sha256": "64943c3d171ae5086d80821693060309c7405c5f8d5d7db6167d3c62ca308318"
+    },
+    {
+      "path": "botsales-kit/docs/18_CODING_STANDARDS.md",
+      "sha256": "73a663bbbb5d43661ac1829bd3e19e1c2d5210621d847d55e275dde8395a98ea"
+    },
+    {
+      "path": "botsales-kit/execution/frontend-plan.json",
+      "sha256": "167102a13ee1a6df41c1a9a5a059f59a4abc47323f506b2bcf4ac12e687877a8"
+    },
+    {
+      "path": "docs/route-implementation.json",
+      "sha256": "9411ff7add310cc73826836b936ada6683628111cf41f0fef458ee65b5c7b29a"
+    },
+    {
+      "path": "docs/route-source-map.json",
+      "sha256": "13d39cac16ede3e4beb2876185dfc8ad5ec6bfcd0f730f0bc60347aca56ad3d2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3723ece0110c5cb18772747bc9100b1ef9900cec44cd30730bcf85ea91d0c412"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8832e16c62319d2a79521aee0ee611caac7b43490daa013d75b1274049b5e98e"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "2670232eb5e5125ff8269b76bc2ee208b4cb704ace01a9fb1c308c0f3aa915de"
+    },
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    },
+    {
+      "path": "scripts/run-ci-built-demo.mjs",
+      "sha256": "c74e79f8975208a9a9c26487e706ba2a744e400d7b34dd44c3e329c653f4844e"
+    },
+    {
+      "path": "tests/session/playwright-setup.ts",
+      "sha256": "cce530da57e1e5da15dfb03ea7451487b610db179d7d3320e3f1fc65c808c27e"
+    },
+    {
+      "path": "tests/vertical-slices/fe022-flows.spec.ts",
+      "sha256": "941a8fb6de373f772504577023e974173bf098789384082700ecfab150be4564"
+    }
+  ],
+  "sourceSnapshotSha256": "50230f62c023f0c743db3729a28ac73b6775ae685cc7ab70ecd20b7407b205cc",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/FE028.S02.log",
+  "logSha256": "9a5022581c295735006c007ff442dc50fa8d45fee562b16eaaac0c035ac5710e",
+  "scopeLimits": "Review of committed artifacts and linked local results only. No new browser run by reviewer. No UAT, hosted CI, full journey, security, backend, live provider or release claim. Static graph excludes external package internals and runtime state transitions."
+}

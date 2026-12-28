@@ -1,0 +1,49 @@
+{
+  "checkpoint": "FE001.S04",
+  "kind": "artifact_review",
+  "utc": "2026-12-27T18:14:42.845504+00:00",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "dataSource": "source-only",
+  "reviewer": "Codex independent artifact reviewer",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src",
+  "command": "python -B ../auto-review/review-s04.py --revision 3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "platform": "Windows-11-10.0.26300-SP0 Python 3.13.18",
+  "expected": "Chọn mục tiêu frontend đầu tiên, scope file, API/route và các mức V0–V4 cần chạy; ghi Change Budget. Task có Definition of Ready rõ và không phụ thuộc gate backend thật. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": [
+    "Definition of Ready confirmed for FE002 after FE001 only. Codex owns the reproducible toolchain and dependency setup. No assigned operationId or routeId and no live backend prerequisite.",
+    "Single lockfile writer, isolated clean install and before/after hashes under the seven-file Change Budget in SESSION_HANDOFF.md line 50. Keep existing stack. No secret in templates or logs. Files: package.json, apps/web/package.json, package-lock.json, .node-version, scripts/setup.mjs, scripts/doctor.mjs, docs/PROJECT_CONTEXT.md.",
+    "V0 baseline and ownership. V1 Node 24.19.0 pin, npm@11.17.0, setup and doctor with blocking failures. V2 lock/manifest alignment, imports and packaged MSW worker. V3 isolated npm ci, React build and browser checks as affected. V4 frontend risks only, including bundle secrets, shop isolation and repeat submissions. These are criteria, not a new install or runtime test.",
+    "All 19 linked FE001.S04 receipts, log hashes and declared snapshot digests agree. All 18 source files match Git at the registered receipt revision 0ed65df1ff0e4ad9c13b66d6b5e4c3f907af0dbd. Only S17 changed since that snapshot.",
+    "Ledger at reviewed revision: FE001.S02 and S04 have changed inputs. All other FE001 and FE002 source references agree. This review does not update the ledger or re-award task completion.",
+    "Only S17 and its new log differ from 81d416d5bd2bd81c6522a38db289153ab627543c. 5 updated fingerprints, 463 current hashes verified, 301 original check records retained. 302 log references across 299 unique paths verified.",
+    "S17 remains IN_PROGRESS, 182 coverage rows including 8 open, 73 limits. S18 to S20 remain historical at 10671e37b9b6b97fb38dadf5d6a851f0961a30f1."
+  ],
+  "checksByUnit": {
+    "readiness review": 1,
+    "source files rechecked at previous receipt and current revision": 18,
+    "S04 receipt and log links": 19,
+    "S17 fingerprints": 463,
+    "S17 log references": 302
+  },
+  "checksTotal": 803,
+  "failed": 0,
+  "result": "PASS",
+  "exit": 0,
+  "sourcePathsFrom": "execution/frontend-evidence/pr72-ci-0ed65df1/FE001.S04.json",
+  "sourceFilesCount": 18,
+  "sourceSnapshotSha256": "4dde6cba491212c962f55b3652aacaab86a12581026123a93959a5b6bf5257c8",
+  "changedSinceReceipt": [
+    {
+      "path": "evidence/frontend-ui-improvements/ui-governance-rollout-20261007/S17-current-evidence.json",
+      "sha256": "7bd53e29581792c84e14b94c417772af75fe08eb72838c36ab4d26b51b389f68"
+    }
+  ],
+  "proofSha256": [
+    "execution/frontend-evidence/pr72-ci-0ed65df1/FE001.S04.json 7834d0d01e4b17f791c759782f3524932c20828c2ff2aab42765f36a48550521",
+    "BotSalesAI_Frontend/evidence/frontend-ui-improvements/ui-governance-rollout-20261007/pr72-automation-20261227.log 3336468bbece92f9c7f21fa388f363c65816c97c3d9ae003cb34d8c865149ffc",
+    "auto-s17-after.log 2375585cf756217ed56574c642cd45071e9b22ad3c9cf44abbe4d9acba86da66",
+    "review-s04.py f7e347a189eb24dc9422cc1ce1aba3547817c94fe6f453c7f9d0d34600cf8cba"
+  ],
+  "limits": "Readiness and provenance only. Earlier receipts were validated as linked metadata and retained logs. Not every historic working-tree snapshot is reconstructible from its revision alone. No fresh install, full verify, browser, hosted CI, backend, production, UI or user acceptance claim."
+}

@@ -332,10 +332,15 @@ test('required UI evidence and regression gates remain wired to root verify and 
         assert.deepEqual(patterns.trim().split(/\r?\n/).map(line => line.trim()), archivePatterns,
             'All source/contracts/configs and non-excluded evidence remain selected');
     }
-    assert.doesNotMatch(e2eJob, /needs:/, 'Browser preparation overlaps build');
-    const ready = e2eJob.indexOf('node ../.github/scripts/wait-for-build.mjs');
-    assert.ok(e2eJob.indexOf('npx playwright install') < ready && ready < e2eJob.indexOf('uses: actions/download-artifact'));
-    assert.match(builtDemoJob, /needs: build-artifacts/);
+    for (const job of [e2eJob, builtDemoJob]) {
+        assert.doesNotMatch(job, /needs:/, 'Browser preparation overlaps build');
+        const install = job.indexOf('npx playwright install');
+        const ready = job.indexOf('node ../.github/scripts/wait-for-build.mjs');
+        assert.ok(install >= 0 && install < ready && ready < job.indexOf('uses: actions/download-artifact'));
+    }
+    assert.match(builtDemoJob, /timeout-minutes: 15\b/);
+    assert.ok(builtDemoJob.indexOf('major < 154') < builtDemoJob.indexOf('node ../.github/scripts/wait-for-build.mjs'));
+    assert.ok(builtDemoJob.indexOf('uses: actions/download-artifact') < builtDemoJob.indexOf('node scripts/run-ci-built-demo.mjs'));
     assert.match(e2eJob, /BOTSALES_E2E_RUNTIME: preview/);
     assert.match(e2eJob, /timeout-minutes: 180/, 'Each browser shard must have a bounded hosted-runner timeout');
     assert.match(e2eJob, /fail-fast: false/);
@@ -356,7 +361,10 @@ test('required UI evidence and regression gates remain wired to root verify and 
         assert.deepEqual(shards.filter(m => m[1] === browser).map(([, , id, args]) => ({ id, args })),
             Array.from({ length: 9 }, (_, i) => ({ id: (i+1)+'-of-9', args: (i+1)+'/9' })));
     assert.doesNotMatch(e2eJob, /verify_built_demo|playwright\.built-demo|run-ci-built-demo/);
-    assert.match(driver, /partitionTests\(inventory, timings\.projects\[project\], 9, workers, false\)/);
+    assert.match(driver, /partitionBrowserTests\(inventory, timings, project, workers\)/);
+    const planner = fs.readFileSync(path.join(root, 'scripts/ci-partitions.mjs'), 'utf8');
+    assert.match(planner, /const firstShardFactor = project === 'chromium' && workers === 3 \? 6 : 1/);
+    assert.match(planner, /partitionTests\(inventory, timings\.projects\[project\], 9, workers, false, firstShardFactor\)/);
     assert.match(driver, /builtDemoReserved: false/);
     assert.match(builtDemoJob, /npx playwright install --with-deps chrome firefox/);
     assert.match(builtDemoJob, /name: Verify supported Google Chrome version[\s\S]*?major < 154/);

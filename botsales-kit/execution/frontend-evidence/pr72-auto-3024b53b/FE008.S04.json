@@ -1,0 +1,49 @@
+{
+  "taskId": "FE008",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE008/S04-pr54-revalidation-20261203.json",
+    "sha256": "d9ba3a8a4b17943f334a1e46a84010547d1b7f9addbddfa9bcaa03e73579d33d"
+  },
+  "changedSources": [
+    "scripts/test-domain.mjs"
+  ],
+  "action": "Chạy simulator/schema checks và network tests; kiểm request/response/seed/collections mới cùng fixture quan hệ.",
+  "expected": "Các payload đúng schema; mock-invalid/schema-error và wrong-shop được phát hiện trong test. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "92 ca mô phỏng và 31 ca HTTP/SSE đạt với 270 handler đăng ký. Các ca HTTP 10, 22, 24–27 và 31 kiểm schema, truy cập chéo cửa hàng trả 404, dữ liệu sai trả 422 và sự kiện đúng phạm vi. Ca kiểm máy khách giữ trạng thái chưa xác định khi phản hồi thay đổi dữ liệu sai DTO.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "synthetic-msw",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE008.S04 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "tests/fixtures/mock-network.mjs",
+      "sha256": "5fb77e678b8972213f51eb3180466b7373c1797456a4c9ff8bb6c997561cac89"
+    },
+    {
+      "path": "apps/web/tests/contract-validation.test.ts",
+      "sha256": "bc8ab9ebe319689521eec47f39f346b65fa44705fef964e23091fd315242fea4"
+    },
+    {
+      "path": "scripts/test-domain.mjs",
+      "sha256": "71fa728d51b1cc169273cafb20ca32f837c7929e7347708a94cec055503dd989"
+    }
+  ],
+  "sourceSnapshotSha256": "a39d1ebb664ae747944b161fce5701ac6ea66bd176468bb56413c8d1705ef3e3",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}

@@ -1,0 +1,105 @@
+{
+  "taskId": "FE006",
+  "stepId": "S05",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "sourceRevision": "e4164edb7044e105d71e1984090652d53e76ff43",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/pr72-build-884c7aeb/FE006.S05.json",
+    "sha256": "379f6b16dbfa00541f83da1775c0e5c3c2f20e24114dec26580b180c56f9768b"
+  },
+  "changedSources": [
+    "tests/ui-shared-api-contract.test.mjs"
+  ],
+  "action": "Chạy token drift/component/type checks và negative palette/copy HEX test; review API shared component.",
+  "expected": "Bridge và tokens đồng nhất; public props rõ, không generic form/table engine. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "sourceFiles": [
+    {
+      "path": "apps/web/tests/components.test.tsx",
+      "sha256": "7dd88914c1202299a27ba44e0f7b191f3bf05f0ac01b687b89af85aa86e94e0d"
+    },
+    {
+      "path": "apps/web/tests/shared-ui-render-contract.test.tsx",
+      "sha256": "4cfa49f739094bd3c61d42159a4e3bfc0a355822007ce9f705a0f0a89a53e290"
+    },
+    {
+      "path": "tests/visual-token-checker.test.mjs",
+      "sha256": "7f39234f4d7f60750a8645d85389e2cf7285e16e4e5243a84b61982962aef9d2"
+    },
+    {
+      "path": "tests/ui-shared-api-contract.test.mjs",
+      "sha256": "c080a3fbb712b02a1198e36e1912333458e3ff9072305883b26b50ac2b3ce184"
+    },
+    {
+      "path": "apps/web/src/shared/ui/theme.ts",
+      "sha256": "068178d104652c009686970dca8de786102ef1f0c94b049af49e705b9123bf15"
+    },
+    {
+      "path": "apps/web/src/shared/ui/local-date-time-field.tsx",
+      "sha256": "47b3f922f3f3e8e309e15731acffe81ba06ad5edaad83479bf447a92d8fc57b8"
+    },
+    {
+      "path": "apps/web/src/shared/ui/README.md",
+      "sha256": "11170e47f517bc95b67b90fca47223dd3431db736830ce186037b33e31dda4d1"
+    },
+    {
+      "path": "scripts/run-verify.mjs",
+      "sha256": "c26dd869e17ab10498ce4793a1dc70314f35152da7be941487b497c5f4d49cc9"
+    },
+    {
+      "path": "tests/built-demo-regression.spec.ts",
+      "sha256": "b1dfb39cf0a27bae1971975e1378c36944a6bd4219769d3ad83dfcd0c55f8833"
+    },
+    {
+      "path": "playwright.built-demo.config.ts",
+      "sha256": "841db2c2af1a28e3106e5d6b5a2bd4ef42a15512c32c4608d63ddb724a474e90"
+    },
+    {
+      "path": "tests/ui012-keyboard.spec.ts",
+      "sha256": "84c5edbd2ef5a181aad6e4d399f8c5275056031337dfc7e84904c692e35daefe"
+    },
+    {
+      "path": "tests/fe013.spec.ts",
+      "sha256": "1f1cf89a908c56d68cf2a5d88d391713f5f3e4e6d47d6757c4320e0078748041"
+    },
+    {
+      "path": "tests/ui-finance-layout.spec.ts",
+      "sha256": "d23c4a570dbb1a2342aec5dd687adbc0f6313657c3da3ee4207464910f1fd036"
+    },
+    {
+      "path": "tests/ui61-consistency.spec.ts",
+      "sha256": "04d7197001554c81f9bd3580da60082863b61e2fd855b12a5ae21bdb669e790f"
+    },
+    {
+      "path": "botsales-kit/design/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.json",
+      "sha256": "e0efa18c38498b0672104be6b4e3e2cc9640e36afc4ace684bba6aa986b3ccc0"
+    },
+    {
+      "path": "tests/design/viewport.ts",
+      "sha256": "0b7808cc8af6eb7e27c2109585bec7f0500dfbbd32576d7211b17c836d0f6346"
+    }
+  ],
+  "sourceSnapshotSha256": "886d93af20bece64b0fd7c38605bc8f3713fe7cca0115d078f8110df0e8ac462",
+  "executedAt": "2026-12-27T19:31:49.8949002Z",
+  "commandId": "verify-current-20261002",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3",
+    "details": "npm 11.17.0, TypeScript 5.9.2. BOTSALES_PRE_PUSH_EVIDENCE_DIR trỏ tới thư mục d72b-report ngoài repo.",
+    "dataSource": "synthetic-msw"
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "observed": "Verify đạt 12/12 bước, gồm kiểm token, kiểu dữ liệu và thành phần. Vitest đạt 317/317. Kiểm riêng bộ chia nhóm và hợp đồng UI tại 65e4f603 đạt 29/29. Cả hai tệp kiểm thử giữ nguyên giữa hai mốc. Đối chiếu danh mục 802 ca trên mỗi trình duyệt, chưa chạy trình duyệt qua lệnh liệt kê.",
+  "scopeLimits": "Tái xác minh phần thay đổi của kiểm thử hợp đồng CI. Các phép đo thiết bị và trình duyệt trước đây vẫn theo previousEvidence. Vite cảnh báo có tệp sau nén mã lớn hơn 500 kB. Chưa xác nhận GitHub Actions hay dịch vụ thật trong biên nhận này.",
+  "logFile": "execution/frontend-evidence/pr72-shards-e4164edb/FE006.S05.log",
+  "logSha256": "5ead72c9bc01a5468badd965f0d14544f976300c2551a3682251a5e76cdb9bf7"
+}

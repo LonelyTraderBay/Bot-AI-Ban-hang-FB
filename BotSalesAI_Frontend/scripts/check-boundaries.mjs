@@ -8,7 +8,7 @@ const defaultSourceRoot = path.join(root, 'apps/web/src');
 const sourceRoot = process.argv[2] ? path.resolve(process.argv[2]) : defaultSourceRoot;
 const reportPath = process.argv[3]
     ? path.resolve(process.argv[3])
-    : path.join(root, 'evidence/boundaries.json');
+    : path.join(process.env.BOTSALES_PRE_PUSH_EVIDENCE_DIR || path.join(root, 'evidence'), 'boundaries.json');
 const issues = [];
 const graph = new Map();
 let importCount = 0;

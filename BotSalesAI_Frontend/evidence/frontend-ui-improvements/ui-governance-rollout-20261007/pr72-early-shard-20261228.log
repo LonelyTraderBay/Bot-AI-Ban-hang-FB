@@ -1,0 +1,32 @@
+PR #72 local checks at 65e4f60397ec7232ff56a0e6a33c6bca8f61221c
+Fingerprints verified against Git for BotSalesAI_Frontend/tests/ui-shared-api-contract.test.mjs, .github/CI_POLICY.md, BotSalesAI_Frontend/scripts/ci-partitions.mjs, BotSalesAI_Frontend/scripts/run-ci-e2e.mjs, BotSalesAI_Frontend/tests/ci-partitions.test.mjs.
+
+. $ node --test ".github/scripts/*.test.mjs"
+ℹ tests 205
+ℹ suites 0
+ℹ pass 205
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16461.8806
+exit 0
+
+BotSalesAI_Frontend $ node --test tests/ci-partitions.test.mjs tests/ui-shared-api-contract.test.mjs
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9623.4647
+exit 0
+
+Pre-commit discovery on the same four Frontend files in this commit.
+BotSalesAI_Frontend, BOTSALES_E2E_WORKERS=3, BOTSALES_E2E_RUNTIME=preview, CI=true
+node scripts/run-ci-e2e.mjs <project> <shard>/9 --list (each shard 1 to 9)
+chromium counts by shard: 18, 126, 87, 76, 100, 64, 115, 111, 105. All 802 independent inventory IDs selected exactly once.
+firefox counts by shard: 98, 59, 121, 90, 69, 92, 76, 88, 109. All 802 independent inventory IDs selected exactly once.
+18 list commands exit 0. This is inventory verification only. Timing estimates are not observed E2E runtimes.
+No browser execution or hosted CI result claimed for this revision. S17 remains IN_PROGRESS.

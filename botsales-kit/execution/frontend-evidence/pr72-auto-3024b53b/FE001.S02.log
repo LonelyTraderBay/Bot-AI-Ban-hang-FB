@@ -1,0 +1,44 @@
+{
+  "checkpoint": "FE001.S02",
+  "kind": "artifact_review",
+  "utc": "2026-12-27T17:52:11.658Z",
+  "sourceRevision": "0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "scope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "dataSource": "source-only",
+  "reviewer": "Codex independent artifact reviewer",
+  "cwd": "D:\\BotSalesAI\\artifacts\\ci-p0-p2-a8b7b701-20261227\\src",
+  "command": "node ../auto-review/review.cjs FE001.S02 0bc37139b9b160dd0dd661b373477f3aa54df012",
+  "platform": "win32 x64 Node v24.22.3 TypeScript 5.9.2",
+  "expected": "Map 67 route và 16 module hiện có qua route-implementation.json; phân biệt source có sẵn với browser chưa xác minh. Mỗi route trỏ file/component thực hoặc gap rõ; không dựng lại scaffold. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": [
+    "Exact ID and path bijection across canonical manifest and generated routes.json, matrix and router. Source map keys and component owners match.",
+    "67 routes (63 shop and 4 global), 16 module entries, 26 implementation files, 65 exported page functions, 14 routes via re-exports.",
+    "Verified app composition R05/R06 InboxConversationPage -> InboxPage and R19 OrderPage -> OrderDetailPage. 3 wrappers total. All lazy bindings resolve through module public entries.",
+    "Only check-source.mjs output selection changed. --root keeps fixture-local output. Default is evidence/source-check.json. With no --root the pre-push override redirects output. Gate checks unchanged.",
+    "Linked local test:source run: 125 TS files and 321 operation calls, 43/43 Node tests passed. Prior browser statuses in the matrix are historical.",
+    "Corroborating coordinator evidence: tests/frontend.spec.ts:87 on demo preview, Chromium + Firefox passed 2/2. Each case walks every generated route in a new page, checks headings and rejects page errors. Runtime flags and SHA association supplied by coordinator, not printed by browser log."
+  ],
+  "checksByUnit": {
+    "routes": 67
+  },
+  "checksTotal": 67,
+  "failed": 0,
+  "result": "PASS",
+  "exit": 0,
+  "sourcePathsFrom": "execution/frontend-evidence/FE001/S02-pr54-revalidation-20261203.json",
+  "sourceFilesCount": 4,
+  "sourceSnapshotSha256": "089a806c98d155c72a6a65cfd06d799fdfbf58a51335df4c6a2c29b8f974d561",
+  "changedSinceReceipt": [
+    {
+      "path": "scripts/check-source.mjs",
+      "sha256": "4ed4404d297239087c5a3587fc225949583c176a7307278114360e72d794c530"
+    }
+  ],
+  "proofSha256": [
+    "auto-p04-redirect.log 1c2b172457de45c838b5731b4995f51a4aa21b28f1b94dc7f2d28e5472d164ee",
+    "auto-redirect-proof/source-check.json aeb96a65e120a4177b8e5f7f1ef2cc33a1faf8ebeafdef5f1347b9ec9b020aea",
+    "auto-canonical-demo.log 0e6da2d37ac6fdfbf7abd9cd5c977db278545f46f472089761ec95dbc0ff0079",
+    "auto-canonical-browsers.log c36e5f2202745d973074564d8241f227ffee1a188161700ad2378948d8b32daf"
+  ],
+  "limits": "Review of committed artifacts and linked local results only. No new browser run by reviewer. No UAT, hosted CI, full journey, security, backend, live provider or release claim. Render checks do not establish all interactions or permissions."
+}

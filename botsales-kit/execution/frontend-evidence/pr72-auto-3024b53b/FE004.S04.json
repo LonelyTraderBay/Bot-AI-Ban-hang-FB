@@ -1,0 +1,45 @@
+{
+  "taskId": "FE004",
+  "stepId": "S04",
+  "kind": "test_run",
+  "result": "PASS",
+  "verificationScope": "FRONTEND_WITH_SYNTHETIC_MOCK_API",
+  "executedAt": "2026-12-27T18:12:03.5399639Z",
+  "sourceRevision": "3024b53b331388ede0d671ee3dd1b58becf5c9d0",
+  "previousEvidence": {
+    "path": "execution/frontend-evidence/FE004/S04-pr54-revalidation-20261203.json",
+    "sha256": "795d5369f270cc822634b5d6f9810ba5e3d412ada3da0eb300142010a111cabf"
+  },
+  "changedSources": [
+    "scripts/check-boundaries.mjs"
+  ],
+  "action": "Kiểm negative fixtures alias/relative/type-only/dynamic imports và file không parse; sửa checker nếu có lỗi thực.",
+  "expected": "Vi phạm bị phát hiện; checker không bỏ qua nguồn không parse hoặc cycle. Ghi command/cwd/exit code, expected/observed, log/hash và source snapshot thực. Scope FRONTEND_WITH_SYNTHETIC_MOCK_API; không dùng kết quả prototype hoặc backend chưa chạy.",
+  "observed": "Đạt đủ 10 tình huống. Hai ca hợp lệ được chấp nhận. Tám ca còn lại phát hiện import chéo qua alias, đường dẫn tương đối, đường dẫn nội bộ, type-only, dynamic import, alias không tìm thấy, vòng lặp và TypeScript lỗi cú pháp.",
+  "command": "npm.cmd --script-shell=cmd.exe run verify",
+  "commandId": "verify-current-20261002",
+  "cwd": "D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/src/BotSalesAI_Frontend",
+  "exitCode": 0,
+  "reviewer": "Codex",
+  "environment": {
+    "name": "Windows, Node v24.22.3, TypeScript 5.9.2",
+    "dataSource": "source-only",
+    "details": "Cùng một lần verify cục bộ. BOTSALES_PRE_PUSH_EVIDENCE_DIR=D:/BotSalesAI/artifacts/ci-p0-p2-a8b7b701-20261227/auto-verify-report. Xem mục FE004.S04 trong verify.log."
+  },
+  "checksTotal": 12,
+  "failed": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/check-boundaries.mjs",
+      "sha256": "0d2a11c6fb83d8af981199a6861ea7cdff156e8135470b09b3928a29154447e3"
+    },
+    {
+      "path": "tests/architecture/check-boundaries.mjs",
+      "sha256": "c2e90eea61c7a8e6198b89f15236726b527f1a9ad8de80e2935b34a908279849"
+    }
+  ],
+  "sourceSnapshotSha256": "22ac5447967d90779668650bf5b5f793bc45d5b98c287781eb3892c88ad7a60c",
+  "logFile": "execution/frontend-evidence/pr72-auto-3024b53b/verify.log",
+  "logSha256": "cdd05ec1beda3c2209277b7cf44b0a575766dcbcdd3d5c9c487bc11833dc7d9b",
+  "scopeLimits": "12 bước của cùng một lần verify. Các log gốc nằm ngoài Git. Ca bổ sung dùng dữ liệu tổng hợp. S17 vẫn IN_PROGRESS. Chưa xác nhận CI trên GitHub, API thật, phát hành hay nghiệm thu người dùng."
+}
